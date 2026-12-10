@@ -4,7 +4,7 @@
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "modules": [
   {
-   "title": "Linear Algebra",
+   "title": "1. Vectors and matrices",
    "pages": [
     {
      "page": "linear-algebra-vectors",
@@ -21,7 +21,12 @@
     {
      "page": "linear-algebra-linear-maps",
      "title": "Linear and Affine Maps"
-    },
+    }
+   ]
+  },
+  {
+   "title": "2. Subspaces",
+   "pages": [
     {
      "page": "linear-algebra-subspaces",
      "title": "Subspaces and Rank"
@@ -49,7 +54,12 @@
     {
      "page": "linear-algebra-orthogonal-complements",
      "title": "Orthogonal Complements and the Fundamental Theorem"
-    },
+    }
+   ]
+  },
+  {
+   "title": "3. Inner products and geometry",
+   "pages": [
     {
      "page": "linear-algebra-inner-products",
      "title": "Inner Products and the Cauchy-Schwarz Inequality"
@@ -61,7 +71,12 @@
     {
      "page": "linear-algebra-orthonormal-bases",
      "title": "Orthonormal Bases, Outer Products and Hilbert Spaces"
-    },
+    }
+   ]
+  },
+  {
+   "title": "4. Special matrices and eigenvalues",
+   "pages": [
     {
      "page": "linear-algebra-special-matrices",
      "title": "Special Matrices, Quadratic Forms and Trace"
@@ -81,7 +96,12 @@
     {
      "page": "linear-algebra-mahalanobis",
      "title": "Matrix-Induced Inner Products and Mahalanobis Distance"
-    },
+    }
+   ]
+  },
+  {
+   "title": "5. Projections and least squares",
+   "pages": [
     {
      "page": "linear-algebra-projections",
      "title": "Projections"
@@ -93,7 +113,12 @@
     {
      "page": "linear-algebra-least-squares",
      "title": "Solving Linear Systems and Least Squares"
-    },
+    }
+   ]
+  },
+  {
+   "title": "6. Factorizations and complex matrices",
+   "pages": [
     {
      "page": "linear-algebra-diagonalization",
      "title": "Similarity and Diagonalization"
