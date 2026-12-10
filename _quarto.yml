@@ -62,35 +62,35 @@ page-xrefs:
       - linear-algebra-diagonalization.qmd
       - linear-algebra-cholesky.qmd
       - linear-algebra-complex.qmd
-  # linear-algebra-diagonalization.qmd was split (mds#156), so links to
+  # linear-algebra-diagonalization.qmd was split (Morrison-Lab/mds#156), so links to
   # it from before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-diagonalization.qmd
     pages:
       - linear-algebra-cholesky.qmd
-  # linear-algebra-direct-sums.qmd was split (mds#156), so links to it from
+  # linear-algebra-direct-sums.qmd was split (Morrison-Lab/mds#156), so links to it from
   # before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-direct-sums.qmd
     pages:
       - linear-algebra-orthogonal-complements.qmd
-  # linear-algebra-matrices.qmd was split (mds#156), so links to it from
+  # linear-algebra-matrices.qmd was split (Morrison-Lab/mds#156), so links to it from
   # before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-matrices.qmd
     pages:
       - linear-algebra-matrix-multiplication.qmd
       - linear-algebra-linear-maps.qmd
-  # linear-algebra-inner-products.qmd was split (mds#156), so links to
+  # linear-algebra-inner-products.qmd was split (Morrison-Lab/mds#156), so links to
   # it from before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-inner-products.qmd
     pages:
       - linear-algebra-angles.qmd
       - linear-algebra-orthonormal-bases.qmd
-  # linear-algebra-projections.qmd was split (mds#156), so links to it
+  # linear-algebra-projections.qmd was split (Morrison-Lab/mds#156), so links to it
   # from before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-projections.qmd
     pages:
       - linear-algebra-generalized-inverses.qmd
       - linear-algebra-least-squares.qmd
-  # linear-algebra-special-matrices.qmd was split (mds#156), so links to
+  # linear-algebra-special-matrices.qmd was split (Morrison-Lab/mds#156), so links to
   # it from before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-special-matrices.qmd
     pages:
@@ -98,14 +98,14 @@ page-xrefs:
       - linear-algebra-determinants.qmd
       - linear-algebra-definite-matrices.qmd
       - linear-algebra-mahalanobis.qmd
-  # Determinants, and later matrix-induced inner products (mds#156), moved
+  # Determinants, and later matrix-induced inner products (Morrison-Lab/mds#156), moved
   # off linear-algebra-definite-matrices.qmd, so links to it from before
   # those moves (index#id) go on to the page now holding #id.
   - index: linear-algebra-definite-matrices.qmd
     pages:
       - linear-algebra-determinants.qmd
       - linear-algebra-mahalanobis.qmd
-  # linear-algebra-rank-nullity.qmd was split (mds#156), so links to it
+  # linear-algebra-rank-nullity.qmd was split (Morrison-Lab/mds#156), so links to it
   # from before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-rank-nullity.qmd
     pages:
