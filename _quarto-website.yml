@@ -54,35 +54,50 @@ website:
   repo-actions: [edit, issue, source]
   navbar:
     left:
-      - text: "Linear Algebra"
+      # One "Modules" menu with a header and a separator per module, as in
+      # Morrison-Lab/ifp; it mirrors the sidebar's sections below one-for-one
+      # (same modules, names, order and pages): edit the two together.
+      - text: "Modules"
         menu:
           - text: "Overview"
             href: linear-algebra.qmd
-          - linear-algebra-vectors.qmd
-          - linear-algebra-matrices.qmd
-          - linear-algebra-matrix-multiplication.qmd
-          - linear-algebra-linear-maps.qmd
-          - linear-algebra-subspaces.qmd
-          - linear-algebra-bases.qmd
-          - linear-algebra-column-null-space.qmd
-          - linear-algebra-rank-nullity.qmd
-          - linear-algebra-affine-subspaces.qmd
-          - linear-algebra-direct-sums.qmd
-          - linear-algebra-orthogonal-complements.qmd
-          - linear-algebra-inner-products.qmd
-          - linear-algebra-angles.qmd
-          - linear-algebra-orthonormal-bases.qmd
-          - linear-algebra-special-matrices.qmd
-          - linear-algebra-decompositions.qmd
-          - linear-algebra-determinants.qmd
-          - linear-algebra-definite-matrices.qmd
-          - linear-algebra-mahalanobis.qmd
-          - linear-algebra-projections.qmd
-          - linear-algebra-generalized-inverses.qmd
-          - linear-algebra-least-squares.qmd
-          - linear-algebra-diagonalization.qmd
-          - linear-algebra-cholesky.qmd
-          - linear-algebra-complex.qmd
+          - text: "---"
+          - text: "1. Vectors and matrices"
+          - href: linear-algebra-vectors.qmd
+          - href: linear-algebra-matrices.qmd
+          - href: linear-algebra-matrix-multiplication.qmd
+          - href: linear-algebra-linear-maps.qmd
+          - text: "---"
+          - text: "2. Subspaces"
+          - href: linear-algebra-subspaces.qmd
+          - href: linear-algebra-bases.qmd
+          - href: linear-algebra-column-null-space.qmd
+          - href: linear-algebra-rank-nullity.qmd
+          - href: linear-algebra-affine-subspaces.qmd
+          - href: linear-algebra-direct-sums.qmd
+          - href: linear-algebra-orthogonal-complements.qmd
+          - text: "---"
+          - text: "3. Inner products and geometry"
+          - href: linear-algebra-inner-products.qmd
+          - href: linear-algebra-angles.qmd
+          - href: linear-algebra-orthonormal-bases.qmd
+          - text: "---"
+          - text: "4. Special matrices and eigenvalues"
+          - href: linear-algebra-special-matrices.qmd
+          - href: linear-algebra-decompositions.qmd
+          - href: linear-algebra-determinants.qmd
+          - href: linear-algebra-definite-matrices.qmd
+          - href: linear-algebra-mahalanobis.qmd
+          - text: "---"
+          - text: "5. Projections and least squares"
+          - href: linear-algebra-projections.qmd
+          - href: linear-algebra-generalized-inverses.qmd
+          - href: linear-algebra-least-squares.qmd
+          - text: "---"
+          - text: "6. Factorizations and complex matrices"
+          - href: linear-algebra-diagonalization.qmd
+          - href: linear-algebra-cholesky.qmd
+          - href: linear-algebra-complex.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
     right:
@@ -91,9 +106,10 @@ website:
         aria-label: GitHub
 
   # Keep the sidebar in the same order as the navbar: it sets the reading
-  # order for the previous/next links. Add each new page to both.
+  # order for the previous/next links. Add each new page to both, in its module.
+  # The modules keep the pages in reading order, each after what it builds on.
   # Every navbar link is also in the sidebar, which on its own makes Quarto
-  # highlight the first navbar link ("Linear Algebra") on every page;
+  # highlight the first navbar link ("Modules") on every page;
   # page-navigation.html (included under format.html) corrects that.
   sidebar:
     style: docked
@@ -104,13 +120,16 @@ website:
     contents:
       - text: "Home"
         href: index.qmd
-      - section: "Linear Algebra"
+      - text: "Overview"
         href: linear-algebra.qmd
+      - section: "1. Vectors and matrices"
         contents:
           - linear-algebra-vectors.qmd
           - linear-algebra-matrices.qmd
           - linear-algebra-matrix-multiplication.qmd
           - linear-algebra-linear-maps.qmd
+      - section: "2. Subspaces"
+        contents:
           - linear-algebra-subspaces.qmd
           - linear-algebra-bases.qmd
           - linear-algebra-column-null-space.qmd
@@ -118,17 +137,25 @@ website:
           - linear-algebra-affine-subspaces.qmd
           - linear-algebra-direct-sums.qmd
           - linear-algebra-orthogonal-complements.qmd
+      - section: "3. Inner products and geometry"
+        contents:
           - linear-algebra-inner-products.qmd
           - linear-algebra-angles.qmd
           - linear-algebra-orthonormal-bases.qmd
+      - section: "4. Special matrices and eigenvalues"
+        contents:
           - linear-algebra-special-matrices.qmd
           - linear-algebra-decompositions.qmd
           - linear-algebra-determinants.qmd
           - linear-algebra-definite-matrices.qmd
           - linear-algebra-mahalanobis.qmd
+      - section: "5. Projections and least squares"
+        contents:
           - linear-algebra-projections.qmd
           - linear-algebra-generalized-inverses.qmd
           - linear-algebra-least-squares.qmd
+      - section: "6. Factorizations and complex matrices"
+        contents:
           - linear-algebra-diagonalization.qmd
           - linear-algebra-cholesky.qmd
           - linear-algebra-complex.qmd
