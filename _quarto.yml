@@ -2,6 +2,7 @@ profile:
   default: website
 
 bibliography: references.bib
+csl: latex-macros/citations/numeric-author.csl
 
 editor_options:
   chunk_output_type: console
@@ -17,30 +18,114 @@ execute:
   freeze: auto
 
 filters:
-  # First, so the filters after it see @site:label references as the links they become.
+  # Turns @mcs:def-function, a label on another lab notes site, into a link
+  # to it (qwt#230); first, so later filters see links, not citations.
   - cross-site-xrefs.lua
-  # Then turns a cited id that another page of this site defines, such as
-  # @def-derivative cited from chapter 1, into a link, before Quarto's
-  # cross-reference filter marks it unresolved. A site that includes
-  # subfiles from another lab site's submodule names those submodules in
-  # `cross-page-refs: fallbacks: [...]` (see the filter's header).
-  - cross-page-refs.lua
   - div-anchors
   - slidebreak
   - equation-anchors
   - code-language-labels
   - revealjs-level1-slide-breaks.lua
   - revealjs-html-links.lua
+  - page-xrefs.lua
+  - math-xrefs.lua
+  - latex-macros/citations/numeric-citations.lua
+
+# The pages of a chapter split across several pages, for page-xrefs.lua,
+# which resolves @id references from one of them to another, and sends
+# links to the old single page (index#id) on to the page holding #id.
+page-xrefs:
+  - index: linear-algebra.qmd
+    pages:
+      - linear-algebra-vectors.qmd
+      - linear-algebra-matrices.qmd
+      - linear-algebra-matrix-multiplication.qmd
+      - linear-algebra-linear-maps.qmd
+      - linear-algebra-subspaces.qmd
+      - linear-algebra-bases.qmd
+      - linear-algebra-column-null-space.qmd
+      - linear-algebra-rank-nullity.qmd
+      - linear-algebra-affine-subspaces.qmd
+      - linear-algebra-direct-sums.qmd
+      - linear-algebra-orthogonal-complements.qmd
+      - linear-algebra-inner-products.qmd
+      - linear-algebra-angles.qmd
+      - linear-algebra-orthonormal-bases.qmd
+      - linear-algebra-special-matrices.qmd
+      - linear-algebra-decompositions.qmd
+      - linear-algebra-determinants.qmd
+      - linear-algebra-definite-matrices.qmd
+      - linear-algebra-mahalanobis.qmd
+      - linear-algebra-projections.qmd
+      - linear-algebra-generalized-inverses.qmd
+      - linear-algebra-least-squares.qmd
+      - linear-algebra-diagonalization.qmd
+      - linear-algebra-cholesky.qmd
+      - linear-algebra-complex.qmd
+  # linear-algebra-diagonalization.qmd was split (Morrison-Lab/mds#156), so links to
+  # it from before that split (index#id) go on to the page now holding #id.
+  - index: linear-algebra-diagonalization.qmd
+    pages:
+      - linear-algebra-cholesky.qmd
+  # linear-algebra-direct-sums.qmd was split (Morrison-Lab/mds#156), so links to it from
+  # before that split (index#id) go on to the page now holding #id.
+  - index: linear-algebra-direct-sums.qmd
+    pages:
+      - linear-algebra-orthogonal-complements.qmd
+  # linear-algebra-matrices.qmd was split (Morrison-Lab/mds#156), so links to it from
+  # before that split (index#id) go on to the page now holding #id.
+  - index: linear-algebra-matrices.qmd
+    pages:
+      - linear-algebra-matrix-multiplication.qmd
+      - linear-algebra-linear-maps.qmd
+  # linear-algebra-inner-products.qmd was split (Morrison-Lab/mds#156), so links to
+  # it from before that split (index#id) go on to the page now holding #id.
+  - index: linear-algebra-inner-products.qmd
+    pages:
+      - linear-algebra-angles.qmd
+      - linear-algebra-orthonormal-bases.qmd
+  # linear-algebra-projections.qmd was split (Morrison-Lab/mds#156), so links to it
+  # from before that split (index#id) go on to the page now holding #id.
+  - index: linear-algebra-projections.qmd
+    pages:
+      - linear-algebra-generalized-inverses.qmd
+      - linear-algebra-least-squares.qmd
+  # linear-algebra-special-matrices.qmd was split (Morrison-Lab/mds#156), so links to
+  # it from before that split (index#id) go on to the page now holding #id.
+  - index: linear-algebra-special-matrices.qmd
+    pages:
+      - linear-algebra-decompositions.qmd
+      - linear-algebra-determinants.qmd
+      - linear-algebra-definite-matrices.qmd
+      - linear-algebra-mahalanobis.qmd
+  # Determinants, and later matrix-induced inner products (Morrison-Lab/mds#156), moved
+  # off linear-algebra-definite-matrices.qmd, so links to it from before
+  # those moves (index#id) go on to the page now holding #id.
+  - index: linear-algebra-definite-matrices.qmd
+    pages:
+      - linear-algebra-determinants.qmd
+      - linear-algebra-mahalanobis.qmd
+  # linear-algebra-rank-nullity.qmd was split (Morrison-Lab/mds#156), so links to it
+  # from before that split (index#id) go on to the page now holding #id.
+  - index: linear-algebra-rank-nullity.qmd
+    pages:
+      - linear-algebra-column-null-space.qmd
+      - linear-algebra-affine-subspaces.qmd
+  # linear-algebra-subspaces.qmd was split again, so links to it from before
+  # the second split (index#id) go on to the page now holding #id.
+  - index: linear-algebra-subspaces.qmd
+    pages:
+      - linear-algebra-bases.qmd
+      - linear-algebra-column-null-space.qmd
+      - linear-algebra-rank-nullity.qmd
+      - linear-algebra-affine-subspaces.qmd
+      - linear-algebra-direct-sums.qmd
+      - linear-algebra-orthogonal-complements.qmd
 
 format:
   pdf:
     filters:
-      # Keeps each remark's and solution's \label with its title, so a
-      # callout box split across pages cannot drop it (see the filter).
-      - path: label-first.lua
-        at: post-render
       - Morrison-Lab/callouty-theorem
-      # Listed by path: see tools/install-extensions.py.
       - _extensions/coatless-quarto/custom-callout/customcallout.lua
       - _extensions/coatless-quarto/custom-callout/fa.lua
     include-in-header:
@@ -48,25 +133,10 @@ format:
         \usepackage{needspace}
         \usepackage{etoolbox}
         \AtBeginEnvironment{longtable}{\Needspace{8\baselineskip}}
-        % Keep a callout box from starting near the foot of a page: a box
-        % shorter than 12 lines moves whole to the next page, and a longer
-        % one keeps its title with its first lines. Every tcolorbox here is
-        % a callout (Quarto's own, and callouty-theorem's theorem-type
-        % boxes), and none of them sets `before`, so this applies to all of
-        % them on purpose. A page with no callout does not load tcolorbox,
-        % so guard the call.
-        \AtBeginDocument{\ifdefined\tcbset\tcbset{before=\Needspace{12\baselineskip}}\fi}
-        % Number theorem-type environments through the whole handout, as the
-        % web page does, rather than within each section ("1.1", "2.1", ...).
-        % refremark and refsolution are Quarto's counters for #rem- and #sol-
-        % divs.
-        \makeatletter
-        \AtBeginDocument{%
-          \@for\thm:=theorem,lemma,corollary,proposition,conjecture,definition,example,exercise,refremark,refsolution\do{%
-            \@ifundefined{c@\thm}{}{\counterwithout{\thm}{section}}%
-          }%
-        }
-        \makeatother
+        % unicode-math's \mathbf prints nothing for Greek letters, so the
+        % bold matrices \matr{\Eigvals} and \matr{\covmat} came out blank.
+        % \symbfup is the same upright bold, and it has the Greek glyphs.
+        \AtBeginDocument{\let\mathbf\symbfup}
 
 knitr:
   opts_chunk:

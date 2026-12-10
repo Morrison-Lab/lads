@@ -1,0 +1,65 @@
+# Projection onto a column space {#sec-column-space-projector}
+
+{{< include /lads/_subfiles/linear-algebra/_note-design-hat-matrix-moved.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-gram-invertible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-gram-invertible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-column-space-projector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-column-space-projector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-column-space-projector.qmd >}}
+
+{{< include /lads/_subfiles/linear-algebra/_proof-thm-column-space-projector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-column-space-projector-projection.qmd >}}
+
+## Orthogonal projection onto a subspace {#sec-orthogonal-projection}
+
+{{< include /lads/_subfiles/linear-algebra/_prose-orthogonal-projection-attribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-orthogonal-projection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-closest-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-projector-onb.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-projector-onb.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-projection-matrix-projects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-projection-matrix-projects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-column-space-projector-projects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-column-space-projector-projects.qmd >}}

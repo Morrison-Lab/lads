@@ -1,0 +1,35 @@
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_intro.qmd >}}
+
+## Matrix transpose {#sec-matrix-transpose}
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose.qmd >}}
+
+## Matrix addition
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_addition.qmd >}}
+
+## Scalar multiplication
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_scalar_mult.qmd >}}
+
+## Matrix multiplication
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult.qmd >}}
+
+## Square and identity matrices
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_square_identity.qmd >}}
+
+## Matrix-vector multiplication
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_matvec.qmd >}}
+
+## Transposes of sums and products
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transposes_sums_products.qmd >}}
+
+## Linear and affine maps
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_linear_affine_maps.qmd >}}

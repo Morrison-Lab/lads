@@ -1,0 +1,15 @@
+{{< include /lads/_subfiles/linear-algebra/_thm-mahalanobis-eigen.qmd >}}
+
+{{< include /lads/_subfiles/linear-algebra/_rem-mahalanobis-eigen-notes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-mahalanobis-eigen.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_cor-pd-transpose-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-whitening-inner-product.qmd >}}

@@ -1,0 +1,11 @@
+:::{#def-euclidean-norm}
+#### Euclidean norm (length, $L_2$ norm)
+
+The **Euclidean norm**
+[@wikipedia_euclidean_vector]
+(or **length**, also called the **$L_2$ norm** and written $\norm{\vx}_2$) of a vector $\vx$ of length $p$
+is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its entries:
+
+$$\norm{\vx} \eqdef \sqrt{\sumip x_i^2}$$ {#eq-l2-norm}
+
+:::

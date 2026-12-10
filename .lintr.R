@@ -26,5 +26,7 @@ rm(snake_case_ACROs1)
 exclusions <- list(
   `data-raw` = list(
     pipe_consistency_linter = Inf
-  )
+  ),
+  # Its chunks are OJS, which lintr parses as R (the same exclusion mds had)
+  `_subfiles/linear-algebra/_fig-tilt-a-plane.qmd` = Inf
 )

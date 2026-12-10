@@ -1,0 +1,9 @@
+{{< include /lads/_subfiles/linear-algebra/_def-matrix-induced-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-matrix-induced-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-not-matrix-induced-norm.qmd >}}
