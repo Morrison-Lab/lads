@@ -1,0 +1,17 @@
+---
+title: "Rank-Nullity and Rank Factorization"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-rank-nullity-slides.html
+  pdf:
+    output-file: linear-algebra-rank-nullity-handout.pdf
+  docx:
+    output-file: linear-algebra-rank-nullity.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Rank-nullity and rank factorization {#sec-rank-nullity}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_rank_nullity.qmd >}}
