@@ -84,11 +84,11 @@ The linear algebra notes are split across these pages:
 A link to a section, theorem or definition on this page from before the split
 goes on to the page that now holds it.
 
-{{< include mds/_subfiles/linear-algebra/_def-matrix-analysis.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_def-matrix-analysis.qmd >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-matrix-analysis.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_exm-matrix-analysis.qmd >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-matrix-analysis.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_rem-matrix-analysis.qmd >}}
 
 # Further reading {#sec-additional-resources}
 

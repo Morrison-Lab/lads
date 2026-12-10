@@ -14,4 +14,4 @@ format:
 
 # Matrix Decompositions {#sec-matrix-decompositions}
 
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_decompositions.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_decompositions.qmd >}}

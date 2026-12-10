@@ -20,4 +20,4 @@ reticulate::py_require(py_packages)
 
 # Linear and affine maps
 
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_linear_affine_maps.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_linear_affine_maps.qmd >}}

@@ -14,4 +14,4 @@ format:
 
 # Definite Matrices {#sec-definite-matrices}
 
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_definite_matrices.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_definite_matrices.qmd >}}

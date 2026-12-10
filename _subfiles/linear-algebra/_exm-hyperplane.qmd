@@ -16,6 +16,6 @@
   so the set is empty or all of $\reals^2$, not a line.
   That degenerate case is why the definition requires $\vcoef \ne \vzero$.
 
-{{< include /mds/_subfiles/linear-algebra/_fig-hyperplane-line.qmd >}}
+{{< include /lads/_subfiles/linear-algebra/_fig-hyperplane-line.qmd >}}
 
 :::

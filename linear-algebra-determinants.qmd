@@ -14,42 +14,42 @@ format:
 
 # Definition {#sec-determinants}
 
-{{< include mds/_subfiles/linear-algebra/_def-determinant.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_def-determinant.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-determinant.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_exm-determinant.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-determinant-cofactor-expansion.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_rem-determinant-cofactor-expansion.qmd >}}
 
-{{< include mds/_subfiles/linear-algebra/_notes-determinant.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_notes-determinant.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_note-video-determinant.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_note-video-determinant.qmd >}}
 
 # Diagonal matrices {#sec-det-diagonal}
 
-{{< include mds/_subfiles/linear-algebra/_thm-det-diagonal.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_thm-det-diagonal.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-det-diagonal.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_exm-det-diagonal.qmd >}}
 
 # Matrix products {#sec-det-product}
 
-{{< include mds/_subfiles/linear-algebra/_thm-det-product.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_thm-det-product.qmd >}}
 
 # Scalar multiples {#sec-det-scalar-multiple}
 
-{{< include mds/_subfiles/linear-algebra/_thm-det-scalar-multiple.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_thm-det-scalar-multiple.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-det-scalar-multiple.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_exm-det-scalar-multiple.qmd >}}
 
 # Eigenvalues {#sec-det-eigenvalues}
 
-{{< include mds/_subfiles/linear-algebra/_thm-det-eigenvalues.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_thm-det-eigenvalues.qmd >}}
