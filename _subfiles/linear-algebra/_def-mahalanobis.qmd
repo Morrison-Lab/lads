@@ -6,7 +6,7 @@ Let $\vx$ and $\vecf{\mean}$ be vectors in [real coordinate space](linear-algebr
 The **Mahalanobis distance** $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$
 from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$
 [@wikipedia_mahalanobis_distance]
-is the [square root](algebra-basics.qmd#def-square-root)
+is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root)
 of the [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form)
 of the [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) $\inv{\matr{\covmat}}$
 at the difference $\vx - \vecf{\mean}$:

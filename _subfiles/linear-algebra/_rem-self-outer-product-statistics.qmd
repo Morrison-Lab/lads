@@ -1,7 +1,7 @@
 :::{#rem-self-outer-product-statistics}
 #### Self outer products in statistics
 
-Statistics meets the [self outer product](#def-self-outer-product) mostly through [sum](algebra-sums.qmd#def-summation)s of them.
+Statistics meets the [self outer product](#def-self-outer-product) mostly through [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)s of them.
 The [Gram matrix](linear-algebra-column-null-space.qmd#def-gram-matrix) $\stprod{\matr{X}}$
 of a data [matrix](linear-algebra-matrices.qmd#def-matrix) $\matr{X}$
 is the sum of the self outer products of its [row](linear-algebra-matrices.qmd#def-matrix-row)s,

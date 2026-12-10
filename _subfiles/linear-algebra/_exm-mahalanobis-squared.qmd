@@ -118,7 +118,7 @@ squared_points |>
 The [squared Mahalanobis distances](#def-mahalanobis-squared) between
 the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vzero$, $\vu$ and $2 \vu$ of @exm-mahalanobis-squared.
 The squared distance on the curved side, from $\vzero$ to $2 \vu$,
-is more than the [sum](algebra-sums.qmd#def-summation) of the squared distances on the two straight sides.
+is more than the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the squared distances on the two straight sides.
 :::
 
 :::

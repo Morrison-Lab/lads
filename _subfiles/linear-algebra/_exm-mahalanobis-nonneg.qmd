@@ -27,7 +27,7 @@ $$
 \ea
 $$ {#eq-mahalanobis-nonneg-example}
 
-Each of the three [squares](algebra-basics.qmd#def-square) is at least $0$,
+Each of the three [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is at least $0$,
 so the quadratic form is at least $0$,
 as @lem-mahalanobis-nonneg says.
 It is $0$ only when $a = 0$ and $b = 0$,

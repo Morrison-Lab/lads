@@ -26,7 +26,7 @@ $$
 && \text{(the dot product with } \vzero \text{ is } 0 \text{)}
 \\
 &= b,
-&& \text{(@thm-add-ident)}
+&& \text{(\href{https://morrison-lab.github.io/mds/algebra-sums.html#thm-add-ident}{additive identity})}
 \ea
 $$
 

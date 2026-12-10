@@ -2,7 +2,7 @@
 #### Condition number of a matrix
 
 The **condition number** of an $n \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) $\matr{A}$
-is the [ratio](algebra-sums.qmd#def-ratio) of its largest to its smallest [singular value](linear-algebra-decompositions.qmd#def-singular-values),
+is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its largest to its smallest [singular value](linear-algebra-decompositions.qmd#def-singular-values),
 counting all $\min(n, p)$ [singular values](linear-algebra-decompositions.qmd#def-singular-values) of $\matr{A}$, zeros included
 (@rem-svd-zero-singular-values)
 [@wikipedia_condition_number]:

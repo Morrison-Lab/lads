@@ -18,7 +18,7 @@ $$
 \ea
 $$
 
-where the middle step uses [the symmetry of sums of numbers](algebra-sums.qmd#thm-sum-symmetric).
+where the middle step uses [the symmetry of sums of numbers](https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-symmetric).
 So $\matr{A} + \matr{B} = \matr{B} + \matr{A}$.
 
 :::

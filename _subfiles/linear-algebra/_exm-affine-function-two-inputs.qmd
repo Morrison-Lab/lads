@@ -6,7 +6,7 @@ The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $
 In the form of @eq-linear-scalar,
 $\vec{w} = \tp{[2, -3]}$ and $b = 1$.
 The steps of @eq-affine-function-two-inputs use the [definition of the dot product](linear-algebra-vectors.qmd#def-dot-product)
-and the [commutativity of addition](algebra-sums.qmd#thm-sum-symmetric):
+and the [commutativity of addition](https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-symmetric):
 
 $$
 \ba

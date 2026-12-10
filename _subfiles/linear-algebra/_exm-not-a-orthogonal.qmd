@@ -24,7 +24,7 @@ $$
 $$ {#eq-not-a-orthogonal}
 
 The [off-diagonal entry](linear-algebra-matrix-multiplication.qmd#def-off-diagonal-entry) $A_{12} = 1$
-couples the two coordinate [directions](vector-calculus-gradients.qmd#def-direction),
+couples the two coordinate [directions](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction),
 so the coordinate axes are not $\matr{A}$-orthogonal.
 
 <!-- no-figure: the example computes one bilinear form -->

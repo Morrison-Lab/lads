@@ -51,9 +51,9 @@ $$
 $$
 
 The four algebra rules cited here are on the [algebra page](algebra.qmd):
-[distributivity](algebra-sums.qmd#thm-mult-distr),
-[a sum of sums](algebra-sums.qmd#thm-sum-of-sums),
-[symmetry of products](algebra-sums.qmd#thm-prod-symmetric),
-and [a constant factor](algebra-sums.qmd#thm-sum-constant-factor).
+[distributivity](https://morrison-lab.github.io/mds/algebra-sums.html#thm-mult-distr),
+[a sum of sums](https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-of-sums),
+[symmetry of products](https://morrison-lab.github.io/mds/algebra-sums.html#thm-prod-symmetric),
+and [a constant factor](https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-constant-factor).
 
 :::

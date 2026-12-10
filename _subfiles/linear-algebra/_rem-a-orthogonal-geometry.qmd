@@ -6,7 +6,7 @@ nonzero [$\matr{A}$-orthogonal vectors](#def-a-orthogonal) are at a right [angle
 in the geometry of the [$\matr{A}$-inner product](#def-matrix-induced-inner-product),
 which is the Euclidean geometry of the whitened vectors $\matr{W}\vx$ and $\matr{W}\vy$.
 The [angle between](linear-algebra-angles.qmd#def-angle) $\vx$ and $\vy$ themselves need not be a right angle:
-in @exm-a-orthogonal-right-angle it is about $1.11$ [radians](algebra-trigonometry.qmd#def-radian).
+in @exm-a-orthogonal-right-angle it is about $1.11$ [radians](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-radian).
 When $\matr{A}$ is the [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix),
 the two geometries agree,
 and $\matr{A}$-orthogonal means [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors). <!-- check-term-links: allow: means is a verb here, not a population mean -->

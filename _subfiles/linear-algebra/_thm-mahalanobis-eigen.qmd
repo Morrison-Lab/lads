@@ -8,7 +8,7 @@ where $\matr{Q}$ has [columns](linear-algebra-matrices.qmd#def-matrix-column) $\
 and $\matr{\Eigvals}$ has [diagonal entries](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) $\eigval_1, \ldots, \eigval_p$.
 Let $\vx$ and $\vecf{\mean}$ be vectors in $\reals^p$.
 The [squared Mahalanobis distance](#def-mahalanobis-squared) from $\vx$ to $\vecf{\mean}$
-is the [sum](algebra-sums.qmd#def-summation) over $i$ of the squared coordinate of $\vx - \vecf{\mean}$ along $\vecf{q}_i$,
+is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $i$ of the squared coordinate of $\vx - \vecf{\mean}$ along $\vecf{q}_i$,
 divided by $\eigval_i$:
 
 $$

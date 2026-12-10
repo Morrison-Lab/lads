@@ -24,7 +24,7 @@ $$
 \ea
 $$
 
-where the middle step uses [the associativity of sums of numbers](algebra-sums.qmd#thm-sum-assoc).
+where the middle step uses [the associativity of sums of numbers](https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-assoc).
 So $(\matr{A} + \matr{B}) + \matr{C} = \matr{A} + (\matr{B} + \matr{C})$.
 
 :::

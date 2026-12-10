@@ -3,7 +3,7 @@
 
 @thm-matadd-commutative lets two [matrices](#def-matrix) be added in either order,
 just as two numbers can be
-([sums are symmetric](algebra-sums.qmd#thm-sum-symmetric)).
+([sums are symmetric](https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-symmetric)).
 
 Prove @thm-matadd-commutative.
 

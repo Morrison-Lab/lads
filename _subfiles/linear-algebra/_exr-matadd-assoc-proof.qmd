@@ -3,7 +3,7 @@
 
 @thm-matadd-assoc lets three [matrices](#def-matrix) be added without parentheses,
 just as three numbers can be
-([sums are associative](algebra-sums.qmd#thm-sum-assoc)).
+([sums are associative](https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-assoc)).
 
 Prove @thm-matadd-assoc.
 

@@ -4,7 +4,7 @@
 The **mean**
 [@wikipedia_arithmetic_mean]
 (or **average**) of $n$ numbers $\dsn{y}$ is
-their [sum](algebra-sums.qmd#def-summation) divided by how many there are:
+their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) divided by how many there are:
 
 $$\bar{y} \eqdef \avgin y_i$$
 

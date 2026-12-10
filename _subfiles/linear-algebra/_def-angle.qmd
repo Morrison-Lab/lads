@@ -7,7 +7,7 @@ $$
 \angpar \eqdef \arccos\paren{\cossim(\vecf{x}, \vecf{y})}.
 $$
 
-In words, the angle is the [arccosine](algebra-trigonometry.qmd#def-arccosine)
+In words, the angle is the [arccosine](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-arccosine)
 of the [cosine similarity](#def-cosine-similarity) of the two vectors.
 
 :::

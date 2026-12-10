@@ -3,7 +3,7 @@
 
 Let $\matr{A} = \sbmat{ 1 & 1 \\ 1 & 1.01 }$.
 Its columns, $(1, 1)$ and $(1, 1.01)$, are nearly parallel.
-We find its [singular values](linear-algebra-decompositions.qmd#def-singular-values) and their [ratio](algebra-sums.qmd#def-ratio),
+We find its [singular values](linear-algebra-decompositions.qmd#def-singular-values) and their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio),
 then repeat after multiplying every entry by $1000$:
 
 ::: {.panel-tabset group="language"}
