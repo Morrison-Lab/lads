@@ -1,35 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://morrison-lab.github.io/qwt/index.html</loc>
-    <lastmod>2026-12-10T05:16:42.834Z</lastmod>
+    <loc>https://morrison-lab.github.io/lads/dependency-tree.html</loc>
+    <lastmod>2026-12-10T07:20:22.098Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/index-slides.html</loc>
-    <lastmod>2026-12-10T05:16:42.834Z</lastmod>
+    <loc>https://morrison-lab.github.io/lads/index.html</loc>
+    <lastmod>2026-12-10T07:20:22.098Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/chapter2.html</loc>
-    <lastmod>2026-12-10T05:16:42.834Z</lastmod>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/chapter2-slides.html</loc>
-    <lastmod>2026-12-10T05:16:42.834Z</lastmod>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-angles.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/chapter1-slides.html</loc>
-    <lastmod>2026-12-10T05:16:42.833Z</lastmod>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-bases.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/chapter1.html</loc>
-    <lastmod>2026-12-10T05:16:42.833Z</lastmod>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-cholesky.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/{stem}-slides.html</loc>
-    <lastmod>2026-12-10T05:16:42.834Z</lastmod>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/theorem-examples.html</loc>
-    <lastmod>2026-12-10T05:16:42.834Z</lastmod>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-complex.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-decompositions.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-determinants.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-generalized-inverses.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-inner-products.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-least-squares.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-matrices.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-orthogonal-complements.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-projections.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-rank-nullity.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-subspaces.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra-vectors.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/lads/linear-algebra.html</loc>
+    <lastmod>2026-12-10T07:20:22.099Z</lastmod>
   </url>
 </urlset>
