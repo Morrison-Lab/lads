@@ -26,11 +26,12 @@ $$
 && \text{(the dot product with } \vzero \text{ is } 0 \text{)}
 \\
 &= b,
-&& \text{(\href{https://morrison-lab.github.io/mds/algebra-sums.html#thm-add-ident}{additive identity})}
+&& \text{(additive identity)}
 \ea
 $$
 
 so $\vzero \in \mathcal{H}$ exactly when $b = 0$.
+The second step uses the [additive identity](https://morrison-lab.github.io/mds/algebra-sums.html#thm-add-ident).
 
 **Parts 2 and 3.**
 By @thm-hyperplane-subspace, $\mathcal{H} = \cb{\vx_0 + \vecf{s} : \vecf{s} \in \mathcal{H}_0}$
