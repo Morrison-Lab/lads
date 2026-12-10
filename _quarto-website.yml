@@ -100,7 +100,7 @@ website:
     # sections are collapsible and start folded; the current page's section
     # stays open (collapse-level 1 folds every depth, default 2 opens depth 1)
     collapse-level: 1
-    search: false # the navbar already has search
+    search: false  # the navbar already has search
     contents:
       - text: "Home"
         href: index.qmd
@@ -161,10 +161,10 @@ callouty-theorem:
   exr:
     callout:
       type: exr
-  proof: # also support wrapping proof-like environments
-    override-title: true # override the callout title with
-                         # the proof-type label,
-                         # appending the element name when provided
+  proof:  # also support wrapping proof-like environments
+    # override the callout title with the proof-type label,
+    # appending the element name when provided
+    override-title: true
     callout:
       type: proof
       appearance: default
@@ -272,7 +272,7 @@ format:
     df-print: tibble
     prefer-html: true
   revealjs:
-    search: false # decks duplicate the HTML pages, so the search indexes only the HTML format
+    search: false  # decks duplicate the HTML pages, so the search indexes only the HTML format
     theme: [simple, styles-reveal.scss]
     include-in-header: qwt-reveal-toggle.html
     include-after-body: tabset-code-in-tabs.html
