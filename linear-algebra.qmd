@@ -142,6 +142,8 @@ goes on to the page that now holds it.
   linear independence, bases and [dimension](linear-algebra-bases.qmd#def-dimension) in $\reals^n$,
   [determinants](linear-algebra-determinants.qmd#def-determinant),
   and [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue).
+  Branko Curgus's [Fall 2024 page for the course](https://faculty.curgus.wwu.edu/Courses/204_202440/204.html)
+  has its course materials.
 - [MATH 304, Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164350)
   at Western Washington University
   covers [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) bases,
@@ -149,6 +151,8 @@ goes on to the page that now holds it.
   [least squares](linear-algebra-least-squares.qmd#def-least-squares),
   eigenvalues and eigenvectors,
   and abstract [vector spaces](linear-algebra-subspaces.qmd#def-vector-space).
+  Branko Curgus's [Fall 2024 page for the course](https://faculty.curgus.wwu.edu/Courses/304_202440/304.html)
+  has its course materials.
 - [MATH 473, Numerical Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165294)
   at Western Washington University
   covers [norms](linear-algebra-inner-products.qmd#def-norm),
@@ -162,6 +166,8 @@ goes on to the page that now holds it.
   covers abstract vector spaces,
   linear maps,
   and spectral theory.
+  Branko Curgus's [Winter 2026 page for the course](https://faculty.curgus.wwu.edu/Courses/504_202610/504.html)
+  has its course materials.
 - [MATH 421, Metric Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164367)
   at Western Washington University
   studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-vectors.qmd#def-distance-metric),
