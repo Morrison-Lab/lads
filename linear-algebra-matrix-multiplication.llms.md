@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 01:37:45 (PST)
+Last modified: 2026-12-10 16:51:49 (PST)
 
 # 1 Matrix multiplication
 
@@ -320,7 +320,7 @@ Last modified: 2026-12-10 01:37:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Square matrix)** A matrix is **square** [\[2\]](#ref-wikipedia_square_matrix) if it has the same number of rows as columns.
+> **Definition 3 (Square matrix)** A [matrix](linear-algebra-matrices.llms.md#def-matrix) is **square** [\[2\]](#ref-wikipedia_square_matrix) if it has the same number of rows as columns.
 
 > **NOTE:**
 >
@@ -342,7 +342,7 @@ Last modified: 2026-12-10 01:37:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Main diagonal)** The **main diagonal** [\[3\]](#ref-wikipedia_main_diagonal) of an $m \times n$ matrix $\mathbf{A}$ is the list of its entries $a_{11}, a_{22}, \ldots, a_{kk}$, where $k$ is the smaller of $m$ and $n$.
+> **Definition 4 (Main diagonal)** The **main diagonal** [\[3\]](#ref-wikipedia_main_diagonal) of an $m \times n$ matrix $\mathbf{A}$ is the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of its entries $a_{11}, a_{22}, \ldots, a_{kk}$, where $k$ is the smaller of $m$ and $n$.
 
 > **NOTE:**
 >

@@ -5932,6 +5932,10 @@
    "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
    "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc",
    "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
