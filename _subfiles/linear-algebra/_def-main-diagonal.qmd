@@ -4,7 +4,7 @@
 The **main diagonal**
 [@wikipedia_main_diagonal]
 of an $m \times n$ matrix $\matr{A}$
-is the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of its entries $a_{11}, a_{22}, \ldots, a_{kk}$,
+is the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of its entries $a_{11}, a_{22}, \ldots, a_{kk}$,
 where $k$ is the smaller of $m$ and $n$.
 
 :::
