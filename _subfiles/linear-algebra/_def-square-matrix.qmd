@@ -1,7 +1,7 @@
 :::{#def-square-matrix}
 #### Square matrix
 
-A matrix is **square**
+A [matrix](linear-algebra-matrices.qmd#def-matrix) is **square**
 [@wikipedia_square_matrix]
 if it has the same number of rows as columns.
 
