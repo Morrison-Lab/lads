@@ -12,7 +12,7 @@ Then $\vcoef$ is a [normal vector of $\mathcal{H}$](#def-normal-vector).
 ::: proof
 
 @def-hyperplane requires $\vcoef$ to be nonzero.
-Take any two points $\vx$ and $\vy$ of $\mathcal{H}$.
+Take any two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx$ and $\vy$ of $\mathcal{H}$.
 Each satisfies @eq-hyperplane, so
 
 $$
