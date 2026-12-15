@@ -3,7 +3,7 @@
 
 Let $\mathcal{H}$ be the [hyperplane](#def-hyperplane) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx \in \reals^p$
 with $\dprod{\vcoef}{\vx} + \intcoef = 0$ (@eq-hyperplane).
-Then $\vcoef$ is a [normal vector](#def-normal-vector) of $\mathcal{H}$.
+Then $\vcoef$ is a [normal vector of $\mathcal{H}$](#def-normal-vector).
 
 <!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, right after this theorem, draws the vector of coefficients as a normal vector -->
 
@@ -11,15 +11,13 @@ Then $\vcoef$ is a [normal vector](#def-normal-vector) of $\mathcal{H}$.
 
 ::: proof
 
-@def-hyperplane requires $\vcoef \ne \vzero$.
-Take any $\vx, \vy \in \mathcal{H}$,
-so $\dprod{\vcoef}{\vx} = -\intcoef$ and $\dprod{\vcoef}{\vy} = -\intcoef$.
-Here $\vcoef\'$ is a $1 \times p$ matrix, and $\vcoef\' \vecf{u} = \dprod{\vcoef}{\vecf{u}}$ for any $\vecf{u} \in \reals^p$ (@exm-dot-product-matmul).
-So
+@def-hyperplane requires $\vcoef$ to be nonzero.
+Take any two points $\vx$ and $\vy$ of $\mathcal{H}$.
+Each satisfies @eq-hyperplane, so
 
 $$
 \ba
-\dprod{\vcoef}{\paren{\vx - \vy}}
+\dprod{\vcoef}{\devof{\vx}{\vy}}
 &= \vcoef\' \vx - \vcoef\' \vy
 && \text{(@exm-dot-product-matmul, @thm-matvec-linear with coefficients } 1 \text{ and } -1 \text{)}
 \\
@@ -27,15 +25,14 @@ $$
 && \text{(@exm-dot-product-matmul)}
 \\
 &= (-\intcoef) - (-\intcoef)
-&& \text{(} \vx, \vy \in \mathcal{H} \text{)}
+&& \text{(} \vx, \vy \in \mathcal{H} \text{, @eq-hyperplane)}
 \\
-&= 0,
+&= 0.
 && \text{(arithmetic)}
 \ea
 $$ {#eq-hyperplane-coefficients-normal}
 
-so $\vcoef \perp (\vx - \vy)$ (@def-orthogonal-vectors).
-This holds for every $\vx, \vy \in \mathcal{H}$ and $\vcoef \ne \vzero$,
-so $\vcoef$ meets @def-normal-vector.
+So $\vcoef$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the difference of any two points of $\mathcal{H}$.
+Being nonzero as well, $\vcoef$ meets @def-normal-vector.
 
 :::
