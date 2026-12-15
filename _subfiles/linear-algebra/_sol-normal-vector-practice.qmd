@@ -8,9 +8,9 @@ $$
 
 which is $\dprod{\vec{w}}{\vx} + b = 0$ with $\vec{w} = \tp{(2, -1, 4)}$ and $b = -7$.
 So $\vec{w} = \tp{(2, -1, 4)}$ is a [normal vector of $H$](#def-normal-vector), by @thm-hyperplane-coefficients-normal.
-<!-- no-figure: @fig-hyperplane-line in @exm-hyperplane draws a hyperplane's normal vector; this solution only rewrites an equation -->
-
 Any nonzero multiple of it is one too,
 since multiplying the equation by a nonzero number leaves $H$ unchanged.
+
+<!-- no-figure: @fig-hyperplane-line in @exm-hyperplane draws a hyperplane's normal vector; this solution only rewrites an equation -->
 
 :::
