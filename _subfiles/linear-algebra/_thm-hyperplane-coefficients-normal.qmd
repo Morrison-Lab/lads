@@ -1,11 +1,14 @@
 :::{#thm-hyperplane-coefficients-normal}
 #### The vector of coefficients in a hyperplane's equation is a normal vector of it
 
+<!-- check-literal-math-letters: allow -->
 Let $\mathcal{H}$ be the [hyperplane](#def-hyperplane) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx \in \reals^p$
 with $\dprod{\vcoef}{\vx} + \intcoef = 0$ (@eq-hyperplane).
+<!-- check-literal-math-letters: allow -->
 Then $\vcoef$ is a [normal vector of $\mathcal{H}$](#def-normal-vector):
 $\vcoef$ is nonzero, and
 
+<!-- check-literal-math-letters: allow -->
 $$\vcoef \perp \devof{\vx}{\vy} \quad \text{for all } \vx, \vy \in \mathcal{H}.$$ {#eq-hyperplane-coefficients-orthogonal}
 
 <!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, right after this theorem, draws the vector of coefficients as a normal vector -->
@@ -15,6 +18,7 @@ $$\vcoef \perp \devof{\vx}{\vy} \quad \text{for all } \vx, \vy \in \mathcal{H}.$
 ::: proof
 
 @def-hyperplane requires $\vcoef$ to be nonzero.
+<!-- check-literal-math-letters: allow -->
 Take any two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx$ and $\vy$ of $\mathcal{H}$.
 Each satisfies @eq-hyperplane, so
 
@@ -34,13 +38,14 @@ $$
 && \text{(@def-dot-product)}
 \\
 &= (-\intcoef) - (-\intcoef)
-&& \text{(} \vx, \vy \in \mathcal{H} \text{, @eq-hyperplane)}
+&& \text{(both points satisfy @eq-hyperplane)}
 \\
 &= 0.
 && \text{(arithmetic)}
 \ea
 $$ {#eq-hyperplane-coefficients-normal}
 
+<!-- check-literal-math-letters: allow -->
 So $\vcoef$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the difference of any two points of $\mathcal{H}$.
 Being nonzero as well, $\vcoef$ meets @def-normal-vector.
 
