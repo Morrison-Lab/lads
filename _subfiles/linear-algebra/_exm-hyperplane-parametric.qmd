@@ -1,0 +1,120 @@
+:::{#exm-hyperplane-parametric}
+#### The line through $(1, 0)$ and $(0, 1)$, written with a direction
+
+With $\vcoef = (1, 1)$ and $\intcoef = -1$,
+the [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane) $\hyperplane$ in $\reals^2$ is the line of @exm-hyperplane.
+
+- The [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx_0 = (1, 0)$ is on it,
+  since $1 + 0 - 1 = 0$.
+- Here $\coorddim - 1 = 1$, so $\dirmat$ has one [column](linear-algebra-matrices.qmd#def-matrix-column).
+  The difference $(0, 1) - (1, 0) = (-1, 1)$ of two points of the line is nonzero,
+  so it is [linearly independent](linear-algebra-subspaces.qmd#def-linearly-independent) on its own.
+  Take $\dirmat$ to be the $2 \times 1$ [matrix](linear-algebra-matrices.qmd#def-matrix) with that column.
+- For each $\vt = (\setparam) \in \reals^1$, @eq-hyperplane-parametric gives the point $\vx_0 + \dirmat \vt = (1 - \setparam, \setparam)$,
+  and
+
+  $$
+  \ba
+  \dprod{\vcoef}{(1 - \setparam, \setparam)} + \intcoef
+  &= (1 - \setparam) + \setparam - 1
+  && \text{(@def-dot-product)}
+  \\
+  &= 0,
+  && \text{(arithmetic)}
+  \ea
+  $$ {#eq-hyperplane-parametric-check}
+
+  so each such point is on the line, as @thm-hyperplane-parametric says.
+
+@fig-hyperplane-parametric marks the points that the parameter values $\setparam = -1, 0, 1, 2$ give:
+$(2, -1)$, $(1, 0)$, $(0, 1)$, and $(-1, 2)$.
+
+::: {#fig-hyperplane-parametric}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: hyperplane-parametric-fig-r
+#| fig-alt: >-
+#|   The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -1.5
+#|   to 2.5. A vermilion arrow from the point (1, 0) to (0, 1) shows the
+#|   direction (-1, 1). Four points on the line are marked and labeled with
+#|   the parameter value that builds them: -1 at (2, -1), 0 at (1, 0),
+#|   1 at (0, 1), and 2 at (-1, 2).
+#| fig-height: 3.5
+#| fig-width: 4
+hpp_line_hpp <- tibble::tribble(
+  ~x1, ~x2,
+  -1.5, 2.5,
+  2.5, -1.5
+)
+hpp_params_hpp <- c(-1, 0, 1, 2)
+hpp_points_hpp <- tibble::tibble(
+  x1 = 1 - hpp_params_hpp,
+  x2 = hpp_params_hpp,
+  label = sprintf("t = %d", hpp_params_hpp)
+)
+hpp_dir_hpp <- tibble::tibble(x = 1, y = 0, xend = 0, yend = 1)
+hpp_head_hpp <- grid::unit(0.15, "inches")
+hpp_arrow_hpp <- grid::arrow(length = hpp_head_hpp)
+hpp_aes_hpp <- ggplot2::aes(x = x1, y = x2)
+hpp_label_aes_hpp <- ggplot2::aes(label = label)
+hpp_seg_aes_hpp <- ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+hpp_line_hpp |>
+  ggplot2::ggplot() +
+  hpp_aes_hpp +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_segment(
+    hpp_seg_aes_hpp,
+    data = hpp_dir_hpp,
+    colour = "#D55E00",
+    arrow = hpp_arrow_hpp
+  ) +
+  ggplot2::geom_point(data = hpp_points_hpp, size = 2) +
+  ggplot2::geom_text(
+    hpp_label_aes_hpp,
+    data = hpp_points_hpp,
+    nudge_x = 0.5
+  ) +
+  ggplot2::labs(x = "First coordinate", y = "Second coordinate") +
+  ggplot2::coord_fixed()
+```
+
+### Python
+
+```{python}
+#| label: hyperplane-parametric-fig-python
+#| fig-alt: >-
+#|   The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -1.5
+#|   to 2.5. A vermilion arrow from the point (1, 0) to (0, 1) shows the
+#|   direction (-1, 1). Four points on the line are marked and labeled with
+#|   the parameter value that builds them: -1 at (2, -1), 0 at (1, 0),
+#|   1 at (0, 1), and 2 at (-1, 2).
+#| fig-height: 3.5
+#| fig-width: 4
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(4, 3.5), layout="constrained")
+ax.plot([-1.5, 2.5], [2.5, -1.5], color="#0072B2")
+ax.annotate("", xy=(0, 1), xytext=(1, 0),
+            arrowprops={"arrowstyle": "->", "color": "#D55E00"})
+for t in [-1, 0, 1, 2]:
+    ax.plot(1 - t, t, "ko")
+    ax.annotate(f"t = {t}", xy=(1 - t, t), xytext=(1.2 - t, t))
+ax.set_aspect("equal")
+ax.set_xlabel("First coordinate")
+ax.set_ylabel("Second coordinate")
+plt.show();
+```
+
+:::
+
+The [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane) of @exm-hyperplane-parametric is the blue line.
+The vermilion arrow is the [column of](linear-algebra-matrices.qmd#def-matrix-column) $\dirmat$, $(-1, 1)$, drawn from $\vx_0 = (1, 0)$.
+Each black [point](linear-algebra-vectors.qmd#def-real-coordinate-space) is $\vx_0 + \dirmat \vt$ for the parameter value $\setparam$ it is labeled with, where $\vt = (\setparam)$.
+
+:::
+
+:::
