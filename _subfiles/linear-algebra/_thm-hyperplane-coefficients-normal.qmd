@@ -18,7 +18,7 @@ Each satisfies @eq-hyperplane, so
 $$
 \ba
 \dprod{\vcoef}{\devof{\vx}{\vy}}
-&= \sumjp \coef{j} \paren{x_j - y_j}
+&= \sumjp \coef{j} \devof{x_j}{y_j}
 && \text{(@def-dot-product, with } \vx - \vy = \vx + (-1) \vy \text{, @def-vector-addition, @def-scalar-mult)}
 \\
 &= \sumjp \paren{\coef{j} x_j - \coef{j} y_j}
