@@ -2,16 +2,12 @@
 #### Normal vector of a hyperplane
 
 A **normal vector**
-[@wikipedia_normal_geometry]
-<!-- check-literal-math-letters: allow -->
-of a [hyperplane](#def-hyperplane) $\mathcal{H}$ in $\reals^p$
-<!-- check-literal-math-letters: allow -->
-is a [vector](linear-algebra-vectors.qmd#def-column-vector) $\vecf{v} \in \reals^p \setminus \{\vzero\}$
-<!-- check-literal-math-letters: allow -->
-that is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the difference of every two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of $\mathcal{H}$:
+of a [hyperplane](#def-hyperplane) $\hyperplane$ in $\reals^{\coorddim}$
+is a [vector](linear-algebra-vectors.qmd#def-column-vector) $\vnormal \in \reals^{\coorddim} \setminus \{\vzero\}$
+that is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the difference of every two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of $\hyperplane$
+[@wikipedia_normal_geometry]:
 
-<!-- check-literal-math-letters: allow -->
-$$\vecf{v} \perp \devof{\vx}{\vy} \quad \text{for all } \vx, \vy \in \mathcal{H}.$$ {#eq-normal-vector}
+$$\vnormal \perp \devof{\vx}{\vy} \quad \text{for all } \vx, \vy \in \hyperplane.$$ {#eq-normal-vector}
 
 <!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, after this definition, draws a normal vector of a hyperplane -->
 

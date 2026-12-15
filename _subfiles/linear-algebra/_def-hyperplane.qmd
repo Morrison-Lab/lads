@@ -2,12 +2,12 @@
 #### Hyperplane
 
 A **[hyperplane](https://en.wikipedia.org/wiki/Hyperplane)**
-[@wikipedia_hyperplane]
-in $\reals^p$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx \in \reals^p$ satisfying
+in $\reals^{\coorddim}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx \in \reals^{\coorddim}$ satisfying
 
 $$\dprod{\vcoef}{\vx} + \intcoef = 0$$ {#eq-hyperplane}
 
-for some vector $\vcoef \in \reals^p \setminus \{\vzero\}$ and number $\intcoef \in \reals$.
+for some [vector](linear-algebra-vectors.qmd#def-column-vector) $\vcoef \in \reals^{\coorddim} \setminus \{\vzero\}$ and number $\intcoef \in \reals$
+[@wikipedia_hyperplane].
 The number $\intcoef$ is the [offset of](#def-affine-offset) the hyperplane.
 
 <!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, after this definition, draws one hyperplane and its normal vector -->
