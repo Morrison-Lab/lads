@@ -18,11 +18,17 @@ Each satisfies @eq-hyperplane, so
 $$
 \ba
 \dprod{\vcoef}{\devof{\vx}{\vy}}
-&= \vcoef\' \vx - \vcoef\' \vy
-&& \text{(@exm-dot-product-matmul, @thm-matvec-linear with coefficients } 1 \text{ and } -1 \text{)}
+&= \sumjp \coef{j} \paren{x_j - y_j}
+&& \text{(@def-dot-product, with } \vx - \vy = \vx + (-1) \vy \text{, @def-vector-addition, @def-scalar-mult)}
+\\
+&= \sumjp \paren{\coef{j} x_j - \coef{j} y_j}
+&& \text{(distribute each } \coef{j} \text{)}
+\\
+&= \sumjp \coef{j} x_j - \sumjp \coef{j} y_j
+&& \text{(split the finite sum)}
 \\
 &= \dprod{\vcoef}{\vx} - \dprod{\vcoef}{\vy}
-&& \text{(@exm-dot-product-matmul)}
+&& \text{(@def-dot-product)}
 \\
 &= (-\intcoef) - (-\intcoef)
 && \text{(} \vx, \vy \in \mathcal{H} \text{, @eq-hyperplane)}
