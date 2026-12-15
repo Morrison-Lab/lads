@@ -1,10 +1,14 @@
 :::{#def-normal-vector}
 #### Normal vector of a hyperplane
 
-In @def-hyperplane, the vector $\vcoef$ is a **normal vector**
-[@wikipedia_normal_geometry]
-of the hyperplane.
+A **normal vector**
+of a [hyperplane](#def-hyperplane) $\hyperplane$ in $\reals^{\coorddim}$
+is a [vector](linear-algebra-vectors.qmd#def-column-vector) $\vnormal \in \reals^{\coorddim} \setminus \{\vzero\}$
+that is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the difference of every two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of $\hyperplane$
+[@wikipedia_normal_geometry]:
 
-<!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, right after this definition, draws a normal vector of a hyperplane -->
+$$\vnormal \perp \devof{\vx}{\vy} \quad \text{for all } \vx, \vy \in \hyperplane.$$ {#eq-normal-vector}
+
+<!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, after this definition, draws a normal vector of a hyperplane -->
 
 :::

@@ -1,5 +1,5 @@
 :::{#exm-hyperplane}
-#### A line in $\reals^2$, and why the normal vector must be nonzero
+#### A line in $\reals^2$, its normal vector, and why $\vcoef$ must be nonzero
 
 - With $\vcoef = (1, 1)$ and $\intcoef = -1$,
   the [hyperplane](#def-hyperplane) in $\reals^2$ is the line $x_1 + x_2 - 1 = 0$.
@@ -10,11 +10,25 @@
   so it lies in the [half-space](linear-algebra-affine-subspaces.qmd#def-half-space)
   (a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) defined later, on that page)
   where $\dprod{\vcoef}{\vx} + \intcoef > 0$.
+- The points $(1, 0)$ and $(0, 1)$ are both on the line,
+  and their difference is $(1, 0) - (0, 1) = (1, -1)$.
+  Then
+
+  $$
+  \begin{aligned}
+  \dprod{\vcoef}{(1, -1)} &= 1 - 1 \\
+  &= 0,
+  \end{aligned}
+  $$ {#eq-hyperplane-line-normal-check}
+
+  so $\vcoef = (1, 1)$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to that difference,
+  as a [normal vector](#def-normal-vector) must be.
+  @thm-hyperplane-coefficients-normal shows the same holds for every two points of the line.
 - With $\vcoef = \vzero$, the equation reads $\intcoef = 0$:
   if $\intcoef \ne 0$, no point satisfies it,
   and if $\intcoef = 0$, every point does,
   so the set is empty or all of $\reals^2$, not a line.
-  That degenerate case is why the definition requires $\vcoef \ne \vzero$.
+  That degenerate case is why @def-hyperplane requires $\vcoef \ne \vzero$.
 
 {{< include /lads/_subfiles/linear-algebra/_fig-hyperplane-line.qmd >}}
 

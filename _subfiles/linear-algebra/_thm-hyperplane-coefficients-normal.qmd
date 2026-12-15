@@ -1,0 +1,52 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The proof works with the entries x_j and y_j of two vectors and their index j, inside one display,
+where no line directive can go.
+No macro names a vector's entries or their index yet: https://github.com/Morrison-Lab/macros/issues/520. -->
+
+:::{#thm-hyperplane-coefficients-normal}
+#### A hyperplane's coefficient vector is a normal vector of the hyperplane
+
+Let $\hyperplane$ be the [hyperplane](#def-hyperplane) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx \in \reals^{\coorddim}$
+with $\dprod{\vcoef}{\vx} + \intcoef = 0$ (@eq-hyperplane).
+Then $\vcoef$ is a [normal vector of $\hyperplane$](#def-normal-vector):
+$\vcoef$ is nonzero, and
+
+$$\vcoef \perp \devof{\vx}{\vy} \quad \text{for all } \vx, \vy \in \hyperplane.$$ {#eq-hyperplane-coefficients-orthogonal}
+
+<!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, right after this theorem, draws the vector of coefficients as a normal vector -->
+
+:::
+
+::: proof
+
+@def-hyperplane requires $\vcoef$ to be nonzero.
+Take any two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx$ and $\vy$ of $\hyperplane$.
+Each satisfies @eq-hyperplane, so
+
+$$
+\ba
+\dprod{\vcoef}{\devof{\vx}{\vy}}
+&= \sumjp \coef{j} \devof{x_j}{y_j}
+&& \text{(@def-dot-product, with } \vx - \vy = \vx + (-1) \vy \text{, @def-vector-addition, @def-scalar-mult)}
+\\
+&= \sumjp \paren{\coef{j} x_j - \coef{j} y_j}
+&& \text{(distribute each } \coef{j} \text{)}
+\\
+&= \sumjp \coef{j} x_j - \sumjp \coef{j} y_j
+&& \text{(split the finite sum)}
+\\
+&= \dprod{\vcoef}{\vx} - \dprod{\vcoef}{\vy}
+&& \text{(@def-dot-product)}
+\\
+&= (-\intcoef) - (-\intcoef)
+&& \text{(both points satisfy @eq-hyperplane)}
+\\
+&= 0.
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-hyperplane-coefficients-normal}
+
+So $\vcoef$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the difference of any two points of $\hyperplane$.
+Being nonzero as well, $\vcoef$ meets @def-normal-vector.
+
+:::
