@@ -1981,7 +1981,7 @@
    "page": "linear-algebra-linear-maps",
    "div": "thm-hyperplane-coefficients-normal",
    "kind": "thm",
-   "title": "The vector of coefficients in a hyperplane's equation is a normal vector of it",
+   "title": "A hyperplane's coefficient vector is a normal vector of the hyperplane",
    "external": false,
    "position": 24
   },
@@ -5452,6 +5452,10 @@
   [
    "lads/linear-algebra-linear-maps#def-hyperplane",
    "lads/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-hyperplane",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "lads/linear-algebra-linear-maps#def-hyperplane",
