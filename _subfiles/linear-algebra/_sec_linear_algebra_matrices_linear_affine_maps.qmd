@@ -314,6 +314,10 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_thm-hyperplane-coefficients-normal.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_exm-hyperplane.qmd >}}
 
 {{< slidebreak >}}

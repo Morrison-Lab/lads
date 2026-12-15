@@ -10,6 +10,6 @@ $$\dprod{\vcoef}{\vx} + \intcoef = 0$$ {#eq-hyperplane}
 for some vector $\vcoef \in \reals^p \setminus \{\vzero\}$ and number $\intcoef \in \reals$.
 The number $\intcoef$ is the [offset of](#def-affine-offset) the hyperplane.
 
-<!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, right after this definition, draws one hyperplane and its normal vector -->
+<!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, after this definition, draws one hyperplane and its normal vector -->
 
 :::
