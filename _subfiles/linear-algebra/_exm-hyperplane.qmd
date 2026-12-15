@@ -19,7 +19,7 @@
   \dprod{\vcoef}{(1, -1)} &= 1 - 1 \\
   &= 0,
   \end{aligned}
-  $$
+  $$ {#eq-hyperplane-line-normal-check}
 
   so $\vcoef = (1, 1)$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to that difference,
   as a [normal vector](#def-normal-vector) must be,
