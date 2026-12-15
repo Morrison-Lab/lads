@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 01:45:26 (PST)
+Last modified: 2026-12-14 19:29:01 (PST)
 
 # 1 Linear and affine maps
 
@@ -1061,22 +1061,69 @@ Last modified: 2026-12-14 01:45:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Hyperplane)** A **hyperplane** [\[5\]](#ref-wikipedia_hyperplane) in $\mathbb{R}^p$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ satisfying
+> **Definition 13 (Hyperplane)** A **[hyperplane](https://en.wikipedia.org/wiki/Hyperplane)** in $\mathbb{R}^{p}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$ satisfying
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 \tag{22}$$
 >
-> for some vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^p \setminus \{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\}$ and number $\beta_{0}\in \mathbb{R}$. The number $\beta_{0}$ is the [offset of](#def-affine-offset) the hyperplane.
+> for some [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^{p} \setminus \{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\}$ and number $\beta_{0}\in \mathbb{R}$ [\[5\]](#ref-wikipedia_hyperplane). The number $\beta_{0}$ is the [offset of](#def-affine-offset) the hyperplane.
 
 > **NOTE:**
 >
-> **Definition 14 (Normal vector of a hyperplane)** In [Definition 13](#def-hyperplane), the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is a **normal vector** [\[6\]](#ref-wikipedia_normal_geometry) of the hyperplane.
+> **Definition 14 (Normal vector of a hyperplane)** A **normal vector** of a [hyperplane](#def-hyperplane) $\mathcal{H}$ in $\mathbb{R}^{p}$ is a [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\in \mathbb{R}^{p} \setminus \{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\}$ that is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the difference of every two [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) of $\mathcal{H}$ [\[6\]](#ref-wikipedia_normal_geometry):
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\perp {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} \quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{H}. \tag{23}$$
 
 > **NOTE:**
 >
-> **Example 18 (A line in** $\mathbb{R}^2$, and why the normal vector must be nonzero)  
+> **Theorem 9 (A hyperplane’s coefficient vector is a normal vector of the hyperplane)** Let $\mathcal{H}$ be the [hyperplane](#def-hyperplane) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0$ ([Equation 22](#eq-hyperplane)). Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is a [normal vector of](#def-normal-vector) $\mathcal{H}$: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is nonzero, and
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\perp {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} \quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{H}. \tag{24}$$
+
+> **NOTE:**
+>
+> *Proof*. [Definition 13](#def-hyperplane) requires $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ to be nonzero. Take any two [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of $\mathcal{H}$. Each satisfies [Equation 22](#eq-hyperplane), so
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}
+> &= \sum_{j=1}^p\beta_{j} {\mathopen{}\left(x_j - y_j\right)\mathclose{}}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{, with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (-1) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{, }\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
+> \\
+> &= \sum_{j=1}^p\mathopen{}\left(\beta_{j} x_j - \beta_{j} y_j\right)\mathclose{}
+> && \text{(distribute each } \beta_{j} \text{)}
+> \\
+> &= \sum_{j=1}^p\beta_{j} x_j - \sum_{j=1}^p\beta_{j} y_j
+> && \text{(split the finite sum)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> \\
+> &= (-\beta_{0}) - (-\beta_{0})
+> && \text{(both points satisfy }\href{#eq-hyperplane}{\text{Equation~22}}\text{)}
+> \\
+> &= 0.
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{25}$$
+>
+> So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the difference of any two points of $\mathcal{H}$. Being nonzero as well, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ meets [Definition 14](#def-normal-vector).
+
+> **NOTE:**
+>
+> **Example 18 (A line in** $\mathbb{R}^2$, its normal vector, and why $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ must be nonzero)  
 >
 > - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ and $\beta_{0}= -1$, the [hyperplane](#def-hyperplane) in $\mathbb{R}^2$ is the line $x_1 + x_2 - 1 = 0$. The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(1, 0)$ is on it, since $1 + 0 - 1 = 0$; the point $(1, 1)$ is not, since $1 + 1 - 1 = 1 > 0$, so it lies in the [half-space](linear-algebra-affine-subspaces.llms.md#def-half-space) (a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) defined later, on that page) where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}> 0$.
-> - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the equation reads $\beta_{0}= 0$: if $\beta_{0}\ne 0$, no point satisfies it, and if $\beta_{0}= 0$, every point does, so the set is empty or all of $\mathbb{R}^2$, not a line. That degenerate case is why the definition requires $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+>
+> - The points $(1, 0)$ and $(0, 1)$ are both on the line, and their difference is $(1, 0) - (0, 1) = (1, -1)$. Then
+>
+>   $$\begin{aligned}
+>   \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot (1, -1) &= 1 - 1 \\
+>   &= 0,
+>   \end{aligned}
+>   \tag{26}$$
+>
+>   so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to that difference, as a [normal vector](#def-normal-vector) must be. [Theorem 9](#thm-hyperplane-coefficients-normal) shows the same holds for every two points of the line.
+>
+> - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the equation reads $\beta_{0}= 0$: if $\beta_{0}\ne 0$, no point satisfies it, and if $\beta_{0}= 0$, every point does, so the set is empty or all of $\mathbb{R}^2$, not a line. That degenerate case is why [Definition 13](#def-hyperplane) requires $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 >
 > > **NOTE:**
 > >
@@ -1182,7 +1229,7 @@ Last modified: 2026-12-14 01:45:26 (PST)
 >
 > $$2 x_1 - x_2 + 4 x_3 - 7 = 0,$$
 >
-> which is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(2, -1, 4)}^{\top}$ and $b = -7$. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(2, -1, 4)}^{\top}$ is a [normal vector of](#def-normal-vector) $H$. Any nonzero multiple of it is one too, since multiplying the equation by a nonzero number leaves $H$ unchanged.
+> which is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(2, -1, 4)}^{\top}$ and $b = -7$. So ${(2, -1, 4)}^{\top}$ is a [normal vector of this hyperplane](#def-normal-vector), by [Theorem 9](#thm-hyperplane-coefficients-normal). Any nonzero multiple of it is one too, since multiplying the equation by a nonzero number leaves $H$ unchanged.
 
 > **NOTE:**
 >

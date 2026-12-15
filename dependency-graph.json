@@ -1976,6 +1976,16 @@
    "position": 17
   },
   {
+   "id": "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "thm-hyperplane-coefficients-normal",
+   "kind": "thm",
+   "title": "A hyperplane's coefficient vector is a normal vector of the hyperplane",
+   "external": false,
+   "position": 24
+  },
+  {
    "id": "lads/linear-algebra-linear-maps#thm-linear-map-lincom",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -5445,6 +5455,10 @@
   ],
   [
    "lads/linear-algebra-linear-maps#def-hyperplane",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-hyperplane",
    "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
@@ -5474,6 +5488,18 @@
   [
    "lads/linear-algebra-linear-maps#def-normal-vector",
    "lads/linear-algebra-linear-maps#def-hyperplane"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-normal-vector",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-normal-vector",
+   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-normal-vector",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "lads/linear-algebra-linear-maps#def-preserves-operation",
@@ -5598,6 +5624,22 @@
   [
    "lads/linear-algebra-linear-maps#thm-augmented-vector-affine",
    "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-linear-maps#def-hyperplane"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-linear-maps#def-normal-vector"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "lads/linear-algebra-linear-maps#thm-linear-map-lincom",
