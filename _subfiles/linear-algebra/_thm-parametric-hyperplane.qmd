@@ -20,12 +20,13 @@ and $\vx_0$ is one of its [points](linear-algebra-vectors.qmd#def-real-coordinat
 All $\coorddim - 1$ [columns of](linear-algebra-matrices.qmd#def-matrix-column) $\dirmat$ are [linearly independent](linear-algebra-subspaces.qmd#def-linearly-independent),
 so the [rank](linear-algebra-subspaces.qmd#def-rank) of $\dirmat$ is $\coorddim - 1$.
 By @thm-rank-transpose, the rank of its [transpose](linear-algebra-matrices.qmd#def-matrix-transpose) is also $\coorddim - 1$.
-The transpose has one [column](linear-algebra-matrices.qmd#def-matrix-column) for each of the $\coorddim$ entries of a [vector](linear-algebra-vectors.qmd#def-column-vector) in $\reals^{\coorddim}$, so
+The transpose has one [column](linear-algebra-matrices.qmd#def-matrix-column) for each of the $\coorddim$ entries of a [vector](linear-algebra-vectors.qmd#def-column-vector) in $\reals^{\coorddim}$,
+so
 
 $$
 \ba
 \operatorname{nullity}(\tp{\dirmat})
-&= \coorddim - \rank(\tp{\dirmat})
+&= \coorddim - \rankf{\tp{\dirmat}}
 && \text{(@thm-rank-nullity)}
 \\
 &= \coorddim - (\coorddim - 1)
@@ -36,8 +37,9 @@ $$
 \ea
 $$ {#eq-parametric-hyperplane-nullity}
 
-So the [null space](linear-algebra-column-null-space.qmd#def-null-space) of the transpose has a [basis](linear-algebra-bases.qmd#def-basis) of one vector, $\vcoef$,
-which is nonzero because it is linearly independent.
+So the [null space](linear-algebra-column-null-space.qmd#def-null-space) of the transpose has a [basis](linear-algebra-bases.qmd#def-basis) of one vector, $\vcoef$.
+The vector $\vcoef$ is nonzero,
+because it is linearly independent.
 
 <!-- no-figure: @fig-hyperplane-parametric, after this proof, draws a hyperplane written in this form -->
 
@@ -45,12 +47,14 @@ which is nonzero because it is linearly independent.
 Let $\intcoef = -\dprod{\vcoef}{\vx_0}$,
 let $\hyperplane$ be the [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx$ with $\dprod{\vcoef}{\vx} + \intcoef = 0$,
 and let $\hyperplane_0$ be the hyperplane with the same $\vcoef$ and [offset](linear-algebra-linear-maps.qmd#def-affine-offset) $0$.
-Then $\vx_0 \in \hyperplane$, since $\dprod{\vcoef}{\vx_0} + \intcoef = 0$.
+Then $\vx_0 \in \hyperplane$,
+since $\dprod{\vcoef}{\vx_0} + \intcoef = 0$.
 
 Each entry of the [product](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) of the transpose with $\vcoef$ is the [dot product](linear-algebra-vectors.qmd#def-dot-product) of one [column of](linear-algebra-matrices.qmd#def-matrix-column) $\dirmat$ with $\vcoef$ (@exm-dot-product-matmul).
-That product is the [zero vector](linear-algebra-vectors.qmd#def-zero-vector), because $\vcoef$ is in the null space of the transpose.
+That product is the [zero vector](linear-algebra-vectors.qmd#def-zero-vector),
+because $\vcoef$ is in the null space of the transpose.
 So every column of $\dirmat$ is in $\hyperplane_0$.
-$\hyperplane_0$ is a [subspace](linear-algebra-subspaces.qmd#def-subspace) (@thm-hyperplane-subspace),
+By @thm-hyperplane-subspace, $\hyperplane_0$ is a [subspace](linear-algebra-subspaces.qmd#def-subspace),
 so it holds every [linear combination](linear-algebra-vectors.qmd#def-linear-combination) of the columns.
 By @thm-matvec-columns, those combinations make up the [column space](linear-algebra-column-null-space.qmd#def-column-space) $\colspace{\dirmat}$,
 so

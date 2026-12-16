@@ -33,7 +33,9 @@ By @thm-matvec-columns,
 each [product](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) $\dirmat \vt$ is the [linear combination](linear-algebra-vectors.qmd#def-linear-combination) of the [columns of](linear-algebra-matrices.qmd#def-matrix-column) $\dirmat$
 whose [weights](linear-algebra-vectors.qmd#def-weight) are the entries of $\vt$,
 and each linear combination of the columns is $\dirmat \vt$ for the $\vt$ that lists its weights.
-So the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all products $\dirmat \vt$ is the span of the columns, which is $\hyperplane_0$, and
+So the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all products $\dirmat \vt$ is the span of the columns,
+which is $\hyperplane_0$,
+and
 
 $$
 \ba
