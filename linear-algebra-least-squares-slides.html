@@ -287,7 +287,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-16 21:22:51 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 10:18:29 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -491,11 +491,12 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 <section class="slide level2">
 
 <div id="def-least-squares" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Least squares solution)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be <span class="math inline">\(m \times n\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>. A <strong>least squares solution</strong> <span class="citation" data-cites="wikipedia_least_squares"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> of <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is a vector <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \in \mathbb{R}^n\)</span> such that</p>
-<p><span id="eqn-e05ea73d" class="equation-anchor-auto"><span class="math display">\[
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}\right\rVert\mathclose{} \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
-\quad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^n.
-\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 4 (Least squares solution)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be <span class="math inline">\(m \times n\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>. A <strong>least squares solution</strong> <span class="citation" data-cites="wikipedia_least_squares"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> of <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is a <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \in \mathbb{R}^n\)</span> that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin">minimizes</a> the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squares</a> of the entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, which is the square of its <a href="./linear-algebra-vectors.html#def-euclidean-norm">Euclidean norm</a>:</p>
+<p><span id="eq-least-squares"><span class="math display">\[
+\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
+\in \arg \min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^n}
+{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}}^2.
+\tag{1}\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
