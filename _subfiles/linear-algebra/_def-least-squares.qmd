@@ -5,11 +5,14 @@ Let $\matr{A}$ be $m \times n$ and $\vecf{b} \in \reals^m$.
 A **least squares solution**
 [@wikipedia_least_squares]
 of $\matr{A} \vecf{x} = \vecf{b}$
-is a vector $\hat{\vecf{x}} \in \reals^n$ such that
+is a vector $\hat{\vecf{x}} \in \reals^n$ that minimizes
+the sum of the squares of the entries of $\vecf{b} - \matr{A} \vecf{x}$,
+which is its squared norm:
 
 $$
-\norm{\vecf{b} - \matr{A} \hat{\vecf{x}}} \le \norm{\vecf{b} - \matr{A} \vecf{x}}
-\quad \text{for every } \vecf{x} \in \reals^n.
+\hat{\vecf{x}}
+\in \argmin_{\vecf{x} \in \reals^n}
+\normsq{\vecf{b} - \matr{A} \vecf{x}}.
 $$
 
 :::
