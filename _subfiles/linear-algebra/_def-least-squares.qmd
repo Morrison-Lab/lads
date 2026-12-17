@@ -5,12 +5,17 @@ Let $\matr{A}$ be $m \times n$ and $\vecf{b} \in \reals^m$.
 A **least squares solution**
 [@wikipedia_least_squares]
 of $\matr{A} \vecf{x} = \vecf{b}$
-is a vector $\hat{\vecf{x}} \in \reals^n$ such that
+is a [vector](linear-algebra-vectors.qmd#def-column-vector) $\hat{\vecf{x}} \in \reals^n$ that [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin)
+the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
+of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square)
+of the entries of $\vecf{b} - \matr{A} \vecf{x}$,
+which is the square of its [Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm):
 
 $$
-\norm{\vecf{b} - \matr{A} \hat{\vecf{x}}} \le \norm{\vecf{b} - \matr{A} \vecf{x}}
-\quad \text{for every } \vecf{x} \in \reals^n.
-$$
+\hat{\vecf{x}}
+\in \argmin_{\vecf{x} \in \reals^n}
+\normsq{\vecf{b} - \matr{A} \vecf{x}}.
+$$ {#eq-least-squares}
 
 :::
 
