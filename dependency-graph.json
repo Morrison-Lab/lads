@@ -163,7 +163,7 @@
    "kind": "def",
    "title": "Closed half-space",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "lads/linear-algebra-affine-subspaces#def-half-space",
@@ -173,7 +173,7 @@
    "kind": "def",
    "title": "Open half-space",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "lads/linear-algebra-affine-subspaces#thm-half-space-dimension",
@@ -183,7 +183,7 @@
    "kind": "thm",
    "title": "Differences of points in a hyperplane and in a half-space",
    "external": false,
-   "position": 6
+   "position": 8
   },
   {
    "id": "lads/linear-algebra-affine-subspaces#thm-hyperplane-graph",
@@ -193,7 +193,7 @@
    "kind": "thm",
    "title": "The graph of an affine function is a hyperplane",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "lads/linear-algebra-affine-subspaces#thm-hyperplane-origin",
@@ -206,6 +206,16 @@
    "position": 2
   },
   {
+   "id": "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "site": "lads",
+   "page": "linear-algebra-affine-subspaces",
+   "div": "thm-hyperplane-parametric",
+   "kind": "thm",
+   "title": "A hyperplane is a point plus all combinations of independent directions",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
    "site": "lads",
    "page": "linear-algebra-affine-subspaces",
@@ -214,6 +224,16 @@
    "title": "A hyperplane is a translated subspace of dimension $p - 1$",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "site": "lads",
+   "page": "linear-algebra-affine-subspaces",
+   "div": "thm-parametric-hyperplane",
+   "kind": "thm",
+   "title": "A point plus all combinations of independent directions is a hyperplane",
+   "external": false,
+   "position": 4
   },
   {
    "id": "lads/linear-algebra-angles#cor-cosine-similarity-unit-vectors",
@@ -4226,8 +4246,152 @@
    "mcs/sets#def-set"
   ],
   [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-linear-maps#def-hyperplane"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "mcs/sets#def-set"
+  ],
+  [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
    "lads/linear-algebra-affine-subspaces#def-affine-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-column-null-space#def-null-space"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-linear-maps#def-hyperplane"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "mcs/sets#def-set"
   ],
   [
    "lads/linear-algebra-angles#cor-cosine-similarity-unit-vectors",

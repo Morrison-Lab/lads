@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 19:29:01 (PST)
+Last modified: 2026-12-16 21:22:51 (PST)
 
 # 1 Affine subspaces and half-spaces
 
@@ -255,7 +255,219 @@ Last modified: 2026-12-14 19:29:01 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (The graph of an affine function is a hyperplane)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\in \mathbb{R}^p$, $b \in \mathbb{R}$. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set)
+> **Theorem 3 (A hyperplane is a point plus all combinations of independent directions)**  
+>
+> Let $\mathcal{H}$ be the [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ be any point of $\mathcal{H}$. Then some $p\times (p- 1)$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{D}$ with [linearly independent](linear-algebra-subspaces.llms.md#def-linearly-independent) [columns](linear-algebra-matrices.llms.md#def-matrix-column) gives
+>
+> $$\mathcal{H}= {\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}\in \mathbb{R}^{p- 1}\right\}\mathclose{}}. \tag{1}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathcal{H}_0$ be the [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) with the same $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [offset](linear-algebra-linear-maps.llms.md#def-affine-offset) $0$. By [Theorem 1](#thm-hyperplane-subspace), $\mathcal{H}_0$ is a [subspace](linear-algebra-subspaces.llms.md#def-subspace) of $\mathbb{R}^{p}$, its [dimension](linear-algebra-bases.llms.md#def-dimension) is $p- 1$, and
+>
+> $$\mathcal{H}= {\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}\in \mathcal{H}_0\right\}\mathclose{}}. \tag{2}$$
+>
+> So $\mathcal{H}_0$ has a [basis](linear-algebra-bases.llms.md#def-basis) of $p- 1$ [vectors](linear-algebra-vectors.llms.md#def-column-vector). Let $\mathbf{D}$ be the [matrix](linear-algebra-matrices.llms.md#def-matrix) with those vectors as its [columns](linear-algebra-matrices.llms.md#def-matrix-column). They are a basis, so they are [linearly independent](linear-algebra-subspaces.llms.md#def-linearly-independent), and their [span](linear-algebra-subspaces.llms.md#def-span) is $\mathcal{H}_0$.
+>
+> By [Theorem 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-matvec-columns), each [product](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) $\mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}$ is the [linear combination](linear-algebra-vectors.llms.md#def-linear-combination) of the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{D}$ whose [weights](linear-algebra-vectors.llms.md#def-weight) are the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}$, and each linear combination of the columns is $\mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}$ for the $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}$ that lists its weights. So the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all products $\mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}$ is the span of the columns, which is $\mathcal{H}_0$, and
+>
+> $$\begin{aligned}
+> \mathcal{H}
+> &= {\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}\in \mathcal{H}_0\right\}\mathclose{}}
+> && \text{(}\href{#eq-hyperplane-parametric-translate}{\text{Equation~2}}\text{)}
+> \\
+> &= {\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}\in \mathbb{R}^{p- 1}\right\}\mathclose{}}.
+> && \text{(the set of all } \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}\text{ is } \mathcal{H}_0 \text{)}
+> \end{aligned}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Theorem 4 (A point plus all combinations of independent directions is a hyperplane)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \in \mathbb{R}^{p}$, and let $\mathbf{D}$ be a $p\times (p- 1)$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with [linearly independent](linear-algebra-subspaces.llms.md#def-linearly-independent) [columns](linear-algebra-matrices.llms.md#def-matrix-column). Then the [set](https://morrison-lab.github.io/mcs/sets.html#def-set)
+>
+> $${\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}\in \mathbb{R}^{p- 1}\right\}\mathclose{}} \tag{4}$$
+>
+> is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane), and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is one of its [points](linear-algebra-vectors.llms.md#def-real-coordinate-space).
+
+> **NOTE:**
+>
+> *Proof*. All $p- 1$ [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{D}$ are [linearly independent](linear-algebra-subspaces.llms.md#def-linearly-independent), so the [rank](linear-algebra-subspaces.llms.md#def-rank) of $\mathbf{D}$ is $p- 1$. By [Theorem 4 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-transpose), the rank of its [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) is also $p- 1$. The transpose has one [column](linear-algebra-matrices.llms.md#def-matrix-column) for each of the $p$ entries of a [vector](linear-algebra-vectors.llms.md#def-column-vector) in $\mathbb{R}^{p}$, so
+>
+> $$\begin{aligned}
+> {\operatorname{nullity}\mathopen{}\left({\mathbf{D}}^{\top}\right)\mathclose{}}
+> &= p- {\operatorname{rank}\mathopen{}\left({\mathbf{D}}^{\top}\right)\mathclose{}}
+> && \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-nullity}{\text{Theorem~2 in Rank-Nullity and Rank Factorization}}\text{)}
+> \\
+> &= p- (p- 1)
+> && \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-transpose}{\text{Theorem~4 in Rank-Nullity and Rank Factorization}}\text{)}
+> \\
+> &= 1.
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{5}$$
+>
+> So the [null space](linear-algebra-column-null-space.llms.md#def-null-space) of the transpose has a [basis](linear-algebra-bases.llms.md#def-basis) of one vector, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is nonzero, because it is linearly independent.
+>
+> Let $\beta_{0}= -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, let $\mathcal{H}$ be the [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0$, and let $\mathcal{H}_0$ be the hyperplane with the same $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [offset](linear-algebra-linear-maps.llms.md#def-affine-offset) $0$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \in \mathcal{H}$, since $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \beta_{0}= 0$.
+>
+> Each entry of the [product](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) of the transpose with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of one [column of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{D}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ ([Example 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#exm-dot-product-matmul)). That product is the [zero vector](linear-algebra-vectors.llms.md#def-zero-vector), because $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is in the null space of the transpose. So every column of $\mathbf{D}$ is in $\mathcal{H}_0$. By [Theorem 1](#thm-hyperplane-subspace), $\mathcal{H}_0$ is a [subspace](linear-algebra-subspaces.llms.md#def-subspace), so it holds every [linear combination](linear-algebra-vectors.llms.md#def-linear-combination) of the columns. By [Theorem 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-matvec-columns), those combinations make up the [column space](linear-algebra-column-null-space.llms.md#def-column-space) ${\mathcal{C}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}$, so
+>
+> $${\mathcal{C}\mathopen{}\left(\mathbf{D}\right)\mathclose{}} \subseteq \mathcal{H}_0. \tag{6}$$
+>
+> By [Theorem 1 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-dim), the [dimension](linear-algebra-bases.llms.md#def-dimension) of ${\mathcal{C}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}$ is the rank of $\mathbf{D}$, $p- 1$. By [Theorem 1](#thm-hyperplane-subspace), the dimension of $\mathcal{H}_0$ is $p- 1$ too. So [Theorem 6 in Bases and Dimension](linear-algebra-bases.llms.md#thm-subspace-equal-dim) gives
+>
+> $${\mathcal{C}\mathopen{}\left(\mathbf{D}\right)\mathclose{}} = \mathcal{H}_0. \tag{7}$$
+>
+> Then
+>
+> $$\begin{aligned}
+> \mathcal{H}
+> &= {\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}\in \mathcal{H}_0\right\}\mathclose{}}
+> && \text{(}\href{#thm-hyperplane-subspace}{\text{Theorem~1}}\text{, with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \in \mathcal{H}\text{)}
+> \\
+> &= {\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}\in \mathbb{R}^{p- 1}\right\}\mathclose{}}.
+> && \text{(}\href{#eq-parametric-hyperplane-equal}{\text{Equation~7}}\text{ and }\href{linear-algebra-column-null-space.html#def-column-space}{\text{Definition~1 in Column Space and Null Space}}\text{)}
+> \end{aligned}
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Example 4 (The line through** $(1, 0)$ and $(0, 1)$, written with a direction) With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ and $\beta_{0}= -1$, the [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) $\mathcal{H}$ in $\mathbb{R}^2$ is the line of [Example 18 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#exm-hyperplane).
+>
+> - The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 = (1, 0)$ is on it, since $1 + 0 - 1 = 0$.
+>
+> - Here $p- 1 = 1$, so $\mathbf{D}$ has one [column](linear-algebra-matrices.llms.md#def-matrix-column). The difference $(0, 1) - (1, 0) = (-1, 1)$ of two points of the line is nonzero, so it is [linearly independent](linear-algebra-subspaces.llms.md#def-linearly-independent) on its own. Take $\mathbf{D}$ to be the $2 \times 1$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with that column.
+>
+> - For each $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}= (t) \in \mathbb{R}^1$, [Equation 1](#eq-hyperplane-parametric) gives the point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}= (1 - t, t)$, and
+>
+>   $$\begin{aligned}
+>   \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot (1 - t, t) + \beta_{0}
+>   &= (1 - t) + t- 1
+>   && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+>   \\
+>   &= 0,
+>   && \text{(arithmetic)}
+>   \end{aligned}
+>   \tag{9}$$
+>
+>   so each such point is on the line, as [Theorem 3](#thm-hyperplane-parametric) says.
+>
+> [Figure 1](#fig-hyperplane-parametric) marks the points that the parameter values $t= -1, 0, 1, 2$ give: $(2, -1)$, $(1, 0)$, $(0, 1)$, and $(-1, 2)$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > hpp_line_hpp <- tibble::tribble(
+> >   ~x1, ~x2,
+> >   -1.5, 2.5,
+> >   2.5, -1.5
+> > )
+> > hpp_params_hpp <- c(-1, 0, 1, 2)
+> > hpp_points_hpp <- tibble::tibble(
+> >   x1 = 1 - hpp_params_hpp,
+> >   x2 = hpp_params_hpp,
+> >   label = sprintf("t = %d", hpp_params_hpp)
+> > )
+> > hpp_dir_hpp <- tibble::tibble(x = 1, y = 0, xend = 0, yend = 1)
+> > hpp_head_hpp <- grid::unit(0.15, "inches")
+> > hpp_arrow_hpp <- grid::arrow(length = hpp_head_hpp)
+> > hpp_aes_hpp <- ggplot2::aes(x = x1, y = x2)
+> > hpp_label_aes_hpp <- ggplot2::aes(label = label)
+> > hpp_seg_aes_hpp <- ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+> > hpp_line_hpp |>
+> >   ggplot2::ggplot() +
+> >   hpp_aes_hpp +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::geom_segment(
+> >     hpp_seg_aes_hpp,
+> >     data = hpp_dir_hpp,
+> >     colour = "#D55E00",
+> >     arrow = hpp_arrow_hpp
+> >   ) +
+> >   ggplot2::geom_point(data = hpp_points_hpp, size = 2) +
+> >   ggplot2::geom_text(
+> >     hpp_label_aes_hpp,
+> >     data = hpp_points_hpp,
+> >     nudge_x = 0.5
+> >   ) +
+> >   ggplot2::labs(x = "First coordinate", y = "Second coordinate") +
+> >   ggplot2::coord_fixed()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > fig, ax = plt.subplots(figsize=(4, 3.5), layout="constrained")
+> > ax.plot([-1.5, 2.5], [2.5, -1.5], color="#0072B2")
+> > ax.annotate("", xy=(0, 1), xytext=(1, 0),
+> >             arrowprops={"arrowstyle": "->", "color": "#D55E00"})
+> > for t in [-1, 0, 1, 2]:
+> >     ax.plot(1 - t, t, "ko")
+> >     ax.annotate(f"t = {t}", xy=(1 - t, t), xytext=(1.2 - t, t))
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("First coordinate")
+> > ax.set_ylabel("Second coordinate")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -1.5 to 2.5. A vermilion arrow from the point (1, 0) to (0, 1) shows the direction (-1, 1). Four points on the line are marked and labeled with the parameter value that builds them: -1 at (2, -1), 0 at (1, 0), 1 at (0, 1), and 2 at (-1, 2).](linear-algebra-affine-subspaces_files/figure-html/hyperplane-parametric-fig-r-1.png)](linear-algebra-affine-subspaces_files/figure-html/hyperplane-parametric-fig-r-1.png "Figure 1: The hyperplane of Example 4 is the blue line. The vermilion arrow is the column of \mathbf{D}, (-1, 1), drawn from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 = (1, 0). Each black point is \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}} for the parameter value t it is labeled with, where \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}= (t).")
+> >
+> > ## Python
+> >
+> > [![The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -1.5 to 2.5. A vermilion arrow from the point (1, 0) to (0, 1) shows the direction (-1, 1). Four points on the line are marked and labeled with the parameter value that builds them: -1 at (2, -1), 0 at (1, 0), 1 at (0, 1), and 2 at (-1, 2).](linear-algebra-affine-subspaces_files/figure-html/hyperplane-parametric-fig-python-1.png)](linear-algebra-affine-subspaces_files/figure-html/hyperplane-parametric-fig-python-1.png "Figure 1: The hyperplane of Example 4 is the blue line. The vermilion arrow is the column of \mathbf{D}, (-1, 1), drawn from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 = (1, 0). Each black point is \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}} for the parameter value t it is labeled with, where \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}= (t).")
+> >
+> > Figure 1: The [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) of [Example 4](#exm-hyperplane-parametric) is the blue line. The vermilion arrow is the [column of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{D}$, $(-1, 1)$, drawn from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 = (1, 0)$. Each black [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}$ for the parameter value $t$ it is labeled with, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}= (t)$.
+
+> **NOTE:**
+>
+> **Exercise 4 (Recover a normal vector from a direction)**  
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 = (0, 1)$, and let $\mathbf{D}$ be the $2 \times 1$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with the single [column](linear-algebra-matrices.llms.md#def-matrix-column) $(1, -1)$. By [Theorem 4](#thm-parametric-hyperplane), the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) ${\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}\in \mathbb{R}^1\right\}\mathclose{}}$ is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane).
+>
+> Find a nonzero $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^2$ and a number $\beta_{0}$ for which this hyperplane is the set of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0$.
+
+> **NOTE:**
+>
+> *Solution 4*.
+>
+> Follow the proof of [Theorem 4](#thm-parametric-hyperplane). $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ must be a nonzero [vector](linear-algebra-vectors.llms.md#def-column-vector) in the [null space](linear-algebra-column-null-space.llms.md#def-null-space) of the [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) of $\mathbf{D}$, the $1 \times 2$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with entries $1$ and $-1$. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ works, since
+>
+> $$\begin{aligned}
+> {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> &= 1 \cdot 1 + (-1) \cdot 1
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#exm-dot-product-matmul}{\text{Example~3 in Matrix Multiplication}}\text{)}
+> \\
+> &= 0.
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{10}$$
+>
+> Then
+>
+> $$\begin{aligned}
+> \beta_{0}
+> &= -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0
+> && \text{(as in the proof of }\href{#thm-parametric-hyperplane}{\text{Theorem~4}}\text{)}
+> \\
+> &= -(1 \cdot 0 + 1 \cdot 1)
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> \\
+> &= -1.
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{11}$$
+>
+> So the [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) has $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ and $\beta_{0}= -1$. It is the line of [Example 4](#exm-hyperplane-parametric), written with a different [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) and the opposite direction.
+
+> **NOTE:**
+>
+> **Theorem 5 (The graph of an affine function is a hyperplane)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\in \mathbb{R}^p$, $b \in \mathbb{R}$. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set)
 >
 > $$\mathopen{}\left\{\begin{bmatrix}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\\ y\end{bmatrix} \in \mathbb{R}^{p+1} : y = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b\right\}\mathclose{}.$$
 >
@@ -278,7 +490,7 @@ Last modified: 2026-12-14 19:29:01 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Graphs of affine functions of one and two inputs)** With one input, take $p = 1$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= 2$, $b = 1$. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [affine function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) $x \mapsto 2x + 1$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, y)$ in $\mathbb{R}^2$ with $2x - y + 1 = 0$. By [Theorem 3](#thm-hyperplane-graph), this set is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) in $\mathbb{R}^2$, a line, with [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(2, -1)$. The point $(0, 1)$ is on it, since $2 \cdot 0 - 1 + 1 = 0$. The point $(0, 0)$ is off it, since $2 \cdot 0 - 0 + 1 = 1 \ne 0$. [Figure 1](#fig-hyperplane-graph) shows the line, the two points, and the normal vector drawn from $(0, 1)$.
+> **Example 5 (Graphs of affine functions of one and two inputs)** With one input, take $p = 1$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= 2$, $b = 1$. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [affine function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) $x \mapsto 2x + 1$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, y)$ in $\mathbb{R}^2$ with $2x - y + 1 = 0$. By [Theorem 5](#thm-hyperplane-graph), this set is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) in $\mathbb{R}^2$, a line, with [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(2, -1)$. The point $(0, 1)$ is on it, since $2 \cdot 0 - 1 + 1 = 0$. The point $(0, 0)$ is off it, since $2 \cdot 0 - 0 + 1 = 1 \ne 0$. [Figure 2](#fig-hyperplane-graph) shows the line, the two points, and the normal vector drawn from $(0, 1)$.
 >
 > Show code
 >
@@ -309,11 +521,11 @@ Last modified: 2026-12-14 19:29:01 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A straight line rising to the right through the point (0, 1). An arrow from (0, 1) points right and down, perpendicular to the line. A second point at the origin lies below the line.](linear-algebra-affine-subspaces_files/figure-html/fig-hyperplane-graph-1.png)](linear-algebra-affine-subspaces_files/figure-html/fig-hyperplane-graph-1.png "Figure 1: The graph of y = 2x + 1, a line in the plane, with its normal vector (2, -1) drawn from the point (0, 1) on it and the point (0, 0) off it")
+> > [![A straight line rising to the right through the point (0, 1). An arrow from (0, 1) points right and down, perpendicular to the line. A second point at the origin lies below the line.](linear-algebra-affine-subspaces_files/figure-html/fig-hyperplane-graph-3.png)](linear-algebra-affine-subspaces_files/figure-html/fig-hyperplane-graph-3.png "Figure 2: The graph of y = 2x + 1, a line in the plane, with its normal vector (2, -1) drawn from the point (0, 1) on it and the point (0, 0) off it")
 > >
-> > Figure 1: The graph of $y = 2x + 1$, a line in the plane, with its normal vector $(2, -1)$ drawn from the point $(0, 1)$ on it and the point $(0, 0)$ off it
+> > Figure 2: The graph of $y = 2x + 1$, a line in the plane, with its normal vector $(2, -1)$ drawn from the point $(0, 1)$ on it and the point $(0, 0)$ off it
 >
-> With two inputs, take $p = 2$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= (1, 1)$, $b = 1$. The graph of the affine function $(x_1, x_2) \mapsto x_1 + x_2 + 1$ is the set of points $(x_1, x_2, y)$ in $\mathbb{R}^3$ with $x_1 + x_2 - y + 1 = 0$. By [Theorem 3](#thm-hyperplane-graph), this set is a hyperplane in $\mathbb{R}^3$, a plane, with normal vector $(1, 1, -1)$. The point $(0, 0, 1)$ is on it, since $0 + 0 - 1 + 1 = 0$. The point $(0, 0, 0)$ is off it, since $0 + 0 - 0 + 1 = 1 \ne 0$. [Figure 2](#fig-hyperplane-graph-plane) shows the plane, the two points, and the normal vector drawn from $(0, 0, 1)$.
+> With two inputs, take $p = 2$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= (1, 1)$, $b = 1$. The graph of the affine function $(x_1, x_2) \mapsto x_1 + x_2 + 1$ is the set of points $(x_1, x_2, y)$ in $\mathbb{R}^3$ with $x_1 + x_2 - y + 1 = 0$. By [Theorem 5](#thm-hyperplane-graph), this set is a hyperplane in $\mathbb{R}^3$, a plane, with normal vector $(1, 1, -1)$. The point $(0, 0, 1)$ is on it, since $0 + 0 - 1 + 1 = 0$. The point $(0, 0, 0)$ is off it, since $0 + 0 - 0 + 1 = 1 \ne 0$. [Figure 3](#fig-hyperplane-graph-plane) shows the plane, the two points, and the normal vector drawn from $(0, 0, 1)$.
 >
 > > **NOTE:**
 > >
@@ -391,21 +603,21 @@ Last modified: 2026-12-14 19:29:01 (PST)
 > >   plotly::layout(scene = plane_scene)
 > > ```
 > >
-> > Figure 2: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $y = x_1 + x_2 + 1$, a plane in $\mathbb{R}^3$, with its [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(1, 1, -1)$ drawn from the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(0, 0, 1)$ on it and the point $(0, 0, 0)$ off it.
+> > Figure 3: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $y = x_1 + x_2 + 1$, a plane in $\mathbb{R}^3$, with its [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(1, 1, -1)$ drawn from the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(0, 0, 1)$ on it and the point $(0, 0, 0)$ off it.
 
 > **NOTE:**
 >
-> **Exercise 4 (Finding the normal vector of the graph of a regression surface)** [Theorem 3](#thm-hyperplane-graph) says that the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) in $\mathbb{R}^{p+1}$. Let $f(x_1, x_2) = 3 x_1 - x_2 + 2$, a regression surface with two features.
+> **Exercise 5 (Finding the normal vector of the graph of a regression surface)** [Theorem 5](#thm-hyperplane-graph) says that the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) in $\mathbb{R}^{p+1}$. Let $f(x_1, x_2) = 3 x_1 - x_2 + 2$, a regression surface with two features.
 >
 > Find a [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) for the graph of $f$ in $\mathbb{R}^3$.
 >
 > > **TIP:**
 > >
-> > Read off $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ and use the [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $\begin{bmatrix}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\\ -1\end{bmatrix}$ from [Theorem 3](#thm-hyperplane-graph).
+> > Read off $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ and use the [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $\begin{bmatrix}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\\ -1\end{bmatrix}$ from [Theorem 5](#thm-hyperplane-graph).
 
 > **NOTE:**
 >
-> *Solution 4*. Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= (3, -1)$ and $b = 2$. By [Theorem 3](#thm-hyperplane-graph), the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) in $\mathbb{R}^3$ with [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(3, -1, -1)$: it holds the points $(x_1, x_2, y)$ with $3 x_1 - x_2 - y + 2 = 0$.
+> *Solution 5*. Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= (3, -1)$ and $b = 2$. By [Theorem 5](#thm-hyperplane-graph), the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) in $\mathbb{R}^3$ with [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(3, -1, -1)$: it holds the points $(x_1, x_2, y)$ with $3 x_1 - x_2 - y + 2 = 0$.
 
 > **NOTE:**
 >
@@ -414,7 +626,7 @@ Last modified: 2026-12-14 19:29:01 (PST)
 > $$\mathcal{H}^+ \stackrel{\text{def}}{=}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b > 0\right\}\mathclose{}
 > \quad \text{and} \quad
 > \mathcal{H}^- \stackrel{\text{def}}{=}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b < 0\right\}\mathclose{}.
-> \tag{1}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -426,7 +638,7 @@ Last modified: 2026-12-14 19:29:01 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Half-spaces of a line in the plane)** Let $\mathcal{H}$ be the line in $\mathbb{R}^2$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (1, 2)$ and $b = -2$ ([Definition 13 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#def-hyperplane)), so $\mathcal{H} = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: x_1 + 2 x_2 - 2 = 0\right\}\mathclose{}$. Evaluate $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ at three points ([Definition 2](#def-half-space)):
+> **Example 6 (Half-spaces of a line in the plane)** Let $\mathcal{H}$ be the line in $\mathbb{R}^2$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (1, 2)$ and $b = -2$ ([Definition 13 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#def-hyperplane)), so $\mathcal{H} = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: x_1 + 2 x_2 - 2 = 0\right\}\mathclose{}$. Evaluate $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ at three points ([Definition 2](#def-half-space)):
 >
 > - At $(0, 0)$ it equals $0 + 0 - 2 = -2 < 0$, so $(0, 0) \in \mathcal{H}^-$.
 > - At $(2, 0)$ it equals $2 + 0 - 2 = 0$, so $(2, 0) \in \mathcal{H}$.
@@ -436,7 +648,7 @@ Last modified: 2026-12-14 19:29:01 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (Finding which open half-space holds a point)** The sign of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ tells which [open half-space](#def-half-space) of a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ lies in. Let $\mathcal{H}$ be the line in $\mathbb{R}^2$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (2, -1)$ and $b = -1$.
+> **Exercise 6 (Finding which open half-space holds a point)** The sign of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ tells which [open half-space](#def-half-space) of a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ lies in. Let $\mathcal{H}$ be the line in $\mathbb{R}^2$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (2, -1)$ and $b = -1$.
 >
 > Decide whether $(0, 0)$ is in $\mathcal{H}^+$ or in $\mathcal{H}^-$.
 >
@@ -446,11 +658,11 @@ Last modified: 2026-12-14 19:29:01 (PST)
 
 > **NOTE:**
 >
-> *Solution 5*. At $(0, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0 + 0 - 1 = -1 < 0$, so $(0, 0)$ is in the [open half-space](#def-half-space) $\mathcal{H}^-$.
+> *Solution 6*. At $(0, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0 + 0 - 1 = -1 < 0$, so $(0, 0)$ is in the [open half-space](#def-half-space) $\mathcal{H}^-$.
 
 > **NOTE:**
 >
-> **Exercise 6 (Testing whether a point is in a closed half-space)** A [closed half-space](#def-closed-half-space) adds the [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) itself to an [open half-space](#def-half-space). Let $\mathcal{H}$ be the line in $\mathbb{R}^2$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (2, -1)$ and $b = -3$.
+> **Exercise 7 (Testing whether a point is in a closed half-space)** A [closed half-space](#def-closed-half-space) adds the [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) itself to an [open half-space](#def-half-space). Let $\mathcal{H}$ be the line in $\mathbb{R}^2$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (2, -1)$ and $b = -3$.
 >
 > Decide whether the point $(2, 1)$ is in the closed half-space $\mathcal{H}^+ \cup \mathcal{H}$.
 >
@@ -460,7 +672,7 @@ Last modified: 2026-12-14 19:29:01 (PST)
 
 > **NOTE:**
 >
-> *Solution 6*. At $(2, 1)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 4 - 1 - 3 = 0$, so $(2, 1) \in \mathcal{H}$. It is therefore in the [closed half-space](#def-closed-half-space) $\mathcal{H}^+ \cup \mathcal{H}$, though not in the [open half-space](#def-half-space) $\mathcal{H}^+$.
+> *Solution 7*. At $(2, 1)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 4 - 1 - 3 = 0$, so $(2, 1) \in \mathcal{H}$. It is therefore in the [closed half-space](#def-closed-half-space) $\mathcal{H}^+ \cup \mathcal{H}$, though not in the [open half-space](#def-half-space) $\mathcal{H}^+$.
 
 > **NOTE:**
 >
@@ -468,7 +680,7 @@ Last modified: 2026-12-14 19:29:01 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Differences of points in a hyperplane and in a half-space)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathbb{R}^p$ be nonzero, let $b \in \mathbb{R}$, and let $\mathcal{H}$, $\mathcal{H}^+$ be the hyperplane and open half-space of [Definition 2](#def-half-space). For a set $S \subseteq \mathbb{R}^p$, let $D(S) \stackrel{\text{def}}{=}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in S\right\}\mathclose{}$ be the set of differences of its points.
+> **Theorem 6 (Differences of points in a hyperplane and in a half-space)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathbb{R}^p$ be nonzero, let $b \in \mathbb{R}$, and let $\mathcal{H}$, $\mathcal{H}^+$ be the hyperplane and open half-space of [Definition 2](#def-half-space). For a set $S \subseteq \mathbb{R}^p$, let $D(S) \stackrel{\text{def}}{=}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in S\right\}\mathclose{}$ be the set of differences of its points.
 >
 > 1.  $D(\mathcal{H}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} = 0\right\}\mathclose{}$, a subspace of dimension $p - 1$.
 > 2.  $D(\mathcal{H}^+) = \mathbb{R}^p$, a subspace of dimension $p$.
@@ -507,7 +719,7 @@ Last modified: 2026-12-14 19:29:01 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Two iris species on either side of a line)** The `iris` data set in R has the petal length and petal width, in centimeters, of 150 irises. Take the 100 flowers of the species versicolor and virginica, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, x_2)$ be the petal length and petal width of one flower. A logistic regression of the species on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ gives a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ and an intercept $b$. The line $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0$ is a hyperplane in $\mathbb{R}^2$ ([Definition 13 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#def-hyperplane)), and the two species mostly fall in its two open half-spaces ([Definition 2](#def-half-space)). [Figure 3](#fig-half-space-iris) shows the line and the flowers.
+> **Example 7 (Two iris species on either side of a line)** The `iris` data set in R has the petal length and petal width, in centimeters, of 150 irises. Take the 100 flowers of the species versicolor and virginica, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, x_2)$ be the petal length and petal width of one flower. A logistic regression of the species on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ gives a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ and an intercept $b$. The line $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0$ is a hyperplane in $\mathbb{R}^2$ ([Definition 13 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#def-hyperplane)), and the two species mostly fall in its two open half-spaces ([Definition 2](#def-half-space)). [Figure 4](#fig-half-space-iris) shows the line and the flowers.
 >
 > Show code
 >
@@ -533,9 +745,9 @@ Last modified: 2026-12-14 19:29:01 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them.](linear-algebra-affine-subspaces_files/figure-html/fig-half-space-iris-1.png)](linear-algebra-affine-subspaces_files/figure-html/fig-half-space-iris-1.png "Figure 3: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species")
+> > [![Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them.](linear-algebra-affine-subspaces_files/figure-html/fig-half-space-iris-1.png)](linear-algebra-affine-subspaces_files/figure-html/fig-half-space-iris-1.png "Figure 4: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species")
 > >
-> > Figure 3: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species
+> > Figure 4: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species
 >
 > ``` downlit
 > table(two_species$Species, two_species$side)
@@ -545,19 +757,19 @@ Last modified: 2026-12-14 19:29:01 (PST)
 > #>   virginica         3       47
 > ```
 >
-> The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ points toward the virginica side, so the positive half-space $\mathcal{H}^+$ holds 50 of the 100 flowers, and 47 of them are virginica. The line is a set of dimension $p - 1 = 1$, and each side is a region of the plane of dimension $p = 2$ ([Theorem 4](#thm-half-space-dimension)).
+> The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ points toward the virginica side, so the positive half-space $\mathcal{H}^+$ holds 50 of the 100 flowers, and 47 of them are virginica. The line is a set of dimension $p - 1 = 1$, and each side is a region of the plane of dimension $p = 2$ ([Theorem 6](#thm-half-space-dimension)).
 
 > **NOTE:**
 >
-> **Exercise 7 (Which side of the plane?)** Let $\mathcal{H}$ be the plane in $\mathbb{R}^3$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (1, 1, 1)$ and $b = -1$ ([Example 2](#exm-hyperplane-subspace)).
+> **Exercise 8 (Which side of the plane?)** Let $\mathcal{H}$ be the plane in $\mathbb{R}^3$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (1, 1, 1)$ and $b = -1$ ([Example 2](#exm-hyperplane-subspace)).
 >
 > 1.  For each point, say whether it is in $\mathcal{H}^+$, $\mathcal{H}$ or $\mathcal{H}^-$ ([Definition 2](#def-half-space)): $(0, 0, 0)$, $(1, 0, 0)$ and $(1, 1, 1)$.
 > 2.  Write the plane and its half-spaces using $-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ and $-b$. Which points from part 1 change sides?
-> 3.  State the dimension of $D(\mathcal{H})$ and of $D(\mathcal{H}^+)$ ([Theorem 4](#thm-half-space-dimension)).
+> 3.  State the dimension of $D(\mathcal{H})$ and of $D(\mathcal{H}^+)$ ([Theorem 6](#thm-half-space-dimension)).
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 8*.
 >
 > 1.  Compute $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = x_1 + x_2 + x_3 - 1$ at each point.
 >
