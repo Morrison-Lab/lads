@@ -9,7 +9,7 @@ is a [vector](linear-algebra-vectors.qmd#def-column-vector) $\hat{\vecf{x}} \in 
 the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
 of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square)
 of the entries of $\vecf{b} - \matr{A} \vecf{x}$,
-which is its squared Euclidean norm (@def-euclidean-norm):
+which is the square of its [Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm):
 
 $$
 \hat{\vecf{x}}
