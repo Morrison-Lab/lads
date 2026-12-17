@@ -1,0 +1,51 @@
+:::{#thm-hyperplane-parametric}
+#### A hyperplane is a point plus all combinations of independent directions
+
+<!-- hybrid-ok: the first sentence names the hyperplane and its point; the result is the display -->
+Let $\hyperplane$ be the [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx \in \reals^{\coorddim}$
+with $\dprod{\vcoef}{\vx} + \intcoef = 0$,
+and let $\vx_0$ be any point of $\hyperplane$.
+Then some $\coorddim \times (\coorddim - 1)$ [matrix](linear-algebra-matrices.qmd#def-matrix) $\dirmat$
+with [linearly independent](linear-algebra-subspaces.qmd#def-linearly-independent) [columns](linear-algebra-matrices.qmd#def-matrix-column) gives
+
+$$\hyperplane = \set{\vx_0 + \dirmat \vt : \vt \in \reals^{\coorddim - 1}}.$$ {#eq-hyperplane-parametric}
+
+<!-- no-figure: @fig-hyperplane-parametric in @exm-hyperplane-parametric, two units later, draws a line written in this form -->
+
+:::
+
+::: proof
+
+Let $\hyperplane_0$ be the [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane) with the same $\vcoef$ and [offset](linear-algebra-linear-maps.qmd#def-affine-offset) $0$.
+By @thm-hyperplane-subspace,
+$\hyperplane_0$ is a [subspace](linear-algebra-subspaces.qmd#def-subspace) of $\reals^{\coorddim}$,
+its [dimension](linear-algebra-bases.qmd#def-dimension) is $\coorddim - 1$,
+and
+
+$$\hyperplane = \set{\vx_0 + \vshift : \vshift \in \hyperplane_0}.$$ {#eq-hyperplane-parametric-translate}
+
+So $\hyperplane_0$ has a [basis](linear-algebra-bases.qmd#def-basis) of $\coorddim - 1$ [vectors](linear-algebra-vectors.qmd#def-column-vector).
+Let $\dirmat$ be the [matrix](linear-algebra-matrices.qmd#def-matrix) with those vectors as its [columns](linear-algebra-matrices.qmd#def-matrix-column).
+They are a basis, so they are [linearly independent](linear-algebra-subspaces.qmd#def-linearly-independent),
+and their [span](linear-algebra-subspaces.qmd#def-span) is $\hyperplane_0$.
+
+By @thm-matvec-columns,
+each [product](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) $\dirmat \vt$ is the [linear combination](linear-algebra-vectors.qmd#def-linear-combination) of the [columns of](linear-algebra-matrices.qmd#def-matrix-column) $\dirmat$
+whose [weights](linear-algebra-vectors.qmd#def-weight) are the entries of $\vt$,
+and each linear combination of the columns is $\dirmat \vt$ for the $\vt$ that lists its weights.
+So the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all products $\dirmat \vt$ is the span of the columns,
+which is $\hyperplane_0$,
+and
+
+$$
+\ba
+\hyperplane
+&= \set{\vx_0 + \vshift : \vshift \in \hyperplane_0}
+&& \text{(@eq-hyperplane-parametric-translate)}
+\\
+&= \set{\vx_0 + \dirmat \vt : \vt \in \reals^{\coorddim - 1}}.
+&& \text{(the set of all } \dirmat \vt \text{ is } \hyperplane_0 \text{)}
+\ea
+$$ {#eq-hyperplane-parametric-proof}
+
+:::

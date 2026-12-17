@@ -42,6 +42,26 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_thm-hyperplane-parametric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-parametric-hyperplane.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-hyperplane-parametric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exr-hyperplane-parametric-practice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-hyperplane-parametric-practice.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_thm-hyperplane-graph.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,15 @@
+:::{#exr-hyperplane-parametric-practice}
+#### Recover a normal vector from a direction
+
+<!-- hybrid-ok: the first paragraph sets up the point and the matrix; the task is its own paragraph -->
+Let $\vx_0 = (0, 1)$,
+and let $\dirmat$ be the $2 \times 1$ [matrix](linear-algebra-matrices.qmd#def-matrix) with the single [column](linear-algebra-matrices.qmd#def-matrix-column) $(1, -1)$.
+By @thm-parametric-hyperplane,
+the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $\set{\vx_0 + \dirmat \vt : \vt \in \reals^1}$ is a [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane).
+
+<!-- no-figure: the hyperplane is the line drawn in @fig-hyperplane-parametric, one unit earlier -->
+
+Find a nonzero $\vcoef \in \reals^2$ and a number $\intcoef$
+for which this hyperplane is the set of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx$ with $\dprod{\vcoef}{\vx} + \intcoef = 0$.
+
+:::

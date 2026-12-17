@@ -1,0 +1,41 @@
+:::{#sol-hyperplane-parametric-practice}
+
+<!-- no-figure: the hyperplane is the line drawn in @fig-hyperplane-parametric -->
+
+Follow the proof of @thm-parametric-hyperplane.
+$\vcoef$ must be a nonzero [vector](linear-algebra-vectors.qmd#def-column-vector) in the [null space](linear-algebra-column-null-space.qmd#def-null-space) of the [transpose](linear-algebra-matrices.qmd#def-matrix-transpose) of $\dirmat$, <!-- check-macro-expansions: allow -->
+the $1 \times 2$ [matrix](linear-algebra-matrices.qmd#def-matrix) with entries $1$ and $-1$.
+So $\vcoef = (1, 1)$ works, since
+
+$$
+\ba
+\tprod{\dirmat}{\vcoef}
+&= 1 \cdot 1 + (-1) \cdot 1
+&& \text{(@exm-dot-product-matmul)}
+\\
+&= 0.
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-hyperplane-parametric-practice-null}
+
+Then
+
+$$
+\ba
+\intcoef
+&= -\dprod{\vcoef}{\vx_0}
+&& \text{(as in the proof of @thm-parametric-hyperplane)}
+\\
+&= -(1 \cdot 0 + 1 \cdot 1)
+&& \text{(@def-dot-product)}
+\\
+&= -1.
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-hyperplane-parametric-practice-offset}
+
+So the [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane) has $\vcoef = (1, 1)$ and $\intcoef = -1$.
+It is the line of @exm-hyperplane-parametric,
+written with a different [point](linear-algebra-vectors.qmd#def-real-coordinate-space) and the opposite direction.
+
+:::
