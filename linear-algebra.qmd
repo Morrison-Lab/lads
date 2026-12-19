@@ -137,7 +137,8 @@ goes on to the page that now holds it.
   is a 16-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops visual and geometric intuition for vectors, linear combinations, spans, linear transformations, matrix multiplication, determinants, inverses, dot and cross products, change of basis, and eigenvectors and eigenvalues.
 - [Linear Algebra](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxfUl0tcqPNTJsb7R6BqSLo6)
   is a full-course YouTube playlist by Trefor Bazett.
-  It runs from solving linear systems by row reduction
+  It runs from solving [linear systems](linear-algebra-matrix-multiplication.qmd#def-linear-system)
+  by [row](linear-algebra-matrices.qmd#def-matrix-row) reduction
   through [matrix](linear-algebra-matrices.qmd#def-matrix) multiplication,
   [determinants](linear-algebra-determinants.qmd#def-determinant),
   bases and [dimension](linear-algebra-bases.qmd#def-dimension),
