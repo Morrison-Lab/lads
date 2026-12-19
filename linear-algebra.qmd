@@ -135,6 +135,19 @@ goes on to the page that now holds it.
   and [Part D](https://web.stanford.edu/~hammond/matrixAlgD20.pdf).
 - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
   is a 16-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops visual and geometric intuition for vectors, linear combinations, spans, linear transformations, matrix multiplication, determinants, inverses, dot and cross products, change of basis, and eigenvectors and eigenvalues.
+- [Linear Algebra](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxfUl0tcqPNTJsb7R6BqSLo6)
+  is a full-course YouTube playlist by Trefor Bazett.
+  It covers solving [linear systems](linear-algebra-matrix-multiplication.qmd#def-linear-system)
+  by [row](linear-algebra-matrices.qmd#def-matrix-row) reduction,
+  [matrix](linear-algebra-matrices.qmd#def-matrix) multiplication,
+  [determinants](linear-algebra-determinants.qmd#def-determinant),
+  bases,
+  [dimension](linear-algebra-bases.qmd#def-dimension),
+  [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue),
+  [diagonalization](linear-algebra-diagonalization.qmd),
+  [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) projections,
+  Gram-Schmidt,
+  and [least squares](linear-algebra-least-squares.qmd#def-least-squares).
 - [MATH 204, Elementary Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164342)
   at Western Washington University
   covers systems of linear equations,
