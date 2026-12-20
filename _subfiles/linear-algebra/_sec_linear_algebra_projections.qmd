@@ -28,7 +28,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-column-space-projector-projection.qmd >}}
 
-## Orthogonal projection onto a subspace {#sec-orthogonal-projection}
+# Orthogonal projection onto a subspace {#sec-orthogonal-projection}
 
 {{< include /lads/_subfiles/linear-algebra/_prose-orthogonal-projection-attribution.qmd >}}
 
