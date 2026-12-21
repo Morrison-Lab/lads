@@ -1,8 +1,27 @@
 {
  "site": "lads",
+ "pages": "",
  "base": "https://morrison-lab.github.io/lads/",
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "modules": [
+  {
+   "title": "Home",
+   "pages": [
+    {
+     "page": "index",
+     "title": "Linear Algebra for Data Science"
+    }
+   ]
+  },
+  {
+   "title": "Overview",
+   "pages": [
+    {
+     "page": "linear-algebra",
+     "title": "Linear Algebra"
+    }
+   ]
+  },
   {
    "title": "1. Vectors and matrices",
    "pages": [
@@ -130,6 +149,15 @@
     {
      "page": "linear-algebra-complex",
      "title": "Complex Vectors and Matrices"
+    }
+   ]
+  },
+  {
+   "title": "Dependency Tree",
+   "pages": [
+    {
+     "page": "dependency-tree",
+     "title": "Dependency Tree"
     }
    ]
   }
@@ -4221,11 +4249,23 @@
   ],
   [
    "lads/linear-algebra-affine-subspaces#def-affine-subspace",
+   "lads/linear-algebra-linear-maps#def-translation"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#def-affine-subspace",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#def-affine-subspace",
    "mcs/functions#def-image"
   ],
   [
    "lads/linear-algebra-affine-subspaces#def-closed-half-space",
    "lads/linear-algebra-affine-subspaces#def-half-space"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#def-half-space",
+   "lads/linear-algebra-linear-maps#def-hyperplane"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-half-space-dimension",
@@ -4234,6 +4274,10 @@
   [
    "lads/linear-algebra-affine-subspaces#thm-half-space-dimension",
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-half-space-dimension",
+   "lads/linear-algebra-bases#def-dimension"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-graph",
@@ -4254,6 +4298,10 @@
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-graph",
    "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-origin",
+   "lads/linear-algebra-linear-maps#def-hyperplane"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
@@ -4301,6 +4349,10 @@
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
    "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
@@ -4324,6 +4376,54 @@
    "lads/linear-algebra-affine-subspaces#def-affine-subspace"
   ],
   [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-column-null-space#def-null-space"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-column-null-space#thm-null-space-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-linear-maps#def-hyperplane"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-rank-nullity#cor-rank-bound"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-rank-nullity#def-nullity"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-subspaces#thm-matvec-linear"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+  ],
+  [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
   ],
@@ -4334,6 +4434,10 @@
   [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
    "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-bases#thm-subspace-equal-dim"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
@@ -4369,6 +4473,18 @@
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-rank-nullity#thm-rank-transpose"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
    "lads/linear-algebra-subspaces#def-linearly-independent"
   ],
   [
@@ -4378,6 +4494,10 @@
   [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
    "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
@@ -4408,6 +4528,10 @@
    "lads/linear-algebra-angles#def-cosine-similarity-inner-product-space"
   ],
   [
+   "lads/linear-algebra-angles#cor-cosine-similarity-unit-vectors",
+   "lads/linear-algebra-inner-products#def-inner-product-space"
+  ],
+  [
    "lads/linear-algebra-angles#cor-pearson-angle",
    "lads/linear-algebra-angles#def-angle"
   ],
@@ -4428,12 +4552,28 @@
    "lads/linear-algebra-angles#def-cosine-similarity"
   ],
   [
+   "lads/linear-algebra-angles#cor-right-angle-orthogonal",
+   "lads/linear-algebra-inner-products#thm-norm-properties"
+  ],
+  [
+   "lads/linear-algebra-angles#cor-right-angle-orthogonal",
+   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+  ],
+  [
    "lads/linear-algebra-angles#def-angle",
    "lads/linear-algebra-angles#def-cosine-similarity"
   ],
   [
    "lads/linear-algebra-angles#def-angle",
    "mds/algebra-trigonometry#def-arccosine"
+  ],
+  [
+   "lads/linear-algebra-angles#def-cosine-similarity-inner-product-space",
+   "lads/linear-algebra-inner-products#def-induced-norm"
+  ],
+  [
+   "lads/linear-algebra-angles#def-cosine-similarity-inner-product-space",
+   "lads/linear-algebra-inner-products#def-inner-product-space"
   ],
   [
    "lads/linear-algebra-angles#thm-inner-product-sign",
@@ -4468,6 +4608,18 @@
    "sds/exploratory-descriptive#def-pearson-r"
   ],
   [
+   "lads/linear-algebra-bases#def-basis",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-bases#def-basis",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-bases#def-basis",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
    "lads/linear-algebra-bases#def-coordinate-vector",
    "lads/linear-algebra-bases#def-coordinates"
   ],
@@ -4488,12 +4640,52 @@
    "lads/linear-algebra-bases#thm-basis-size"
   ],
   [
+   "lads/linear-algebra-bases#thm-add-outside-span",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-add-outside-span",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
    "lads/linear-algebra-bases#thm-basis-size",
    "lads/linear-algebra-bases#def-basis"
   ],
   [
+   "lads/linear-algebra-bases#thm-basis-size",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-basis-size",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-basis-size",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-basis-size",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-basis-size",
+   "lads/linear-algebra-subspaces#thm-many-vectors-dependent"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-basis-size",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
    "lads/linear-algebra-bases#thm-basis-unique",
    "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-basis-unique",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-basis-unique",
+   "lads/linear-algebra-subspaces#def-span"
   ],
   [
    "lads/linear-algebra-bases#thm-dim-bound",
@@ -4504,12 +4696,32 @@
    "lads/linear-algebra-bases#thm-extend-basis"
   ],
   [
+   "lads/linear-algebra-bases#thm-dim-bound",
+   "lads/linear-algebra-subspaces#thm-many-vectors-dependent"
+  ],
+  [
    "lads/linear-algebra-bases#thm-extend-basis",
    "lads/linear-algebra-bases#def-basis"
   ],
   [
    "lads/linear-algebra-bases#thm-extend-basis",
    "lads/linear-algebra-bases#thm-add-outside-span"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-extend-basis",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-extend-basis",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-extend-basis",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-extend-basis",
+   "lads/linear-algebra-subspaces#thm-many-vectors-dependent"
   ],
   [
    "lads/linear-algebra-bases#thm-subspace-equal-dim",
@@ -4526,6 +4738,30 @@
   [
    "lads/linear-algebra-bases#thm-subspace-equal-dim",
    "lads/linear-algebra-bases#thm-extend-basis"
+  ],
+  [
+   "lads/linear-algebra-bases#thm-subspace-equal-dim",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-cholesky#cor-gram-invertible-iff",
+   "lads/linear-algebra-column-null-space#thm-independent-null-space"
+  ],
+  [
+   "lads/linear-algebra-cholesky#cor-gram-invertible-iff",
+   "lads/linear-algebra-column-null-space#thm-null-gram"
+  ],
+  [
+   "lads/linear-algebra-cholesky#cor-gram-invertible-iff",
+   "lads/linear-algebra-diagonalization#thm-invertible-rank"
+  ],
+  [
+   "lads/linear-algebra-cholesky#cor-gram-invertible-iff",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-cholesky#cor-gram-invertible-iff",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
   ],
   [
    "lads/linear-algebra-cholesky#def-leading-block",
@@ -4548,8 +4784,80 @@
    "lads/linear-algebra-cholesky#thm-schur-test"
   ],
   [
+   "lads/linear-algebra-cholesky#thm-block-inverse",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-inverse",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-inverse",
+   "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-inverse",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-inverse",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-inverse",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
    "lads/linear-algebra-cholesky#thm-block-quadratic",
    "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-block-quadratic",
+   "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
    "lads/linear-algebra-cholesky#thm-cholesky",
@@ -4569,15 +4877,207 @@
   ],
   [
    "lads/linear-algebra-cholesky#thm-cholesky",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-cholesky",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-cholesky",
+   "lads/linear-algebra-least-squares#def-lower-triangular-matrix"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-cholesky",
+   "lads/linear-algebra-least-squares#thm-back-substitution"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-cholesky",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-cholesky",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-cholesky",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-cholesky",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-cholesky",
    "mcs/proof-writing#def-proof-by-induction"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-diagonalization#thm-diagonalizable-powers"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-diagonalization#thm-invertible-rank"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-inner-products#thm-norm-properties"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-special-matrices#thm-inverse-product"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-gram",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-invertible",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-invertible",
+   "lads/linear-algebra-diagonalization#thm-invertible-rank"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-invertible",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-invertible",
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-sum"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-operations",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
   ],
   [
    "lads/linear-algebra-cholesky#thm-pd-submatrix",
    "lads/linear-algebra-cholesky#def-block-matrix"
   ],
   [
+   "lads/linear-algebra-cholesky#thm-pd-submatrix",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-submatrix",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-submatrix",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-pd-submatrix",
+   "lads/linear-algebra-vectors#def-indicator-vector"
+  ],
+  [
    "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
    "lads/linear-algebra-cholesky#thm-pd-invertible"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-psd-plus-multiple-identity",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-sum"
   ],
   [
    "lads/linear-algebra-cholesky#thm-schur-test",
@@ -4592,12 +5092,48 @@
    "lads/linear-algebra-cholesky#thm-pd-submatrix"
   ],
   [
+   "lads/linear-algebra-cholesky#thm-schur-test",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-schur-test",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-schur-test",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-schur-test",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-cholesky#thm-schur-test",
+   "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
+  ],
+  [
    "lads/linear-algebra-column-null-space#def-gram-matrix",
    "lads/linear-algebra-column-null-space#def-cross-product-matrix"
   ],
   [
+   "lads/linear-algebra-column-null-space#def-null-space",
+   "lads/linear-algebra-matrix-multiplication#def-linear-system"
+  ],
+  [
    "lads/linear-algebra-column-null-space#thm-column-space-span",
    "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-column-space-span",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-column-space-span",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-column-space-span",
+   "lads/linear-algebra-subspaces#thm-span-subspace"
   ],
   [
    "lads/linear-algebra-column-null-space#thm-cross-product-sum-outer",
@@ -4608,12 +5144,48 @@
    "lads/linear-algebra-matrices#def-matrix"
   ],
   [
+   "lads/linear-algebra-column-null-space#thm-cross-product-sum-outer",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-cross-product-sum-outer",
+   "lads/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
    "lads/linear-algebra-column-null-space#thm-independent-null-space",
    "lads/linear-algebra-column-null-space#def-null-space"
   ],
   [
+   "lads/linear-algebra-column-null-space#thm-independent-null-space",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-independent-null-space",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-null-gram",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-null-gram",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
    "lads/linear-algebra-column-null-space#thm-null-space-subspace",
    "lads/linear-algebra-column-null-space#def-null-space"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-null-space-subspace",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-null-space-subspace",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-null-space-subspace",
+   "lads/linear-algebra-subspaces#def-subspace"
   ],
   [
    "lads/linear-algebra-column-null-space#thm-row-null-disjoint",
@@ -4630,6 +5202,18 @@
   [
    "lads/linear-algebra-column-null-space#thm-row-null-disjoint",
    "lads/linear-algebra-column-null-space#thm-null-space-subspace"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-row-null-disjoint",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-row-null-disjoint",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-column-null-space#thm-row-null-disjoint",
+   "lads/linear-algebra-subspaces#thm-subspace-zero"
   ],
   [
    "lads/linear-algebra-complex#def-complex-conjugate-matrix",
@@ -4689,6 +5273,14 @@
   ],
   [
    "lads/linear-algebra-decompositions#def-eigendecomposition",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-decompositions#def-eigendecomposition",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-decompositions#def-eigendecomposition",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
@@ -4716,6 +5308,26 @@
    "lads/linear-algebra-decompositions#def-eigenvalue"
   ],
   [
+   "lads/linear-algebra-decompositions#thm-spectral",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-spectral",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-spectral",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-svd",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-svd",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
    "lads/linear-algebra-decompositions#thm-svd-evd",
    "lads/linear-algebra-decompositions#def-eigendecomposition"
   ],
@@ -4724,12 +5336,44 @@
    "lads/linear-algebra-decompositions#def-svd"
   ],
   [
+   "lads/linear-algebra-decompositions#thm-svd-evd",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-svd-evd",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-svd-evd",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-svd-evd",
+   "lads/linear-algebra-vectors#def-indicator-vector"
+  ],
+  [
    "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
    "lads/linear-algebra-decompositions#def-eigenvalue"
   ],
   [
    "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
    "lads/linear-algebra-decompositions#def-eigenvector"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
+   "lads/linear-algebra-vectors#def-orthogonal-vectors"
   ],
   [
    "lads/linear-algebra-definite-matrices#cor-self-outer-product-psd",
@@ -4812,12 +5456,36 @@
    "mds/algebra-sums#def-ratio"
   ],
   [
+   "lads/linear-algebra-definite-matrices#def-paraboloid",
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#def-paraboloid",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
    "lads/linear-algebra-definite-matrices#def-positive-definite",
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
+   "lads/linear-algebra-definite-matrices#def-positive-definite",
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#def-positive-definite",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
    "lads/linear-algebra-definite-matrices#def-positive-semidefinite",
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite",
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "lads/linear-algebra-definite-matrices#def-well-conditioned",
@@ -4841,6 +5509,10 @@
   ],
   [
    "lads/linear-algebra-definite-matrices#thm-condition-number-gram",
+   "lads/linear-algebra-decompositions#thm-svd-evd"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-condition-number-gram",
    "lads/linear-algebra-matrices#def-matrix"
   ],
   [
@@ -4849,6 +5521,10 @@
   ],
   [
    "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues",
+   "lads/linear-algebra-decompositions#def-eigendecomposition"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues",
    "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
@@ -4856,8 +5532,32 @@
    "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-gram-properties",
+   "lads/linear-algebra-column-null-space#def-gram-matrix"
+  ],
+  [
    "lads/linear-algebra-definite-matrices#thm-gram-properties",
    "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-gram-properties",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-gram-properties",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "lads/linear-algebra-decompositions#def-eigendecomposition"
   ],
   [
    "lads/linear-algebra-definite-matrices#thm-pd-inverse",
@@ -4865,6 +5565,34 @@
   ],
   [
    "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinants#cor-det-pd",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-determinants#cor-det-pd",
    "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
   ],
   [
@@ -4881,7 +5609,15 @@
   ],
   [
    "lads/linear-algebra-determinants#thm-det-diagonal",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinants#thm-det-diagonal",
    "mcs/proof-writing#def-proof-by-induction"
+  ],
+  [
+   "lads/linear-algebra-determinants#thm-det-eigenvalues",
+   "lads/linear-algebra-decompositions#def-eigendecomposition"
   ],
   [
    "lads/linear-algebra-determinants#thm-det-eigenvalues",
@@ -4890,6 +5626,10 @@
   [
    "lads/linear-algebra-determinants#thm-det-eigenvalues",
    "lads/linear-algebra-determinants#thm-det-product"
+  ],
+  [
+   "lads/linear-algebra-determinants#thm-det-eigenvalues",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
   ],
   [
    "lads/linear-algebra-determinants#thm-det-scalar-multiple",
@@ -4936,12 +5676,24 @@
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
+   "lads/linear-algebra-diagonalization#def-diagonalizable",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#def-eigenspace",
+   "lads/linear-algebra-column-null-space#thm-null-space-subspace"
+  ],
+  [
    "lads/linear-algebra-diagonalization#def-eigenspace",
    "lads/linear-algebra-decompositions#def-eigenvalue"
   ],
   [
    "lads/linear-algebra-diagonalization#def-eigenspace",
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#def-geometric-multiplicity",
+   "lads/linear-algebra-bases#def-dimension"
   ],
   [
    "lads/linear-algebra-diagonalization#def-geometric-multiplicity",
@@ -4952,6 +5704,10 @@
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
+   "lads/linear-algebra-diagonalization#def-similar",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
    "lads/linear-algebra-diagonalization#thm-diagonalizable",
    "lads/linear-algebra-diagonalization#def-diagonalizable"
   ],
@@ -4960,8 +5716,56 @@
    "lads/linear-algebra-diagonalization#thm-invertible-rank"
   ],
   [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
    "lads/linear-algebra-diagonalization#thm-diagonalizable-powers",
    "lads/linear-algebra-diagonalization#def-diagonalizable"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable-powers",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable-powers",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable-powers",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable-powers",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-diagonalizable-powers",
+   "lads/linear-algebra-special-matrices#def-matrix-power"
   ],
   [
    "lads/linear-algebra-diagonalization#thm-diagonalizable-powers",
@@ -4969,7 +5773,51 @@
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigen-idempotent-orthogonal",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-idempotent-orthogonal",
    "lads/linear-algebra-diagonalization#thm-eigen-shift-power"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-idempotent-orthogonal",
+   "lads/linear-algebra-inner-products#thm-norm-properties"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-idempotent-orthogonal",
+   "lads/linear-algebra-special-matrices#def-idempotent-matrix"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-idempotent-orthogonal",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-idempotent-orthogonal",
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
+   "lads/linear-algebra-special-matrices#def-matrix-power"
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
@@ -4977,7 +5825,35 @@
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigen-triangular",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-triangular",
    "lads/linear-algebra-diagonalization#thm-eigenvalue-singular"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-triangular",
+   "lads/linear-algebra-least-squares#def-triangular-matrix"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-triangular",
+   "lads/linear-algebra-least-squares#thm-back-substitution"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-triangular",
+   "lads/linear-algebra-matrices#def-matrix-addition"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigen-triangular",
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigenvalue-singular",
+   "lads/linear-algebra-column-null-space#thm-null-space-subspace"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigenvalue-singular",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigenvalue-singular",
@@ -4988,20 +5864,116 @@
    "lads/linear-algebra-diagonalization#thm-invertible-rank"
   ],
   [
+   "lads/linear-algebra-diagonalization#thm-eigenvalue-singular",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigenvalue-singular",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigenvalue-singular",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
    "lads/linear-algebra-diagonalization#thm-eigenvectors-independent",
    "lads/linear-algebra-diagonalization#thm-eigen-shift-power"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigenvectors-independent",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-eigenvectors-independent",
+   "lads/linear-algebra-subspaces#thm-matvec-linear"
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigenvectors-independent",
    "mcs/proof-writing#def-proof-by-induction"
   ],
   [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "lads/linear-algebra-vectors#def-indicator-vector"
+  ],
+  [
    "lads/linear-algebra-diagonalization#thm-similar-eigenvalues",
    "lads/linear-algebra-diagonalization#def-similar"
   ],
   [
+   "lads/linear-algebra-diagonalization#thm-similar-eigenvalues",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-similar-eigenvalues",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-similar-eigenvalues",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-similar-eigenvalues",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-diagonalization#thm-similar-eigenvalues",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
    "lads/linear-algebra-direct-sums#cor-dim-subadditive",
    "lads/linear-algebra-direct-sums#thm-dim-sum"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#cor-dim-subadditive",
+   "lads/linear-algebra-subspaces#def-span"
   ],
   [
    "lads/linear-algebra-direct-sums#def-complementary-subspaces",
@@ -5020,6 +5992,26 @@
    "lads/linear-algebra-direct-sums#thm-direct-sum-equiv"
   ],
   [
+   "lads/linear-algebra-direct-sums#def-subspace-sum",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-dim-sum",
+   "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-dim-sum",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-dim-sum",
+   "lads/linear-algebra-bases#thm-basis-size"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-dim-sum",
+   "lads/linear-algebra-bases#thm-extend-basis"
+  ],
+  [
    "lads/linear-algebra-direct-sums#thm-dim-sum",
    "lads/linear-algebra-direct-sums#thm-sum-intersection-subspace"
   ],
@@ -5032,6 +6024,22 @@
    "lads/linear-algebra-direct-sums#def-direct-sum"
   ],
   [
+   "lads/linear-algebra-direct-sums#thm-direct-sum-equiv",
+   "lads/linear-algebra-subspaces#thm-subspace-zero"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-rank-subadditive",
+   "lads/linear-algebra-bases#thm-dim-bound"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-rank-subadditive",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-rank-subadditive",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
    "lads/linear-algebra-direct-sums#thm-rank-subadditive",
    "lads/linear-algebra-direct-sums#cor-dim-subadditive"
   ],
@@ -5040,8 +6048,24 @@
    "lads/linear-algebra-direct-sums#thm-sum-intersection-subspace"
   ],
   [
+   "lads/linear-algebra-direct-sums#thm-rank-subadditive",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-rank-subadditive",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
    "lads/linear-algebra-direct-sums#thm-sum-intersection-subspace",
    "lads/linear-algebra-direct-sums#def-subspace-sum"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-sum-intersection-subspace",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-direct-sums#thm-sum-intersection-subspace",
+   "lads/linear-algebra-subspaces#thm-subspace-zero"
   ],
   [
    "lads/linear-algebra-generalized-inverses#cor-moore-penrose-gram",
@@ -5056,6 +6080,22 @@
    "lads/linear-algebra-matrices#def-matrix"
   ],
   [
+   "lads/linear-algebra-generalized-inverses#cor-moore-penrose-gram",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique",
+   "lads/linear-algebra-bases#thm-subspace-equal-dim"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
    "lads/linear-algebra-generalized-inverses#cor-solution-unique",
    "lads/linear-algebra-generalized-inverses#thm-consistency"
   ],
@@ -5064,8 +6104,32 @@
    "lads/linear-algebra-generalized-inverses#thm-solution-set"
   ],
   [
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique",
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#def-consistent-system",
+   "lads/linear-algebra-matrix-multiplication#def-linear-system"
+  ],
+  [
    "lads/linear-algebra-generalized-inverses#thm-consistency",
    "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-consistency",
+   "lads/linear-algebra-bases#thm-subspace-equal-dim"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-consistency",
+   "lads/linear-algebra-column-null-space#def-column-space"
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-consistency",
@@ -5085,6 +6149,14 @@
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-consistency",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-consistency",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-consistency",
    "lads/linear-algebra-subspaces#def-rank"
   ],
   [
@@ -5092,8 +6164,32 @@
    "lads/linear-algebra-generalized-inverses#def-generalized-inverse"
   ],
   [
+   "lads/linear-algebra-generalized-inverses#thm-generalized-inverse-invertible",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-generalized-inverse-invertible",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-generalized-inverse-invertible",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-generalized-inverse-invertible",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
    "lads/linear-algebra-generalized-inverses#thm-generalized-inverse-solves",
    "lads/linear-algebra-generalized-inverses#def-generalized-inverse"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-generalized-inverse-solves",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-eigendecomposition",
+   "lads/linear-algebra-decompositions#def-eigendecomposition"
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-moore-penrose-eigendecomposition",
@@ -5124,6 +6220,62 @@
    "lads/linear-algebra-generalized-inverses#thm-moore-penrose-unique"
   ],
   [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-projections#thm-gram-invertible"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-rank-nullity#cor-rank-bound"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-rank-nullity#def-rank-factorization"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-rank-nullity#thm-rank-factorization"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-rank-nullity#thm-rank-product"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-rank-nullity#thm-rank-transpose"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-exists",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
+   "lads/linear-algebra-diagonalization#thm-invertible-rank"
+  ],
+  [
    "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
    "lads/linear-algebra-generalized-inverses#def-moore-penrose"
   ],
@@ -5137,11 +6289,31 @@
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
+   "lads/linear-algebra-projections#thm-gram-invertible"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
+   "lads/linear-algebra-rank-nullity#thm-rank-transpose"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
+   "lads/linear-algebra-special-matrices#thm-inverse-transpose"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-full-rank",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-moore-penrose-generalized-inverse",
@@ -5165,11 +6337,35 @@
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-moore-penrose-gram",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-gram",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-moore-penrose-unique",
    "lads/linear-algebra-generalized-inverses#def-moore-penrose"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-unique",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-moore-penrose-unique",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-bases#thm-subspace-equal-dim"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
@@ -5181,7 +6377,59 @@
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
    "lads/linear-algebra-projections#def-column-space-projector"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-projections#def-orthogonal-projection"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-projections#thm-gram-invertible"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-projections#thm-projection-matrix-projects"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-rank-nullity#thm-rank-transpose"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "lads/linear-algebra-subspaces#thm-matvec-linear"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul",
+   "lads/linear-algebra-matrices#thm-matadd-inverse"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
   ],
   [
    "lads/linear-algebra-generalized-inverses#thm-solution-set",
@@ -5202,6 +6450,18 @@
   [
    "lads/linear-algebra-generalized-inverses#thm-solution-set",
    "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-solution-set",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-solution-set",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-generalized-inverses#thm-solution-set",
+   "lads/linear-algebra-subspaces#thm-matvec-linear"
   ],
   [
    "lads/linear-algebra-inner-products#cor-euclidean-distance-metric",
@@ -5294,6 +6554,10 @@
   [
    "lads/linear-algebra-inner-products#def-inner-product-space",
    "lads/linear-algebra-inner-products#def-inner-product"
+  ],
+  [
+   "lads/linear-algebra-inner-products#def-inner-product-space",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-symmetry",
@@ -5404,6 +6668,18 @@
    "lads/linear-algebra-inner-products#thm-norm-sum-square"
   ],
   [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
    "lads/linear-algebra-inner-products#thm-norm-metric",
    "lads/linear-algebra-inner-products#def-norm"
   ],
@@ -5432,6 +6708,22 @@
    "lads/linear-algebra-vectors#def-distance-metric"
   ],
   [
+   "lads/linear-algebra-inner-products#thm-norm-properties",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-norm-sum-square",
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-norm-sum-square",
+   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-norm-sum-square",
+   "lads/linear-algebra-vectors#thm-lincom-symmetric"
+  ],
+  [
    "lads/linear-algebra-inner-products#thm-triangle-inequality",
    "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
   ],
@@ -5446,6 +6738,10 @@
   [
    "lads/linear-algebra-inner-products#thm-vector-p-norm",
    "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "lads/linear-algebra-vectors#def-euclidean-norm"
   ],
   [
    "lads/linear-algebra-least-squares#def-least-squares",
@@ -5496,12 +6792,24 @@
    "lads/linear-algebra-least-squares#def-triangular-matrix"
   ],
   [
+   "lads/linear-algebra-least-squares#thm-back-substitution",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
    "lads/linear-algebra-least-squares#thm-lu-solve",
    "lads/linear-algebra-least-squares#def-lu"
   ],
   [
    "lads/linear-algebra-least-squares#thm-lu-solve",
    "lads/linear-algebra-least-squares#thm-back-substitution"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-lu-solve",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-moore-penrose-least-squares",
+   "lads/linear-algebra-generalized-inverses#def-moore-penrose"
   ],
   [
    "lads/linear-algebra-least-squares#thm-moore-penrose-least-squares",
@@ -5517,7 +6825,15 @@
   ],
   [
    "lads/linear-algebra-least-squares#thm-moore-penrose-least-squares",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-moore-penrose-least-squares",
    "mcs/proof-writing#def-iff"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-moore-penrose-minimum-norm",
+   "lads/linear-algebra-generalized-inverses#def-moore-penrose"
   ],
   [
    "lads/linear-algebra-least-squares#thm-moore-penrose-minimum-norm",
@@ -5528,12 +6844,92 @@
    "lads/linear-algebra-least-squares#thm-moore-penrose-least-squares"
   ],
   [
+   "lads/linear-algebra-least-squares#thm-moore-penrose-minimum-norm",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-generalized-inverses#def-consistent-system"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
    "lads/linear-algebra-least-squares#thm-normal-equations",
    "lads/linear-algebra-least-squares#def-least-squares"
   ],
   [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-projections#def-orthogonal-projection"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-projections#thm-closest-point"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-projections#thm-gram-invertible"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-normal-equations",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
    "lads/linear-algebra-least-squares#thm-qr",
    "lads/linear-algebra-least-squares#def-triangular-matrix"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr",
+   "lads/linear-algebra-orthonormal-bases#def-gram-schmidt"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr",
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr",
+   "lads/linear-algebra-vectors#def-orthonormal-vectors"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr-least-squares",
+   "lads/linear-algebra-generalized-inverses#cor-solution-unique"
   ],
   [
    "lads/linear-algebra-least-squares#thm-qr-least-squares",
@@ -5550,6 +6946,22 @@
   [
    "lads/linear-algebra-least-squares#thm-qr-least-squares",
    "lads/linear-algebra-least-squares#thm-qr"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr-least-squares",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr-least-squares",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr-least-squares",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr-least-squares",
+   "lads/linear-algebra-projections#thm-projector-onb"
   ],
   [
    "lads/linear-algebra-linear-maps#cor-linear-is-affine",
@@ -5805,6 +7217,14 @@
   ],
   [
    "lads/linear-algebra-linear-maps#thm-affine-map-zero",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-affine-map-zero",
+   "lads/linear-algebra-vectors#def-vector-addition"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-affine-map-zero",
    "lads/linear-algebra-vectors#def-zero-vector"
   ],
   [
@@ -5829,11 +7249,23 @@
   ],
   [
    "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
    "lads/linear-algebra-vectors#def-orthogonal-vectors"
   ],
   [
    "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
    "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-vectors#def-vector-addition"
   ],
   [
    "lads/linear-algebra-linear-maps#thm-linear-map-lincom",
@@ -5852,12 +7284,44 @@
    "lads/linear-algebra-linear-maps#thm-linear-map-lincom"
   ],
   [
+   "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
+   "lads/linear-algebra-vectors#def-indicator-vector"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
+   "lads/linear-algebra-vectors#thm-standard-basis-expansion"
+  ],
+  [
    "lads/linear-algebra-linear-maps#thm-linear-map-zero",
    "lads/linear-algebra-linear-maps#def-linear-map"
   ],
   [
+   "lads/linear-algebra-linear-maps#thm-linear-map-zero",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
    "lads/linear-algebra-linear-maps#thm-matrix-map-linear",
    "lads/linear-algebra-linear-maps#def-linear-map"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-matrix-map-linear",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-matrix-map-linear",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-matrix-map-linear",
+   "lads/linear-algebra-vectors#def-vector-addition"
   ],
   [
    "lads/linear-algebra-linear-maps#thm-matrix-map-linear",
@@ -5921,6 +7385,10 @@
   ],
   [
    "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
    "lads/linear-algebra-inner-products#def-induced-norm"
   ],
   [
@@ -5930,6 +7398,10 @@
   [
    "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
    "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "lads/linear-algebra-inner-products#thm-norm-metric"
   ],
   [
    "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
@@ -5950,6 +7422,22 @@
   [
    "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
    "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#cor-pd-transpose-product",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#cor-pd-transpose-product",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#cor-pd-transpose-product",
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#cor-pd-transpose-product",
+   "lads/linear-algebra-special-matrices#thm-inverse-product"
   ],
   [
    "lads/linear-algebra-mahalanobis#def-a-orthogonal",
@@ -6053,6 +7541,10 @@
   ],
   [
    "lads/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
@@ -6066,6 +7558,10 @@
   [
    "lads/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
    "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
   ],
   [
    "lads/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
@@ -6100,12 +7596,28 @@
    "mds/algebra-basics#def-square-root"
   ],
   [
+   "lads/linear-algebra-mahalanobis#thm-matrix-induced-inner-product",
+   "lads/linear-algebra-inner-products#def-inner-product"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#thm-matrix-induced-inner-product",
+   "lads/linear-algebra-inner-products#def-inner-product-space"
+  ],
+  [
+   "lads/linear-algebra-mahalanobis#thm-matrix-induced-inner-product",
+   "lads/linear-algebra-vectors#def-indicator-vector"
+  ],
+  [
    "lads/linear-algebra-mahalanobis#thm-whitening-inner-product",
    "lads/linear-algebra-mahalanobis#def-matrix-induced-inner-product"
   ],
   [
    "lads/linear-algebra-matrices#def-matrix-column",
    "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-matrices#def-matrix-column",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "lads/linear-algebra-matrices#def-matrix-equality",
@@ -6138,6 +7650,10 @@
   [
    "lads/linear-algebra-matrices#thm-matrix-column-of-rows",
    "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-matrices#thm-matrix-column-of-rows",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "lads/linear-algebra-matrices#thm-matrix-row-of-columns",
@@ -6192,6 +7708,54 @@
    "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
   ],
   [
+   "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement",
+   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space",
+   "lads/linear-algebra-column-null-space#def-null-space"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear",
+   "lads/linear-algebra-vectors#def-vector-addition"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear",
+   "lads/linear-algebra-vectors#thm-lincom-symmetric"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-double-complement",
+   "lads/linear-algebra-bases#thm-subspace-equal-dim"
+  ],
+  [
    "lads/linear-algebra-orthogonal-complements#thm-double-complement",
    "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement"
   ],
@@ -6202,6 +7766,14 @@
   [
    "lads/linear-algebra-orthogonal-complements#thm-double-complement",
    "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-double-complement",
+   "lads/linear-algebra-vectors#thm-lincom-symmetric"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-fundamental-subspaces",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
   ],
   [
    "lads/linear-algebra-orthogonal-complements#thm-fundamental-subspaces",
@@ -6216,6 +7788,22 @@
    "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum"
   ],
   [
+   "lads/linear-algebra-orthogonal-complements#thm-fundamental-subspaces",
+   "lads/linear-algebra-rank-nullity#def-nullity"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-fundamental-subspaces",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-fundamental-subspaces",
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-fundamental-subspaces",
+   "lads/linear-algebra-rank-nullity#thm-rank-transpose"
+  ],
+  [
    "lads/linear-algebra-orthogonal-complements#thm-orthogonal-complement-subspace",
    "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement"
   ],
@@ -6224,12 +7812,76 @@
    "lads/linear-algebra-orthogonal-complements#thm-dot-linear"
   ],
   [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-complement-subspace",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-bases#thm-extend-basis"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-bases#thm-subspace-equal-dim"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-direct-sums#def-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-direct-sums#thm-dim-sum"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-direct-sums#thm-direct-sum-equiv"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-direct-sums#thm-sum-intersection-subspace"
+  ],
+  [
    "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
    "lads/linear-algebra-orthogonal-complements#thm-complement-null-space"
   ],
   [
    "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
    "lads/linear-algebra-orthogonal-complements#thm-orthogonal-complement-subspace"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-rank-nullity#def-nullity"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-rank-nullity#thm-rank-transpose"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum",
+   "lads/linear-algebra-subspaces#thm-subspace-zero"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#cor-orthonormal-basis-exists",
+   "lads/linear-algebra-bases#thm-extend-basis"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#cor-orthonormal-basis-exists",
@@ -6304,6 +7956,18 @@
    "lads/linear-algebra-matrices#def-matrix"
   ],
   [
+   "lads/linear-algebra-orthonormal-bases#def-orthonormal-basis",
+   "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#def-orthonormal-basis",
+   "lads/linear-algebra-vectors#def-orthonormal-vectors"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#def-outer-product",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
    "lads/linear-algebra-orthonormal-bases#def-self-outer-product",
    "lads/linear-algebra-matrices#def-matrix"
   ],
@@ -6324,6 +7988,26 @@
    "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
+   "lads/linear-algebra-orthonormal-bases#thm-dot-linear-sum",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-dot-linear-sum",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
+   "lads/linear-algebra-bases#thm-add-outside-span"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
+   "lads/linear-algebra-inner-products#thm-norm-properties"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear"
+  ],
+  [
    "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
    "lads/linear-algebra-orthonormal-bases#def-gram-schmidt"
   ],
@@ -6342,6 +8026,22 @@
   [
    "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
    "lads/linear-algebra-orthonormal-bases#thm-orthonormal-independent"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
+   "lads/linear-algebra-subspaces#def-span"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
+   "lads/linear-algebra-subspaces#thm-span-subspace"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
+   "lads/linear-algebra-vectors#def-orthonormal-vectors"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
+   "lads/linear-algebra-vectors#thm-lincom-symmetric"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
@@ -6380,8 +8080,20 @@
    "lads/linear-algebra-orthonormal-bases#thm-dot-linear-sum"
   ],
   [
+   "lads/linear-algebra-orthonormal-bases#thm-orthonormal-expansion",
+   "lads/linear-algebra-vectors#def-orthonormal-vectors"
+  ],
+  [
    "lads/linear-algebra-orthonormal-bases#thm-orthonormal-independent",
    "lads/linear-algebra-orthonormal-bases#thm-dot-linear-sum"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-orthonormal-independent",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-orthonormal-independent",
+   "lads/linear-algebra-vectors#def-orthonormal-vectors"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-outer-product-matvec",
@@ -6402,6 +8114,14 @@
   [
    "lads/linear-algebra-orthonormal-bases#thm-outer-product-matvec",
    "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-outer-product-rank",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-outer-product-rank",
+   "lads/linear-algebra-subspaces#def-rank"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-outer-product-transpose",
@@ -6452,8 +8172,32 @@
    "lads/linear-algebra-subspaces#def-rank"
   ],
   [
+   "lads/linear-algebra-projections#def-orthogonal-projection",
+   "lads/linear-algebra-direct-sums#def-projection"
+  ],
+  [
+   "lads/linear-algebra-projections#def-orthogonal-projection",
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-closest-point",
+   "lads/linear-algebra-inner-products#thm-norm-properties"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-closest-point",
+   "lads/linear-algebra-inner-products#thm-norm-sum-square"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-closest-point",
+   "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement"
+  ],
+  [
    "lads/linear-algebra-projections#thm-closest-point",
    "lads/linear-algebra-projections#def-orthogonal-projection"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-closest-point",
+   "lads/linear-algebra-subspaces#def-subspace"
   ],
   [
    "lads/linear-algebra-projections#thm-column-space-projector",
@@ -6461,7 +8205,15 @@
   ],
   [
    "lads/linear-algebra-projections#thm-column-space-projector",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-column-space-projector",
    "lads/linear-algebra-projections#def-column-space-projector"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-column-space-projector",
+   "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
   ],
   [
    "lads/linear-algebra-projections#thm-column-space-projector",
@@ -6470,6 +8222,10 @@
   [
    "lads/linear-algebra-projections#thm-column-space-projector",
    "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-column-space-projector-projects",
+   "lads/linear-algebra-bases#def-dimension"
   ],
   [
    "lads/linear-algebra-projections#thm-column-space-projector-projects",
@@ -6482,6 +8238,10 @@
   [
    "lads/linear-algebra-projections#thm-column-space-projector-projects",
    "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-column-space-projector-projects",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
   ],
   [
    "lads/linear-algebra-projections#thm-column-space-projector-projects",
@@ -6513,6 +8273,14 @@
   ],
   [
    "lads/linear-algebra-projections#thm-column-space-projector-projects",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-column-space-projector-projects",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-column-space-projector-projects",
    "lads/linear-algebra-subspaces#def-rank"
   ],
   [
@@ -6533,15 +8301,139 @@
   ],
   [
    "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
    "lads/linear-algebra-projections#def-orthogonal-projection"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-special-matrices#def-matrix-power"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-special-matrices#def-projection-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-subspaces#thm-matvec-linear"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projection-matrix-projects",
+   "lads/linear-algebra-vectors#def-indicator-vector"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-orthogonal-complements#thm-complement-null-space"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-orthonormal-bases#cor-orthonormal-basis-exists"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-orthonormal-bases#def-orthonormal-basis"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-special-matrices#def-projection-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-subspaces#thm-matvec-linear"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-vectors#def-orthonormal-vectors"
   ],
   [
    "lads/linear-algebra-rank-nullity#cor-rank-bound",
    "lads/linear-algebra-rank-nullity#thm-rank-transpose"
   ],
   [
+   "lads/linear-algebra-rank-nullity#cor-rank-bound",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
    "lads/linear-algebra-rank-nullity#cor-rank-product-full-rank",
    "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#cor-rank-product-full-rank",
+   "lads/linear-algebra-bases#thm-subspace-equal-dim"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#cor-rank-product-full-rank",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#cor-rank-product-full-rank",
+   "lads/linear-algebra-column-null-space#def-null-space"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#cor-rank-product-full-rank",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#cor-rank-product-full-rank",
+   "lads/linear-algebra-column-null-space#thm-independent-null-space"
   ],
   [
    "lads/linear-algebra-rank-nullity#cor-rank-product-full-rank",
@@ -6569,11 +8461,23 @@
   ],
   [
    "lads/linear-algebra-rank-nullity#cor-sample-covariance-singular",
+   "lads/linear-algebra-diagonalization#thm-invertible-rank"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#cor-sample-covariance-singular",
    "lads/linear-algebra-rank-nullity#thm-centered-data-rank"
   ],
   [
    "lads/linear-algebra-rank-nullity#cor-sample-covariance-singular",
    "lads/linear-algebra-rank-nullity#thm-rank-transpose"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#def-nullity",
+   "lads/linear-algebra-column-null-space#def-null-space"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-centered-data-rank",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
   ],
   [
    "lads/linear-algebra-rank-nullity#thm-centered-data-rank",
@@ -6584,6 +8488,38 @@
    "lads/linear-algebra-rank-nullity#thm-rank-transpose"
   ],
   [
+   "lads/linear-algebra-rank-nullity#thm-centered-data-rank",
+   "lads/linear-algebra-vectors#def-ones-vector"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-dim",
+   "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-dim",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-dim",
+   "lads/linear-algebra-bases#thm-add-outside-span"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-dim",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-dim",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-dim",
+   "lads/linear-algebra-subspaces#thm-span-subspace"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-factorization",
+   "lads/linear-algebra-bases#thm-extend-basis"
+  ],
+  [
    "lads/linear-algebra-rank-nullity#thm-rank-factorization",
    "lads/linear-algebra-rank-nullity#def-rank-factorization"
   ],
@@ -6592,12 +8528,52 @@
    "lads/linear-algebra-rank-nullity#thm-rank-dim"
   ],
   [
+   "lads/linear-algebra-rank-nullity#thm-rank-factorization",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity",
+   "lads/linear-algebra-bases#thm-basis-size"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity",
+   "lads/linear-algebra-bases#thm-extend-basis"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
    "lads/linear-algebra-rank-nullity#thm-rank-nullity",
    "lads/linear-algebra-rank-nullity#thm-rank-dim"
   ],
   [
+   "lads/linear-algebra-rank-nullity#thm-rank-nullity",
+   "lads/linear-algebra-subspaces#thm-matvec-linear"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-product",
+   "lads/linear-algebra-bases#thm-dim-bound"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-product",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-product",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-product",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
    "lads/linear-algebra-rank-nullity#thm-rank-product",
    "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-product-right",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
   ],
   [
    "lads/linear-algebra-rank-nullity#thm-rank-product-right",
@@ -6606,6 +8582,10 @@
   [
    "lads/linear-algebra-rank-nullity#thm-rank-product-right",
    "lads/linear-algebra-rank-nullity#thm-rank-transpose"
+  ],
+  [
+   "lads/linear-algebra-rank-nullity#thm-rank-transpose",
+   "lads/linear-algebra-column-null-space#thm-null-gram"
   ],
   [
    "lads/linear-algebra-rank-nullity#thm-rank-transpose",
@@ -6677,10 +8657,18 @@
   ],
   [
    "lads/linear-algebra-special-matrices#def-invertible-matrix",
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#def-invertible-matrix",
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "lads/linear-algebra-special-matrices#def-matrix-inverse",
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#def-matrix-order",
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
@@ -6736,12 +8724,36 @@
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
+   "lads/linear-algebra-special-matrices#thm-frobenius-norm-columns",
+   "lads/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-inverse-product",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-inverse-product",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
    "lads/linear-algebra-special-matrices#thm-inverse-product",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "lads/linear-algebra-special-matrices#thm-inverse-transpose",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-inverse-transpose",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-invertible-cancel",
+   "lads/linear-algebra-matrix-multiplication#thm-identity"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-invertible-cancel",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
   ],
   [
    "lads/linear-algebra-special-matrices#thm-invertible-cancel",
@@ -6750,6 +8762,14 @@
   [
    "lads/linear-algebra-special-matrices#thm-invertible-cancel",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
   ],
   [
    "lads/linear-algebra-special-matrices#thm-orthogonal-norm",
@@ -6786,6 +8806,10 @@
   [
    "lads/linear-algebra-special-matrices#thm-projection-orthogonal",
    "lads/linear-algebra-special-matrices#def-projection-matrix"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-quadratic-form-additive",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
   ],
   [
    "lads/linear-algebra-special-matrices#thm-quadratic-form-difference",
@@ -6826,6 +8850,14 @@
   [
    "lads/linear-algebra-special-matrices#thm-quadratic-form-sum",
    "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
   ],
   [
    "lads/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
@@ -6890,6 +8922,18 @@
   [
    "lads/linear-algebra-subspaces#thm-many-vectors-dependent",
    "mcs/proof-writing#def-theorem"
+  ],
+  [
+   "lads/linear-algebra-subspaces#thm-matvec-columns",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-subspaces#thm-matvec-linear",
+   "lads/linear-algebra-linear-maps#thm-linear-map-lincom"
+  ],
+  [
+   "lads/linear-algebra-subspaces#thm-matvec-linear",
+   "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
   ],
   [
    "lads/linear-algebra-subspaces#thm-span-subspace",
