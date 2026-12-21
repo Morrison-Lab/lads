@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 04:02:29 (PST)
+Last modified: 2026-12-20 17:22:34 (PST)
 
 # 1 Projection onto a column space
 
@@ -157,7 +157,7 @@ Last modified: 2026-12-19 04:02:29 (PST)
 >
 > as [Theorem 2](#thm-column-space-projector) says.
 
-## 1.1 Orthogonal projection onto a subspace
+# 2 Orthogonal projection onto a subspace
 
 > **NOTE:**
 >
