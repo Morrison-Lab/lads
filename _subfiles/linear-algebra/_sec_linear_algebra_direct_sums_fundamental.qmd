@@ -2,6 +2,10 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_rem-source-fundamental-subspaces.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_exr-fundamental-subspaces-practice.qmd >}}
 
 {{< slidebreak >}}
