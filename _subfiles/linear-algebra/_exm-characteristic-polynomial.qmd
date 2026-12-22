@@ -1,0 +1,28 @@
+:::{#exm-characteristic-polynomial}
+#### The characteristic polynomial of the rotation
+
+For $\rotmat$ of @eq-rotation-matrix, the [characteristic polynomial](#def-characteristic-polynomial) is
+
+$$
+\ba
+\charpolyf{\rotmat}{\cplxvar}
+&= \detf{\cplxvar \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} - \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}}
+&& \text{(definition)}
+\\
+&= \detf{\begin{bmatrix} \cplxvar & 1 \\ -1 & \cplxvar \end{bmatrix}}
+&& \text{(subtract entry by entry)}
+\\
+&= \cplxvar \cd \cplxvar - 1 \cd \paren{-1}
+&& \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&= \cplxvar^2 + 1.
+&& \text{(multiply)}
+\ea
+$$ {#eq-rotation-characteristic-polynomial}
+
+Its [roots](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) [are $\imagunit$ and $-\imagunit$](https://morrison-lab.github.io/mds/algebra-complex.html#exm-polynomial-root),
+the two [complex eigenvalues](#def-complex-eigenvalue) that @exm-rotation-eigenvalues found.
+
+<!-- no-figure: a symbolic calculation; mds graphs the modulus of this polynomial -->
+
+:::

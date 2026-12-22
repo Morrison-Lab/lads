@@ -1,0 +1,20 @@
+:::{#def-complex-eigenvalue}
+#### Complex eigenvalue
+
+A **complex eigenvalue** of a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix)
+is a [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) for which some nonzero [complex vector](#def-complex-vector) gives the same result
+whether it is multiplied by the number or by the [matrix](linear-algebra-matrices.qmd#def-matrix)
+[@axler2024linear, Definition 5.5, p. 134;
+@wiktionary_complex;
+@wiktionary_eigenvalue].
+In symbols, $\eigval \in \bbC$ is a complex eigenvalue of the $\ncols \times \ncols$ matrix $\genmat$
+when
+
+$$
+\genmat \eigvec = \eigval \eigvec
+\quad \text{for some } \eigvec \in \bbC^{\ncols} \text{ with } \eigvec \ne \vzero.
+$$ {#eq-complex-eigenvalue}
+
+The entries of $\genmat$ can be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) or complex numbers.
+
+:::

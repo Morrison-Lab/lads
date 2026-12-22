@@ -1,0 +1,8 @@
+:::{#rem-characteristic-proofs}
+#### These notes do not prove that the roots are the eigenvalues
+
+@axler2024linear [Result 9.51, p. 358] proves @thm-characteristic-roots.
+The proof uses a fact that these notes do not cover:
+a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) is [invertible](linear-algebra-special-matrices.qmd#def-invertible-matrix) exactly when its [determinant](linear-algebra-determinants.qmd#def-determinant) is not zero.
+
+:::

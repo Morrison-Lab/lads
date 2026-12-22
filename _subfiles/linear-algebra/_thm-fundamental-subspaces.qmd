@@ -141,6 +141,4 @@ $\frac{8}{9} - 2 \cd \frac{2}{9} - 2 \cd \frac{2}{9} = 0$,
 and row 2 is $3$ times row 1,
 so $\matr{A}$ sends the null-space part to $\vzero_2$.
 
-These four statements are the fundamental theorem of linear algebra [@wikipedia_fundamental_theorem_of_linear_algebra].
-
 :::

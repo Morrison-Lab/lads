@@ -1,0 +1,17 @@
+:::{#def-characteristic-polynomial}
+#### Characteristic polynomial
+
+The **characteristic polynomial** of a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix)
+is the [determinant](linear-algebra-determinants.qmd#def-determinant) of a variable times the [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix), minus the [matrix](linear-algebra-matrices.qmd#def-matrix),
+as a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of that variable
+[@axler2024linear, Definition 9.63, p. 363;
+@wiktionary_characteristic_polynomial].
+In symbols, for an $\ncols \times \ncols$ matrix $\genmat$ and $\cplxvar \in \bbC$,
+
+$$
+\charpolyf{\genmat}{\cplxvar} \eqdef \detf{\cplxvar \, \idmat_{\ncols} - \genmat}.
+$$ {#eq-characteristic-polynomial}
+
+<!-- no-graph: a graph of a complex function of a complex number needs four dimensions -->
+
+:::

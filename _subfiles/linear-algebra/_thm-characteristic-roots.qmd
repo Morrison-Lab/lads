@@ -1,0 +1,14 @@
+:::{#thm-characteristic-roots}
+#### The complex eigenvalues of a matrix are the roots of its characteristic polynomial
+
+A [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) is a [complex eigenvalue](#def-complex-eigenvalue) of a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) exactly when it is a [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of the [characteristic polynomial](#def-characteristic-polynomial) of the [matrix](linear-algebra-matrices.qmd#def-matrix)
+[@axler2024linear, Result 9.51, p. 358].
+In symbols, for an $\ncols \times \ncols$ matrix $\genmat$ and $\eigval \in \bbC$,
+
+$$
+\eigval \text{ is a complex eigenvalue of } \genmat
+\quad \text{exactly when} \quad
+\charpolyf{\genmat}{\eigval} = 0.
+$$ {#eq-characteristic-roots}
+
+:::

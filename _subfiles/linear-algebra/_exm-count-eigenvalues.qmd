@@ -1,0 +1,43 @@
+:::{#exm-count-eigenvalues}
+#### Counting the complex eigenvalues of two matrices
+
+The rotation $\rotmat$ of @eq-rotation-matrix has the two [complex eigenvalues](#def-complex-eigenvalue) $\imagunit$ and $-\imagunit$.
+Each has [algebraic multiplicity](#def-algebraic-multiplicity) $1$, because
+
+$$
+\charpolyf{\rotmat}{\cplxvar} = \devof{\cplxvar}{\imagunit} \paren{\cplxvar + \imagunit}.
+$$ {#eq-rotation-factors}
+
+The algebraic multiplicities add up to $1 + 1 = 2$, the number of [columns](linear-algebra-matrices.qmd#def-matrix-column).
+
+For a second example, let $\genmat$ be the [matrix](linear-algebra-matrices.qmd#def-matrix)
+
+$$
+\genmat = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}
+$$ {#eq-repeated-eigenvalue-matrix}
+
+Its [characteristic polynomial](#def-characteristic-polynomial) is
+
+$$
+\ba
+\charpolyf{\genmat}{\cplxvar}
+&= \detf{\begin{bmatrix} \cplxvar - 2 & -1 \\ 0 & \cplxvar - 2 \end{bmatrix}}
+&& \text{(definition)}
+\\
+&= \powf{\cplxvar - 2}{2} - \paren{-1} \cd 0
+&& \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&= \powf{\cplxvar - 2}{2}.
+&& \text{(multiply)}
+\ea
+$$ {#eq-repeated-characteristic-polynomial}
+
+So $2$ is its only complex eigenvalue,
+and its algebraic multiplicity is $2$, again the number of columns.
+Its [geometric multiplicity](linear-algebra-diagonalization.qmd#def-geometric-multiplicity) is only $1$:
+the equation $\genmat \eigvec = 2 \eigvec$ requires the second entry of $\eigvec$ to be $0$,
+so every [eigenvector](linear-algebra-decompositions.qmd#def-eigenvector) is a multiple of $\tp{(1, 0)}$.
+
+<!-- no-figure: a count of roots from two symbolic factorizations -->
+
+:::

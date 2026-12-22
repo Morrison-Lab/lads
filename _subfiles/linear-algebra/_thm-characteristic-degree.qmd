@@ -1,0 +1,13 @@
+:::{#thm-characteristic-degree}
+#### The degree of a characteristic polynomial is the number of columns of its matrix
+
+The [characteristic polynomial](#def-characteristic-polynomial) of an $\ncols \times \ncols$ [matrix](linear-algebra-matrices.qmd#def-matrix) is a [complex polynomial](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-polynomial) of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $\ncols$ with [leading coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient) $1$
+[@axler2024linear, text after Definition 9.63, p. 363].
+In symbols, there are [complex numbers](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) $\polycoef{0}, \ldots, \polycoef{\ncols - 1}$ with
+
+$$
+\charpolyf{\genmat}{\cplxvar} = \cplxvar^{\ncols} + \polycoef{\ncols - 1} \cplxvar^{\ncols - 1} + \cdots + \polycoef{1} \cplxvar + \polycoef{0}
+\quad \text{for every } \cplxvar \in \bbC.
+$$ {#eq-characteristic-degree}
+
+:::

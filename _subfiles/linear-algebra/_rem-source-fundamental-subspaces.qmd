@@ -1,0 +1,9 @@
+::: {#rem-source-fundamental-subspaces .remark}
+#### Source: Strang's fundamental theorem of linear algebra
+
+@strang_four_subspaces [sec. 2] gives the four statements of @thm-fundamental-subspaces in two parts:
+Part 1 is the [dimensions](linear-algebra-bases.qmd#def-dimension) of the four [subspaces](linear-algebra-subspaces.qmd#def-subspace),
+and Part 2 is their [orthogonal complements](#def-orthogonal-complement).
+@strang1993fundamental is an article about the same [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem).
+
+:::
