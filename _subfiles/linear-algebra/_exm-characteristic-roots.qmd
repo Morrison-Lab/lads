@@ -44,6 +44,6 @@ $$
 \ea
 $$ {#eq-turn-and-stretch-eigenvector}
 
-<!-- no-figure: a symbolic calculation; fig-rotation-eigenvalues shows the images of vectors under a rotation -->
+<!-- no-figure: solving an equation by algebra leaves nothing to plot -->
 
 :::

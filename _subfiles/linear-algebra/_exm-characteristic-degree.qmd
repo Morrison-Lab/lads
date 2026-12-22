@@ -1,7 +1,7 @@
 :::{#exm-characteristic-degree}
 #### The coefficients of a characteristic polynomial
 
-The [matrix](linear-algebra-matrices.qmd#def-matrix) $\genmat$ of @eq-turn-and-stretch-matrix has $\ncols = 2$ [columns](linear-algebra-matrices.qmd#def-matrix-column).
+By @eq-turn-and-stretch-matrix, the [matrix](linear-algebra-matrices.qmd#def-matrix) $\genmat$ has $\ncols = 2$ [columns](linear-algebra-matrices.qmd#def-matrix-column).
 Expanding its [characteristic polynomial](#def-characteristic-polynomial) gives
 
 $$
