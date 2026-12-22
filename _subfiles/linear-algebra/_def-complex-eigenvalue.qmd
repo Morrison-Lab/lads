@@ -4,7 +4,9 @@
 A **complex eigenvalue** of a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix)
 is a [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) that multiplies some nonzero [complex vector](#def-complex-vector)
 in the same way as the [matrix](linear-algebra-matrices.qmd#def-matrix) does
-[@axler2024linear, Definition 5.5, p. 134; @wiktionary_complex; @wiktionary_eigenvalue].
+[@axler2024linear, Definition 5.5, p. 134;
+@wiktionary_complex;
+@wiktionary_eigenvalue].
 In symbols, $\eigval \in \bbC$ is a complex eigenvalue of the $\ncols \times \ncols$ matrix $\genmat$ when
 
 $$
