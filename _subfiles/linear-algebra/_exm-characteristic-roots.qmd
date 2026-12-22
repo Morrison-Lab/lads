@@ -1,0 +1,49 @@
+:::{#exm-characteristic-roots}
+#### Finding complex eigenvalues from the characteristic polynomial
+
+Let $\genmat$ be the [matrix](linear-algebra-matrices.qmd#def-matrix)
+
+$$
+\genmat = \begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
+$$ {#eq-turn-and-stretch-matrix}
+
+Its [characteristic polynomial](#def-characteristic-polynomial) is
+
+$$
+\ba
+\charpolyf{\genmat}{\cplxvar}
+&= \detf{\begin{bmatrix} \cplxvar - 1 & 1 \\ -1 & \cplxvar - 1 \end{bmatrix}}
+&& \text{(definition)}
+\\
+&= \powf{\cplxvar - 1}{2} - 1 \cd \paren{-1}
+&& \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&= \powf{\cplxvar - 1}{2} + 1.
+&& \text{(multiply)}
+\ea
+$$ {#eq-turn-and-stretch-polynomial}
+
+It is $0$ when $\powf{\cplxvar - 1}{2} = -1$,
+so when $\cplxvar - 1$ is $\imagunit$ or $-\imagunit$.
+Its [roots](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) are therefore $1 + \imagunit$ and $1 - \imagunit$,
+and by @thm-characteristic-roots they are the [complex eigenvalues](#def-complex-eigenvalue) of $\genmat$.
+The definition agrees for $1 + \imagunit$, with the [complex eigenvector](#def-complex-eigenvector) $\tp{(1, -\imagunit)}$:
+
+$$
+\ba
+\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
+\begin{bmatrix} 1 \\ -\imagunit \end{bmatrix}
+&= \begin{bmatrix} 1 + \imagunit \\ 1 - \imagunit \end{bmatrix}
+&& \text{(multiply)}
+\\
+&= \begin{bmatrix} \paren{1 + \imagunit} \cd 1 \\ \paren{1 + \imagunit} \cd \paren{-\imagunit} \end{bmatrix}
+&& \text{(} \paren{1 + \imagunit} \cd \paren{-\imagunit} = -\imagunit - \imagunit^2 = 1 - \imagunit \text{)}
+\\
+&= \paren{1 + \imagunit} \begin{bmatrix} 1 \\ -\imagunit \end{bmatrix}
+&& \text{(factor out } 1 + \imagunit \text{)}
+\ea
+$$ {#eq-turn-and-stretch-eigenvector}
+
+<!-- no-figure: a symbolic calculation; fig-rotation-eigenvalues shows the images of vectors under a rotation -->
+
+:::

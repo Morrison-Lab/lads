@@ -1,0 +1,24 @@
+:::{#exm-algebraic-multiplicity}
+#### An eigenvalue of algebraic multiplicity two
+
+The [characteristic polynomial](#def-characteristic-polynomial) of the $2 \times 2$ [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix) is
+
+$$
+\ba
+\detf{\begin{bmatrix} \cplxvar - 1 & 0 \\ 0 & \cplxvar - 1 \end{bmatrix}}
+&= \devof{\cplxvar}{1} \devof{\cplxvar}{1} - 0 \cd 0
+&& \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&= \devof{\cplxvar}{1} \devof{\cplxvar}{1}.
+&& \text{(subtract zero)}
+\ea
+$$ {#eq-identity-characteristic-polynomial}
+
+Its only [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) is $1$,
+which appears in two factors.
+So $1$ is the only [complex eigenvalue](#def-complex-eigenvalue) of the identity matrix,
+and its [algebraic multiplicity](#def-algebraic-multiplicity) is $2$.
+
+<!-- no-figure: counting equal factors leaves nothing to plot -->
+
+:::

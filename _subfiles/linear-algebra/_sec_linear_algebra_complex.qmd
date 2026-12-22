@@ -98,7 +98,7 @@
 
 {{< slidebreak >}}
 
-{{< include /lads/_subfiles/linear-algebra/_thm-characteristic-degree.qmd >}}
+{{< include /lads/_subfiles/linear-algebra/_exm-characteristic-roots.qmd >}}
 
 {{< slidebreak >}}
 
@@ -106,7 +106,19 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_thm-characteristic-degree.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-characteristic-degree.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-algebraic-multiplicity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-algebraic-multiplicity.qmd >}}
 
 {{< slidebreak >}}
 

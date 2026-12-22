@@ -1,0 +1,27 @@
+:::{#exm-characteristic-degree}
+#### The coefficients of a characteristic polynomial
+
+The [matrix](linear-algebra-matrices.qmd#def-matrix) $\genmat$ of @eq-turn-and-stretch-matrix has $\ncols = 2$ [columns](linear-algebra-matrices.qmd#def-matrix-column).
+Expanding its [characteristic polynomial](#def-characteristic-polynomial) gives
+
+$$
+\ba
+\charpolyf{\genmat}{\cplxvar}
+&= \powf{\cplxvar - 1}{2} + 1
+&& \text{(from the previous example)}
+\\
+&= \cplxvar^2 - 2 \cplxvar + 1 + 1
+&& \text{(square of a difference)}
+\\
+&= \cplxvar^2 - 2 \cplxvar + 2.
+&& \text{(add)}
+\ea
+$$ {#eq-turn-and-stretch-expanded}
+
+Its [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) is $2$ and its [leading coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient) is $1$,
+as @thm-characteristic-degree says,
+with $\polycoef{1} = -2$ and $\polycoef{0} = 2$.
+
+<!-- no-figure: expanding a polynomial leaves nothing to plot -->
+
+:::
