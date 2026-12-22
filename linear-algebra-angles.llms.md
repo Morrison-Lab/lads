@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 23:56:52 (PST)
+Last modified: 2026-12-22 06:50:27 (PST)
 
 # 1 Angles and cosine similarity
 
@@ -129,7 +129,7 @@ Last modified: 2026-12-21 23:56:52 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (An affine function as a projection). By [the sign of the inner product](#thm-inner-product-sign), evaluating an [affine function](linear-algebra-linear-maps.llms.md#def-affine-map) ${h\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}$ is a scaled reading of the [projection](linear-algebra-direct-sums.llms.md#def-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ along the parameter [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, offset by the [intercept term](linear-algebra-linear-maps.llms.md#def-affine-offset) $\beta_{0}$.
+> *Remark 3* (An affine function as a projection). By [the sign of the inner product](#thm-inner-product-sign), evaluating an [affine function](linear-algebra-linear-maps.llms.md#def-affine-map) ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}$ is a scaled reading of the [projection](linear-algebra-direct-sums.llms.md#def-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ along the parameter [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, offset by the [intercept term](linear-algebra-linear-maps.llms.md#def-affine-offset) $\beta_{0}$.
 
 > **NOTE:**
 >

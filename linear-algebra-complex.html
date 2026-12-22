@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
 <title>Complex Vectors and Matrices – Linear Algebra for Data Science</title>
 <style>
 /* Default styles provided by pandoc.
@@ -83,7 +79,6 @@ div.csl-indent {
   margin-left: 2em;
 }</style>
 
-
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -113,7 +108,9 @@ div.csl-indent {
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -136,9 +133,7 @@ div.csl-indent {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-
-<script type="text/javascript" charset="UTF-8">
+}</script><script type="text/javascript" charset="UTF-8">
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
@@ -153,9 +148,7 @@ cookieconsent.run({
 "language":"en"
   });
 });
-</script> 
-  
-<script>
+</script><script>
 // Theme dropdown: Light, Off-white, Parchment, Dark. Quarto's own toggle
 // handles light/dark and remembers it; the two tinted palettes are a
 // data-palette attribute on <html>. The choice is kept under "lds-theme"
@@ -218,38 +211,8 @@ cookieconsent.run({
     apply(choice, false);
   });
 })();
-</script>
-<style>
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
+</script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -260,16 +223,6 @@ div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -279,26 +232,6 @@ div.callout-lem.callout-style-default .callout-header {
 div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -320,15 +253,25 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
@@ -340,12 +283,58 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 </style>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -370,11 +359,8 @@ const typesetMath = (el) => {
 window.Quarto = {
   typesetMath
 };
-</script>
-
-<link rel="stylesheet" href="styles.css">
+</script><link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -548,9 +534,7 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Linear Algebra for Data Science</span>
@@ -561,12 +545,12 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item dropdown ">
+<li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Modules</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">
+<li>
     <a class="dropdown-item" href="./linear-algebra.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -683,20 +667,20 @@ window.Quarto = {
  <span class="dropdown-text">Complex Vectors and Matrices</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item">
     <a class="nav-link active" href="./dependency-tree.html" aria-current="page"> 
 <span class="menu-text">Dependency Tree</span></a>
   </li>  
 </ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Morrison-Lab/lads"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-          </div> <!-- /navcollapse -->
+</div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -707,9 +691,7 @@ window.Quarto = {
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -717,15 +699,11 @@ window.Quarto = {
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Home</span></a>
@@ -742,8 +720,8 @@ window.Quarto = {
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-1-label">1. Vectors and matrices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-vectors.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vectors</span></a>
@@ -768,14 +746,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-2-label">2. Subspaces</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-subspaces.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Subspaces and Rank</span></a>
@@ -818,14 +796,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-3-label">3. Inner products and geometry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-inner-products.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Inner Products and the Cauchy-Schwarz Inequality</span></a>
@@ -844,14 +822,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-4-label">4. Special matrices and eigenvalues</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-special-matrices.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Special Matrices, Quadratic Forms and Trace</span></a>
@@ -882,14 +860,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-5-label">5. Projections and least squares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-projections.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Projections</span></a>
@@ -908,14 +886,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-6-label">6. Factorizations and complex matrices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-diagonalization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Similarity and Diagonalization</span></a>
@@ -934,7 +912,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./dependency-tree.html" class="sidebar-item-text sidebar-link">
@@ -942,26 +920,19 @@ window.Quarto = {
   </div>
 </li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link active" data-scroll-target="#def-list-section">Definitions on this page</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/lads/edit/main/linear-algebra-complex.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/lads/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/lads/blob/main/linear-algebra-complex.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="linear-algebra-complex-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="linear-algebra-complex-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="linear-algebra-complex.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+<li><a href="#def-list-section" id="toc-def-list-section" class="nav-link active" data-scroll-target="#def-list-section">Definitions on this page</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/lads/edit/main/linear-algebra-complex.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/lads/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/lads/blob/main/linear-algebra-complex.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="linear-algebra-complex-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="linear-algebra-complex-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="linear-algebra-complex.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra-diagonalization.html">6. Factorizations and complex matrices</a></li><li class="breadcrumb-item"><a href="./linear-algebra-complex.html">Complex Vectors and Matrices</a></li></ol></nav>
-<div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Complex Vectors and Matrices</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra-diagonalization.html">6. Factorizations and complex matrices</a></li><li class="breadcrumb-item"><a href="./linear-algebra-complex.html">Complex Vectors and Matrices</a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Complex Vectors and Matrices</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -972,7 +943,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-21 23:56:52 (PST)</p>
+      <p class="date">Last modified: 2026-12-22 06:50:27 (PST)</p>
     </div>
   </div>
   
@@ -981,10 +952,7 @@ window.Quarto = {
   
 
 
-</header>
-
-
-<p><span id="sec-complex-vectors-matrices"></span></p>
+</header><p><span id="sec-complex-vectors-matrices"></span></p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1177,10 +1145,18 @@ window.Quarto = {
 <div id="thm-hermitian-adjoint-properties" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Properties of the Hermitian adjoint)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> be complex matrices of compatible dimensions, and let <span class="math inline">\(c \in \mathbb{C}\)</span> be a scalar. The Hermitian adjoint (<a href="#def-conjugate-transpose" class="quarto-xref">Definition&nbsp;4</a>) satisfies:</p>
 <ol type="1">
-<li><strong>Involution</strong>: <span id="eqn-5f8216c3" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A}^{\mathsf{H}})^{\mathsf{H}} = \mathbf{A}\]</span></span></li>
-<li><strong>Additivity</strong>: <span id="eqn-b7135162" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A} + \mathbf{B})^{\mathsf{H}} = \mathbf{A}^{\mathsf{H}} + \mathbf{B}^{\mathsf{H}}\]</span></span></li>
-<li><strong>Conjugate-homogeneity</strong>: <span id="eqn-528b3cef" class="equation-anchor-auto"><span class="math display">\[(c\,\mathbf{A})^{\mathsf{H}} = \overline{c}\,\mathbf{A}^{\mathsf{H}}\]</span></span></li>
-<li><strong>Reversal of products</strong>: <span id="eqn-073207c6" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A}\mathbf{B})^{\mathsf{H}} = \mathbf{B}^{\mathsf{H}}\mathbf{A}^{\mathsf{H}}\]</span></span></li>
+<li>
+<strong>Involution</strong>: <span id="eqn-5f8216c3" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A}^{\mathsf{H}})^{\mathsf{H}} = \mathbf{A}\]</span></span>
+</li>
+<li>
+<strong>Additivity</strong>: <span id="eqn-b7135162" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A} + \mathbf{B})^{\mathsf{H}} = \mathbf{A}^{\mathsf{H}} + \mathbf{B}^{\mathsf{H}}\]</span></span>
+</li>
+<li>
+<strong>Conjugate-homogeneity</strong>: <span id="eqn-528b3cef" class="equation-anchor-auto"><span class="math display">\[(c\,\mathbf{A})^{\mathsf{H}} = \overline{c}\,\mathbf{A}^{\mathsf{H}}\]</span></span>
+</li>
+<li>
+<strong>Reversal of products</strong>: <span id="eqn-073207c6" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A}\mathbf{B})^{\mathsf{H}} = \mathbf{B}^{\mathsf{H}}\mathbf{A}^{\mathsf{H}}\]</span></span>
+</li>
 </ol>
 <p>If <span class="math inline">\(\mathbf{A}\)</span> is invertible, then <span class="math inline">\(\mathbf{A}^{\mathsf{H}}\)</span> is also invertible, and</p>
 <p><span id="eqn-c62d684c" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A}^{\mathsf{H}})^{-1} = (\mathbf{A}^{-1})^{\mathsf{H}}.\]</span></span></p>
@@ -1203,15 +1179,18 @@ window.Quarto = {
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Properties 1-3 follow directly from entrywise conjugation and transposition:</p>
 <ul>
-<li><p>For involution:</p>
+<li>
+<p>For involution:</p>
 <p><span id="eqn-3a899507" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 [(\mathbf{A}^{\mathsf{H}})^{\mathsf{H}}]_{jk} &amp;= \overline{(\mathbf{A}^{\mathsf{H}})_{kj}} \\
 &amp;= \overline{\overline{a_{jk}}} \\
 &amp;= a_{jk}.
 \end{aligned}
-\]</span></span></p></li>
-<li><p>For additivity:</p>
+\]</span></span></p>
+</li>
+<li>
+<p>For additivity:</p>
 <p><span id="eqn-5ee91898" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 [(\mathbf{A} + \mathbf{B})^{\mathsf{H}}]_{jk} &amp;= \overline{(\mathbf{A} + \mathbf{B})_{kj}} \\
@@ -1219,8 +1198,10 @@ window.Quarto = {
 &amp;= \overline{a_{kj}} + \overline{b_{kj}} \\
 &amp;= (\mathbf{A}^{\mathsf{H}})_{jk} + (\mathbf{B}^{\mathsf{H}})_{jk}.
 \end{aligned}
-\]</span></span></p></li>
-<li><p>For conjugate-homogeneity:</p>
+\]</span></span></p>
+</li>
+<li>
+<p>For conjugate-homogeneity:</p>
 <p><span id="eqn-c90af846" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 [(c\,\mathbf{A})^{\mathsf{H}}]_{jk} &amp;= \overline{(c\,\mathbf{A})_{kj}} \\
@@ -1229,7 +1210,8 @@ window.Quarto = {
 &amp;= \overline{c}\,(\mathbf{A}^{\mathsf{H}})_{jk}.
 \end{aligned}
 \]</span></span></p>
-<p>Unlike the real transpose where <span class="math inline">\({(c\,\mathbf{A})}^{\top} = c\,{\mathbf{A}}^{\top}\)</span>, scaling conjugates the scalar.</p></li>
+<p>Unlike the real transpose where <span class="math inline">\({(c\,\mathbf{A})}^{\top} = c\,{\mathbf{A}}^{\top}\)</span>, scaling conjugates the scalar.</p>
+</li>
 </ul>
 <p>For property 4 (reversal of products), let <span class="math inline">\(\mathbf{A}\)</span> be an <span class="math inline">\(m \times k\)</span> matrix and <span class="math inline">\(\mathbf{B}\)</span> a <span class="math inline">\(k \times n\)</span> matrix. Entry <span class="math inline">\((i, j)\)</span> of the product’s Hermitian adjoint (for <span class="math inline">\(i \in \{1, \ldots, n\}\)</span> and <span class="math inline">\(j \in \{1, \ldots, m\}\)</span>) is:</p>
 <p><span id="eqn-74506341" class="equation-anchor-auto"><span class="math display">\[
@@ -1780,6 +1762,487 @@ a_{jj} + \overline{a_{jj}} &amp;= 2\operatorname{Re}(a_{jj}) \\
 </div>
 </div>
 </div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-complex-eigenvalue" class="quarto-xref">Definition&nbsp;7</a> (Complex eigenvalue)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-27" class="callout-27-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-complex-eigenvalue" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Complex eigenvalue)</strong></span> A <strong>complex eigenvalue</strong> of a <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> is a <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number">complex number</a> for which some nonzero <a href="#def-complex-vector">complex vector</a> gives the same result whether it is multiplied by the number or by the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="citation" data-cites="axler2024linear wiktionary_complex wiktionary_eigenvalue"><a href="#ref-axler2024linear" role="doc-biblioref">[2]</a>, Definition 5.5, p.&nbsp;134, <a href="#ref-wiktionary_complex" role="doc-biblioref">[5]</a>, <a href="#ref-wiktionary_eigenvalue" role="doc-biblioref">[6]</a></span>. In symbols, <span class="math inline">\(\lambda\in \mathbb{C}\)</span> is a complex eigenvalue of the <span class="math inline">\(p\times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> when</p>
+<p><span id="eq-complex-eigenvalue"><span class="math display">\[
+\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+\quad \text{for some } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\in \mathbb{C}^{p} \text{ with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+\tag{1}\]</span></span></p>
+<p>The entries of <span class="math inline">\(\mathbf{A}\)</span> can be <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real numbers</a> or complex numbers.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-complex-eigenvector" class="quarto-xref">Definition&nbsp;8</a> (Complex eigenvector)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-28" class="callout-28-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-complex-eigenvector" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Complex eigenvector)</strong></span> Each nonzero <a href="#def-complex-vector">complex vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> that satisfies <a href="#eq-complex-eigenvalue" class="quarto-xref">Equation&nbsp;1</a> is a <strong>complex eigenvector</strong> of <span class="math inline">\(\mathbf{A}\)</span> for the <a href="#def-complex-eigenvalue">complex eigenvalue</a> <span class="math inline">\(\lambda\)</span> <span class="citation" data-cites="axler2024linear wiktionary_complex wiktionary_eigenvector"><a href="#ref-axler2024linear" role="doc-biblioref">[2]</a>, Definition 5.8, p.&nbsp;135, <a href="#ref-wiktionary_complex" role="doc-biblioref">[5]</a>, <a href="#ref-wiktionary_eigenvector" role="doc-biblioref">[7]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-rotation-eigenvalues" class="quarto-xref">Example&nbsp;8</a> (A rotation with two complex eigenvalues and no real one)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-rotation-eigenvalues" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (A rotation with two complex eigenvalues and no real one)</strong></span> Let <span class="math inline">\(\mathbf{R}\)</span> be the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a></p>
+<p><span id="eq-rotation-matrix"><span class="math display">\[
+\mathbf{R}= \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}
+\tag{2}\]</span></span></p>
+<p><a href="./linear-algebra-matrix-multiplication.html#def-matrix-mult">Multiplying</a> by <span class="math inline">\(\mathbf{R}\)</span> turns each <a href="./linear-algebra-vectors.html#def-real-coordinate-space">vector</a> of the plane counterclockwise by a right <a href="./linear-algebra-angles.html#def-angle">angle</a>. <a href="#fig-rotation-eigenvalues" class="quarto-xref">Figure&nbsp;1</a> shows three vectors and their <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-image">images</a>. No image lies on the line through its own vector, so <span class="math inline">\(\mathbf{R}\)</span> has <a href="./linear-algebra-decompositions.html#rem-real-eigenvalues">no real eigenvalue</a>.</p>
+<p>Over the <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number">complex numbers</a>, <span class="math inline">\(i\)</span> is an eigenvalue of <span class="math inline">\(\mathbf{R}\)</span>, with the <a href="#def-complex-eigenvector">complex eigenvector</a> <span class="math inline">\({(1, -i)}^{\top}\)</span>:</p>
+<p><span id="eq-rotation-eigenvalue-i"><span class="math display">\[
+\begin{aligned}
+\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}
+\begin{bmatrix} 1 \\ -i\end{bmatrix}
+&amp;= \begin{bmatrix} i\\ 1 \end{bmatrix}
+&amp;&amp; \text{(multiply)}
+\\
+&amp;= \begin{bmatrix} i\cdot 1 \\ i\cdot\mathopen{}\left(-i\right)\mathclose{} \end{bmatrix}
+&amp;&amp; \text{(} i\cdot\mathopen{}\left(-i\right)\mathclose{} = -i^2 = 1 \text{)}
+\\
+&amp;= i\begin{bmatrix} 1 \\ -i\end{bmatrix}
+&amp;&amp; \text{(factor out } i\text{)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>And <span class="math inline">\(-i\)</span> is an eigenvalue of <span class="math inline">\(\mathbf{R}\)</span>, with the complex eigenvector <span class="math inline">\({(1, i)}^{\top}\)</span>:</p>
+<p><span id="eq-rotation-eigenvalue-minus-i"><span class="math display">\[
+\begin{aligned}
+\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}
+\begin{bmatrix} 1 \\ i\end{bmatrix}
+&amp;= \begin{bmatrix} -i\\ 1 \end{bmatrix}
+&amp;&amp; \text{(multiply)}
+\\
+&amp;= \begin{bmatrix} -i\cdot 1 \\ -i\cdot i\end{bmatrix}
+&amp;&amp; \text{(} -i\cdot i= -i^2 = 1 \text{)}
+\\
+&amp;= -i\begin{bmatrix} 1 \\ i\end{bmatrix}
+&amp;&amp; \text{(factor out } -i\text{)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">rotation</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">first</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">second</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1.5</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">images</span> <span class="op">&lt;-</span> <span class="va">rotation</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">first</span>, <span class="va">second</span><span class="op">)</span></span>
+<span><span class="va">vector_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"(2, 0)"</span>, <span class="st">"(1, 1.5)"</span>, <span class="st">"(-1, 1)"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">rotation_arrows</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  vector <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">vector_names</span>, times <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  arrow_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"vector"</span>, <span class="st">"image"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
+<span>  x_end <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">first</span>, <span class="va">images</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span>,</span>
+<span>  y_end <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">second</span>, <span class="va">images</span><span class="op">[</span><span class="fl">2</span>, <span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">arrow_lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>vector <span class="op">=</span> <span class="st">"dashed"</span>, image <span class="op">=</span> <span class="st">"solid"</span><span class="op">)</span></span>
+<span><span class="va">arrow_head</span> <span class="op">&lt;-</span> <span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/arrow.html">arrow</a></span><span class="op">(</span>length <span class="op">=</span> <span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/unit.html">unit</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="st">"inches"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">rotation_arrows</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fl">0</span>, y <span class="op">=</span> <span class="fl">0</span>, xend <span class="op">=</span> <span class="va">x_end</span>, yend <span class="op">=</span> <span class="va">y_end</span>,</span>
+<span>    colour <span class="op">=</span> <span class="va">vector</span>, linetype <span class="op">=</span> <span class="va">arrow_type</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span>arrow <span class="op">=</span> <span class="va">arrow_head</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_linetype_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">arrow_lines</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_viridis.html">scale_colour_viridis_d</a></span><span class="op">(</span>end <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span>xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">2.2</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.2</span>, <span class="fl">2.2</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="st">"First coordinate"</span>, y <span class="op">=</span> <span class="st">"Second coordinate"</span>,</span>
+<span>    colour <span class="op">=</span> <span class="st">"Vector"</span>, linetype <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>, legend.box <span class="op">=</span> <span class="st">"vertical"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="Six arrows from the origin of a plane, in three colors. In each color a dashed arrow marks a vector and a solid arrow of the same length marks its image, turned counterclockwise by a right angle. No solid arrow lies on the line through the dashed arrow of its color.">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-rotation-eigenvalues" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six arrows from the origin of a plane, in three colors. In each color a dashed arrow marks a vector and a solid arrow of the same length marks its image, turned counterclockwise by a right angle. No solid arrow lies on the line through the dashed arrow of its color.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rotation-eigenvalues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Three vectors and their images under a rotation by a right angle
+</figcaption><div aria-describedby="fig-rotation-eigenvalues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-complex_files/figure-html/fig-rotation-eigenvalues-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Three vectors and their images under a rotation by a right angle"><img src="linear-algebra-complex_files/figure-html/fig-rotation-eigenvalues-1.png" class="img-fluid figure-img" alt="Six arrows from the origin of a plane, in three colors. In each color a dashed arrow marks a vector and a solid arrow of the same length marks its image, turned counterclockwise by a right angle. No solid arrow lies on the line through the dashed arrow of its color." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-characteristic-polynomial" class="quarto-xref">Definition&nbsp;9</a> (Characteristic polynomial)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-characteristic-polynomial" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Characteristic polynomial)</strong></span> The <strong>characteristic polynomial</strong> of a <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> is the <a href="./linear-algebra-determinants.html#def-determinant">determinant</a> of a variable times the <a href="./linear-algebra-matrix-multiplication.html#def-identity-matrix">identity matrix</a>, minus the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a>, as a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> of that variable <span class="citation" data-cites="axler2024linear wiktionary_characteristic_polynomial"><a href="#ref-axler2024linear" role="doc-biblioref">[2]</a>, Definition 9.63, p.&nbsp;363, <a href="#ref-wiktionary_characteristic_polynomial" role="doc-biblioref">[8]</a></span>. In symbols, for an <span class="math inline">\(p\times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(z\in \mathbb{C}\)</span>,</p>
+<p><span id="eq-characteristic-polynomial"><span class="math display">\[
+{{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}} \stackrel{\text{def}}{=}{\det\mathopen{}\left(z\, \mathbb{I}_{p} - \mathbf{A}\right)\mathclose{}}.
+\tag{5}\]</span></span></p>
+<!-- no-graph: a graph of a complex function of a complex number needs four dimensions -->
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-characteristic-polynomial" class="quarto-xref">Example&nbsp;9</a> (The characteristic polynomial of the rotation)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-characteristic-polynomial" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (The characteristic polynomial of the rotation)</strong></span> For <span class="math inline">\(\mathbf{R}\)</span> of <a href="#eq-rotation-matrix" class="quarto-xref">Equation&nbsp;2</a>, the <a href="#def-characteristic-polynomial">characteristic polynomial</a> is</p>
+<p><span id="eq-rotation-characteristic-polynomial"><span class="math display">\[
+\begin{aligned}
+{{\chi_{\mathbf{R}}}\mathopen{}\left(z\right)\mathclose{}}
+&amp;= {\det\mathopen{}\left(z\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} - \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\right)\mathclose{}}
+&amp;&amp; \text{(definition)}
+\\
+&amp;= {\det\mathopen{}\left(\begin{bmatrix} z&amp; 1 \\ -1 &amp; z\end{bmatrix}\right)\mathclose{}}
+&amp;&amp; \text{(subtract entry by entry)}
+\\
+&amp;= z\cdot z- 1 \cdot\mathopen{}\left(-1\right)\mathclose{}
+&amp;&amp; \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&amp;= z^2 + 1.
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>Its <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root">roots</a> <a href="https://morrison-lab.github.io/mds/algebra-complex.html#exm-polynomial-root">are <span class="math inline">\(i\)</span> and <span class="math inline">\(-i\)</span></a>, the two <a href="#def-complex-eigenvalue">complex eigenvalues</a> that <a href="#exm-rotation-eigenvalues" class="quarto-xref">Example&nbsp;8</a> found.</p>
+<!-- no-figure: a symbolic calculation; mds graphs the modulus of this polynomial -->
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-characteristic-roots" class="quarto-xref">Theorem&nbsp;5</a> (The complex eigenvalues of a matrix are the roots of its characteristic polynomial)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-characteristic-roots" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (The complex eigenvalues of a matrix are the roots of its characteristic polynomial)</strong></span> A <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number">complex number</a> is a <a href="#def-complex-eigenvalue">complex eigenvalue</a> of a <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> exactly when it is a <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root">root</a> of the <a href="#def-characteristic-polynomial">characteristic polynomial</a> of the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="citation" data-cites="axler2024linear"><a href="#ref-axler2024linear" role="doc-biblioref">[2]</a>, Result 9.51, p.&nbsp;358</span>. In symbols, for an <span class="math inline">\(p\times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\lambda\in \mathbb{C}\)</span>,</p>
+<p><span id="eq-characteristic-roots"><span class="math display">\[
+\lambda\text{ is a complex eigenvalue of } \mathbf{A}
+\quad \text{exactly when} \quad
+{{\chi_{\mathbf{A}}}\mathopen{}\left(\lambda\right)\mathclose{}} = 0.
+\tag{7}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-characteristic-roots" class="quarto-xref">Example&nbsp;10</a> (Finding complex eigenvalues from the characteristic polynomial)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-characteristic-roots" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Finding complex eigenvalues from the characteristic polynomial)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a></p>
+<p><span id="eq-turn-and-stretch-matrix"><span class="math display">\[
+\mathbf{A}= \begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{bmatrix}
+\tag{8}\]</span></span></p>
+<p>Its <a href="#def-characteristic-polynomial">characteristic polynomial</a> is</p>
+<p><span id="eq-turn-and-stretch-polynomial"><span class="math display">\[
+\begin{aligned}
+{{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}}
+&amp;= {\det\mathopen{}\left(\begin{bmatrix} z- 1 &amp; 1 \\ -1 &amp; z- 1 \end{bmatrix}\right)\mathclose{}}
+&amp;&amp; \text{(definition)}
+\\
+&amp;= {\mathopen{}\left(z- 1\right)\mathclose{}}^{2} - 1 \cdot\mathopen{}\left(-1\right)\mathclose{}
+&amp;&amp; \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&amp;= {\mathopen{}\left(z- 1\right)\mathclose{}}^{2} + 1.
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>It is <span class="math inline">\(0\)</span> when <span class="math inline">\({\mathopen{}\left(z- 1\right)\mathclose{}}^{2} = -1\)</span>, so when <span class="math inline">\(z- 1\)</span> is <span class="math inline">\(i\)</span> or <span class="math inline">\(-i\)</span>. Its <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root">roots</a> are therefore <span class="math inline">\(1 + i\)</span> and <span class="math inline">\(1 - i\)</span>, and by <a href="#thm-characteristic-roots" class="quarto-xref">Theorem&nbsp;5</a> they are the <a href="#def-complex-eigenvalue">complex eigenvalues</a> of <span class="math inline">\(\mathbf{A}\)</span>. The definition agrees for <span class="math inline">\(1 + i\)</span>, with the <a href="#def-complex-eigenvector">complex eigenvector</a> <span class="math inline">\({(1, -i)}^{\top}\)</span>:</p>
+<p><span id="eq-turn-and-stretch-eigenvector"><span class="math display">\[
+\begin{aligned}
+\begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{bmatrix}
+\begin{bmatrix} 1 \\ -i\end{bmatrix}
+&amp;= \begin{bmatrix} 1 + i\\ 1 - i\end{bmatrix}
+&amp;&amp; \text{(multiply)}
+\\
+&amp;= \begin{bmatrix} \mathopen{}\left(1 + i\right)\mathclose{} \cdot 1 \\ \mathopen{}\left(1 + i\right)\mathclose{} \cdot\mathopen{}\left(-i\right)\mathclose{} \end{bmatrix}
+&amp;&amp; \text{(} \mathopen{}\left(1 + i\right)\mathclose{} \cdot\mathopen{}\left(-i\right)\mathclose{} = -i- i^2 = 1 - i\text{)}
+\\
+&amp;= \mathopen{}\left(1 + i\right)\mathclose{} \begin{bmatrix} 1 \\ -i\end{bmatrix}
+&amp;&amp; \text{(factor out } 1 + i\text{)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<!-- no-figure: solving an equation by algebra leaves nothing to plot -->
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Remark</span><a href="#rem-characteristic-proofs" class="quarto-xref">Remark&nbsp;6</a> (These notes do not prove that the roots are the eigenvalues)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-34" class="callout-34-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="rem-characteristic-proofs" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (These notes do not prove that the roots are the eigenvalues). </span><span class="citation" data-cites="axler2024linear">Axler <a href="#ref-axler2024linear" role="doc-biblioref">[2]</a>, Result 9.51, p.&nbsp;358</span> proves <a href="#thm-characteristic-roots" class="quarto-xref">Theorem&nbsp;5</a>. The proof uses a fact that these notes do not cover: a <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> is <a href="./linear-algebra-special-matrices.html#def-invertible-matrix">invertible</a> exactly when its <a href="./linear-algebra-determinants.html#def-determinant">determinant</a> is not zero.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-characteristic-degree" class="quarto-xref">Theorem&nbsp;6</a> (The degree of a characteristic polynomial is the number of columns of its matrix)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-characteristic-degree" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (The degree of a characteristic polynomial is the number of columns of its matrix)</strong></span> The <a href="#def-characteristic-polynomial">characteristic polynomial</a> of an <span class="math inline">\(p\times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> is a <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-polynomial">complex polynomial</a> of <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(p\)</span> with <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> <span class="math inline">\(1\)</span> <span class="citation" data-cites="axler2024linear"><a href="#ref-axler2024linear" role="doc-biblioref">[2]</a>, text after Definition 9.63, p.&nbsp;363</span>. In symbols, there are <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number">complex numbers</a> <span class="math inline">\({a_{0}}, \ldots, {a_{p- 1}}\)</span> with</p>
+<p><span id="eq-characteristic-degree"><span class="math display">\[
+{{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}} = z^{p} + {a_{p- 1}} z^{p- 1} + \cdots + {a_{1}} z+ {a_{0}}
+\quad \text{for every } z\in \mathbb{C}.
+\tag{11}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-characteristic-degree" class="quarto-xref">Example&nbsp;11</a> (The coefficients of a characteristic polynomial)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-characteristic-degree" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (The coefficients of a characteristic polynomial)</strong></span> By <a href="#eq-turn-and-stretch-matrix" class="quarto-xref">Equation&nbsp;8</a>, the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> has <span class="math inline">\(p= 2\)</span> <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a>. Expanding its <a href="#def-characteristic-polynomial">characteristic polynomial</a> gives</p>
+<p><span id="eq-turn-and-stretch-expanded"><span class="math display">\[
+\begin{aligned}
+{{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}}
+&amp;= {\mathopen{}\left(z- 1\right)\mathclose{}}^{2} + 1
+&amp;&amp; \text{(from the previous example)}
+\\
+&amp;= z^2 - 2 z+ 1 + 1
+&amp;&amp; \text{(square of a difference)}
+\\
+&amp;= z^2 - 2 z+ 2.
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p>Its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree">degree</a> is <span class="math inline">\(2\)</span> and its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> is <span class="math inline">\(1\)</span>, as <a href="#thm-characteristic-degree" class="quarto-xref">Theorem&nbsp;6</a> says, with <span class="math inline">\({a_{1}} = -2\)</span> and <span class="math inline">\({a_{0}} = 2\)</span>.</p>
+<!-- no-figure: expanding a polynomial leaves nothing to plot -->
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-algebraic-multiplicity" class="quarto-xref">Definition&nbsp;10</a> (Algebraic multiplicity)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-algebraic-multiplicity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Algebraic multiplicity)</strong></span> The <strong>algebraic multiplicity</strong> of a <a href="#def-complex-eigenvalue">complex eigenvalue</a> of a <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> is its <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-root-multiplicity">multiplicity</a> as a <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root">root</a> of the <a href="#def-characteristic-polynomial">characteristic polynomial</a> of the matrix <span class="citation" data-cites="axler2024linear wikipedia_algebraic_multiplicity"><a href="#ref-axler2024linear" role="doc-biblioref">[2, Sec. 8B]</a>, p.&nbsp;311, <a href="#ref-wikipedia_algebraic_multiplicity" role="doc-biblioref">[9]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-algebraic-multiplicity" class="quarto-xref">Example&nbsp;12</a> (An eigenvalue of algebraic multiplicity two)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-38" class="callout-38-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-algebraic-multiplicity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (An eigenvalue of algebraic multiplicity two)</strong></span> The <a href="#def-characteristic-polynomial">characteristic polynomial</a> of the <span class="math inline">\(2 \times 2\)</span> <a href="./linear-algebra-matrix-multiplication.html#def-identity-matrix">identity matrix</a> is</p>
+<p><span id="eq-identity-characteristic-polynomial"><span class="math display">\[
+\begin{aligned}
+{\det\mathopen{}\left(\begin{bmatrix} z- 1 &amp; 0 \\ 0 &amp; z- 1 \end{bmatrix}\right)\mathclose{}}
+&amp;= {\mathopen{}\left(z - 1\right)\mathclose{}} {\mathopen{}\left(z - 1\right)\mathclose{}} - 0 \cdot 0
+&amp;&amp; \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&amp;= {\mathopen{}\left(z - 1\right)\mathclose{}} {\mathopen{}\left(z - 1\right)\mathclose{}}.
+&amp;&amp; \text{(subtract zero)}
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p>Its only <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root">root</a> is <span class="math inline">\(1\)</span>, which appears in two factors. So <span class="math inline">\(1\)</span> is the only <a href="#def-complex-eigenvalue">complex eigenvalue</a> of the identity matrix, and its <a href="#def-algebraic-multiplicity">algebraic multiplicity</a> is <span class="math inline">\(2\)</span>.</p>
+<!-- no-figure: counting equal factors leaves nothing to plot -->
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-cor callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Cor</span><a href="#cor-count-eigenvalues" class="quarto-xref">Corollary&nbsp;1</a> (The algebraic multiplicities of the complex eigenvalues of a matrix add up to its number of columns)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-39" class="callout-39-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="cor-count-eigenvalues" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (The algebraic multiplicities of the complex eigenvalues of a matrix add up to its number of columns)</strong></span> Every <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> has at least one <a href="#def-complex-eigenvalue">complex eigenvalue</a>, and by <a href="#thm-characteristic-degree" class="quarto-xref">Theorem&nbsp;6</a> the <a href="#def-algebraic-multiplicity">algebraic multiplicities</a> of its different complex eigenvalues add up to its number of <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a>. In symbols, for an <span class="math inline">\(p\times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span>,</p>
+<p><span id="eq-count-eigenvalues"><span class="math display">\[
+\sum_{\lambda\in \mathbb{C}: \, {{\chi_{\mathbf{A}}}\mathopen{}\left(\lambda\right)\mathclose{}} = 0} \mathopen{}\left(\text{algebraic multiplicity of } \lambda\right)\mathclose{} = p.
+\tag{14}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-characteristic-degree" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="#def-characteristic-polynomial">characteristic polynomial</a> of <span class="math inline">\(\mathbf{A}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-polynomial">complex polynomial</a> of <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(p\)</span>. A <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> has at least one <a href="./linear-algebra-matrices.html#def-matrix-column">column</a>, so this degree is at least one. By the <a href="https://morrison-lab.github.io/mds/algebra-complex.html#thm-fundamental-algebra">fundamental theorem of algebra</a>, it has a <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root">root</a>, and by <a href="#thm-characteristic-roots" class="quarto-xref">Theorem&nbsp;5</a> that root is a <a href="#def-complex-eigenvalue">complex eigenvalue</a> of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-complex.html#cor-count-roots">multiplicities of the roots of a complex polynomial add up to its degree</a>, which is <span class="math inline">\(p\)</span> here. The <a href="#def-algebraic-multiplicity">algebraic multiplicity</a> of each complex eigenvalue is its multiplicity as a root, so the algebraic multiplicities add up to <span class="math inline">\(p\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-count-eigenvalues" class="quarto-xref">Example&nbsp;13</a> (Counting the complex eigenvalues of two matrices)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-41" class="callout-41-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-count-eigenvalues" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Counting the complex eigenvalues of two matrices)</strong></span> The rotation <span class="math inline">\(\mathbf{R}\)</span> of <a href="#eq-rotation-matrix" class="quarto-xref">Equation&nbsp;2</a> has the two <a href="#def-complex-eigenvalue">complex eigenvalues</a> <span class="math inline">\(i\)</span> and <span class="math inline">\(-i\)</span>. Each has <a href="#def-algebraic-multiplicity">algebraic multiplicity</a> <span class="math inline">\(1\)</span>, because</p>
+<p><span id="eq-rotation-factors"><span class="math display">\[
+{{\chi_{\mathbf{R}}}\mathopen{}\left(z\right)\mathclose{}} = {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{}.
+\tag{15}\]</span></span></p>
+<p>The algebraic multiplicities add up to <span class="math inline">\(1 + 1 = 2\)</span>, the number of <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a>.</p>
+<p>For a second example, let <span class="math inline">\(\mathbf{A}\)</span> be the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a></p>
+<p><span id="eq-repeated-eigenvalue-matrix"><span class="math display">\[
+\mathbf{A}= \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 2 \end{bmatrix}
+\tag{16}\]</span></span></p>
+<p>Its <a href="#def-characteristic-polynomial">characteristic polynomial</a> is</p>
+<p><span id="eq-repeated-characteristic-polynomial"><span class="math display">\[
+\begin{aligned}
+{{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}}
+&amp;= {\det\mathopen{}\left(\begin{bmatrix} z- 2 &amp; -1 \\ 0 &amp; z- 2 \end{bmatrix}\right)\mathclose{}}
+&amp;&amp; \text{(definition)}
+\\
+&amp;= {\mathopen{}\left(z- 2\right)\mathclose{}}^{2} - \mathopen{}\left(-1\right)\mathclose{} \cdot 0
+&amp;&amp; \text{(determinant of a } 2 \times 2 \text{ matrix)}
+\\
+&amp;= {\mathopen{}\left(z- 2\right)\mathclose{}}^{2}.
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{17}\]</span></span></p>
+<p>So <span class="math inline">\(2\)</span> is its only complex eigenvalue, and its algebraic multiplicity is <span class="math inline">\(2\)</span>, again the number of columns. Its <a href="./linear-algebra-diagonalization.html#def-geometric-multiplicity">geometric multiplicity</a> is only <span class="math inline">\(1\)</span>: the equation <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> requires the second entry of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> to be <span class="math inline">\(0\)</span>, so every <a href="./linear-algebra-decompositions.html#def-eigenvector">eigenvector</a> is a multiple of <span class="math inline">\({(1, 0)}^{\top}\)</span>.</p>
+<!-- no-figure: a count of roots from two symbolic factorizations -->
+</div>
+</div>
+</div>
+</div>
 
 
 <!-- -->
@@ -1960,9 +2423,7 @@ window.addEventListener("load", () => {
   normalizeInternalAnchorLinkIcons();
   moveTheoremDivAnchorsInlineWithRetry();
 });
-</script>
-
-<script>
+</script><script>
 function getQuartoHeadingAnchorIcon() {
   const afterBodyScript = document.getElementById("quarto-html-after-body");
   if (!afterBodyScript) {
@@ -2235,10 +2696,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<section id="def-list-section" class="level1 unnumbered">
-<h1 class="unnumbered">Definitions on this page</h1>
+</script><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-complex-vector"><span class="quarto-xref">Definition&nbsp;1</span> (Complex vector)</a></li>
 <li><a href="#def-complex-matrix"><span class="quarto-xref">Definition&nbsp;2</span> (Complex matrix)</a></li>
@@ -2246,25 +2704,58 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <li><a href="#def-conjugate-transpose"><span class="quarto-xref">Definition&nbsp;4</span> (Conjugate transpose, Hermitian adjoint, Hermitian conjugate, transjugate)</a></li>
 <li><a href="#def-hermitian-matrix"><span class="quarto-xref">Definition&nbsp;5</span> (Hermitian matrix, self-adjoint matrix)</a></li>
 <li><a href="#def-skew-hermitian-matrix"><span class="quarto-xref">Definition&nbsp;6</span> (Skew-Hermitian matrix, anti-Hermitian matrix)</a></li>
+<li><a href="#def-complex-eigenvalue"><span class="quarto-xref">Definition&nbsp;7</span> (Complex eigenvalue)</a></li>
+<li><a href="#def-complex-eigenvector"><span class="quarto-xref">Definition&nbsp;8</span> (Complex eigenvector)</a></li>
+<li><a href="#def-characteristic-polynomial"><span class="quarto-xref">Definition&nbsp;9</span> (Characteristic polynomial)</a></li>
+<li><a href="#def-algebraic-multiplicity"><span class="quarto-xref">Definition&nbsp;10</span> (Algebraic multiplicity)</a></li>
 </ul>
 
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_conjugate_transpose" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Conjugate transpose — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Conjugate_transpose">https://en.wikipedia.org/wiki/Conjugate_transpose</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Conjugate transpose — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Conjugate_transpose">https://en.wikipedia.org/wiki/Conjugate_transpose</a>
+</div>
 </div>
 <div id="ref-axler2024linear" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">S. Axler, <em>Linear algebra done right</em>, 4th ed. in Undergraduate texts in mathematics. Springer, 2024. doi: <a href="https://doi.org/10.1007/978-3-031-41026-0">10.1007/978-3-031-41026-0</a>.</div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">S. Axler, <em>Linear algebra done right</em>, 4th ed. in Undergraduate texts in mathematics. Springer, 2024. doi: <a href="https://doi.org/10.1007/978-3-031-41026-0">10.1007/978-3-031-41026-0</a>.</div>
 </div>
 <div id="ref-wikipedia_hermitian_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Hermitian matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Hermitian_matrix">https://en.wikipedia.org/wiki/Hermitian_matrix</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Hermitian matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Hermitian_matrix">https://en.wikipedia.org/wiki/Hermitian_matrix</a>
+</div>
 </div>
 <div id="ref-wikipedia_skew_hermitian_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Skew-hermitian matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Skew-Hermitian_matrix">https://en.wikipedia.org/wiki/Skew-Hermitian_matrix</a></div>
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Skew-hermitian matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Skew-Hermitian_matrix">https://en.wikipedia.org/wiki/Skew-Hermitian_matrix</a>
 </div>
-</div></section></div></main> <!-- /main -->
-<script>
+</div>
+<div id="ref-wiktionary_complex" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Complex — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/complex">https://en.wiktionary.org/wiki/complex</a>
+</div>
+</div>
+<div id="ref-wiktionary_eigenvalue" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Eigenvalue — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/eigenvalue">https://en.wiktionary.org/wiki/eigenvalue</a>
+</div>
+</div>
+<div id="ref-wiktionary_eigenvector" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Eigenvector — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/eigenvector">https://en.wiktionary.org/wiki/eigenvector</a>
+</div>
+</div>
+<div id="ref-wiktionary_characteristic_polynomial" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Characteristic polynomial — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/characteristic_polynomial">https://en.wiktionary.org/wiki/characteristic_polynomial</a>
+</div>
+</div>
+<div id="ref-wikipedia_algebraic_multiplicity" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Algebraic multiplicity — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Algebraic_multiplicity">https://en.wikipedia.org/wiki/Algebraic_multiplicity</a>
+</div>
+</div>
+</div></section></div></main><!-- /main --><script>
 // Put each folded code cell inside the tab it belongs to.
 // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
 // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -2308,8 +2799,7 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
     panes[index].insertBefore(fold, panes[index].firstChild);
   });
 });
-</script>
-<!--
+</script><!--
 Page-navigation helpers for the HTML format, included after the body of every
 page by _quarto-website.yml. Vendored from Morrison-Lab/lbt (a private repo), via Morrison-Lab/qwt.
 
@@ -2332,8 +2822,7 @@ the text, the sidebar, or the table of contents:
 
 Both are hidden below Bootstrap's large breakpoint, where the sidebar
 collapses and there is no gutter to put them in.
--->
-<style>
+--><style>
 .page-nav-arrow {
   position: fixed;
   top: 50%;
@@ -2456,8 +2945,7 @@ document.addEventListener("DOMContentLoaded", function () {
   place();
   window.addEventListener("resize", place);
 });
-</script>
-<script>
+</script><script>
 // A link to an id that has moved to another page of this site: when the page
 // holds no element with the link's #id, look the id up in anchor-index.json,
 // which the site's anchor-index.py post-render step writes at the site root,
@@ -2610,8 +3098,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "complete") afterMath();
   else window.addEventListener("load", afterMath);
 })();
-</script>
-<script>
+</script><script>
 // The table-fit rule makes a page table a block box so it can scroll.
 // Some browsers then drop the table role, so give each one back.
 document.querySelectorAll("main table").forEach(function (t) {
@@ -2619,8 +3106,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     t.setAttribute("role", "table");
   }
 });
-</script>
-<script>
+</script><script>
 // Vector-notation dropdown (mds#50). Every vector macro in latex-macros
 // (\vx, \vb, \v{...}, \vec{...}) expands to \vecf, which draws a tilde under
 // the letter. Pandoc expands those macros when it reads the page, so the
@@ -2777,8 +3263,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     apply(known(choice) ? choice : "tilde", false);
   });
 })();
-</script>
-<script id="quarto-html-after-body" type="application/javascript">
+</script><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -3351,12 +3836,9 @@ document.querySelectorAll("main table").forEach(function (t) {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
+  </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="./linear-algebra-cholesky.html" class="pagination-link" aria-label="Schur Complements and the Cholesky Factorization">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Schur Complements and the Cholesky Factorization</span>
       </a>          
@@ -3367,27 +3849,26 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Complex Vectors and Matrices"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-complex-slides.html</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-complex-handout.pdf</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-complex.docx</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>[]{#sec-complex-vectors-matrices}</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>{{&lt; include lads/_subfiles/linear-algebra/_sec_linear_algebra_complex.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Complex Vectors and Matrices"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-complex-slides.html</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-complex-handout.pdf</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-complex.docx</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>[]{#sec-complex-vectors-matrices}</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>{{&lt; include lads/_subfiles/linear-algebra/_sec_linear_algebra_complex.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
     </div>   
@@ -3398,10 +3879,38 @@ document.querySelectorAll("main table").forEach(function (t) {
       &nbsp;
     </div>
   </div>
-</footer>
-<script src="dependency-graph.js" defer=""></script>
-
-
+</footer><script src="dependency-graph.js" defer=""></script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 </body></html>

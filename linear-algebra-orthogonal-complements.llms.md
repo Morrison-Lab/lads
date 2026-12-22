@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 23:56:52 (PST)
+Last modified: 2026-12-22 06:50:27 (PST)
 
 # 1 Orthogonal complements
 
@@ -623,8 +623,10 @@ Last modified: 2026-12-21 23:56:52 (PST)
 > \end{aligned}$$
 >
 > so $t = \frac{1}{9}$. The row-space part is $\mathopen{}\left(\frac{1}{9}, -\frac{2}{9}, -\frac{2}{9}\right)\mathclose{}$ and the null-space part is $\mathopen{}\left(\frac{8}{9}, \frac{2}{9}, \frac{2}{9}\right)\mathclose{}$; as a check, row 1 of $\mathbf{A}$ gives $\frac{8}{9} - 2 \cdot\frac{2}{9} - 2 \cdot\frac{2}{9} = 0$, and row 2 is $3$ times row 1, so $\mathbf{A}$ sends the null-space part to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_2$.
+
+> **NOTE:**
 >
-> These four statements are the fundamental theorem of linear algebra [\[2\]](#ref-wikipedia_fundamental_theorem_of_linear_algebra).
+> *Remark 2* (Source: Strang’s fundamental theorem of linear algebra). Strang [\[2, Sec. 2\]](#ref-strang_four_subspaces) gives the four statements of [Theorem 6](#thm-fundamental-subspaces) in two parts: Part 1 is the [dimensions](linear-algebra-bases.llms.md#def-dimension) of the four [subspaces](linear-algebra-subspaces.llms.md#def-subspace), and Part 2 is their [orthogonal complements](#def-orthogonal-complement). Strang [\[3\]](#ref-strang1993fundamental) is an article about the same [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem).
 
 > **NOTE:**
 >
@@ -662,4 +664,8 @@ Wikipedia contributors, “Orthogonal complement — Wikipedia, the free encyclo
 
 \[2\]
 
-Wikipedia contributors, “Fundamental theorem of linear algebra — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Fundamental_theorem_of_linear_algebra>
+G. Strang, “The four fundamental subspaces: 4 lines.” Massachusetts Institute of Technology. Available: <https://web.mit.edu/18.06/www/Essays/newpaper_ver3.pdf>
+
+\[3\]
+
+G. Strang, “The fundamental theorem of linear algebra,” *The American Mathematical Monthly*, vol. 100, no. 9, pp. 848–855, 1993, doi: [10.1080/00029890.1993.11990500](https://doi.org/10.1080/00029890.1993.11990500).

@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-21 23:56:52 (PST)
+Last modified: 2026-12-22 06:50:27 (PST)
 
 > **NOTE:**
 >
@@ -443,6 +453,275 @@ Last modified: 2026-12-21 23:56:52 (PST)
 > &= \mathbf{S}.
 > \end{aligned}$$
 
+> **NOTE:**
+>
+> **Definition 7 (Complex eigenvalue)** A **complex eigenvalue** of a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) is a [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) for which some nonzero [complex vector](#def-complex-vector) gives the same result whether it is multiplied by the number or by the [matrix](linear-algebra-matrices.llms.md#def-matrix) [\[2\]](#ref-axler2024linear), Definition 5.5, p. 134, [\[5\]](#ref-wiktionary_complex), [\[6\]](#ref-wiktionary_eigenvalue). In symbols, $\lambda\in \mathbb{C}$ is a complex eigenvalue of the $p\times p$ matrix $\mathbf{A}$ when
+>
+> $$\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> \quad \text{for some } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\in \mathbb{C}^{p} \text{ with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+> \tag{1}$$
+>
+> The entries of $\mathbf{A}$ can be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) or complex numbers.
+
+> **NOTE:**
+>
+> **Definition 8 (Complex eigenvector)** Each nonzero [complex vector](#def-complex-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ that satisfies [Equation 1](#eq-complex-eigenvalue) is a **complex eigenvector** of $\mathbf{A}$ for the [complex eigenvalue](#def-complex-eigenvalue) $\lambda$ [\[2\]](#ref-axler2024linear), Definition 5.8, p. 135, [\[5\]](#ref-wiktionary_complex), [\[7\]](#ref-wiktionary_eigenvector).
+
+> **NOTE:**
+>
+> **Example 8 (A rotation with two complex eigenvalues and no real one)** Let $\mathbf{R}$ be the [matrix](linear-algebra-matrices.llms.md#def-matrix)
+>
+> $$\mathbf{R}= \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+> \tag{2}$$
+>
+> [Multiplying](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) by $\mathbf{R}$ turns each [vector](linear-algebra-vectors.llms.md#def-real-coordinate-space) of the plane counterclockwise by a right [angle](linear-algebra-angles.llms.md#def-angle). [Figure 1](#fig-rotation-eigenvalues) shows three vectors and their [images](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image). No image lies on the line through its own vector, so $\mathbf{R}$ has [no real eigenvalue](linear-algebra-decompositions.llms.md#rem-real-eigenvalues).
+>
+> Over the [complex numbers](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number), $i$ is an eigenvalue of $\mathbf{R}$, with the [complex eigenvector](#def-complex-eigenvector) ${(1, -i)}^{\top}$:
+>
+> $$\begin{aligned}
+> \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+> \begin{bmatrix} 1 \\ -i\end{bmatrix}
+> &= \begin{bmatrix} i\\ 1 \end{bmatrix}
+> && \text{(multiply)}
+> \\
+> &= \begin{bmatrix} i\cdot 1 \\ i\cdot\mathopen{}\left(-i\right)\mathclose{} \end{bmatrix}
+> && \text{(} i\cdot\mathopen{}\left(-i\right)\mathclose{} = -i^2 = 1 \text{)}
+> \\
+> &= i\begin{bmatrix} 1 \\ -i\end{bmatrix}
+> && \text{(factor out } i\text{)}
+> \end{aligned}
+> \tag{3}$$
+>
+> And $-i$ is an eigenvalue of $\mathbf{R}$, with the complex eigenvector ${(1, i)}^{\top}$:
+>
+> $$\begin{aligned}
+> \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+> \begin{bmatrix} 1 \\ i\end{bmatrix}
+> &= \begin{bmatrix} -i\\ 1 \end{bmatrix}
+> && \text{(multiply)}
+> \\
+> &= \begin{bmatrix} -i\cdot 1 \\ -i\cdot i\end{bmatrix}
+> && \text{(} -i\cdot i= -i^2 = 1 \text{)}
+> \\
+> &= -i\begin{bmatrix} 1 \\ i\end{bmatrix}
+> && \text{(factor out } -i\text{)}
+> \end{aligned}
+> \tag{4}$$
+>
+> Show code
+>
+> ``` downlit
+> rotation <- matrix(c(0, 1, -1, 0), nrow = 2)
+> first <- c(2, 1, -1)
+> second <- c(0, 1.5, 1)
+> images <- rotation %*% rbind(first, second)
+> vector_names <- c("(2, 0)", "(1, 1.5)", "(-1, 1)")
+>
+> rotation_arrows <- tibble::tibble(
+>   vector = rep(vector_names, times = 2),
+>   arrow_type = rep(c("vector", "image"), each = 3),
+>   x_end = c(first, images[1, ]),
+>   y_end = c(second, images[2, ])
+> )
+> arrow_lines <- c(vector = "dashed", image = "solid")
+> arrow_head <- grid::arrow(length = grid::unit(0.1, "inches"))
+>
+> rotation_arrows |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = 0, y = 0, xend = x_end, yend = y_end,
+>     colour = vector, linetype = arrow_type
+>   ) +
+>   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+>   ggplot2::geom_vline(xintercept = 0, colour = "grey60") +
+>   ggplot2::geom_segment(arrow = arrow_head, linewidth = 0.8) +
+>   ggplot2::scale_linetype_manual(values = arrow_lines) +
+>   ggplot2::scale_colour_viridis_d(end = 0.8) +
+>   ggplot2::coord_fixed(xlim = c(-2, 2.2), ylim = c(-1.2, 2.2)) +
+>   ggplot2::labs(
+>     x = "First coordinate", y = "Second coordinate",
+>     colour = "Vector", linetype = NULL
+>   ) +
+>   ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Six arrows from the origin of a plane, in three colors. In each color a dashed arrow marks a vector and a solid arrow of the same length marks its image, turned counterclockwise by a right angle. No solid arrow lies on the line through the dashed arrow of its color.](linear-algebra-complex_files/figure-html/fig-rotation-eigenvalues-1.png)](linear-algebra-complex_files/figure-html/fig-rotation-eigenvalues-1.png "Figure 1: Three vectors and their images under a rotation by a right angle")
+> >
+> > Figure 1: Three vectors and their images under a rotation by a right angle
+
+> **NOTE:**
+>
+> **Definition 9 (Characteristic polynomial)** The **characteristic polynomial** of a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) is the [determinant](linear-algebra-determinants.llms.md#def-determinant) of a variable times the [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix), minus the [matrix](linear-algebra-matrices.llms.md#def-matrix), as a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of that variable [\[2\]](#ref-axler2024linear), Definition 9.63, p. 363, [\[8\]](#ref-wiktionary_characteristic_polynomial). In symbols, for an $p\times p$ matrix $\mathbf{A}$ and $z\in \mathbb{C}$,
+>
+> $${{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}} \stackrel{\text{def}}{=}{\det\mathopen{}\left(z\, \mathbb{I}_{p} - \mathbf{A}\right)\mathclose{}}.
+> \tag{5}$$
+
+> **NOTE:**
+>
+> **Example 9 (The characteristic polynomial of the rotation)** For $\mathbf{R}$ of [Equation 2](#eq-rotation-matrix), the [characteristic polynomial](#def-characteristic-polynomial) is
+>
+> $$\begin{aligned}
+> {{\chi_{\mathbf{R}}}\mathopen{}\left(z\right)\mathclose{}}
+> &= {\det\mathopen{}\left(z\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} - \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\right)\mathclose{}}
+> && \text{(definition)}
+> \\
+> &= {\det\mathopen{}\left(\begin{bmatrix} z& 1 \\ -1 & z\end{bmatrix}\right)\mathclose{}}
+> && \text{(subtract entry by entry)}
+> \\
+> &= z\cdot z- 1 \cdot\mathopen{}\left(-1\right)\mathclose{}
+> && \text{(determinant of a } 2 \times 2 \text{ matrix)}
+> \\
+> &= z^2 + 1.
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{6}$$
+>
+> Its [roots](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) [are](https://morrison-lab.github.io/mds/algebra-complex.html#exm-polynomial-root) $i$ and $-i$, the two [complex eigenvalues](#def-complex-eigenvalue) that [Example 8](#exm-rotation-eigenvalues) found.
+
+> **NOTE:**
+>
+> **Theorem 5 (The complex eigenvalues of a matrix are the roots of its characteristic polynomial)** A [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) is a [complex eigenvalue](#def-complex-eigenvalue) of a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) exactly when it is a [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of the [characteristic polynomial](#def-characteristic-polynomial) of the [matrix](linear-algebra-matrices.llms.md#def-matrix) [\[2\]](#ref-axler2024linear), Result 9.51, p. 358. In symbols, for an $p\times p$ matrix $\mathbf{A}$ and $\lambda\in \mathbb{C}$,
+>
+> $$\lambda\text{ is a complex eigenvalue of } \mathbf{A}
+> \quad \text{exactly when} \quad
+> {{\chi_{\mathbf{A}}}\mathopen{}\left(\lambda\right)\mathclose{}} = 0.
+> \tag{7}$$
+
+> **NOTE:**
+>
+> **Example 10 (Finding complex eigenvalues from the characteristic polynomial)** Let $\mathbf{A}$ be the [matrix](linear-algebra-matrices.llms.md#def-matrix)
+>
+> $$\mathbf{A}= \begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
+> \tag{8}$$
+>
+> Its [characteristic polynomial](#def-characteristic-polynomial) is
+>
+> $$\begin{aligned}
+> {{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}}
+> &= {\det\mathopen{}\left(\begin{bmatrix} z- 1 & 1 \\ -1 & z- 1 \end{bmatrix}\right)\mathclose{}}
+> && \text{(definition)}
+> \\
+> &= {\mathopen{}\left(z- 1\right)\mathclose{}}^{2} - 1 \cdot\mathopen{}\left(-1\right)\mathclose{}
+> && \text{(determinant of a } 2 \times 2 \text{ matrix)}
+> \\
+> &= {\mathopen{}\left(z- 1\right)\mathclose{}}^{2} + 1.
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{9}$$
+>
+> It is $0$ when ${\mathopen{}\left(z- 1\right)\mathclose{}}^{2} = -1$, so when $z- 1$ is $i$ or $-i$. Its [roots](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) are therefore $1 + i$ and $1 - i$, and by [Theorem 5](#thm-characteristic-roots) they are the [complex eigenvalues](#def-complex-eigenvalue) of $\mathbf{A}$. The definition agrees for $1 + i$, with the [complex eigenvector](#def-complex-eigenvector) ${(1, -i)}^{\top}$:
+>
+> $$\begin{aligned}
+> \begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
+> \begin{bmatrix} 1 \\ -i\end{bmatrix}
+> &= \begin{bmatrix} 1 + i\\ 1 - i\end{bmatrix}
+> && \text{(multiply)}
+> \\
+> &= \begin{bmatrix} \mathopen{}\left(1 + i\right)\mathclose{} \cdot 1 \\ \mathopen{}\left(1 + i\right)\mathclose{} \cdot\mathopen{}\left(-i\right)\mathclose{} \end{bmatrix}
+> && \text{(} \mathopen{}\left(1 + i\right)\mathclose{} \cdot\mathopen{}\left(-i\right)\mathclose{} = -i- i^2 = 1 - i\text{)}
+> \\
+> &= \mathopen{}\left(1 + i\right)\mathclose{} \begin{bmatrix} 1 \\ -i\end{bmatrix}
+> && \text{(factor out } 1 + i\text{)}
+> \end{aligned}
+> \tag{10}$$
+
+> **NOTE:**
+>
+> *Remark 6* (These notes do not prove that the roots are the eigenvalues). Axler [\[2\]](#ref-axler2024linear), Result 9.51, p. 358 proves [Theorem 5](#thm-characteristic-roots). The proof uses a fact that these notes do not cover: a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) is [invertible](linear-algebra-special-matrices.llms.md#def-invertible-matrix) exactly when its [determinant](linear-algebra-determinants.llms.md#def-determinant) is not zero.
+
+> **NOTE:**
+>
+> **Theorem 6 (The degree of a characteristic polynomial is the number of columns of its matrix)** The [characteristic polynomial](#def-characteristic-polynomial) of an $p\times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) is a [complex polynomial](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-polynomial) of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $p$ with [leading coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient) $1$ [\[2\]](#ref-axler2024linear), text after Definition 9.63, p. 363. In symbols, there are [complex numbers](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) ${a_{0}}, \ldots, {a_{p- 1}}$ with
+>
+> $${{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}} = z^{p} + {a_{p- 1}} z^{p- 1} + \cdots + {a_{1}} z+ {a_{0}}
+> \quad \text{for every } z\in \mathbb{C}.
+> \tag{11}$$
+
+> **NOTE:**
+>
+> **Example 11 (The coefficients of a characteristic polynomial)** By [Equation 8](#eq-turn-and-stretch-matrix), the [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ has $p= 2$ [columns](linear-algebra-matrices.llms.md#def-matrix-column). Expanding its [characteristic polynomial](#def-characteristic-polynomial) gives
+>
+> $$\begin{aligned}
+> {{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}}
+> &= {\mathopen{}\left(z- 1\right)\mathclose{}}^{2} + 1
+> && \text{(from the previous example)}
+> \\
+> &= z^2 - 2 z+ 1 + 1
+> && \text{(square of a difference)}
+> \\
+> &= z^2 - 2 z+ 2.
+> && \text{(add)}
+> \end{aligned}
+> \tag{12}$$
+>
+> Its [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) is $2$ and its [leading coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient) is $1$, as [Theorem 6](#thm-characteristic-degree) says, with ${a_{1}} = -2$ and ${a_{0}} = 2$.
+
+> **NOTE:**
+>
+> **Definition 10 (Algebraic multiplicity)** The **algebraic multiplicity** of a [complex eigenvalue](#def-complex-eigenvalue) of a [matrix](linear-algebra-matrices.llms.md#def-matrix) is its [multiplicity](https://morrison-lab.github.io/mds/algebra-complex.html#def-root-multiplicity) as a [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of the [characteristic polynomial](#def-characteristic-polynomial) of the matrix [\[2, Sec. 8B\]](#ref-axler2024linear), p. 311, [\[9\]](#ref-wikipedia_algebraic_multiplicity).
+
+> **NOTE:**
+>
+> **Example 12 (An eigenvalue of algebraic multiplicity two)** The [characteristic polynomial](#def-characteristic-polynomial) of the $2 \times 2$ [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix) is
+>
+> $$\begin{aligned}
+> {\det\mathopen{}\left(\begin{bmatrix} z- 1 & 0 \\ 0 & z- 1 \end{bmatrix}\right)\mathclose{}}
+> &= {\mathopen{}\left(z - 1\right)\mathclose{}} {\mathopen{}\left(z - 1\right)\mathclose{}} - 0 \cdot 0
+> && \text{(determinant of a } 2 \times 2 \text{ matrix)}
+> \\
+> &= {\mathopen{}\left(z - 1\right)\mathclose{}} {\mathopen{}\left(z - 1\right)\mathclose{}}.
+> && \text{(subtract zero)}
+> \end{aligned}
+> \tag{13}$$
+>
+> Its only [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) is $1$, which appears in two factors. So $1$ is the only [complex eigenvalue](#def-complex-eigenvalue) of the identity matrix, and its [algebraic multiplicity](#def-algebraic-multiplicity) is $2$.
+
+> **NOTE:**
+>
+> **Corollary 1 (The algebraic multiplicities of the complex eigenvalues of a matrix add up to its number of columns)** Every [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) has at least one [complex eigenvalue](#def-complex-eigenvalue), and by [Theorem 6](#thm-characteristic-degree) the [algebraic multiplicities](#def-algebraic-multiplicity) of its different complex eigenvalues add up to its number of [columns](linear-algebra-matrices.llms.md#def-matrix-column). In symbols, for an $p\times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$,
+>
+> $$\sum_{\lambda\in \mathbb{C}: \, {{\chi_{\mathbf{A}}}\mathopen{}\left(\lambda\right)\mathclose{}} = 0} \mathopen{}\left(\text{algebraic multiplicity of } \lambda\right)\mathclose{} = p.
+> \tag{14}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Theorem 6](#thm-characteristic-degree), the [characteristic polynomial](#def-characteristic-polynomial) of $\mathbf{A}$ is a [complex polynomial](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-polynomial) of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $p$. A [matrix](linear-algebra-matrices.llms.md#def-matrix) has at least one [column](linear-algebra-matrices.llms.md#def-matrix-column), so this degree is at least one. By the [fundamental theorem of algebra](https://morrison-lab.github.io/mds/algebra-complex.html#thm-fundamental-algebra), it has a [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root), and by [Theorem 5](#thm-characteristic-roots) that root is a [complex eigenvalue](#def-complex-eigenvalue) of $\mathbf{A}$.
+>
+> The [multiplicities of the roots of a complex polynomial add up to its degree](https://morrison-lab.github.io/mds/algebra-complex.html#cor-count-roots), which is $p$ here. The [algebraic multiplicity](#def-algebraic-multiplicity) of each complex eigenvalue is its multiplicity as a root, so the algebraic multiplicities add up to $p$.
+
+> **NOTE:**
+>
+> **Example 13 (Counting the complex eigenvalues of two matrices)** The rotation $\mathbf{R}$ of [Equation 2](#eq-rotation-matrix) has the two [complex eigenvalues](#def-complex-eigenvalue) $i$ and $-i$. Each has [algebraic multiplicity](#def-algebraic-multiplicity) $1$, because
+>
+> $${{\chi_{\mathbf{R}}}\mathopen{}\left(z\right)\mathclose{}} = {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{}.
+> \tag{15}$$
+>
+> The algebraic multiplicities add up to $1 + 1 = 2$, the number of [columns](linear-algebra-matrices.llms.md#def-matrix-column).
+>
+> For a second example, let $\mathbf{A}$ be the [matrix](linear-algebra-matrices.llms.md#def-matrix)
+>
+> $$\mathbf{A}= \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}
+> \tag{16}$$
+>
+> Its [characteristic polynomial](#def-characteristic-polynomial) is
+>
+> $$\begin{aligned}
+> {{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}}
+> &= {\det\mathopen{}\left(\begin{bmatrix} z- 2 & -1 \\ 0 & z- 2 \end{bmatrix}\right)\mathclose{}}
+> && \text{(definition)}
+> \\
+> &= {\mathopen{}\left(z- 2\right)\mathclose{}}^{2} - \mathopen{}\left(-1\right)\mathclose{} \cdot 0
+> && \text{(determinant of a } 2 \times 2 \text{ matrix)}
+> \\
+> &= {\mathopen{}\left(z- 2\right)\mathclose{}}^{2}.
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{17}$$
+>
+> So $2$ is its only complex eigenvalue, and its algebraic multiplicity is $2$, again the number of columns. Its [geometric multiplicity](linear-algebra-diagonalization.llms.md#def-geometric-multiplicity) is only $1$: the equation $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ requires the second entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to be $0$, so every [eigenvector](linear-algebra-decompositions.llms.md#def-eigenvector) is a multiple of ${(1, 0)}^{\top}$.
+
 # Definitions on this page
 
 - [Definition 1 (Complex vector)](#def-complex-vector)
@@ -451,6 +730,10 @@ Last modified: 2026-12-21 23:56:52 (PST)
 - [Definition 4 (Conjugate transpose, Hermitian adjoint, Hermitian conjugate, transjugate)](#def-conjugate-transpose)
 - [Definition 5 (Hermitian matrix, self-adjoint matrix)](#def-hermitian-matrix)
 - [Definition 6 (Skew-Hermitian matrix, anti-Hermitian matrix)](#def-skew-hermitian-matrix)
+- [Definition 7 (Complex eigenvalue)](#def-complex-eigenvalue)
+- [Definition 8 (Complex eigenvector)](#def-complex-eigenvector)
+- [Definition 9 (Characteristic polynomial)](#def-characteristic-polynomial)
+- [Definition 10 (Algebraic multiplicity)](#def-algebraic-multiplicity)
 
 Back to top
 
@@ -471,3 +754,23 @@ Wikipedia contributors, “Hermitian matrix — Wikipedia, the free encyclopedia
 \[4\]
 
 Wikipedia contributors, “Skew-hermitian matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Skew-Hermitian_matrix>
+
+\[5\]
+
+Wiktionary contributors, “Complex — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/complex>
+
+\[6\]
+
+Wiktionary contributors, “Eigenvalue — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/eigenvalue>
+
+\[7\]
+
+Wiktionary contributors, “Eigenvector — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/eigenvector>
+
+\[8\]
+
+Wiktionary contributors, “Characteristic polynomial — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/characteristic_polynomial>
+
+\[9\]
+
+Wikipedia contributors, “Algebraic multiplicity — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Algebraic_multiplicity>

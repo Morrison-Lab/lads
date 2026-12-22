@@ -694,6 +694,36 @@
    "position": 7
   },
   {
+   "id": "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "site": "lads",
+   "page": "linear-algebra-complex",
+   "div": "cor-count-eigenvalues",
+   "kind": "cor",
+   "title": "The algebraic multiplicities of the complex eigenvalues of a matrix add up to its number of columns",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "lads/linear-algebra-complex#def-algebraic-multiplicity",
+   "site": "lads",
+   "page": "linear-algebra-complex",
+   "div": "def-algebraic-multiplicity",
+   "kind": "def",
+   "title": "Algebraic multiplicity",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "lads/linear-algebra-complex#def-characteristic-polynomial",
+   "site": "lads",
+   "page": "linear-algebra-complex",
+   "div": "def-characteristic-polynomial",
+   "kind": "def",
+   "title": "Characteristic polynomial",
+   "external": false,
+   "position": 12
+  },
+  {
    "id": "lads/linear-algebra-complex#def-complex-conjugate-matrix",
    "site": "lads",
    "page": "linear-algebra-complex",
@@ -702,6 +732,26 @@
    "title": "Complex conjugate of a complex vector or matrix",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "lads/linear-algebra-complex#def-complex-eigenvalue",
+   "site": "lads",
+   "page": "linear-algebra-complex",
+   "div": "def-complex-eigenvalue",
+   "kind": "def",
+   "title": "Complex eigenvalue",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "lads/linear-algebra-complex#def-complex-eigenvector",
+   "site": "lads",
+   "page": "linear-algebra-complex",
+   "div": "def-complex-eigenvector",
+   "kind": "def",
+   "title": "Complex eigenvector",
+   "external": false,
+   "position": 11
   },
   {
    "id": "lads/linear-algebra-complex#def-complex-matrix",
@@ -762,6 +812,26 @@
    "title": "The adjoint property for inner products",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-complex#thm-characteristic-degree",
+   "site": "lads",
+   "page": "linear-algebra-complex",
+   "div": "thm-characteristic-degree",
+   "kind": "thm",
+   "title": "The degree of a characteristic polynomial is the number of columns of its matrix",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "lads/linear-algebra-complex#thm-characteristic-roots",
+   "site": "lads",
+   "page": "linear-algebra-complex",
+   "div": "thm-characteristic-roots",
+   "kind": "thm",
+   "title": "The complex eigenvalues of a matrix are the roots of its characteristic polynomial",
+   "external": false,
+   "position": 13
   },
   {
    "id": "lads/linear-algebra-complex#thm-hermitian-adjoint-properties",
@@ -4034,6 +4104,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
   },
   {
+   "id": "mds/algebra-complex#cor-count-roots",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "cor-count-roots",
+   "kind": "cor",
+   "title": "count roots",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-complex.html#cor-count-roots"
+  },
+  {
    "id": "mds/algebra-complex#def-complex-conjugate",
    "site": "mds",
    "page": "algebra-complex",
@@ -4064,6 +4144,36 @@
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number"
   },
   {
+   "id": "mds/algebra-complex#def-complex-polynomial",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-complex-polynomial",
+   "kind": "def",
+   "title": "complex polynomial",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-polynomial"
+  },
+  {
+   "id": "mds/algebra-complex#def-polynomial-root",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-polynomial-root",
+   "kind": "def",
+   "title": "polynomial root",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root"
+  },
+  {
+   "id": "mds/algebra-complex#def-root-multiplicity",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-root-multiplicity",
+   "kind": "def",
+   "title": "root multiplicity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-root-multiplicity"
+  },
+  {
    "id": "mds/algebra-complex#thm-conj-product",
    "site": "mds",
    "page": "algebra-complex",
@@ -4074,6 +4184,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#thm-conj-product"
   },
   {
+   "id": "mds/algebra-complex#thm-fundamental-algebra",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "thm-fundamental-algebra",
+   "kind": "thm",
+   "title": "fundamental algebra",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-complex.html#thm-fundamental-algebra"
+  },
+  {
    "id": "mds/algebra-polynomials#def-affine-function",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -4082,6 +4202,26 @@
    "title": "affine function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-polynomial-degree",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-polynomial-degree",
+   "kind": "def",
+   "title": "polynomial degree",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-polynomial-leading-coefficient",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-polynomial-leading-coefficient",
+   "kind": "def",
+   "title": "polynomial leading coefficient",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient"
   },
   {
    "id": "mds/algebra-polynomials#def-slope",
@@ -5216,8 +5356,124 @@
    "lads/linear-algebra-subspaces#thm-subspace-zero"
   ],
   [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "lads/linear-algebra-complex#def-algebraic-multiplicity"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "lads/linear-algebra-complex#def-characteristic-polynomial"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "lads/linear-algebra-complex#def-complex-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "lads/linear-algebra-complex#thm-characteristic-degree"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "lads/linear-algebra-complex#thm-characteristic-roots"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "mds/algebra-complex#cor-count-roots"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "mds/algebra-complex#def-complex-polynomial"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "mds/algebra-complex#def-polynomial-root"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "mds/algebra-complex#thm-fundamental-algebra"
+  ],
+  [
+   "lads/linear-algebra-complex#cor-count-eigenvalues",
+   "mds/algebra-polynomials#def-polynomial-degree"
+  ],
+  [
+   "lads/linear-algebra-complex#def-algebraic-multiplicity",
+   "lads/linear-algebra-complex#def-characteristic-polynomial"
+  ],
+  [
+   "lads/linear-algebra-complex#def-algebraic-multiplicity",
+   "lads/linear-algebra-complex#def-complex-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-complex#def-algebraic-multiplicity",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#def-algebraic-multiplicity",
+   "mds/algebra-complex#def-polynomial-root"
+  ],
+  [
+   "lads/linear-algebra-complex#def-algebraic-multiplicity",
+   "mds/algebra-complex#def-root-multiplicity"
+  ],
+  [
+   "lads/linear-algebra-complex#def-characteristic-polynomial",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-complex#def-characteristic-polynomial",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#def-characteristic-polynomial",
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#def-characteristic-polynomial",
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#def-characteristic-polynomial",
+   "mcs/functions#def-function"
+  ],
+  [
    "lads/linear-algebra-complex#def-complex-conjugate-matrix",
    "mds/algebra-complex#def-complex-conjugate"
+  ],
+  [
+   "lads/linear-algebra-complex#def-complex-eigenvalue",
+   "lads/linear-algebra-complex#def-complex-vector"
+  ],
+  [
+   "lads/linear-algebra-complex#def-complex-eigenvalue",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#def-complex-eigenvalue",
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#def-complex-eigenvalue",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "lads/linear-algebra-complex#def-complex-eigenvector",
+   "lads/linear-algebra-complex#def-complex-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-complex#def-complex-eigenvector",
+   "lads/linear-algebra-complex#def-complex-vector"
   ],
   [
    "lads/linear-algebra-complex#def-complex-vector",
@@ -5246,6 +5502,54 @@
   [
    "lads/linear-algebra-complex#def-skew-hermitian-matrix",
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-degree",
+   "lads/linear-algebra-complex#def-characteristic-polynomial"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-degree",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-degree",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-degree",
+   "mds/algebra-complex#def-complex-polynomial"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-degree",
+   "mds/algebra-polynomials#def-polynomial-degree"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-degree",
+   "mds/algebra-polynomials#def-polynomial-leading-coefficient"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-roots",
+   "lads/linear-algebra-complex#def-characteristic-polynomial"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-roots",
+   "lads/linear-algebra-complex#def-complex-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-roots",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-roots",
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-roots",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "lads/linear-algebra-complex#thm-characteristic-roots",
+   "mds/algebra-complex#def-polynomial-root"
   ],
   [
    "lads/linear-algebra-complex#thm-hermitian-adjoint-properties",
