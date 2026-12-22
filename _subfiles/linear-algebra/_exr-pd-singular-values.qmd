@@ -1,0 +1,16 @@
+:::{#exr-pd-singular-values}
+#### Singular values of a symmetric matrix
+
+The [matrix](linear-algebra-matrices.qmd#def-matrix) $\genmat = \sbmat{ 2 & 1 \\ 1 & 2 }$ has the [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) $3$ and $1$,
+as @exm-eigenvalue shows.
+
+What are its [singular values](linear-algebra-decompositions.qmd#def-singular-values)?
+
+::: {.callout-tip}
+#### Hint
+
+By @thm-svd-evd, the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [singular values](linear-algebra-decompositions.qmd#def-singular-values) are [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) of $\stprod{\genmat}$.
+
+:::
+
+:::

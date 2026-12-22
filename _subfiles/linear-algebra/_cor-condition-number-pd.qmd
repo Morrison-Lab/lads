@@ -1,0 +1,30 @@
+:::{#cor-condition-number-pd}
+#### The condition number of a positive definite matrix is the ratio of its largest to its smallest eigenvalue
+
+The [condition number](#def-matrix-condition-number) of a [positive definite matrix](#def-positive-definite) $\genmat$
+is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its largest to its smallest [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue):
+
+$$
+\condnum(\genmat) = \frac{\eigvalmaxf{\genmat}}{\eigvalminf{\genmat}}
+$$ {#eq-condition-number-pd}
+
+:::
+
+::: proof
+
+Let $\genmat$ be an $\ncols \times \ncols$ [positive definite matrix](#def-positive-definite).
+
+$$
+\ba
+\condnum(\genmat)
+&= \frac{\singval_1}{\singval_{\ncols}}
+&& \text{(definition of the condition number)}
+\\
+&= \frac{\eigvalmaxf{\genmat}}{\eigvalminf{\genmat}}
+&& \text{(the singular values are the eigenvalues)}
+\ea
+$$ {#eq-condition-number-pd-proof}
+
+The second step uses @thm-pd-singular-values.
+
+:::

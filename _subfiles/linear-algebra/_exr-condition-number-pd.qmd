@@ -1,0 +1,8 @@
+:::{#exr-condition-number-pd}
+#### A condition number from eigenvalues
+
+A [positive definite matrix](#def-positive-definite) has the [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) $8$, $4$, and $2$.
+
+What is its [condition number](#def-matrix-condition-number)?
+
+:::

@@ -1,0 +1,42 @@
+:::{#thm-pd-singular-values}
+#### The singular values of a positive definite matrix are its eigenvalues
+
+The [singular values](linear-algebra-decompositions.qmd#def-singular-values) of a [positive definite matrix](#def-positive-definite) are its [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue).
+In symbols, for an $\ncols \times \ncols$ positive definite [matrix](linear-algebra-matrices.qmd#def-matrix),
+with both ordered from largest to smallest:
+
+$$
+\paren{\singval_1, \ldots, \singval_{\ncols}} = \paren{\eigval_1, \ldots, \eigval_{\ncols}}
+$$ {#eq-pd-singular-values}
+
+:::
+
+::: proof
+
+Let $\genmat$ be an $\ncols \times \ncols$ [positive definite matrix](#def-positive-definite).
+It is [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix),
+so by @thm-spectral
+there are an [orthogonal matrix](linear-algebra-special-matrices.qmd#def-orthogonal-matrix) $\eigvecmat$
+and a [diagonal matrix](linear-algebra-special-matrices.qmd#def-diagonal-matrix) $\matr{\Eigvals}$ with
+
+$$
+\genmat = \eigvecmat \matr{\Eigvals} \tp{\eigvecmat}
+$$ {#eq-pd-spectral}
+
+The [diagonal entries](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) of $\matr{\Eigvals}$ are the [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) of $\genmat$.
+The [product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) does not change when the diagonal entries and the [columns of $\eigvecmat$](linear-algebra-matrices.qmd#def-matrix-column) are reordered in the same way,
+so we can take the eigenvalues in order from largest to smallest.
+By @thm-definite-eigenvalues, every one of them is positive.
+
+If $\genmat\vx = \vzero$, then $\qform{\genmat}{\vx} = 0$,
+so $\vx = \vzero$ by the definition of a positive definite matrix.
+So the [columns of $\genmat$](linear-algebra-matrices.qmd#def-matrix-column) are [linearly independent](linear-algebra-subspaces.qmd#def-linearly-independent),
+and the [rank](linear-algebra-subspaces.qmd#def-rank) of $\genmat$ is $\ncols$.
+
+Therefore @eq-pd-spectral is a [singular value decomposition](linear-algebra-decompositions.qmd#def-svd) $\svdleft \svdmid \tp{\svdright}$ of $\genmat$,
+with $\svdleft = \svdright = \eigvecmat$ and $\svdmid = \matr{\Eigvals}$.
+The [singular values](linear-algebra-decompositions.qmd#def-singular-values) of $\genmat$ are the diagonal entries of $\svdmid$,
+which here are the eigenvalues.
+They do not depend on which decomposition is chosen (@rem-svd-not-unique).
+
+:::

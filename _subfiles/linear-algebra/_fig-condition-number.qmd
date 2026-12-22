@@ -1,0 +1,68 @@
+::: {#fig-condition-number}
+
+```{r}
+#| label: condition-number-circle
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Two curves centered at the origin of a plane. The image under the identity
+#|   matrix, dashed, is the circle of radius 1. The image under A, solid, is an
+#|   ellipse tilted along the rising diagonal. A segment from the origin along
+#|   the rising diagonal to the ellipse has length 3, and a segment along the
+#|   falling diagonal to the ellipse has length 1.
+
+angle <- seq(0, 2 * pi, length.out = 201)
+circle_first <- cos(angle)
+circle_second <- sin(angle)
+identity_image <- tibble::tibble(
+  matrix = "identity matrix",
+  `first coordinate` = circle_first,
+  `second coordinate` = circle_second
+)
+a_image <- tibble::tibble(
+  matrix = "A",
+  `first coordinate` = 2 * circle_first + circle_second,
+  `second coordinate` = circle_first + 2 * circle_second
+)
+curves <- dplyr::bind_rows(identity_image, a_image)
+
+# Each radius ends at its length times a unit eigenvector.
+half <- sqrt(0.5)
+radii <- tibble::tribble(
+  ~radius, ~x_end,   ~y_end,   ~x_text, ~y_text,
+  3,       3 * half, 3 * half, 1.35,    1,
+  1,       half,     -half,    0.2,     -0.5
+)
+line_types <- c("identity matrix" = "dashed", A = "solid")
+line_colours <- c("identity matrix" = "#D55E00", A = "#0072B2")
+
+curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `first coordinate`, y = `second coordinate`) +
+  ggplot2::geom_path(
+    ggplot2::aes(colour = matrix, linetype = matrix),
+    linewidth = 0.8
+  ) +
+  ggplot2::geom_segment(
+    data = radii,
+    ggplot2::aes(x = 0, y = 0, xend = x_end, yend = y_end),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_text(
+    data = radii,
+    ggplot2::aes(x = x_text, y = y_text, label = radius)
+  ) +
+  ggplot2::scale_linetype_manual(values = line_types) +
+  ggplot2::scale_colour_manual(values = line_colours) +
+  ggplot2::coord_fixed() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [images](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) of the [circle](linear-algebra-vectors.qmd#def-circle) of radius $1$ under the two [matrices](linear-algebra-matrices.qmd#def-matrix) of @exm-condition-number.
+The image under $\genmat$ is an [ellipse](linear-algebra-vectors.qmd#def-ellipse).
+The two segments are its longest radius, $3$, and its shortest radius, $1$.
+These two numbers are the [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) of $\genmat$,
+and their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the [condition number](#def-matrix-condition-number).
+The [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix) leaves the circle as it is.
+
+:::
