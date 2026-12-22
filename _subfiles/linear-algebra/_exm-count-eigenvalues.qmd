@@ -32,7 +32,8 @@ $$
 \ea
 $$ {#eq-repeated-characteristic-polynomial}
 
-So $2$ is its only complex eigenvalue, and its algebraic multiplicity is $2$, again the number of columns.
+So $2$ is its only complex eigenvalue,
+and its algebraic multiplicity is $2$, again the number of columns.
 Its [geometric multiplicity](linear-algebra-diagonalization.qmd#def-geometric-multiplicity) is only $1$:
 the equation $\genmat \eigvec = 2 \eigvec$ requires the second entry of $\eigvec$ to be $0$,
 so every [eigenvector](linear-algebra-decompositions.qmd#def-eigenvector) is a multiple of $\tp{(1, 0)}$.

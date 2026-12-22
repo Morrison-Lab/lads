@@ -1,0 +1,13 @@
+:::{#rem-characteristic-proofs}
+#### These notes do not prove the last two theorems
+
+@axler2024linear [Result 9.51, p. 358] proves that the [complex eigenvalues](#def-complex-eigenvalue) are the [roots](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of the [characteristic polynomial](#def-characteristic-polynomial) (@thm-characteristic-roots).
+The proof uses a fact that these notes do not cover:
+a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) is [invertible](linear-algebra-special-matrices.qmd#def-invertible-matrix) exactly when its [determinant](linear-algebra-determinants.qmd#def-determinant) is not zero.
+
+The rotation of @exm-characteristic-polynomial agrees with both theorems.
+Its characteristic polynomial $\cplxvar^2 + 1$ has [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $2$,
+the number of [columns](linear-algebra-matrices.qmd#def-matrix-column) of $\rotmat$,
+and its roots $\imagunit$ and $-\imagunit$ are the complex eigenvalues of $\rotmat$.
+
+:::

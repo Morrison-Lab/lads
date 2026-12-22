@@ -102,6 +102,10 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_rem-characteristic-proofs.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-algebraic-multiplicity.qmd >}}
 
 {{< slidebreak >}}
