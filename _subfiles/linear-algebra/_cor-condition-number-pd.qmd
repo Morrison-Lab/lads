@@ -13,6 +13,7 @@ $$ {#eq-condition-number-pd}
 ::: proof
 
 Let $\genmat$ be an $\ncols \times \ncols$ [positive definite matrix](#def-positive-definite).
+By @thm-pd-singular-values, its [singular values](linear-algebra-decompositions.qmd#def-singular-values) are its [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue).
 
 $$
 \ba
@@ -24,7 +25,5 @@ $$
 && \text{(the singular values are the eigenvalues)}
 \ea
 $$ {#eq-condition-number-pd-proof}
-
-The second step uses @thm-pd-singular-values.
 
 :::

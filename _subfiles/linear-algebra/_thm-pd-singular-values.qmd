@@ -24,11 +24,13 @@ $$
 $$ {#eq-pd-spectral}
 
 The [diagonal entries](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) of $\matr{\Eigvals}$ are the [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) of $\genmat$.
-The [product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) does not change when the diagonal entries and the [columns of $\eigvecmat$](linear-algebra-matrices.qmd#def-matrix-column) are reordered in the same way,
+The [product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) does not change
+when the diagonal entries and the [columns of $\eigvecmat$](linear-algebra-matrices.qmd#def-matrix-column) are reordered in the same way,
 so we can take the eigenvalues in order from largest to smallest.
 By @thm-definite-eigenvalues, every one of them is positive.
 
-If $\genmat\vx = \vzero$, then $\qform{\genmat}{\vx} = 0$,
+If $\genmat\vx = \vzero$,
+then $\qform{\genmat}{\vx} = 0$,
 so $\vx = \vzero$ by the definition of a positive definite matrix.
 So the [columns of $\genmat$](linear-algebra-matrices.qmd#def-matrix-column) are [linearly independent](linear-algebra-subspaces.qmd#def-linearly-independent),
 and the [rank](linear-algebra-subspaces.qmd#def-rank) of $\genmat$ is $\ncols$.
