@@ -1,0 +1,96 @@
+:::{#exm-rotation-eigenvalues}
+#### A rotation with two complex eigenvalues and no real one
+
+Let $\rotmat$ be the [matrix](linear-algebra-matrices.qmd#def-matrix)
+
+$$
+\rotmat = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+$$ {#eq-rotation-matrix}
+
+[Multiplying](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) by $\rotmat$ turns each [vector](linear-algebra-vectors.qmd#def-real-coordinate-space) of the plane counterclockwise by a right [angle](linear-algebra-angles.qmd#def-angle).
+@fig-rotation-eigenvalues shows three vectors and their [images](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image).
+No image lies on the line through its own vector,
+so $\rotmat$ has [no real eigenvalue](linear-algebra-decompositions.qmd#rem-real-eigenvalues).
+
+Over the [complex numbers](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number), $\imagunit$ is an eigenvalue of $\rotmat$, with the [complex eigenvector](#def-complex-eigenvector) $\tp{(1, -\imagunit)}$:
+
+$$
+\ba
+\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+\begin{bmatrix} 1 \\ -\imagunit \end{bmatrix}
+&= \begin{bmatrix} \imagunit \\ 1 \end{bmatrix}
+&& \text{(multiply)}
+\\
+&= \begin{bmatrix} \imagunit \cd 1 \\ \imagunit \cd \paren{-\imagunit} \end{bmatrix}
+&& \text{(} \imagunit \cd \paren{-\imagunit} = -\imagunit^2 = 1 \text{)}
+\\
+&= \imagunit \begin{bmatrix} 1 \\ -\imagunit \end{bmatrix}
+&& \text{(factor out } \imagunit \text{)}
+\ea
+$$ {#eq-rotation-eigenvalue-i}
+
+And $-\imagunit$ is an eigenvalue of $\rotmat$, with the complex eigenvector $\tp{(1, \imagunit)}$:
+
+$$
+\ba
+\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+\begin{bmatrix} 1 \\ \imagunit \end{bmatrix}
+&= \begin{bmatrix} -\imagunit \\ 1 \end{bmatrix}
+&& \text{(multiply)}
+\\
+&= \begin{bmatrix} -\imagunit \cd 1 \\ -\imagunit \cd \imagunit \end{bmatrix}
+&& \text{(} -\imagunit \cd \imagunit = -\imagunit^2 = 1 \text{)}
+\\
+&= -\imagunit \begin{bmatrix} 1 \\ \imagunit \end{bmatrix}
+&& \text{(factor out } -\imagunit \text{)}
+\ea
+$$ {#eq-rotation-eigenvalue-minus-i}
+
+```{r}
+#| label: fig-rotation-eigenvalues
+#| fig-cap: "Three vectors and their images under a rotation by a right angle"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Six arrows from the origin of a plane, in three colors. In each color a
+#|   dashed arrow marks a vector and a solid arrow of the same length marks its
+#|   image, turned counterclockwise by a right angle. No solid arrow lies on the
+#|   line through the dashed arrow of its color.
+
+rotation <- matrix(c(0, 1, -1, 0), nrow = 2)
+first <- c(2, 1, -1)
+second <- c(0, 1.5, 1)
+images <- rotation %*% rbind(first, second)
+vector_names <- c("(2, 0)", "(1, 1.5)", "(-1, 1)")
+
+rotation_arrows <- tibble::tibble(
+  vector = rep(vector_names, times = 2),
+  arrow_type = rep(c("vector", "image"), each = 3),
+  x_end = c(first, images[1, ]),
+  y_end = c(second, images[2, ])
+)
+arrow_lines <- c(vector = "dashed", image = "solid")
+arrow_head <- grid::arrow(length = grid::unit(0.1, "inches"))
+
+rotation_arrows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = 0, y = 0, xend = x_end, yend = y_end,
+    colour = vector, linetype = arrow_type
+  ) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_vline(xintercept = 0, colour = "grey60") +
+  ggplot2::geom_segment(arrow = arrow_head, linewidth = 0.8) +
+  ggplot2::scale_linetype_manual(values = arrow_lines) +
+  ggplot2::scale_colour_viridis_d(end = 0.8) +
+  ggplot2::coord_fixed(xlim = c(-2, 2.2), ylim = c(-1.2, 2.2)) +
+  ggplot2::labs(
+    x = "First coordinate", y = "Second coordinate",
+    colour = "Vector", linetype = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
+```
+
+:::

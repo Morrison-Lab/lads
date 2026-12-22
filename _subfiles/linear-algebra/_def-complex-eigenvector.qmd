@@ -1,0 +1,8 @@
+:::{#def-complex-eigenvector}
+#### Complex eigenvector
+
+Each nonzero [complex vector](#def-complex-vector) $\eigvec$ that satisfies @eq-complex-eigenvalue is a **complex eigenvector** of $\genmat$
+for the [complex eigenvalue](#def-complex-eigenvalue) $\eigval$
+[@axler2024linear, Definition 5.8, p. 135; @wiktionary_complex; @wiktionary_eigenvector].
+
+:::

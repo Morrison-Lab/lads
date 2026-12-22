@@ -1,0 +1,8 @@
+:::{#def-algebraic-multiplicity}
+#### Algebraic multiplicity
+
+The **algebraic multiplicity** of a [complex eigenvalue](#def-complex-eigenvalue) of a [matrix](linear-algebra-matrices.qmd#def-matrix)
+is its [multiplicity](https://morrison-lab.github.io/mds/algebra-complex.html#def-root-multiplicity) as a [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of the [characteristic polynomial](#def-characteristic-polynomial) of the matrix
+[@axler2024linear, Section 8B, p. 311; @wikipedia_algebraic_multiplicity].
+
+:::

@@ -1,0 +1,28 @@
+:::{#cor-count-eigenvalues}
+#### The algebraic multiplicities of the complex eigenvalues of a matrix add up to its number of columns
+
+Every [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) has at least one [complex eigenvalue](#def-complex-eigenvalue),
+and by @thm-characteristic-degree the [algebraic multiplicities](#def-algebraic-multiplicity) of its different complex eigenvalues add up to its number of [columns](linear-algebra-matrices.qmd#def-matrix-column).
+In symbols, for an $\ncols \times \ncols$ [matrix](linear-algebra-matrices.qmd#def-matrix) $\genmat$,
+
+$$
+\sum_{\eigval \in \bbC : \, \charpolyf{\genmat}{\eigval} = 0} \paren{\text{algebraic multiplicity of } \eigval} = \ncols.
+$$ {#eq-count-eigenvalues}
+
+:::
+
+::: proof
+
+By @thm-characteristic-degree,
+the [characteristic polynomial](#def-characteristic-polynomial) of $\genmat$ is a [complex polynomial](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-polynomial) of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $\ncols$.
+A [matrix](linear-algebra-matrices.qmd#def-matrix) has at least one [column](linear-algebra-matrices.qmd#def-matrix-column),
+so this degree is at least one.
+By the [fundamental theorem of algebra](https://morrison-lab.github.io/mds/algebra-complex.html#thm-fundamental-algebra), it has a [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root),
+and by @thm-characteristic-roots that root is a [complex eigenvalue](#def-complex-eigenvalue) of $\genmat$.
+
+The [multiplicities of the roots of a complex polynomial add up to its degree](https://morrison-lab.github.io/mds/algebra-complex.html#cor-count-roots),
+which is $\ncols$ here.
+The [algebraic multiplicity](#def-algebraic-multiplicity) of each complex eigenvalue is its multiplicity as a root,
+so the algebraic multiplicities add up to $\ncols$.
+
+:::
