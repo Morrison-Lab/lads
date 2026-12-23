@@ -1,0 +1,17 @@
+:::{#sol-kronecker-eigenvalues}
+
+By @eq-kronecker-eigendecomposition, each [eigenvalue](#def-eigenvalue) of the [Kronecker product](#def-kronecker-product) is an eigenvalue of $\genmat$ times an eigenvalue of $\genmatb$:
+
+$$
+\ba
+3 \cd 1 &= 3,
+&
+3 \cd 2 &= 6,
+&
+1 \cd 1 &= 1,
+&
+1 \cd 2 &= 2.
+\ea
+$$ {#eq-sol-kronecker-eigenvalues}
+
+:::

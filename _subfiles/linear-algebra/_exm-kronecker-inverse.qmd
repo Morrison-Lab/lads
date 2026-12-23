@@ -1,0 +1,71 @@
+:::{#exm-kronecker-inverse}
+#### Inverting a large matrix by inverting two small ones
+
+Let $\genmat = \sbmat{2 & 0 \\ 0 & 1}$ and $\genmatb = \sbmat{1 & 1 \\ 0 & 1}$.
+Their [inverses](#def-matrix-inverse) are
+$\invn{\genmat} = \sbmat{1/2 & 0 \\ 0 & 1}$ and $\invn{\genmatb} = \sbmat{1 & -1 \\ 0 & 1}$.
+
+By @thm-kronecker-inverse, the inverse of the [Kronecker product](#def-kronecker-product) is
+
+$$
+\ba
+\inv{\genmat \otimes \genmatb}
+&= \invn{\genmat} \otimes \invn{\genmatb}
+&& \text{(inverse of a Kronecker product)}
+\\
+&= \sbmat{
+1/2 & -1/2 & 0 & 0 \\
+0 & 1/2 & 0 & 0 \\
+0 & 0 & 1 & -1 \\
+0 & 0 & 0 & 1
+}.
+&& \text{(definition of the Kronecker product)}
+\ea
+$$ {#eq-exm-kronecker-inverse}
+
+@fig-kronecker-inverse shows both of these [matrices](#def-matrix).
+Every [block](#def-block-matrix) on the left is a multiple of $\genmatb$,
+and every block on the right is a multiple of $\invn{\genmatb}$.
+
+```{r}
+#| label: fig-kronecker-inverse
+#| fig-cap: "The entries of a Kronecker product and of its inverse: thick lines separate the blocks"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two four by four grids of numbers, each cut into four two by two blocks.
+#|   In the Kronecker product, the top left block is twice B, the bottom right
+#|   block is B, and the other two blocks are zero. In the inverse, the top
+#|   left block is half of the inverse of B, the bottom right block is the
+#|   inverse of B, and the other two blocks are zero.
+
+matrix_a <- matrix(c(2, 0, 0, 1), nrow = 2)
+matrix_b <- matrix(c(1, 0, 1, 1), nrow = 2)
+panel_names <- c("Kronecker product", "Its inverse")
+entries <- tidyr::expand_grid(
+  panel = factor(panel_names, levels = panel_names),
+  column = 1:4,
+  row = 1:4
+) |>
+  dplyr::mutate(
+    entry = c(kronecker(matrix_a, matrix_b), kronecker(solve(matrix_a), solve(matrix_b)))
+  ) |>
+  labelled::set_variable_labels(row = "Row", column = "Column", entry = "Entry")
+
+entries |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = column, y = row, fill = entry) +
+  ggplot2::geom_tile(colour = "grey60") +
+  ggplot2::geom_text(ggplot2::aes(label = entry)) +
+  ggplot2::geom_hline(yintercept = 2.5, linewidth = 1.2) +
+  ggplot2::geom_vline(xintercept = 2.5, linewidth = 1.2) +
+  ggplot2::scale_fill_gradient2(low = "#e6a08c", high = "#8fa3e6") +
+  ggplot2::scale_y_reverse() +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::coord_equal()
+```
+
+:::

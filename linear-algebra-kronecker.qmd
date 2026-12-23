@@ -1,0 +1,105 @@
+---
+title: "Kronecker Products"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-kronecker-slides.html
+  pdf:
+    output-file: linear-algebra-kronecker-handout.pdf
+  docx:
+    output-file: linear-algebra-kronecker.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [Kronecker product](#def-kronecker-product) puts a multiple of one [matrix](#def-matrix) in each [block](#def-block-matrix) of a larger one.
+The results on this page find [products](#def-matrix-mult), [inverses](#def-matrix-inverse), and [determinants](#def-determinant) of the large matrix
+by working only with the two small ones.
+
+# Products of Kronecker products {#sec-kronecker-mixed-product}
+
+{{< include lads/_subfiles/linear-algebra/_exr-kronecker-mixed-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_sol-kronecker-mixed-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_thm-kronecker-mixed-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-kronecker-mixed-product.qmd >}}
+
+# Transposes {#sec-kronecker-transpose}
+
+{{< include lads/_subfiles/linear-algebra/_thm-kronecker-transpose.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-kronecker-transpose.qmd >}}
+
+# Inverses {#sec-kronecker-inverse}
+
+{{< include lads/_subfiles/linear-algebra/_exr-kronecker-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_sol-kronecker-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_thm-kronecker-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-kronecker-inverse.qmd >}}
+
+# Vectorized products {#sec-vec-triple-product}
+
+{{< include lads/_subfiles/linear-algebra/_exr-vec-triple-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_sol-vec-triple-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_thm-vec-triple-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-vec-triple-product.qmd >}}
+
+# Determinants {#sec-kronecker-det}
+
+{{< include lads/_subfiles/linear-algebra/_exr-kronecker-det.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_sol-kronecker-det.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_thm-kronecker-det.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-kronecker-det.qmd >}}
+
+# Eigenvalues {#sec-kronecker-eigenvalues}
+
+{{< include lads/_subfiles/linear-algebra/_exr-kronecker-eigenvalues.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_sol-kronecker-eigenvalues.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_cor-kronecker-pd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-kronecker-pd.qmd >}}

@@ -1,0 +1,40 @@
+:::{#sol-vec-triple-product}
+
+First, find the [product](#def-matrix-mult) of the three [matrices](#def-matrix), and then stack its [columns](#def-matrix-column):
+
+$$
+\ba
+\vctf{\genmat\genmatb\genmatc}
+&= \vctf{\sbmat{17 \\ 6} \sbmat{1 & 4}}
+&& \text{(multiply the first two)}
+\\
+&= \vctf{\sbmat{17 & 68 \\ 6 & 24}}
+&& \text{(multiply)}
+\\
+&= \sbmat{17 \\ 6 \\ 68 \\ 24}
+&& \text{(definition of vectorization)}
+\ea
+$$ {#eq-sol-vec-triple-product}
+
+Second, form the [Kronecker product](#def-kronecker-product), and then its product with the [vectorization](#def-vectorization) of $\genmatb$.
+The [matrix](#def-matrix) $\genmatb$ has only one [column](#def-matrix-column),
+so its vectorization is $\genmatb$ itself:
+
+$$
+\ba
+\paren{\tp{\genmatc} \otimes \genmat} \vctf{\genmatb}
+&= \paren{\sbmat{1 \\ 4} \otimes \sbmat{1 & 2 \\ 0 & 1}} \sbmat{5 \\ 6}
+&& \text{(substitute)}
+\\
+&= \sbmat{1 & 2 \\ 0 & 1 \\ 4 & 8 \\ 0 & 4}
+\sbmat{5 \\ 6}
+&& \text{(definition of the Kronecker product)}
+\\
+&= \sbmat{17 \\ 6 \\ 68 \\ 24}
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-vec-triple-product-kronecker}
+
+The two results are the same [vector](#def-column-vector).
+
+:::

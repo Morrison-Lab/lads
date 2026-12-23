@@ -1,0 +1,31 @@
+:::{#thm-kronecker-transpose}
+#### The transpose of a Kronecker product is the Kronecker product of the transposes
+
+Let $\genmat$ and $\genmatb$ be [matrices](#def-matrix).
+The [transpose](#def-matrix-transpose) of their [Kronecker product](#def-kronecker-product) is the Kronecker [product](#def-matrix-mult) of their transposes, in the same order
+[@wikipedia_kronecker_product]:
+
+$$
+\tp{(\genmat \otimes \genmatb)} = \tp{\genmat} \otimes \tp{\genmatb}
+$$ {#eq-kronecker-transpose}
+
+:::
+
+::: proof
+
+By @def-kronecker-product, entry $(\rowidxalt, \colidxalt)$ of [block](#def-block-matrix) $(\rowidx, \colidx)$ of $\genmat \otimes \genmatb$ is $\genent{\rowidx}{\colidx} \genentb{\rowidxalt}{\colidxalt}$.
+Transposing swaps the [row](#def-matrix-row) and the [column](#def-matrix-column), both of the block and within the block,
+so this number is entry $(\colidxalt, \rowidxalt)$ of block $(\colidx, \rowidx)$ of the left side.
+Entry $(\colidxalt, \rowidxalt)$ of block $(\colidx, \rowidx)$ of the right side is
+
+$$
+\ba
+\paren{\tp{\genmat}}_{\colidx\rowidx} \paren{\tp{\genmatb}}_{\colidxalt\rowidxalt}
+&= \genent{\rowidx}{\colidx} \genentb{\rowidxalt}{\colidxalt},
+&& \text{(@def-matrix-transpose, twice)}
+\ea
+$$ {#eq-kronecker-transpose-entries}
+
+which is the same number.
+
+:::

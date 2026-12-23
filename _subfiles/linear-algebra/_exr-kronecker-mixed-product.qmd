@@ -1,0 +1,21 @@
+:::{#exr-kronecker-mixed-product}
+#### Multiplying two Kronecker products
+
+Let
+
+$$
+\ba
+\genmat &= \sbmat{1 & 2 \\ 3 & 4},
+&
+\genmatb &= \sbmat{0 & 1 \\ 1 & 0},
+&
+\genmatc &= \sbmat{1 \\ 1},
+&
+\genmatd &= \sbmat{5 \\ 6}.
+\ea
+$$ {#eq-exr-kronecker-mixed-matrices}
+
+Compare the [product](#def-matrix-mult) $(\genmat \otimes \genmatb)(\genmatc \otimes \genmatd)$ of two [Kronecker products](#def-kronecker-product)
+with the Kronecker product $\genmat\genmatc \otimes \genmatb\genmatd$ of two products.
+
+:::

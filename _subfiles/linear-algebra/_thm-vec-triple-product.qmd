@@ -1,0 +1,45 @@
+:::{#thm-vec-triple-product}
+#### The vectorization of a product of three matrices is a Kronecker product times the vectorization of the middle matrix
+
+Let $\genmat$, $\genmatb$, and $\genmatc$ be [matrices](#def-matrix)
+whose sizes let the [product](#def-matrix-mult) $\genmat\genmatb\genmatc$ be formed.
+The [vectorization](#def-vectorization) of this product is the [Kronecker product](#def-kronecker-product) of $\tp{\genmatc}$ and $\genmat$,
+times the vectorization of the middle [matrix](#def-matrix), $\genmatb$
+[@wikipedia_vectorization]:
+
+$$
+\vctf{\genmat\genmatb\genmatc}
+= \paren{\tp{\genmatc} \otimes \genmat} \vctf{\genmatb}
+$$ {#eq-vec-triple-product}
+
+:::
+
+::: proof
+
+Let $\genmatb_{:,\sumidx}$ denote [column $\sumidx$ of](#def-matrix-column) $\genmatb$.
+Column $\colidx$ of $\genmat\genmatb\genmatc$ is $\genmat\genmatb$ times [column](#def-matrix-column) $\colidx$ of $\genmatc$:
+
+$$
+\ba
+(\genmat\genmatb\genmatc)_{:,\colidx}
+&= \genmat \paren{\genmatb \genmatc_{:,\colidx}}
+&& \text{(associativity)}
+\\
+&= \genmat \sum_{\sumidx} \genentc{\sumidx}{\colidx} \genmatb_{:,\sumidx}
+&& \text{(combine the columns)}
+\\
+&= \sum_{\sumidx} \paren{\genentc{\sumidx}{\colidx} \genmat} \genmatb_{:,\sumidx}
+&& \text{(distribute, and regroup the scalar)}
+\ea
+$$ {#eq-vec-triple-product-column}
+
+These steps are @thm-matmul-assoc, @thm-matvec-columns, and @thm-matmul-distrib with @thm-scalar-matmul.
+
+By @def-matrix-transpose, $\genentc{\sumidx}{\colidx}$ is entry $(\colidx, \sumidx)$ of $\tp{\genmatc}$,
+so $\genentc{\sumidx}{\colidx} \genmat$ is [block](#def-block-matrix) $(\colidx, \sumidx)$ of $\tp{\genmatc} \otimes \genmat$.
+The last line of @eq-vec-triple-product-column is therefore the [sum](#def-vector-addition) of the [products](#def-matrix-mult) of the blocks in the $\colidx$th block [row of](#def-matrix-row) $\tp{\genmatc} \otimes \genmat$ with the matching [columns of](#def-matrix-column) $\genmatb$.
+That [vector](#def-column-vector) is the $\colidx$th part of $\paren{\tp{\genmatc} \otimes \genmat} \vctf{\genmatb}$,
+since $\vctf{\genmatb}$ stacks the [columns](#def-matrix-column) of $\genmatb$.
+Stacking @eq-vec-triple-product-column over all the values of $\colidx$ gives @eq-vec-triple-product.
+
+:::

@@ -1,0 +1,43 @@
+:::{#thm-kronecker-mixed-product}
+#### The product of two Kronecker products is the Kronecker product of the products
+
+Let $\genmat$, $\genmatb$, $\genmatc$, and $\genmatd$ be [matrices](#def-matrix)
+whose sizes let the [products](#def-matrix-mult) $\genmat\genmatc$ and $\genmatb\genmatd$ be formed.
+The product of the two [Kronecker products](#def-kronecker-product) is the Kronecker product of the products
+[@wikipedia_kronecker_product]:
+
+$$
+(\genmat \otimes \genmatb)(\genmatc \otimes \genmatd)
+= \genmat\genmatc \otimes \genmatb\genmatd
+$$ {#eq-kronecker-mixed-product}
+
+:::
+
+::: proof
+
+By @def-kronecker-product, [block](#def-block-matrix) $(\rowidx, \sumidx)$ of $\genmat \otimes \genmatb$ is $\genent{\rowidx}{\sumidx} \genmatb$,
+and block $(\sumidx, \colidx)$ of $\genmatc \otimes \genmatd$ is $\genentc{\sumidx}{\colidx} \genmatd$.
+Entry $(\rowidxalt, \colidxalt)$ of block $(\rowidx, \colidx)$ of the left side is
+
+$$
+\ba
+\sum_{\sumidx} \sum_{\sumidxinner}
+\paren{\genent{\rowidx}{\sumidx} \genentb{\rowidxalt}{\sumidxinner}}
+\paren{\genentc{\sumidx}{\colidx} \genentd{\sumidxinner}{\colidxalt}}
+&= \sum_{\sumidx} \genent{\rowidx}{\sumidx} \genentc{\sumidx}{\colidx}
+\sum_{\sumidxinner} \genentb{\rowidxalt}{\sumidxinner} \genentd{\sumidxinner}{\colidxalt}
+&& \text{(factor out of the inner sum)}
+\\
+&= \paren{\sum_{\sumidx} \genent{\rowidx}{\sumidx} \genentc{\sumidx}{\colidx}}
+\paren{\sum_{\sumidxinner} \genentb{\rowidxalt}{\sumidxinner} \genentd{\sumidxinner}{\colidxalt}}
+&& \text{(factor out of the outer sum)}
+\\
+&= (\genmat\genmatc)_{\rowidx\colidx} (\genmatb\genmatd)_{\rowidxalt\colidxalt},
+&& \text{(matrix multiplication, twice)}
+\ea
+$$ {#eq-kronecker-mixed-product-entries}
+
+where the last step uses the definition of [matrix multiplication](#def-matrix-mult).
+The result is entry $(\rowidxalt, \colidxalt)$ of block $(\rowidx, \colidx)$ of the right side.
+
+:::

@@ -1,0 +1,25 @@
+:::{#exm-kronecker-transpose}
+#### Transposing a Kronecker product
+
+Let $\genmat = \sbmat{2 & 1}$ and $\genmatb = \sbmat{1 \\ 3}$.
+The [transpose](#def-matrix-transpose) of their [Kronecker product](#def-kronecker-product) is
+
+$$
+\ba
+\tp{(\genmat \otimes \genmatb)}
+&= \tp{\sbmat{2 & 1 \\ 6 & 3}}
+&& \text{(definition of the Kronecker product)}
+\\
+&= \sbmat{2 & 6 \\ 1 & 3}
+&& \text{(definition of the transpose)}
+\\
+&= \sbmat{2 \\ 1} \otimes \sbmat{1 & 3},
+&& \text{(definition of the Kronecker product)}
+\ea
+$$ {#eq-exm-kronecker-transpose}
+
+which is $\tp{\genmat} \otimes \tp{\genmatb}$, as @thm-kronecker-transpose says.
+
+<!-- no-figure: the example transposes one small matrix of numbers -->
+
+:::

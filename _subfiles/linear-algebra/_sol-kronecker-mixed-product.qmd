@@ -1,0 +1,40 @@
+:::{#sol-kronecker-mixed-product}
+
+First, form the two [Kronecker products](#def-kronecker-product), and then take their [product](#def-matrix-mult):
+
+$$
+\ba
+(\genmat \otimes \genmatb)(\genmatc \otimes \genmatd)
+&= \sbmat{
+0 & 1 & 0 & 2 \\
+1 & 0 & 2 & 0 \\
+0 & 3 & 0 & 4 \\
+3 & 0 & 4 & 0
+}
+\sbmat{5 \\ 6 \\ 5 \\ 6}
+&& \text{(definition of the Kronecker product)}
+\\
+&= \sbmat{18 \\ 15 \\ 42 \\ 35}
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-kronecker-mixed-left}
+
+Second, form the two products, and then take their Kronecker product:
+
+$$
+\ba
+\genmat\genmatc \otimes \genmatb\genmatd
+&= \sbmat{3 \\ 7} \otimes \sbmat{6 \\ 5}
+&& \text{(multiply)}
+\\
+&= \sbmat{3 \cd 6 \\ 3 \cd 5 \\ 7 \cd 6 \\ 7 \cd 5}
+&& \text{(definition of the Kronecker product)}
+\\
+&= \sbmat{18 \\ 15 \\ 42 \\ 35}
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-kronecker-mixed-right}
+
+The two results are the same [vector](#def-column-vector).
+
+:::
