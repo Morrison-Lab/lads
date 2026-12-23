@@ -1,9 +1,12 @@
 :::{#exm-quadratic-form-surface}
 #### The graph of a quadratic form in two variables
 
+<!-- check-literal-math-letters: allow -->
 For $\matr{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$,
 the [quadratic form](#def-quadratic-form)
+<!-- check-literal-math-letters: allow -->
 $\qform{\matr{S}}{\vx} = x_1^2 + 2 x_1 x_2 + 3 x_2^2$ of @rem-quadratic-forms-in-statistics
+<!-- check-literal-math-letters: allow -->
 gives one number for each [vector](linear-algebra-vectors.qmd#def-column-vector) $\vx = (x_1, x_2)$,
 so its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) is a surface in $\reals^3$ (@fig-quadratic-form-surface).
 At $\vx = (1, 2)$ the height is $1 + 4 + 12 = 17$.
@@ -99,6 +102,7 @@ point_ends <- grDevices::trans3d(
 graphics::points(point_ends, pch = 19, col = "#D55E00")
 ```
 
+<!-- check-literal-math-letters: allow -->
 The surface $y = x_1^2 + 2 x_1 x_2 + 3 x_2^2$ over $[-2, 2]^2$.
 The two marked [points](linear-algebra-vectors.qmd#def-real-coordinate-space), over $(1, 2)$ and $(-1, -2)$,
 are both at height $17$.

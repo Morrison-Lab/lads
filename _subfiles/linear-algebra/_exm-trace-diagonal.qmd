@@ -4,7 +4,7 @@
 Take
 
 $$
-\matr{M} = \begin{bmatrix} 2 & 5 & 1 \\ 0 & 3 & 7 \\ 4 & 6 & -1 \end{bmatrix}.
+\genmat = \begin{bmatrix} 2 & 5 & 1 \\ 0 & 3 & 7 \\ 4 & 6 & -1 \end{bmatrix}.
 $$ {#eq-trace-diagonal-matrix}
 
 Its [trace](#def-trace) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
@@ -13,7 +13,7 @@ shaded in @fig-trace-diagonal:
 
 $$
 \ba
-\trf{\matr{M}}
+\trf{\genmat}
 &= 2 + 3 + (-1)
 && \text{(definition of the trace)}
 \\
@@ -52,7 +52,7 @@ cells |>
   ggplot2::theme(panel.grid = ggplot2::element_blank())
 ```
 
-The entries of $\matr{M}$, with the [diagonal](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) shaded.
+The entries of $\genmat$, with the [diagonal](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) shaded.
 The [trace](#def-trace) adds the shaded entries only.
 
 :::
