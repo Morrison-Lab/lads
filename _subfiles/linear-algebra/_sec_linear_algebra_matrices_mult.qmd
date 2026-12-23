@@ -1,5 +1,9 @@
 {{< include /lads/_subfiles/linear-algebra/_def-matrix-mult.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-matrix-mult-entry.qmd >}}
+
 {{< include /lads/_subfiles/linear-algebra/_note-def-matrix-mult.qmd >}}
 
 {{< slidebreak >}}

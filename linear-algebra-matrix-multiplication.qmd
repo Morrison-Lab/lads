@@ -16,6 +16,8 @@ format:
 
 {{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult.qmd >}}
 
+[]{#square-and-identity-matrices}
+
 # Identity matrices
 
 {{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_identity.qmd >}}

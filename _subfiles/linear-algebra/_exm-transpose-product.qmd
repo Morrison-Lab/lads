@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: A and B are generic matrices, as in the definition of the product -->
+
 :::{#exm-transpose-product}
 #### One entry of a product and of its transpose
 
@@ -10,8 +12,8 @@ $$
 $$ {#eq-transpose-product-factors}
 
 Entry $(1, 2)$ of the [product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) $\matr{A}\matr{B}$
-is the [dot product](linear-algebra-vectors.qmd#def-dot-product) of [row](linear-algebra-matrices.qmd#def-matrix-row) $1$ of $\matr{A}$
-with [column](linear-algebra-matrices.qmd#def-matrix-column) $2$ of $\matr{B}$:
+is the [dot product](linear-algebra-vectors.qmd#def-dot-product) of the first [row of $\matr{A}$](linear-algebra-matrices.qmd#def-matrix-row)
+with the second [column of $\matr{B}$](linear-algebra-matrices.qmd#def-matrix-column):
 
 $$
 \ba
@@ -26,7 +28,7 @@ $$ {#eq-transpose-product-entry}
 
 [Transposing](linear-algebra-matrices.qmd#def-matrix-transpose) turns that column of $\matr{B}$ into row $2$ of $\tp{\matr{B}}$,
 and that row of $\matr{A}$ into column $1$ of $\tp{\matr{A}}$.
-So the same two lists of numbers meet at entry $(2, 1)$ of $\tp{\matr{B}}\,\tp{\matr{A}}$:
+So the same numbers are multiplied and added at entry $(2, 1)$ of $\tp{\matr{B}}\,\tp{\matr{A}}$:
 
 $$
 \ba
@@ -38,6 +40,11 @@ $$
 && \text{(multiply and add)}
 \ea
 $$ {#eq-transpose-product-entry-transposed}
+
+By the definition of the transpose, entry $(2, 1)$ of $\tp{(\matr{A}\matr{B})}$ is $(\matr{A}\matr{B})_{12}$,
+which is also $9$.
+So $\tp{(\matr{A}\matr{B})}$ and $\tp{\matr{B}}\,\tp{\matr{A}}$ agree in this entry,
+as @thm-transpose-product says they do in every entry.
 
 @fig-transpose-product shades both computations.
 
@@ -90,7 +97,9 @@ cells <- panels |>
     column = as.character(column)
   )
 shades <- c("TRUE" = "#E69F00", "FALSE" = "white")
-no_grid <- ggplot2::element_blank()
+# No tick labels: the panels differ in size, so shared ticks would number
+# rows and columns that the smaller matrices do not have.
+blank <- ggplot2::element_blank()
 large_text <- ggplot2::element_text(size = 13)
 
 cells |>
@@ -107,11 +116,17 @@ cells |>
   ggplot2::scale_fill_manual(values = shades, guide = "none") +
   ggplot2::coord_fixed() +
   ggplot2::theme_minimal() +
-  ggplot2::theme(panel.grid = no_grid, strip.text = large_text)
+  ggplot2::theme(
+    panel.grid = blank,
+    axis.text = blank,
+    strip.text = large_text
+  )
 ```
 
-The shaded row and column in the top panels give the shaded entry of $\matr{A}\matr{B}$.
-In the bottom panels, the same numbers give the shaded entry of $\tp{\matr{B}}\,\tp{\matr{A}}$.
+The shaded [row of $\matr{A}$](linear-algebra-matrices.qmd#def-matrix-row)
+and the shaded [column of $\matr{B}$](linear-algebra-matrices.qmd#def-matrix-column)
+give the shaded entry of $\matr{A}\matr{B}$.
+In the bottom panels, the same numbers, now in the transposed [matrices](linear-algebra-matrices.qmd#def-matrix), give the shaded entry of $\tp{\matr{B}}\,\tp{\matr{A}}$.
 
 :::
 

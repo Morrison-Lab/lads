@@ -1,0 +1,7 @@
+:::{#def-diagonal-entry}
+#### Diagonal entry
+
+The entries on the main diagonal (@def-main-diagonal) of a matrix $\matr{A}$
+are the **diagonal entries** of $\matr{A}$.
+
+:::

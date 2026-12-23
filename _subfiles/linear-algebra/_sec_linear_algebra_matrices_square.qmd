@@ -6,6 +6,18 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_def-diagonal-entry.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-off-diagonal-entry.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-main-diagonal.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_exr-main-diagonal-practice.qmd >}}
 
 {{< slidebreak >}}
