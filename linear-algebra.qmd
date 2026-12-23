@@ -10,13 +10,13 @@ format:
 The linear algebra notes are split across these pages:
 
 - The [Vectors](linear-algebra-vectors.qmd) page:
-  [column vectors](linear-algebra-vectors.qmd#def-column-vector), [transposes](linear-algebra-vectors.qmd#def-transpose),
-  [linear combinations](linear-algebra-vectors.qmd#def-linear-combination), and special vectors.
+  [column vectors](linear-algebra-vectors.qmd#def-column-vector), [transposes](linear-algebra-vectors.qmd#def-transpose), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  [linear combinations](linear-algebra-vectors.qmd#def-linear-combination), and special vectors. <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Orthogonality, Length, and Distance](linear-algebra-orthogonality.qmd) page:
-  [orthogonal vectors](linear-algebra-orthogonality.qmd#def-orthogonal-vectors),
-  the [Euclidean norm](linear-algebra-orthogonality.qmd#def-euclidean-norm),
-  [distance metrics](linear-algebra-orthogonality.qmd#def-distance-metric),
-  [circles](linear-algebra-orthogonality.qmd#def-circle), and [ellipses](linear-algebra-orthogonality.qmd#def-ellipse).
+  [orthogonal vectors](linear-algebra-orthogonality.qmd#def-orthogonal-vectors), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  the [Euclidean norm](linear-algebra-orthogonality.qmd#def-euclidean-norm), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  [distance metrics](linear-algebra-orthogonality.qmd#def-distance-metric), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  [circles](linear-algebra-orthogonality.qmd#def-circle), and [ellipses](linear-algebra-orthogonality.qmd#def-ellipse). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Matrices](linear-algebra-matrices.qmd) page:
   matrices, their [rows](linear-algebra-matrices.qmd#def-matrix-row) and [columns](linear-algebra-matrices.qmd#def-matrix-column),
   transposes, addition, and [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult).
@@ -26,7 +26,7 @@ The linear algebra notes are split across these pages:
   [matrix-vector products](linear-algebra-matrix-multiplication.qmd#def-matvec-mult),
   and the transpose rules for addition and multiplication.
 - The [Linear Maps](linear-algebra-linear-maps.qmd) page:
-  [linear maps](linear-algebra-linear-maps.qmd#def-linear-map) and the [matrix of a linear map](linear-algebra-linear-maps.qmd#def-matrix-of-linear-map).
+  [linear maps](linear-algebra-linear-maps.qmd#def-linear-map) and the [matrix of a linear map](linear-algebra-linear-maps.qmd#def-matrix-of-linear-map). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Affine Maps](linear-algebra-affine-maps.qmd) page:
   [affine maps](linear-algebra-affine-maps.qmd#def-affine-map), and [hyperplanes](linear-algebra-affine-maps.qmd#def-hyperplane).
   <!-- no-figure: an overview list of page topics, and the hyperplane figures are on the linked page -->
