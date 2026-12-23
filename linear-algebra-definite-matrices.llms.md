@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 06:50:27 (PST)
+Last modified: 2026-12-23 06:02:41 (PST)
 
 # 1 Definite Matrices
 
@@ -231,27 +231,16 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
-> **Definition 3 (Condition number of a positive definite matrix)** Let $\mathbf{S}$ be a $p \times p$ [positive definite matrix](#def-positive-definite) with [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $\lambda_{\min} \le \cdots \le \lambda_{\max}$, all positive by [definiteness and eigenvalues](#thm-definite-eigenvalues). The **condition number** of $\mathbf{S}$ is
+> **Definition 3 (Condition number of a matrix)** The **condition number** of a [matrix](linear-algebra-matrices.llms.md#def-matrix) is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its largest to its smallest [singular value](linear-algebra-decompositions.llms.md#def-singular-values), with as many singular values as it has [rows](linear-algebra-matrices.llms.md#def-matrix-row) or [columns](linear-algebra-matrices.llms.md#def-matrix-column), whichever are fewer, and zeros included ([Remark 7 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#rem-svd-zero-singular-values)) [\[2\]](#ref-wikipedia_condition_number). In symbols, the condition number of an $n\times p$ matrix $\mathbf{A}$ is:
 >
-> $$\kappa(\mathbf{S}) \stackrel{\text{def}}{=}\frac{\lambda_{\max}}{\lambda_{\min}}.$$
+> $$\kappa(\mathbf{A}) \stackrel{\text{def}}{=}\frac{\sigma_1}{\sigma_{{\min\mathopen{}\left(n, p\right)\mathclose{}}}}
+> \tag{1}$$
 >
-> The condition number is at least $1$, that is, $\kappa(\mathbf{S}) \ge 1$, because $\lambda_{\max} \ge \lambda_{\min} > 0$, and $\kappa(\mathbf{S}) = 1$ exactly when all eigenvalues coincide.
+> The condition number of a nonzero matrix is at least one, and it is one exactly when all the singular values are the same. When a matrix has at least as many rows as columns, and its columns are [linearly dependent](linear-algebra-subspaces.llms.md#def-linearly-independent), its smallest singular value is zero, and its condition number is infinite.
 
 > **NOTE:**
 >
-> **Example 6 (A condition number of 3)** $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $3$ and $1$ ([eigenvalue example](linear-algebra-decompositions.llms.md#exm-eigenvalue)), so $\kappa(\mathbf{S}) = 3 / 1 = 3$. The [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix) $\mathbf{I}_2$ has eigenvalues $1$ and $1$, so $\kappa(\mathbf{I}_2) = 1$.
-
-> **NOTE:**
->
-> **Definition 4 (Condition number of a matrix)** The **condition number** of an $n \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its largest to its smallest [singular value](linear-algebra-decompositions.llms.md#def-singular-values), counting all $\min(n, p)$ [singular values](linear-algebra-decompositions.llms.md#def-singular-values) of $\mathbf{A}$, zeros included ([Remark 7 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#rem-svd-zero-singular-values)) [\[2\]](#ref-wikipedia_condition_number):
->
-> $$\kappa(\mathbf{A}) \stackrel{\text{def}}{=}\frac{\sigma_1}{\sigma_{\min(n,p)}}.$$
->
-> This generalizes [Definition 3](#def-condition-number), which covers [positive definite matrices](#def-positive-definite). For a nonzero matrix, $\kappa(\mathbf{A}) \ge 1$. When the columns of a tall matrix $\mathbf{A}$ ($n \ge p$) are [linearly dependent](linear-algebra-subspaces.llms.md#def-linearly-independent), its smallest singular value is $0$, and $\kappa(\mathbf{A}) = \infty$.
-
-> **NOTE:**
->
-> **Example 7 (The condition number of a matrix with nearly parallel columns)** Let $\mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 1.01 \end{bmatrix}$. Its columns, $(1, 1)$ and $(1, 1.01)$, are nearly parallel. We find its [singular values](linear-algebra-decompositions.llms.md#def-singular-values) and their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio), then repeat after multiplying every entry by $1000$:
+> **Example 6 (The condition number of a matrix with nearly parallel columns)** Let $\mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 1.01 \end{bmatrix}$. Its columns, $(1, 1)$ and $(1, 1.01)$, are nearly parallel. We find its [singular values](linear-algebra-decompositions.llms.md#def-singular-values) and their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio), then repeat after multiplying every entry by $1000$:
 >
 > ## R
 >
@@ -291,11 +280,168 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
-> *Remark 2* (Other condition numbers). Other [norms](linear-algebra-inner-products.llms.md#def-norm) give other [condition numbers](#def-matrix-condition-number). This definition uses the 2-norm, which is the one built from the [singular values](linear-algebra-decompositions.llms.md#def-singular-values). For a [positive definite matrix](#def-positive-definite), the singular values are the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue), and this definition agrees with the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its largest to its smallest [eigenvalue](linear-algebra-decompositions.llms.md#def-eigenvalue) in [Definition 3](#def-condition-number).
+> *Remark 2* (Other condition numbers). Other [norms](linear-algebra-inner-products.llms.md#def-norm) give other [condition numbers](#def-matrix-condition-number). This definition uses the 2-norm, which is the one built from the [singular values](linear-algebra-decompositions.llms.md#def-singular-values).
 
 > **NOTE:**
 >
-> **Theorem 3 (Forming** ${\mathbf{A}}^{\top}\mathbf{A}$ squares the condition number) Let $\mathbf{A}$ be a nonzero $n \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with $n \ge p$. Then
+> **Exercise 1 (Singular values of a symmetric matrix)** The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}= \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $3$ and $1$, as [Example 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#exm-eigenvalue) shows.
+>
+> What are its [singular values](linear-algebra-decompositions.llms.md#def-singular-values)?
+>
+> > **TIP:**
+> >
+> > By [Theorem 4 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#thm-svd-evd), the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [singular values](linear-algebra-decompositions.llms.md#def-singular-values) are [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) of ${\mathbf{A}}^{\top} \mathbf{A}$.
+
+> **NOTE:**
+>
+> *Solution 1*. The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix), so:
+>
+> $$\begin{aligned}
+> {\mathbf{A}}^{\top} \mathbf{A}
+> &= \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}
+> && \text{(definition of symmetric)}
+> \\
+> &= \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{2}$$
+>
+> The [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) of this [product](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) are $9$ and $1$:
+>
+> $$\begin{aligned}
+> \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+> &= 9 \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+> && \text{(multiply, then factor out } 9 \text{)}
+> \\
+> \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix} \begin{bmatrix} 1 \\ -1 \end{bmatrix}
+> &= 1 \begin{bmatrix} 1 \\ -1 \end{bmatrix}
+> && \text{(multiply, then factor out } 1 \text{)}
+> \end{aligned}
+> \tag{3}$$
+>
+> By [Theorem 4 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#thm-svd-evd), the [singular values](linear-algebra-decompositions.llms.md#def-singular-values) of $\mathbf{A}$ are the [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $9$ and $1$, which are $3$ and $1$. They are the same numbers as the eigenvalues of $\mathbf{A}$.
+
+> **NOTE:**
+>
+> **Theorem 3 (The singular values of a positive definite matrix are its eigenvalues)** The [singular values](linear-algebra-decompositions.llms.md#def-singular-values) of a [positive definite matrix](#def-positive-definite) are its [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue). In symbols, for an $p\times p$ positive definite [matrix](linear-algebra-matrices.llms.md#def-matrix), with both ordered from largest to smallest:
+>
+> $$\mathopen{}\left(\sigma_1, \ldots, \sigma_{p}\right)\mathclose{} = \mathopen{}\left(\lambda_1, \ldots, \lambda_{p}\right)\mathclose{}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathbf{A}$ be an $p\times p$ [positive definite matrix](#def-positive-definite). It is [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix), so by [Theorem 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#thm-spectral) there are an [orthogonal matrix](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix) $\mathbf{Q}$ and a [diagonal matrix](linear-algebra-special-matrices.llms.md#def-diagonal-matrix) $\mathbf{\Lambda}$ with
+>
+> $$\mathbf{A}= \mathbf{Q}\mathbf{\Lambda} {\mathbf{Q}}^{\top}
+> \tag{5}$$
+>
+> The [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) of $\mathbf{\Lambda}$ are the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) of $\mathbf{A}$. The [product](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) does not change when the diagonal entries and the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{Q}$ are reordered in the same way, so we can take the eigenvalues in order from largest to smallest. By [Theorem 2](#thm-definite-eigenvalues), every one of them is positive.
+>
+> If $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, then ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 0$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ by the definition of a positive definite matrix. So the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$ are [linearly independent](linear-algebra-subspaces.llms.md#def-linearly-independent), and the [rank](linear-algebra-subspaces.llms.md#def-rank) of $\mathbf{A}$ is $p$.
+>
+> Therefore [Equation 5](#eq-pd-spectral) is a [singular value decomposition](linear-algebra-decompositions.llms.md#def-svd) $\mathbf{U}\mathbf{D}{\mathbf{V}}^{\top}$ of $\mathbf{A}$, with $\mathbf{U}= \mathbf{V}= \mathbf{Q}$ and $\mathbf{D}= \mathbf{\Lambda}$. The [singular values](linear-algebra-decompositions.llms.md#def-singular-values) of $\mathbf{A}$ are the diagonal entries of $\mathbf{D}$, which here are the eigenvalues. They do not depend on which decomposition is chosen ([Remark 6 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#rem-svd-not-unique)).
+
+> **NOTE:**
+>
+> **Exercise 2 (A condition number from eigenvalues)** A [positive definite matrix](#def-positive-definite) has the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $8$, $4$, and $2$.
+>
+> What is its [condition number](#def-matrix-condition-number)?
+
+> **NOTE:**
+>
+> *Solution 2*. By [Theorem 3](#thm-pd-singular-values), the [singular values](linear-algebra-decompositions.llms.md#def-singular-values) are also $8$, $4$, and $2$. The [condition number](#def-matrix-condition-number) is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the largest to the smallest, which is $8 / 2 = 4$.
+
+> **NOTE:**
+>
+> **Corollary 2 (The condition number of a positive definite matrix is the ratio of its largest to its smallest eigenvalue)** The [condition number](#def-matrix-condition-number) of a [positive definite matrix](#def-positive-definite) $\mathbf{A}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its largest to its smallest [eigenvalue](linear-algebra-decompositions.llms.md#def-eigenvalue):
+>
+> $$\kappa(\mathbf{A}) = \frac{{{\lambda_{\max}}\mathopen{}\left(\mathbf{A}\right)\mathclose{}}}{{{\lambda_{\min}}\mathopen{}\left(\mathbf{A}\right)\mathclose{}}}
+> \tag{6}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathbf{A}$ be an $p\times p$ [positive definite matrix](#def-positive-definite). By [Theorem 3](#thm-pd-singular-values), its [singular values](linear-algebra-decompositions.llms.md#def-singular-values) are its [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue).
+>
+> $$\begin{aligned}
+> \kappa(\mathbf{A})
+> &= \frac{\sigma_1}{\sigma_{p}}
+> && \text{(definition of the condition number)}
+> \\
+> &= \frac{{{\lambda_{\max}}\mathopen{}\left(\mathbf{A}\right)\mathclose{}}}{{{\lambda_{\min}}\mathopen{}\left(\mathbf{A}\right)\mathclose{}}}
+> && \text{(the singular values are the eigenvalues)}
+> \end{aligned}
+> \tag{7}$$
+
+> **NOTE:**
+>
+> **Example 7 (A condition number of 3)** The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}= \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ is [positive definite](#def-positive-definite), with [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $3$ and $1$ ([Example 5](#exm-definite-eigenvalues)). By [Corollary 2](#cor-condition-number-pd), its [condition number](#def-matrix-condition-number) is:
+>
+> $$\kappa(\mathbf{A}) = \frac{3}{1} = 3
+> \tag{8}$$
+>
+> The $2 \times 2$ [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix) has eigenvalues $1$ and $1$, so its condition number is $1 / 1 = 1$.
+>
+> [Figure 1](#fig-condition-number) shows what the two matrices do to a [circle](linear-algebra-vectors.llms.md#def-circle).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > angle <- seq(0, 2 * pi, length.out = 201)
+> > circle_first <- cos(angle)
+> > circle_second <- sin(angle)
+> > identity_image <- tibble::tibble(
+> >   matrix = "identity matrix",
+> >   `first coordinate` = circle_first,
+> >   `second coordinate` = circle_second
+> > )
+> > a_image <- tibble::tibble(
+> >   matrix = "A",
+> >   `first coordinate` = 2 * circle_first + circle_second,
+> >   `second coordinate` = circle_first + 2 * circle_second
+> > )
+> > curves <- dplyr::bind_rows(identity_image, a_image)
+> >
+> > # Each radius ends at its length times a unit eigenvector.
+> > half <- sqrt(0.5)
+> > radii <- tibble::tribble(
+> >   ~radius, ~x_end,   ~y_end,   ~x_text, ~y_text,
+> >   3,       3 * half, 3 * half, 1.35,    1,
+> >   1,       half,     -half,    0.2,     -0.5
+> > )
+> > line_types <- c("identity matrix" = "dashed", A = "solid")
+> > line_colours <- c("identity matrix" = "#D55E00", A = "#0072B2")
+> >
+> > curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `first coordinate`, y = `second coordinate`) +
+> >   ggplot2::geom_path(
+> >     ggplot2::aes(colour = matrix, linetype = matrix),
+> >     linewidth = 0.8
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     data = radii,
+> >     ggplot2::aes(x = 0, y = 0, xend = x_end, yend = y_end),
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::geom_text(
+> >     data = radii,
+> >     ggplot2::aes(x = x_text, y = y_text, label = radius)
+> >   ) +
+> >   ggplot2::scale_linetype_manual(values = line_types) +
+> >   ggplot2::scale_colour_manual(values = line_colours) +
+> >   ggplot2::coord_fixed() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two curves centered at the origin of a plane. The image under the identity matrix, dashed, is the circle of radius 1. The image under A, solid, is an ellipse tilted along the rising diagonal. A segment from the origin along the rising diagonal to the ellipse has length 3, and a segment along the falling diagonal to the ellipse has length 1.](linear-algebra-definite-matrices_files/figure-html/condition-number-circle-1.png)](linear-algebra-definite-matrices_files/figure-html/condition-number-circle-1.png "Figure 1: The images of the circle of radius 1 under the two matrices of Example 7. The image under \mathbf{A} is an ellipse. The two segments are its longest radius, 3, and its shortest radius, 1. These two numbers are the eigenvalues of \mathbf{A}, and their ratio is the condition number. The identity matrix leaves the circle as it is.")
+> >
+> > Figure 1: The [images](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) of the [circle](linear-algebra-vectors.llms.md#def-circle) of radius $1$ under the two [matrices](linear-algebra-matrices.llms.md#def-matrix) of [Example 7](#exm-condition-number). The image under $\mathbf{A}$ is an [ellipse](linear-algebra-vectors.llms.md#def-ellipse). The two segments are its longest radius, $3$, and its shortest radius, $1$. These two numbers are the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) of $\mathbf{A}$, and their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the [condition number](#def-matrix-condition-number). The [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix) leaves the circle as it is.
+
+> **NOTE:**
+>
+> **Theorem 4 (Forming** ${\mathbf{A}}^{\top}\mathbf{A}$ squares the condition number) Let $\mathbf{A}$ be a nonzero $n \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with $n \ge p$. Then
 >
 > $$\kappa({\mathbf{A}}^{\top}\mathbf{A}) = \kappa(\mathbf{A})^2.$$
 
@@ -309,7 +455,7 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
-> **Example 8 (Squaring the condition number)** For the [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ from [Example 7](#exm-matrix-condition-number), compare $\kappa(\mathbf{A})$ with $\kappa({\mathbf{A}}^{\top}\mathbf{A})$:
+> **Example 8 (Squaring the condition number)** For the [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ from [Example 6](#exm-matrix-condition-number), compare $\kappa(\mathbf{A})$ with $\kappa({\mathbf{A}}^{\top}\mathbf{A})$:
 >
 > ## R
 >
@@ -338,21 +484,21 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 > #> 161610.04009381044
 > ```
 >
-> The [condition number](#def-matrix-condition-number) of ${\mathbf{A}}^{\top}\mathbf{A}$ is 161610, and $\kappa(\mathbf{A})^2 =$ 161610, as [Theorem 3](#thm-condition-number-gram) says.
+> The [condition number](#def-matrix-condition-number) of ${\mathbf{A}}^{\top}\mathbf{A}$ is 161610, and $\kappa(\mathbf{A})^2 =$ 161610, as [Theorem 4](#thm-condition-number-gram) says.
 
 > **NOTE:**
 >
-> **Definition 5 (Ill-conditioned matrix)** A [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is **ill-conditioned** when its [condition number](#def-matrix-condition-number) is so large that small relative changes in its entries, such as those from rounding, can change the [solution](linear-algebra-matrix-multiplication.llms.md#def-linear-system) to a [linear system](linear-algebra-matrix-multiplication.llms.md#def-linear-system) by a much larger relative amount. The relative change in the solution can be up to $\kappa(\mathbf{A})$ times the relative change in the entries. A solution computed with $\kappa(\mathbf{A}) \approx 10^k$ therefore loses about $k$ of the digits that the floating-point arithmetic carries [\[3\]](#ref-trefethen1997numerical), Lecture 12.
+> **Definition 4 (Ill-conditioned matrix)** A [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is **ill-conditioned** when its [condition number](#def-matrix-condition-number) is so large that small relative changes in its entries, such as those from rounding, can change the [solution](linear-algebra-matrix-multiplication.llms.md#def-linear-system) to a [linear system](linear-algebra-matrix-multiplication.llms.md#def-linear-system) by a much larger relative amount. The relative change in the solution can be up to $\kappa(\mathbf{A})$ times the relative change in the entries. A solution computed with $\kappa(\mathbf{A}) \approx 10^k$ therefore loses about $k$ of the digits that the floating-point arithmetic carries [\[3\]](#ref-trefethen1997numerical), Lecture 12.
 >
 > There is no sharp threshold: how large is too large depends on how many accurate digits the answer needs.
 
 > **NOTE:**
 >
-> **Definition 6 (Well-conditioned matrix)** A [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is **well-conditioned** when its [condition number](#def-matrix-condition-number) is close to $1$, so it is not [ill-conditioned](#def-ill-conditioned).
+> **Definition 5 (Well-conditioned matrix)** A [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is **well-conditioned** when its [condition number](#def-matrix-condition-number) is close to $1$, so it is not [ill-conditioned](#def-ill-conditioned).
 
 > **NOTE:**
 >
-> **Example 9 (A small change in the right-hand side moves the solution a long way)** Let $\mathbf{A}$ be the [matrix](linear-algebra-matrices.llms.md#def-matrix) from [Example 7](#exm-matrix-condition-number), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 2.01)$. The system $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ has solution $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$. Change the second entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ from $2.01$ to $2.011$, and solve again:
+> **Example 9 (A small change in the right-hand side moves the solution a long way)** Let $\mathbf{A}$ be the [matrix](linear-algebra-matrices.llms.md#def-matrix) from [Example 6](#exm-matrix-condition-number), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 2.01)$. The system $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ has solution $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$. Change the second entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ from $2.01$ to $2.011$, and solve again:
 >
 > ## R
 >
@@ -398,11 +544,11 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 > #> 0.0003526706147110207 0.1000000000000334 283.55070093371313
 > ```
 >
-> The right-hand side changes by a relative amount of 0.00035, and the solution changes by a relative amount of 0.100, about 284 times as much. That amplification is what [Definition 5](#def-ill-conditioned) describes, and it cannot exceed $\kappa(\mathbf{A}) =$ 402.0.
+> The right-hand side changes by a relative amount of 0.00035, and the solution changes by a relative amount of 0.100, about 284 times as much. That amplification is what [Definition 4](#def-ill-conditioned) describes, and it cannot exceed $\kappa(\mathbf{A}) =$ 402.0.
 
 > **NOTE:**
 >
-> **Theorem 4 (A positive definite matrix has a positive definite inverse)** Let $\mathbf{A}$ be a $p \times p$ positive definite matrix ([Definition 2](#def-positive-definite)) with real entries, with eigendecomposition $\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$ ([Definition 3 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#def-eigendecomposition)) and eigenvalues $\lambda_1, \ldots, \lambda_p$. Then $\mathbf{A}$ is invertible ([Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix)),
+> **Theorem 5 (A positive definite matrix has a positive definite inverse)** Let $\mathbf{A}$ be a $p \times p$ positive definite matrix ([Definition 2](#def-positive-definite)) with real entries, with eigendecomposition $\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$ ([Definition 3 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#def-eigendecomposition)) and eigenvalues $\lambda_1, \ldots, \lambda_p$. Then $\mathbf{A}$ is invertible ([Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix)),
 >
 > $$\mathbf{A}^{-1} = \mathbf{Q}\,\mathbf{\Lambda}^{-1}\,{\mathbf{Q}}^{\top},
 > \qquad
@@ -493,7 +639,7 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
-> **Definition 7 (Paraboloid)** A **paraboloid** [\[4\]](#ref-wikipedia_paraboloid) in $\mathbb{R}^{p+1}$ is the graph ${\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\right\}\mathclose{}}$ of a function
+> **Definition 6 (Paraboloid)** A **paraboloid** [\[4\]](#ref-wikipedia_paraboloid) in $\mathbb{R}^{p+1}$ is the graph ${\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\right\}\mathclose{}}$ of a function
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + c,$$
 >
@@ -501,7 +647,7 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
-> **Definition 8 (Elliptic paraboloid)** The paraboloid of [Definition 7](#def-paraboloid) is **elliptic** if $\mathbf{S}$ is positive definite ([Definition 2](#def-positive-definite)); it is then a bowl that opens upward.
+> **Definition 7 (Elliptic paraboloid)** The paraboloid of [Definition 6](#def-paraboloid) is **elliptic** if $\mathbf{S}$ is positive definite ([Definition 2](#def-positive-definite)); it is then a bowl that opens upward.
 
 > **NOTE:**
 >
@@ -512,7 +658,7 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 > &= x_1^2 + x_2^2
 > \end{aligned}$$
 >
-> is an elliptic paraboloid. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$; at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$, $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2$; and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so the origin is the only lowest point of the bowl. [Figure 1](#fig-paraboloid) shows the surface.
+> is an elliptic paraboloid. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$; at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$, $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2$; and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so the origin is the only lowest point of the bowl. [Figure 2](#fig-paraboloid) shows the surface.
 >
 > > **NOTE:**
 > >
@@ -531,18 +677,17 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 > >   ))
 > > ```
 > >
-> > Figure 1: The surface $z = x_1^2 + x_2^2$ over $[-2, 2]^2$: a bowl that opens upward, with its lowest point above the origin. Horizontal slices of the bowl are circles around the origin.
+> > Figure 2: The surface $z = x_1^2 + x_2^2$ over $[-2, 2]^2$: a bowl that opens upward, with its lowest point above the origin. Horizontal slices of the bowl are circles around the origin.
 
 # Definitions on this page
 
 - [Definition 1 (Positive semidefinite matrix)](#def-positive-semidefinite)
 - [Definition 2 (Positive definite matrix)](#def-positive-definite)
-- [Definition 3 (Condition number of a positive definite matrix)](#def-condition-number)
-- [Definition 4 (Condition number of a matrix)](#def-matrix-condition-number)
-- [Definition 5 (Ill-conditioned matrix)](#def-ill-conditioned)
-- [Definition 6 (Well-conditioned matrix)](#def-well-conditioned)
-- [Definition 7 (Paraboloid)](#def-paraboloid)
-- [Definition 8 (Elliptic paraboloid)](#def-elliptic-paraboloid)
+- [Definition 3 (Condition number of a matrix)](#def-matrix-condition-number)
+- [Definition 4 (Ill-conditioned matrix)](#def-ill-conditioned)
+- [Definition 5 (Well-conditioned matrix)](#def-well-conditioned)
+- [Definition 6 (Paraboloid)](#def-paraboloid)
+- [Definition 7 (Elliptic paraboloid)](#def-elliptic-paraboloid)
 
 Back to top
 

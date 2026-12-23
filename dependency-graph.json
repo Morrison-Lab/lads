@@ -954,6 +954,16 @@
    "position": 3
   },
   {
+   "id": "lads/linear-algebra-definite-matrices#cor-condition-number-pd",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "cor-condition-number-pd",
+   "kind": "cor",
+   "title": "The condition number of a positive definite matrix is the ratio of its largest to its smallest eigenvalue",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "lads/linear-algebra-definite-matrices#cor-self-outer-product-psd",
    "site": "lads",
    "page": "linear-algebra-definite-matrices",
@@ -964,16 +974,6 @@
    "position": 2
   },
   {
-   "id": "lads/linear-algebra-definite-matrices#def-condition-number",
-   "site": "lads",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-condition-number",
-   "kind": "def",
-   "title": "Condition number of a positive definite matrix",
-   "external": false,
-   "position": 5
-  },
-  {
    "id": "lads/linear-algebra-definite-matrices#def-elliptic-paraboloid",
    "site": "lads",
    "page": "linear-algebra-definite-matrices",
@@ -981,7 +981,7 @@
    "kind": "def",
    "title": "Elliptic paraboloid",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "lads/linear-algebra-definite-matrices#def-ill-conditioned",
@@ -991,7 +991,7 @@
    "kind": "def",
    "title": "Ill-conditioned matrix",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "lads/linear-algebra-definite-matrices#def-matrix-condition-number",
@@ -1001,7 +1001,7 @@
    "kind": "def",
    "title": "Condition number of a matrix",
    "external": false,
-   "position": 6
+   "position": 5
   },
   {
    "id": "lads/linear-algebra-definite-matrices#def-paraboloid",
@@ -1011,7 +1011,7 @@
    "kind": "def",
    "title": "Paraboloid",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "lads/linear-algebra-definite-matrices#def-positive-definite",
@@ -1041,7 +1041,7 @@
    "kind": "def",
    "title": "Well-conditioned matrix",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "lads/linear-algebra-definite-matrices#thm-condition-number-gram",
@@ -1051,7 +1051,7 @@
    "kind": "thm",
    "title": "Forming $\\tp{\\matr{A}}\\matr{A}$ squares the condition number",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues",
@@ -1081,7 +1081,17 @@
    "kind": "thm",
    "title": "A positive definite matrix has a positive definite inverse",
    "external": false,
-   "position": 10
+   "position": 11
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-pd-singular-values",
+   "kind": "thm",
+   "title": "The singular values of a positive definite matrix are its eigenvalues",
+   "external": false,
+   "position": 6
   },
   {
    "id": "lads/linear-algebra-determinants#cor-det-pd",
@@ -5680,6 +5690,30 @@
    "lads/linear-algebra-vectors#def-orthogonal-vectors"
   ],
   [
+   "lads/linear-algebra-definite-matrices#cor-condition-number-pd",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#cor-condition-number-pd",
+   "lads/linear-algebra-decompositions#def-singular-values"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#cor-condition-number-pd",
+   "lads/linear-algebra-definite-matrices#def-matrix-condition-number"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#cor-condition-number-pd",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#cor-condition-number-pd",
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#cor-condition-number-pd",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
    "lads/linear-algebra-definite-matrices#cor-self-outer-product-psd",
    "lads/linear-algebra-column-null-space#def-gram-matrix"
   ],
@@ -5702,18 +5736,6 @@
   [
    "lads/linear-algebra-definite-matrices#cor-self-outer-product-psd",
    "lads/linear-algebra-orthonormal-bases#def-self-outer-product"
-  ],
-  [
-   "lads/linear-algebra-definite-matrices#def-condition-number",
-   "lads/linear-algebra-decompositions#def-eigenvalue"
-  ],
-  [
-   "lads/linear-algebra-definite-matrices#def-condition-number",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "lads/linear-algebra-definite-matrices#def-condition-number",
-   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
   ],
   [
    "lads/linear-algebra-definite-matrices#def-elliptic-paraboloid",
@@ -5741,15 +5763,15 @@
   ],
   [
    "lads/linear-algebra-definite-matrices#def-matrix-condition-number",
-   "lads/linear-algebra-definite-matrices#def-condition-number"
-  ],
-  [
-   "lads/linear-algebra-definite-matrices#def-matrix-condition-number",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "lads/linear-algebra-definite-matrices#def-matrix-condition-number",
    "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#def-matrix-condition-number",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#def-matrix-condition-number",
+   "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "lads/linear-algebra-definite-matrices#def-matrix-condition-number",
@@ -5890,6 +5912,66 @@
   [
    "lads/linear-algebra-definite-matrices#thm-pd-inverse",
    "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-decompositions#def-singular-values"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-decompositions#def-svd"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-matrix-multiplication#def-diagonal-entry"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
+   "lads/linear-algebra-subspaces#def-rank"
   ],
   [
    "lads/linear-algebra-determinants#cor-det-pd",
