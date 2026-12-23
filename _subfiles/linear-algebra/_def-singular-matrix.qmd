@@ -1,0 +1,8 @@
+:::{#def-singular-matrix}
+#### Singular matrix
+
+A [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) is **singular**
+if it is not [invertible](#def-invertible-matrix)
+[@wikipedia_invertible_matrix].
+
+:::

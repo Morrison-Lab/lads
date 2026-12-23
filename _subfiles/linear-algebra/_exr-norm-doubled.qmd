@@ -1,0 +1,9 @@
+:::{#exr-norm-doubled}
+#### Measuring every length in half units
+
+Define the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : \reals^p \to \reals$ by $f(\vx) \eqdef 2\,\norm{\vx}$,
+twice the [Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm) of $\vx$.
+
+Show that $f$ is a [norm](#def-norm) on $\reals^p$.
+
+:::

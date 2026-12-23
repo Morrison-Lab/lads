@@ -1,0 +1,37 @@
+:::{#sol-norm-doubled}
+
+<!-- no-figure: the solution checks four properties and computes nothing to plot -->
+
+The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ has all four properties of a [norm](#def-norm):
+
+- [Positivity](#def-norm-positivity):
+  $\norm{\vx} \ge 0$ by part 1 of @thm-norm-properties, so $2\,\norm{\vx} \ge 0$.
+- [Definiteness](#def-norm-definiteness):
+  $2\,\norm{\vx} = 0$ exactly when $\norm{\vx} = 0$,
+  which by part 1 of @thm-norm-properties is exactly when $\vx = \vzero$.
+- [Absolute homogeneity](#def-norm-absolute-homogeneity):
+  for any number $c$, by part 2 of @thm-norm-properties,
+
+  $$
+  \ba
+  f(c\,\vx) &= 2\,\norm{c\,\vx} \\
+  &= 2\,\abs{c}\,\norm{\vx} \\
+  &= \abs{c}\,f(\vx).
+  \ea
+  $$ {#eq-norm-doubled-homogeneity}
+
+- [Subadditivity](#def-norm-subadditivity):
+  by @thm-triangle-inequality,
+
+  $$
+  \ba
+  f(\vx + \vy) &= 2\,\norm{\vx + \vy} \\
+  &\le 2\,\norm{\vx} + 2\,\norm{\vy} \\
+  &= f(\vx) + f(\vy).
+  \ea
+  $$ {#eq-norm-doubled-subadditivity}
+
+So $\reals^p$ has more than one [norm](#def-norm),
+and naming the [vector space](linear-algebra-subspaces.qmd#def-vector-space) alone does not say how its [vectors](linear-algebra-vectors.qmd#def-column-vector) are measured.
+
+:::

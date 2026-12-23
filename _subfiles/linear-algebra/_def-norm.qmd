@@ -1,5 +1,5 @@
 :::{#def-norm}
-#### Norm (normed vector space, normed space)
+#### Norm
 
 A **norm**
 [@wikipedia_norm_mathematics]
@@ -10,8 +10,7 @@ that has the following four properties:
 - [positivity](#def-norm-positivity);
 - [definiteness](#def-norm-definiteness);
 - [absolute homogeneity](#def-norm-absolute-homogeneity);
-- [subadditivity](#def-norm-subadditivity).
-
-A vector space equipped with a norm is called a **normed vector space** (or **normed space**).
+- [subadditivity](#def-norm-subadditivity)
+  [@wiktionary_norm].
 
 :::

@@ -1,0 +1,10 @@
+:::{#def-normed-vector-space}
+#### Normed vector space, normed space
+
+A **normed vector space**
+(or **normed space**)
+is a [real vector space](linear-algebra-subspaces.qmd#def-vector-space) $V$
+together with a [norm](#def-norm) on $V$
+[@wikipedia_normed_vector_space].
+
+:::

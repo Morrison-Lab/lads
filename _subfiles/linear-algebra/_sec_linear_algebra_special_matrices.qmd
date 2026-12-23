@@ -46,6 +46,22 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_exr-matrix-without-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-matrix-without-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-singular-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-singular-matrix.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_thm-inverse-product.qmd >}}
 
 {{< slidebreak >}}

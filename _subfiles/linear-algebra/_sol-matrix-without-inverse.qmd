@@ -1,0 +1,39 @@
+:::{#sol-matrix-without-inverse}
+
+<!-- no-figure: @fig-singular-matrix, in the example after the definition, draws these two products -->
+
+Each [product](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) is one of the two [columns](linear-algebra-matrices.qmd#def-matrix-column) in $\matr{M}$,
+and these columns are [equal](linear-algebra-matrices.qmd#def-matrix-equality):
+
+$$
+\ba
+\matr{M} \begin{bmatrix} 1 \\ 0 \end{bmatrix} &= \begin{bmatrix} 1 \\ 1 \end{bmatrix},
+\\
+\matr{M} \begin{bmatrix} 0 \\ 1 \end{bmatrix} &= \begin{bmatrix} 1 \\ 1 \end{bmatrix}.
+\ea
+$$ {#eq-matrix-without-inverse-products}
+
+Suppose that $\matr{M}$ were [invertible](#def-invertible-matrix),
+with [inverse](#def-matrix-inverse) $\invn{\matr{M}}$.
+Then for every $\vecf{x}$ in $\reals^2$,
+
+$$
+\ba
+\invn{\matr{M}} (\matr{M} \vecf{x})
+&= (\invn{\matr{M}} \matr{M})\,\vecf{x}
+&& \text{(@thm-matmul-assoc)}
+\\
+&= \matr{I}_2\,\vecf{x}
+&& \text{(@def-matrix-inverse)}
+\\
+&= \vecf{x}.
+&& \text{(@thm-identity)}
+\ea
+$$ {#eq-matrix-without-inverse-undo}
+
+So $\invn{\matr{M}}(1, 1)$ would equal both $(1, 0)$ and $(0, 1)$,
+which are different [vectors](linear-algebra-vectors.qmd#def-column-vector).
+One product cannot equal two different vectors,
+so $\matr{M}$ is not [invertible](#def-invertible-matrix).
+
+:::
