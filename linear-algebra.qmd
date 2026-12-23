@@ -19,12 +19,15 @@ The linear algebra notes are split across these pages:
   [circles](linear-algebra-orthogonality.qmd#def-circle), and [ellipses](linear-algebra-orthogonality.qmd#def-ellipse). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Matrices](linear-algebra-matrices.qmd) page:
   matrices, their [rows](linear-algebra-matrices.qmd#def-matrix-row) and [columns](linear-algebra-matrices.qmd#def-matrix-column),
-  transposes, addition, and [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult).
+  transposes, addition, [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult),
+  [square matrices](linear-algebra-matrices.qmd#def-square-matrix), and [diagonal entries](linear-algebra-matrices.qmd#def-diagonal-entry).
 - The [Matrix Multiplication](linear-algebra-matrix-multiplication.qmd) page:
   [matrix products](linear-algebra-matrix-multiplication.qmd#def-matrix-mult),
-  [square matrices](linear-algebra-matrix-multiplication.qmd#def-square-matrix), [identity matrices](linear-algebra-matrix-multiplication.qmd#def-identity-matrix),
-  [matrix-vector products](linear-algebra-matrix-multiplication.qmd#def-matvec-mult),
-  and the transpose rules for addition and multiplication.
+  [identity matrices](linear-algebra-matrix-multiplication.qmd#def-identity-matrix),
+  and [matrix-vector products](linear-algebra-matrix-multiplication.qmd#def-matvec-mult).
+- The [Transposes of Sums and Products](linear-algebra-transposes.qmd) page:
+  the transpose [of a sum](linear-algebra-transposes.qmd#thm-transpose-sum)
+  and [of a product](linear-algebra-transposes.qmd#thm-transpose-product).
 - The [Linear Maps](linear-algebra-linear-maps.qmd) page:
   [linear maps](linear-algebra-linear-maps.qmd#def-linear-map) and the [matrix of a linear map](linear-algebra-linear-maps.qmd#def-matrix-of-linear-map). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Affine Maps](linear-algebra-affine-maps.qmd) page:

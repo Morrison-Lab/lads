@@ -3,7 +3,7 @@
 No: the two [matrices](linear-algebra-matrices.qmd#def-matrix) differ,
 so keeping the order of the factors gives the wrong [transpose](linear-algebra-matrices.qmd#def-matrix-transpose).
 
-The [product](#def-matrix-mult) $\matr{A}\matr{B}$ and its transpose are
+The [product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) $\matr{A}\matr{B}$ and its transpose are
 
 $$
 \ba

@@ -29,3 +29,7 @@ filters:
 ## Scalar multiplication
 
 {{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_scalar_mult.qmd >}}
+
+## Square matrices and diagonal entries
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_square.qmd >}}
