@@ -7,9 +7,10 @@
   the [diagonal entries](#def-diagonal-entry) are $a_{11} = 1$ and $a_{22} = 4$,
   and the [off-diagonal entries](#def-off-diagonal-entry) are $a_{12} = 2$ and $a_{21} = 3$.
 - For $\matr{B} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}$,
-  $m = 2$ and $n = 3$, so $k = 2$,
-  and the diagonal entries are $b_{11} = 1$ and $b_{22} = 5$;
-  the other four entries, $2$, $3$, $4$ and $6$, are off-diagonal.
+  which has two [rows](#def-matrix-row) and three [columns](#def-matrix-column),
+  the [main diagonal](#def-main-diagonal) stops at the second column.
+  The diagonal entries are $b_{11} = 1$ and $b_{22} = 5$.
+  The other four entries, $2$, $3$, $4$, and $6$, are off-diagonal.
 
 @fig-main-diagonal shades the diagonal entries of both [matrices](#def-matrix).
 

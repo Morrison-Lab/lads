@@ -11,7 +11,8 @@ $$
 \matr{B} = \begin{bmatrix} 2 & 1 \\ 0 & 4 \\ 1 & 5 \end{bmatrix}.
 $$ {#eq-matrix-mult-entry-factors}
 
-$\matr{A}$ is $2 \times 3$ and $\matr{B}$ is $3 \times 2$,
+$\matr{A}$ is $2 \times 3$
+and $\matr{B}$ is $3 \times 2$,
 so the [product](#def-matrix-mult) $\matr{C} = \matr{A}\matr{B}$ is $2 \times 2$.
 Its entry $c_{12}$ uses the first [row of $\matr{A}$](linear-algebra-matrices.qmd#def-matrix-row)
 and the second [column of $\matr{B}$](linear-algebra-matrices.qmd#def-matrix-column),
