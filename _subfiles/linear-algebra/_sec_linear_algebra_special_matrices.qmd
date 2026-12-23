@@ -1,6 +1,6 @@
 {{< include /lads/_subfiles/linear-algebra/_note-special-matrices-intro.qmd >}}
 
-# Powers, symmetry, and diagonal matrices
+# Powers, symmetry, and diagonal matrices {#sec-special-matrices}
 
 {{< include /lads/_subfiles/linear-algebra/_def-matrix-order.qmd >}}
 

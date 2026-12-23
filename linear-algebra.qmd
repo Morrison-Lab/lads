@@ -159,7 +159,7 @@ goes on to the page that now holds it.
   [dimension](linear-algebra-bases.qmd#def-dimension),
   [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue),
   [diagonalization](linear-algebra-diagonalization.qmd),
-  [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) projections,
+  [orthogonal](linear-algebra-orthogonality.qmd#def-orthogonal-vectors) projections,
   Gram-Schmidt,
   and [least squares](linear-algebra-least-squares.qmd#def-least-squares).
 - [MATH 204, Elementary Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164342)
@@ -173,7 +173,7 @@ goes on to the page that now holds it.
   has its course materials.
 - [MATH 304, Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164350)
   at Western Washington University
-  covers [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) bases,
+  covers [orthogonal](linear-algebra-orthogonality.qmd#def-orthogonal-vectors) bases,
   [linear maps](linear-algebra-linear-maps.qmd#def-linear-map),
   [least squares](linear-algebra-least-squares.qmd#def-least-squares),
   eigenvalues and eigenvectors,
@@ -197,7 +197,7 @@ goes on to the page that now holds it.
   has its course materials.
 - [MATH 421, Metric Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164367)
   at Western Washington University
-  studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-vectors.qmd#def-distance-metric),
+  studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-orthogonality.qmd#def-distance-metric),
   such as the distance from one vector to another,
   and covers [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on metric spaces,
   compactness,

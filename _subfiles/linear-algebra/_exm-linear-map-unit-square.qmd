@@ -2,7 +2,7 @@
 #### The image of the unit square under a linear map
 
 Take the [linear map](#def-linear-map) $f(\vx) = (2 x_1,\ x_1 + x_2)$ of @exm-linear-map.
-The unit square is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) whose two entries are between $0$ and $1$. <!-- check-term-links: allow: a square here is the shape, not a number times itself -->
+The unit square is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space) whose two entries are between $0$ and $1$.
 Each of its points is $x_1 \vecf{e}_1 + x_2 \vecf{e}_2$.
 By @thm-linear-map-lincom, $f$ sends it to $x_1 f(\vecf{e}_1) + x_2 f(\vecf{e}_2)$,
 where $f(\vecf{e}_1) = (2, 1)$ and $f(\vecf{e}_2) = (0, 1)$ (@exm-linear-map-matrix).
@@ -60,7 +60,7 @@ corners |>
   ggplot2::theme_bw()
 ```
 
-The unit square (left) and its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) under $f(\vx) = (2 x_1,\ x_1 + x_2)$ (right). <!-- check-term-links: allow: a square here is the shape, not a number times itself -->
+The unit square (left) and its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) under $f(\vx) = (2 x_1,\ x_1 + x_2)$ (right).
 The image is the parallelogram whose sides from the origin are $f(\vecf{e}_1)$ and $f(\vecf{e}_2)$.
 The origin stays where it is.
 
