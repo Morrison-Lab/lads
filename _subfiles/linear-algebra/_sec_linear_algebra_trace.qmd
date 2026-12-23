@@ -1,8 +1,14 @@
+# The trace of a square matrix {#sec-trace}
+
 {{< include /lads/_subfiles/linear-algebra/_def-trace.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include /lads/_subfiles/linear-algebra/_exm-trace.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-trace-diagonal.qmd >}}
 
 {{< slidebreak >}}
 
@@ -24,7 +30,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-self-outer-product-trace.qmd >}}
 
-{{< slidebreak >}}
+# Matrix inner product and Frobenius norm
 
 {{< include /lads/_subfiles/linear-algebra/_def-matrix-inner-product.qmd >}}
 

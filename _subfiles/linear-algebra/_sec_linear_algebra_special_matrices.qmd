@@ -1,5 +1,7 @@
 {{< include /lads/_subfiles/linear-algebra/_note-special-matrices-intro.qmd >}}
 
+# Powers, symmetry, and diagonal matrices {#sec-special-matrices}
+
 {{< include /lads/_subfiles/linear-algebra/_def-matrix-order.qmd >}}
 
 {{< slidebreak >}}
@@ -18,7 +20,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_note-def-diagonal-matrix.qmd >}}
 
-{{< slidebreak >}}
+# Inverse matrices
 
 {{< include /lads/_subfiles/linear-algebra/_def-matrix-inverse.qmd >}}
 
@@ -54,7 +56,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_rem-matrix-vs-scalar-arithmetic.qmd >}}
 
-{{< slidebreak >}}
+# Idempotent and projection matrices
 
 {{< include /lads/_subfiles/linear-algebra/_def-idempotent-matrix.qmd >}}
 
@@ -106,7 +108,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-projection-diagonal-bounds.qmd >}}
 
-{{< slidebreak >}}
+# Orthogonal matrices
 
 {{< include /lads/_subfiles/linear-algebra/_def-orthogonal-matrix.qmd >}}
 

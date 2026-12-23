@@ -1,5 +1,11 @@
 ::: {.content-visible when-format="html"}
 
+Move the sliders in @fig-tilt-a-plane:
+<!-- check-literal-math-letters: allow -->
+the [weights](linear-algebra-vectors.qmd#def-weight) $w_1$ and $w_2$ tilt the plane,
+<!-- check-literal-math-letters: allow -->
+and the [offset](linear-algebra-affine-maps.qmd#def-affine-offset) $b$ moves it up or down.
+
 ::: {#fig-tilt-a-plane}
 
 ::: {.columns .widget-panel style="display:flex;

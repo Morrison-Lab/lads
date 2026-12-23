@@ -64,9 +64,11 @@ website:
           - text: "---"
           - text: "1. Vectors and matrices"
           - href: linear-algebra-vectors.qmd
+          - href: linear-algebra-orthogonality.qmd
           - href: linear-algebra-matrices.qmd
           - href: linear-algebra-matrix-multiplication.qmd
           - href: linear-algebra-linear-maps.qmd
+          - href: linear-algebra-affine-maps.qmd
           - text: "---"
           - text: "2. Subspaces"
           - href: linear-algebra-subspaces.qmd
@@ -84,6 +86,8 @@ website:
           - text: "---"
           - text: "4. Special matrices and eigenvalues"
           - href: linear-algebra-special-matrices.qmd
+          - href: linear-algebra-quadratic-forms.qmd
+          - href: linear-algebra-trace.qmd
           - href: linear-algebra-decompositions.qmd
           - href: linear-algebra-determinants.qmd
           - href: linear-algebra-definite-matrices.qmd
@@ -125,9 +129,11 @@ website:
       - section: "1. Vectors and matrices"
         contents:
           - linear-algebra-vectors.qmd
+          - linear-algebra-orthogonality.qmd
           - linear-algebra-matrices.qmd
           - linear-algebra-matrix-multiplication.qmd
           - linear-algebra-linear-maps.qmd
+          - linear-algebra-affine-maps.qmd
       - section: "2. Subspaces"
         contents:
           - linear-algebra-subspaces.qmd
@@ -145,6 +151,8 @@ website:
       - section: "4. Special matrices and eigenvalues"
         contents:
           - linear-algebra-special-matrices.qmd
+          - linear-algebra-quadratic-forms.qmd
+          - linear-algebra-trace.qmd
           - linear-algebra-decompositions.qmd
           - linear-algebra-determinants.qmd
           - linear-algebra-definite-matrices.qmd

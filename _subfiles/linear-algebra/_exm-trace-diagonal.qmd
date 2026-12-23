@@ -1,0 +1,60 @@
+:::{#exm-trace-diagonal}
+#### The trace adds the diagonal entries only
+
+Take
+
+$$
+\genmat = \begin{bmatrix} 2 & 5 & 1 \\ 0 & 3 & 7 \\ 4 & 6 & -1 \end{bmatrix}.
+$$ {#eq-trace-diagonal-matrix}
+
+Its [trace](#def-trace) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
+of the three [diagonal entries](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry)
+shaded in @fig-trace-diagonal:
+
+$$
+\ba
+\trf{\genmat}
+&= 2 + 3 + (-1)
+&& \text{(definition of the trace)}
+\\
+&= 4.
+&& \text{(add)}
+\ea
+$$ {#eq-trace-diagonal-value}
+
+Changing any entry off the diagonal, such as the $5$ or the $7$, leaves the trace at $4$.
+
+:::{#fig-trace-diagonal}
+
+```{r}
+#| label: trace-diagonal-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   A 3 by 3 grid of the entries of M. The first row is 2, 5, 1, the second
+#|   is 0, 3, 7, and the third is 4, 6, -1. The diagonal cells, from top left
+#|   to bottom right, are shaded and hold 2, 3, and -1.
+#| fig-height: 3.5
+#| fig-width: 3.5
+entries <- c(2, 0, 4, 5, 3, 6, 1, 7, -1)
+cells <- tidyr::expand_grid(column = 1:3, row = 1:3) |>
+  dplyr::mutate(entry = entries, on_diagonal = row == column)
+shades <- c("TRUE" = "#E69F00", "FALSE" = "white")
+
+cells |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = column, y = row, fill = on_diagonal) +
+  ggplot2::geom_tile(colour = "grey40") +
+  ggplot2::geom_text(ggplot2::aes(label = entry), size = 6) +
+  ggplot2::scale_y_reverse() +
+  ggplot2::scale_fill_manual(values = shades, guide = "none") +
+  ggplot2::coord_fixed() +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(panel.grid = ggplot2::element_blank())
+```
+
+The entries of $\genmat$, with the [diagonal](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) shaded.
+The [trace](#def-trace) adds the shaded entries only.
+
+:::
+
+:::

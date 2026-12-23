@@ -1,3 +1,5 @@
+# Bilinear forms
+
 {{< include /lads/_subfiles/linear-algebra/_def-bilinear-form.qmd >}}
 
 {{< slidebreak >}}
@@ -16,11 +18,15 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-symmetric-bilinear-form.qmd >}}
 
-{{< slidebreak >}}
+# Quadratic forms {#sec-quadratic-forms}
 
 {{< include /lads/_subfiles/linear-algebra/_def-quadratic-form.qmd >}}
 
 {{< include /lads/_subfiles/linear-algebra/_note-def-quadratic-form.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-quadratic-form-surface.qmd >}}
 
 {{< slidebreak >}}
 
@@ -54,7 +60,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-quadratic-form-difference.qmd >}}
 
-{{< slidebreak >}}
+# The symmetric part of a matrix
 
 {{< include /lads/_subfiles/linear-algebra/_def-symmetric-part.qmd >}}
 

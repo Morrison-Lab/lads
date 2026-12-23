@@ -10,7 +10,13 @@ format:
 The linear algebra notes are split across these pages:
 
 - The [Vectors](linear-algebra-vectors.qmd) page:
-  column vectors, transposes, linear combinations, special vectors, and orthogonality.
+  [column vectors](linear-algebra-vectors.qmd#def-column-vector), [transposes](linear-algebra-vectors.qmd#def-transpose), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  [linear combinations](linear-algebra-vectors.qmd#def-linear-combination), and special vectors. <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+- The [Orthogonality, Length, and Distance](linear-algebra-orthogonality.qmd) page:
+  [orthogonal vectors](linear-algebra-orthogonality.qmd#def-orthogonal-vectors), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  the [Euclidean norm](linear-algebra-orthogonality.qmd#def-euclidean-norm), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  [distance metrics](linear-algebra-orthogonality.qmd#def-distance-metric), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  [circles](linear-algebra-orthogonality.qmd#def-circle), and [ellipses](linear-algebra-orthogonality.qmd#def-ellipse). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Matrices](linear-algebra-matrices.qmd) page:
   matrices, their [rows](linear-algebra-matrices.qmd#def-matrix-row) and [columns](linear-algebra-matrices.qmd#def-matrix-column),
   transposes, addition, and [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult).
@@ -19,8 +25,10 @@ The linear algebra notes are split across these pages:
   [square matrices](linear-algebra-matrix-multiplication.qmd#def-square-matrix), [identity matrices](linear-algebra-matrix-multiplication.qmd#def-identity-matrix),
   [matrix-vector products](linear-algebra-matrix-multiplication.qmd#def-matvec-mult),
   and the transpose rules for addition and multiplication.
-- The [Linear and Affine Maps](linear-algebra-linear-maps.qmd) page:
-  linear and affine maps, and [hyperplanes](linear-algebra-linear-maps.qmd#def-hyperplane).
+- The [Linear Maps](linear-algebra-linear-maps.qmd) page:
+  [linear maps](linear-algebra-linear-maps.qmd#def-linear-map) and the [matrix of a linear map](linear-algebra-linear-maps.qmd#def-matrix-of-linear-map). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+- The [Affine Maps](linear-algebra-affine-maps.qmd) page:
+  [affine maps](linear-algebra-affine-maps.qmd#def-affine-map), and [hyperplanes](linear-algebra-affine-maps.qmd#def-hyperplane). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
   <!-- no-figure: an overview list of page topics, and the hyperplane figures are on the linked page -->
 - The [Subspaces and Rank](linear-algebra-subspaces.qmd) page:
   rank, subspaces, [spans](linear-algebra-subspaces.qmd#def-span), and linear dependence.
@@ -48,9 +56,15 @@ The linear algebra notes are split across these pages:
 - The [Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.qmd) page:
   orthonormal bases, Gram-Schmidt, outer products,
   the [Kronecker product](linear-algebra-orthonormal-bases.qmd#def-kronecker-product), and Hilbert spaces.
-- The [Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.qmd) page:
-  symmetric, diagonal, inverse, projection and orthogonal matrices,
-  quadratic forms, the trace, and the [matrix inner product](linear-algebra-special-matrices.qmd#def-matrix-inner-product).
+- The [Special Matrices](linear-algebra-special-matrices.qmd) page:
+  [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix), [diagonal](linear-algebra-special-matrices.qmd#def-diagonal-matrix), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse), [projection](linear-algebra-special-matrices.qmd#def-projection-matrix), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  and [orthogonal matrices](linear-algebra-special-matrices.qmd#def-orthogonal-matrix). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+- The [Quadratic Forms](linear-algebra-quadratic-forms.qmd) page:
+  [bilinear forms](linear-algebra-quadratic-forms.qmd#def-bilinear-form) <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  and [quadratic forms](linear-algebra-quadratic-forms.qmd#def-quadratic-form). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+- The [Trace and Matrix Inner Product](linear-algebra-trace.qmd) page:
+  the [trace](linear-algebra-trace.qmd#def-trace) and the [matrix inner product](linear-algebra-trace.qmd#def-matrix-inner-product). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.qmd) page:
   eigenvalues, the spectral theorem, [eigendecompositions](linear-algebra-decompositions.qmd#def-eigendecomposition) and the SVD.
 - The [Determinants](linear-algebra-determinants.qmd) page:
@@ -145,7 +159,7 @@ goes on to the page that now holds it.
   [dimension](linear-algebra-bases.qmd#def-dimension),
   [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue),
   [diagonalization](linear-algebra-diagonalization.qmd),
-  [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) projections,
+  [orthogonal](linear-algebra-orthogonality.qmd#def-orthogonal-vectors) projections, <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
   Gram-Schmidt,
   and [least squares](linear-algebra-least-squares.qmd#def-least-squares).
 - [MATH 204, Elementary Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164342)
@@ -159,7 +173,7 @@ goes on to the page that now holds it.
   has its course materials.
 - [MATH 304, Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164350)
   at Western Washington University
-  covers [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) bases,
+  covers [orthogonal](linear-algebra-orthogonality.qmd#def-orthogonal-vectors) bases, <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
   [linear maps](linear-algebra-linear-maps.qmd#def-linear-map),
   [least squares](linear-algebra-least-squares.qmd#def-least-squares),
   eigenvalues and eigenvectors,
@@ -183,7 +197,7 @@ goes on to the page that now holds it.
   has its course materials.
 - [MATH 421, Metric Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164367)
   at Western Washington University
-  studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-vectors.qmd#def-distance-metric),
+  studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-orthogonality.qmd#def-distance-metric), <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
   such as the distance from one vector to another,
   and covers [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on metric spaces,
   compactness,

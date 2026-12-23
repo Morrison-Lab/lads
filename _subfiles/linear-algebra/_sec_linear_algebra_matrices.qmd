@@ -29,7 +29,3 @@
 <!-- heading shares the slide; do not re-flag -->
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transposes_sums_products.qmd >}}
-
-## Linear and affine maps
-
-{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_linear_affine_maps.qmd >}}

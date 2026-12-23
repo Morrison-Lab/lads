@@ -1,0 +1,15 @@
+---
+title: "Trace and Matrix Inner Product"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-trace-slides.html
+  pdf:
+    output-file: linear-algebra-trace-handout.pdf
+  docx:
+    output-file: linear-algebra-trace.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_trace.qmd >}}

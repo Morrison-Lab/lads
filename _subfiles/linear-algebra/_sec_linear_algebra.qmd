@@ -4,9 +4,15 @@
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_vectors.qmd >}}
 
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_vectors_orthogonality.qmd >}}
+
 # Matrices
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices.qmd >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_linear_maps.qmd >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_affine_maps.qmd >}}
 
 # Rank
 
@@ -64,15 +70,9 @@
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_orthonormal_bases.qmd >}}
 
-# Special Matrices {#sec-special-matrices}
-
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_special_matrices.qmd >}}
 
-# Quadratic Forms {#sec-quadratic-forms}
-
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_quadratic_forms.qmd >}}
-
-# Trace and Matrix Inner Product {#sec-trace}
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_trace.qmd >}}
 
