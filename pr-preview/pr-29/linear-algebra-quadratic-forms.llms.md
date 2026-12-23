@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 10:39:09 (PST)
+Last modified: 2026-12-23 11:39:43 (PST)
 
 # 1 Bilinear forms
 
@@ -189,7 +189,9 @@ Last modified: 2026-12-23 10:39:09 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (The graph of a quadratic form in two variables)** For $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, the [quadratic form](#def-quadratic-form) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = x_1^2 + 2 x_1 x_2 + 3 x_2^2$ of [Remark 1](#rem-quadratic-forms-in-statistics) gives one number for each [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, x_2)$, so its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) is a surface in $\mathbb{R}^3$ ([Figure 1](#fig-quadratic-form-surface)). At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$ the height is $1 + 4 + 12 = 17$. At $-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (-1, -2)$ the height is also $17$, because each term multiplies two entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and changing the sign of both leaves the term unchanged.
+> **Example 3 (The graph of a quadratic form in two variables)**  
+>
+> For $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, the [quadratic form](#def-quadratic-form) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = x_1^2 + 2 x_1 x_2 + 3 x_2^2$ of [Remark 1](#rem-quadratic-forms-in-statistics) gives one number for each [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, x_2)$, so its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) is a surface in $\mathbb{R}^3$ ([Figure 1](#fig-quadratic-form-surface)). At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$ the height is $1 + 4 + 12 = 17$. At $-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (-1, -2)$ the height is also $17$, because each term multiplies two entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and changing the sign of both leaves the term unchanged.
 >
 > > **NOTE:**
 > >

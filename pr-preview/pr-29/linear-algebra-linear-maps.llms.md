@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 10:39:09 (PST)
+Last modified: 2026-12-23 11:39:43 (PST)
 
 # 1 Maps that preserve an operation
 
@@ -534,7 +534,9 @@ Last modified: 2026-12-23 10:39:09 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The image of the unit square under a linear map)** Take the [linear map](#def-linear-map) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)$ of [Example 7](#exm-linear-map). The unit square is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) whose two entries are between $0$ and $1$. Each of its points is $x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + x_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2$. By [Theorem 3](#thm-linear-map-lincom), $f$ sends it to $x_1 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) + x_2 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2)$, where $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = (2, 1)$ and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = (0, 1)$ ([Example 10](#exm-linear-map-matrix)). So the two arrows in [Figure 1](#fig-linear-map-unit-square), drawn from the [matrix of](#def-matrix-of-linear-map) $f$ one [column](linear-algebra-matrices.llms.md#def-matrix-column) at a time, fix the whole [image](https://morrison-lab.github.io/mcs/functions.html#def-image).
+> **Example 11 (The image of the unit square under a linear map)**  
+>
+> Take the [linear map](#def-linear-map) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)$ of [Example 7](#exm-linear-map). The unit square is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) whose two entries are between $0$ and $1$. Each of its points is $x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + x_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2$. By [Theorem 3](#thm-linear-map-lincom), $f$ sends it to $x_1 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) + x_2 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2)$, where $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = (2, 1)$ and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = (0, 1)$ ([Example 10](#exm-linear-map-matrix)). So the two arrows in [Figure 1](#fig-linear-map-unit-square), drawn from the [matrix of](#def-matrix-of-linear-map) $f$ one [column](linear-algebra-matrices.llms.md#def-matrix-column) at a time, fix the whole [image](https://morrison-lab.github.io/mcs/functions.html#def-image).
 >
 > > **NOTE:**
 > >
@@ -578,7 +580,7 @@ Last modified: 2026-12-23 10:39:09 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two panels on the same scale. The left panel, labeled input, shows the unit square with an arrow from the origin to (1, 0) and one to (0, 1). The right panel, labeled output, shows the parallelogram with corners (0, 0), (2, 1), (2, 2), and (0, 1), with an arrow from the origin to (2, 1) and one to (0, 1).](linear-algebra-linear-maps_files/figure-html/linear-map-unit-square-plot-1.png)](linear-algebra-linear-maps_files/figure-html/linear-map-unit-square-plot-1.png "Figure 1: The unit square (left) and its image under f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2) (right). The image is the parallelogram whose sides from the origin are f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) and f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2). The origin stays where it is.")
+> > [![Two panels on the same scale. The left panel, labeled input, shows the unit square with an arrow from the origin to (1, 0) and one to (0, 1). The right panel, labeled output, shows the parallelogram with corners (0, 0), (2, 1), (2, 2), and (0, 1), with an arrow from the origin to (2, 1) and one to (0, 1).](linear-algebra-linear-maps_files/figure-html/linear-map-unit-square-plot-1.png)](linear-algebra-linear-maps_files/figure-html/linear-map-unit-square-plot-1.png "Figure 1: The unit square (left) and its image under f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2) (right).  The image is the parallelogram whose sides from the origin are f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) and f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2). The origin stays where it is.")
 > >
 > > Figure 1: The unit square (left) and its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) under $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)$ (right). The image is the parallelogram whose sides from the origin are $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1)$ and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2)$. The origin stays where it is.
 
