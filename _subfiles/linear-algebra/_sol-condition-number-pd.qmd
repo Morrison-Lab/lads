@@ -1,0 +1,7 @@
+:::{#sol-condition-number-pd}
+
+By @thm-pd-singular-values, the [singular values](linear-algebra-decompositions.qmd#def-singular-values) are also $8$, $4$, and $2$.
+The [condition number](#def-matrix-condition-number) is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the largest to the smallest,
+which is $8 / 2 = 4$.
+
+:::

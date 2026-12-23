@@ -45,14 +45,6 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
-{{< include /lads/_subfiles/linear-algebra/_def-condition-number.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /lads/_subfiles/linear-algebra/_exm-condition-number.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include /lads/_subfiles/linear-algebra/_def-matrix-condition-number.qmd >}}
 
 {{< slidebreak >}}
@@ -62,6 +54,36 @@ reticulate::py_require("numpy")
 {{< slidebreak >}}
 
 {{< include /lads/_subfiles/linear-algebra/_rem-matrix-condition-number.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exr-pd-singular-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-pd-singular-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-pd-singular-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exr-condition-number-pd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-condition-number-pd.qmd >}}
+
+{{< slidebreak >}}
+
+[]{#def-condition-number}
+
+{{< include /lads/_subfiles/linear-algebra/_cor-condition-number-pd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-condition-number.qmd >}}
 
 {{< slidebreak >}}
 

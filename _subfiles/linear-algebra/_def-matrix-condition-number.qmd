@@ -1,21 +1,21 @@
 :::{#def-matrix-condition-number}
 #### Condition number of a matrix
 
-The **condition number** of an $n \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) $\matr{A}$
-is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its largest to its smallest [singular value](linear-algebra-decompositions.qmd#def-singular-values),
-counting all $\min(n, p)$ [singular values](linear-algebra-decompositions.qmd#def-singular-values) of $\matr{A}$, zeros included
-(@rem-svd-zero-singular-values)
-[@wikipedia_condition_number]:
+The **condition number** of a [matrix](linear-algebra-matrices.qmd#def-matrix) is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its largest to its smallest [singular value](linear-algebra-decompositions.qmd#def-singular-values),
+with as many singular values as it has [rows](linear-algebra-matrices.qmd#def-matrix-row) or [columns](linear-algebra-matrices.qmd#def-matrix-column), whichever are fewer,
+and zeros included (@rem-svd-zero-singular-values)
+[@wikipedia_condition_number].
+In symbols, the condition number of an $\nrows \times \ncols$ matrix $\genmat$ is:
 
 $$
-\condnum(\matr{A}) \eqdef \frac{\singval_1}{\singval_{\min(n,p)}}.
-$$
+\condnum(\genmat) \eqdef \frac{\singval_1}{\singval_{\minf{\nrows, \ncols}}}
+$$ {#eq-matrix-condition-number}
 
-This generalizes @def-condition-number,
-which covers [positive definite matrices](linear-algebra-definite-matrices.qmd#def-positive-definite).
-For a nonzero matrix, $\condnum(\matr{A}) \ge 1$.
-When the columns of a tall matrix $\matr{A}$ ($n \ge p$) are [linearly dependent](linear-algebra-subspaces.qmd#def-linearly-independent),
-its smallest singular value is $0$,
-and $\condnum(\matr{A}) = \infty$.
+The condition number of a nonzero matrix is at least one,
+and it is one exactly when all the singular values are the same.
+When a matrix has at least as many rows as columns,
+and its columns are [linearly dependent](linear-algebra-subspaces.qmd#def-linearly-independent),
+its smallest singular value is zero,
+and its condition number is infinite.
 
 :::

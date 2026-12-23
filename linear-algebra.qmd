@@ -58,7 +58,7 @@ The linear algebra notes are split across these pages:
   and its value for [diagonal matrices](linear-algebra-special-matrices.qmd#def-diagonal-matrix), matrix products, and in terms of eigenvalues.
 - The [Definite Matrices](linear-algebra-definite-matrices.qmd) page:
   [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite) and semidefinite matrices,
-  and [condition numbers](linear-algebra-definite-matrices.qmd#def-condition-number).
+  and [condition numbers](linear-algebra-definite-matrices.qmd#def-matrix-condition-number).
 - The [Matrix-Induced Inner Products and Mahalanobis Distance](linear-algebra-mahalanobis.qmd) page:
   [matrix-induced inner products](linear-algebra-mahalanobis.qmd#def-matrix-induced-inner-product),
   the [Mahalanobis distance](linear-algebra-mahalanobis.qmd#def-mahalanobis),

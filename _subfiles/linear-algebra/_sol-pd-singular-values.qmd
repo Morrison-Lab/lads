@@ -1,0 +1,34 @@
+:::{#sol-pd-singular-values}
+
+The [matrix](linear-algebra-matrices.qmd#def-matrix) $\genmat$ is [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix), so:
+
+$$
+\ba
+\stprod{\genmat}
+&= \sbmat{ 2 & 1 \\ 1 & 2 } \sbmat{ 2 & 1 \\ 1 & 2 }
+&& \text{(definition of symmetric)}
+\\
+&= \sbmat{ 5 & 4 \\ 4 & 5 }
+&& \text{(multiply)}
+\ea
+$$ {#eq-pd-singular-values-gram}
+
+The [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) of this [product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) are $9$ and $1$:
+
+$$
+\ba
+\sbmat{ 5 & 4 \\ 4 & 5 } \sbmat{ 1 \\ 1 }
+&= 9 \sbmat{ 1 \\ 1 }
+&& \text{(multiply, then factor out } 9 \text{)}
+\\
+\sbmat{ 5 & 4 \\ 4 & 5 } \sbmat{ 1 \\ -1 }
+&= 1 \sbmat{ 1 \\ -1 }
+&& \text{(multiply, then factor out } 1 \text{)}
+\ea
+$$ {#eq-pd-singular-values-eigen}
+
+By @thm-svd-evd, the [singular values](linear-algebra-decompositions.qmd#def-singular-values) of $\genmat$ are the [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $9$ and $1$,
+which are $3$ and $1$.
+They are the same numbers as the eigenvalues of $\genmat$.
+
+:::
