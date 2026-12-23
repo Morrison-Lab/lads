@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
+Last modified: 2026-12-23 13:32:44 (PST)
 
 # 1 Orthogonal complements
 
@@ -110,7 +110,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Orthogonal complement)** The **orthogonal complement** [\[1\]](#ref-wikipedia_orthogonal_complement) of a set $\mathcal{X}$ of vectors in $\mathbb{R}^p$ is the set of vectors orthogonal ([Definition 22 in Vectors](linear-algebra-vectors.llms.md#def-orthogonal-vectors)) to every vector of $\mathcal{X}$:
+> **Definition 1 (Orthogonal complement)** The **orthogonal complement** [\[1\]](#ref-wikipedia_orthogonal_complement) of a set $\mathcal{X}$ of vectors in $\mathbb{R}^p$ is the set of vectors orthogonal ([Definition 1 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors)) to every vector of $\mathcal{X}$:
 >
 > $$\mathcal{X}^\perp
 > \stackrel{\text{def}}{=}
@@ -151,7 +151,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Testing whether a vector is in an orthogonal complement)** A vector is in the [orthogonal complement](#def-orthogonal-complement) of a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) when it is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every vector of the set. Let $\mathcal{X} = \mathopen{}\left\{(1, 2, 0), (0, 3, 1)\right\}\mathclose{}$, a set of two vectors in $\mathbb{R}^3$.
+> **Exercise 2 (Testing whether a vector is in an orthogonal complement)** A vector is in the [orthogonal complement](#def-orthogonal-complement) of a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) when it is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to every vector of the set. Let $\mathcal{X} = \mathopen{}\left\{(1, 2, 0), (0, 3, 1)\right\}\mathclose{}$, a set of two vectors in $\mathbb{R}^3$.
 >
 > Decide whether the vector $(2, -1, 3)$ is in $\mathcal{X}^\perp$.
 >
@@ -169,7 +169,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > (0, 3, 1) \cdot (2, -1, 3) &= 0 - 3 + 3 = 0,
 > \end{aligned}$$
 >
-> so $(2, -1, 3)$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to both vectors of $\mathcal{X}$, and it is in $\mathcal{X}^\perp$.
+> so $(2, -1, 3)$ is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to both vectors of $\mathcal{X}$, and it is in $\mathcal{X}^\perp$.
 
 > **NOTE:**
 >
@@ -237,7 +237,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > &= u_2\,(-2, 1).
 > \end{aligned}$$
 >
-> That set is $\operatorname{span}\mathopen{}\left\{(-2, 1)\right\}\mathclose{}$, a subspace by [Theorem 2 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-span-subspace), as [Theorem 2](#thm-orthogonal-complement-subspace) says it must be. It contains $(-2, 1)$, the vector [Remark 8 in Vectors](linear-algebra-vectors.llms.md#rem-orthogonal-perpendicular) found perpendicular to $(1, 2)$.
+> That set is $\operatorname{span}\mathopen{}\left\{(-2, 1)\right\}\mathclose{}$, a subspace by [Theorem 2 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-span-subspace), as [Theorem 2](#thm-orthogonal-complement-subspace) says it must be. It contains $(-2, 1)$, the vector [Remark 1 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#rem-orthogonal-perpendicular) found perpendicular to $(1, 2)$.
 
 > **NOTE:**
 >
@@ -352,7 +352,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > $$\mathcal{C}(\mathbf{A})^\perp = \operatorname{span}\mathopen{}\left\{(-1, -1, 1)\right\}\mathclose{}.$$
 >
-> As a check, $(-1, -1, 1)$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to both [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$: $-1 + 0 + 1 = 0$ and $0 - 1 + 1 = 0$.
+> As a check, $(-1, -1, 1)$ is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to both [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$: $-1 + 0 + 1 = 0$ and $0 - 1 + 1 = 0$.
 
 > **NOTE:**
 >
@@ -466,7 +466,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > > **TIP:**
 > >
-> > Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = t\,(1, 2)$, and choose $t$ so that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to $(1, 2)$.
+> > Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = t\,(1, 2)$, and choose $t$ so that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to $(1, 2)$.
 
 > **NOTE:**
 >
@@ -523,7 +523,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > > **TIP:**
 > >
-> > A vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every multiple of $(-2, 1)$ exactly when $-2 w_1 + w_2 = 0$.
+> > A vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to every multiple of $(-2, 1)$ exactly when $-2 w_1 + w_2 = 0$.
 
 > **NOTE:**
 >
@@ -630,7 +630,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Exercise 7 (Testing whether a linear system has a solution through the left null space)** Part 2 of [Theorem 6](#thm-fundamental-subspaces) says that $\mathcal{C}(\mathbf{A}) = \mathcal{N}({\mathbf{A}}^{\top})^\perp$, so a [linear system](linear-algebra-matrix-multiplication.llms.md#def-linear-system) $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ has a solution exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every vector of the [left null space](linear-algebra-column-null-space.llms.md#def-left-null-space). Let
+> **Exercise 7 (Testing whether a linear system has a solution through the left null space)** Part 2 of [Theorem 6](#thm-fundamental-subspaces) says that $\mathcal{C}(\mathbf{A}) = \mathcal{N}({\mathbf{A}}^{\top})^\perp$, so a [linear system](linear-algebra-matrix-multiplication.llms.md#def-linear-system) $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ has a solution exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to every vector of the [left null space](linear-algebra-column-null-space.llms.md#def-left-null-space). Let
 >
 > $$\mathbf{A} = \begin{bmatrix}1 & 1 \\ 1 & 1 \\ 0 & 0\end{bmatrix},
 > \qquad

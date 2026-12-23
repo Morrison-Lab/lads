@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
+Last modified: 2026-12-23 13:32:44 (PST)
 
 # 1 Projection onto a column space
 
@@ -99,7 +99,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > \end{aligned}
 > \tag{5}$$
 >
-> ([Theorem 6 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product)), so its inverse is symmetric too ([Corollary 1 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#cor-inverse-symmetric)).
+> ([Theorem 6 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product)), so its inverse is symmetric too ([Corollary 1 in Special Matrices](linear-algebra-special-matrices.llms.md#cor-inverse-symmetric)).
 >
 > **Symmetry:** $$\begin{aligned}
 > {\mathbf{P}_{\mathbf{X}}}^{\top}
@@ -161,7 +161,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> This section is adapted from the second half of Zhou [\[3\]](#ref-zhou2024orthproj), used under the MIT License (see the license text in [Section 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). It connects the orthogonal projection matrices of [Definition 8 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-projection-matrix), defined by an algebraic property, to the geometric decomposition of [Theorem 4 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#thm-orthogonal-direct-sum).
+> This section is adapted from the second half of Zhou [\[3\]](#ref-zhou2024orthproj), used under the MIT License (see the license text in [Section 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). It connects the orthogonal projection matrices of [Definition 8 in Special Matrices](linear-algebra-special-matrices.llms.md#def-projection-matrix), defined by an algebraic property, to the geometric decomposition of [Theorem 4 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#thm-orthogonal-direct-sum).
 
 > **NOTE:**
 >
@@ -223,7 +223,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Projecting with an orthonormal basis)** Let $\mathcal{S}$ be a subspace of $\mathbb{R}^p$ with $\dim(\mathcal{S}) = r \ge 1$, and let $\mathbf{Q}$ be the $p \times r$ matrix whose columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_r$ are an orthonormal basis of $\mathcal{S}$ ([Definition 1 in Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.llms.md#def-orthonormal-basis), [Corollary 1 in Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.llms.md#cor-orthonormal-basis-exists)). Then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$, $\mathbf{Q} {\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{S}$, and $\mathbf{Q} {\mathbf{Q}}^{\top}$ is an orthogonal projection matrix ([Definition 8 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-projection-matrix)).
+> **Theorem 4 (Projecting with an orthonormal basis)** Let $\mathcal{S}$ be a subspace of $\mathbb{R}^p$ with $\dim(\mathcal{S}) = r \ge 1$, and let $\mathbf{Q}$ be the $p \times r$ matrix whose columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_r$ are an orthonormal basis of $\mathcal{S}$ ([Definition 1 in Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.llms.md#def-orthonormal-basis), [Corollary 1 in Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.llms.md#cor-orthonormal-basis-exists)). Then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$, $\mathbf{Q} {\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{S}$, and $\mathbf{Q} {\mathbf{Q}}^{\top}$ is an orthogonal projection matrix ([Definition 8 in Special Matrices](linear-algebra-special-matrices.llms.md#def-projection-matrix)).
 
 > **NOTE:**
 >
@@ -241,7 +241,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \end{aligned}$$
 >
-> which is $1$ if $i = j$ and $0$ otherwise ([Definition 29 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)), so ${\mathbf{Q}}^{\top} \mathbf{Q} = \mathbf{I}_r$ ([Definition 7 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix)).
+> which is $1$ if $i = j$ and $0$ otherwise ([Definition 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthonormal-vectors)), so ${\mathbf{Q}}^{\top} \mathbf{Q} = \mathbf{I}_r$ ([Definition 7 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix)).
 >
 > **The split.** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = \mathbf{Q} {\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$. $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = \mathbf{Q}\,({\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ ([Theorem 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-matmul-assoc)) is in $\mathcal{C}(\mathbf{Q})$ ([Definition 1 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#def-column-space)), which is $\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_r\right\}\mathclose{} = \mathcal{S}$ ([Theorem 1 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#thm-column-space-span)). For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$,
 >
@@ -325,7 +325,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > **Theorem 5 (An orthogonal projection matrix projects orthogonally onto its column space, and is the only one that does)**  
 >
-> 1.  If $\mathbf{P}$ is a $p \times p$ orthogonal projection matrix ([Definition 8 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-projection-matrix)), then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$, $\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{P})$ ([Definition 2](#def-orthogonal-projection)).
+> 1.  If $\mathbf{P}$ is a $p \times p$ orthogonal projection matrix ([Definition 8 in Special Matrices](linear-algebra-special-matrices.llms.md#def-projection-matrix)), then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$, $\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{P})$ ([Definition 2](#def-orthogonal-projection)).
 > 2.  If $\mathbf{P}_1$ and $\mathbf{P}_2$ are $p \times p$ matrices such that, for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, both $\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathbf{P}_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ are the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto the same subspace $\mathcal{S}$, then $\mathbf{P}_1 = \mathbf{P}_2$.
 >
 > In symbols, part 1 says that for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$,
@@ -348,7 +348,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}^2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices}}\text{)}
 > \\
 > &= \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 > && \text{(} \mathbf{P} \text{ is idempotent)}
@@ -372,7 +372,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > **Example 8 (Two routes to the same orthogonal projection matrix)**  
 >
-> The matrix $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ of [Example 12 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#exm-projection-matrix) is an orthogonal projection matrix, and its column space is $\operatorname{span}\mathopen{}\left\{(1, 0)\right\}\mathclose{}$, the horizontal axis. By part 1, $\mathbf{P}(v_1, v_2) = (v_1, 0)$ is the orthogonal projection onto that axis: the remainder $(0, v_2)$ is orthogonal to $(1, 0)$. The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = (1, 0)$ has length $1$ and spans the axis, so it is an orthonormal basis of it, and with $\mathbf{B} = [\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1]$,
+> The matrix $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ of [Example 12 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-projection-matrix) is an orthogonal projection matrix, and its column space is $\operatorname{span}\mathopen{}\left\{(1, 0)\right\}\mathclose{}$, the horizontal axis. By part 1, $\mathbf{P}(v_1, v_2) = (v_1, 0)$ is the orthogonal projection onto that axis: the remainder $(0, v_2)$ is orthogonal to $(1, 0)$. The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = (1, 0)$ has length $1$ and spans the axis, so it is an orthonormal basis of it, and with $\mathbf{B} = [\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1]$,
 >
 > $$\begin{aligned}
 > \mathbf{B} {\mathbf{B}}^{\top} &= \begin{bmatrix} 1 \\ 0 \end{bmatrix} \begin{bmatrix} 1 & 0 \end{bmatrix} \\
@@ -407,7 +407,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{X}\,\mathbf{I}_p
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices}}\text{)}
 > \\
 > &= \mathbf{X}.
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
@@ -439,7 +439,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > \end{aligned}
 > \tag{13}$$
 >
-> the [matrix](linear-algebra-matrices.llms.md#def-matrix) found in [Example 2](#exm-column-space-projector). The [projection](linear-algebra-direct-sums.llms.md#def-projection) $(\bar{y}, \bar{y})$ is the closest [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ on the line of [vectors](linear-algebra-vectors.llms.md#def-column-vector) with equal entries ([Theorem 3](#thm-closest-point)), and the difference $(y_1 - \bar{y}, y_2 - \bar{y})$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to $(1, 1)$:
+> the [matrix](linear-algebra-matrices.llms.md#def-matrix) found in [Example 2](#exm-column-space-projector). The [projection](linear-algebra-direct-sums.llms.md#def-projection) $(\bar{y}, \bar{y})$ is the closest [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ on the line of [vectors](linear-algebra-vectors.llms.md#def-column-vector) with equal entries ([Theorem 3](#thm-closest-point)), and the difference $(y_1 - \bar{y}, y_2 - \bar{y})$ is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to $(1, 1)$:
 >
 > $$\begin{aligned}
 > (1, 1) \cdot (y_1 - \bar{y}, y_2 - \bar{y}) &= y_1 + y_2 - 2\bar{y} \\

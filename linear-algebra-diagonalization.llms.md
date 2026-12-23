@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
+Last modified: 2026-12-23 13:32:44 (PST)
 
 # 1 Similarity and diagonalization
 
@@ -18,7 +18,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (A square matrix is invertible exactly when it has full column rank)** An $n \times n$ matrix $\mathbf{A}$ is invertible ([Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix)) exactly when $\operatorname{rank}(\mathbf{A}) = n$ (full column rank, [Definition 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-full-column-rank)), that is, exactly when $\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}$.
+> **Theorem 1 (A square matrix is invertible exactly when it has full column rank)** An $n \times n$ matrix $\mathbf{A}$ is invertible ([Definition 6 in Special Matrices](linear-algebra-special-matrices.llms.md#def-invertible-matrix)) exactly when $\operatorname{rank}(\mathbf{A}) = n$ (full column rank, [Definition 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-full-column-rank)), that is, exactly when $\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}$.
 
 > **NOTE:**
 >
@@ -30,7 +30,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= (\mathbf{A}^{-1} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices}}\text{)}
 > \\
 > &= \mathbf{A}^{-1}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
@@ -61,14 +61,14 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(arithmetic)}
 > \end{aligned}$$
 >
-> so every column of $\mathbf{B} \mathbf{A} - \mathbf{I}_n$ is in $\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}$ (1), and $\mathbf{B} \mathbf{A} = \mathbf{I}_n$. So $\mathbf{B}$ satisfies [Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix). The two conditions in the statement are equivalent by [Theorem 2 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-nullity): the nullity is $0$ exactly when $\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}$, because a subspace of dimension $0$ has the empty list as a basis, whose span is $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ ([Definition 4 in Bases and Dimension](linear-algebra-bases.llms.md#def-dimension), [Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)), and $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ has dimension $0$ ([Example 6 in Bases and Dimension](linear-algebra-bases.llms.md#exm-dimension)).
+> so every column of $\mathbf{B} \mathbf{A} - \mathbf{I}_n$ is in $\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}$ (1), and $\mathbf{B} \mathbf{A} = \mathbf{I}_n$. So $\mathbf{B}$ satisfies [Definition 6 in Special Matrices](linear-algebra-special-matrices.llms.md#def-invertible-matrix). The two conditions in the statement are equivalent by [Theorem 2 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-nullity): the nullity is $0$ exactly when $\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}$, because a subspace of dimension $0$ has the empty list as a basis, whose span is $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ ([Definition 4 in Bases and Dimension](linear-algebra-bases.llms.md#def-dimension), [Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)), and $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ has dimension $0$ ([Example 6 in Bases and Dimension](linear-algebra-bases.llms.md#exm-dimension)).
 
 > **NOTE:**
 >
 > **Example 1 (Rank decides invertibility)**  
 >
-> - $\begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ of [Example 5 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#exm-invertible-matrix) has rank $2$: $c_1 (2, 0) + c_2 (1, 1) = (2c_1 + c_2, c_2)$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ only if $c_2 = 0$ and then $c_1 = 0$. So it is invertible, as that example found by exhibiting the inverse.
-> - $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ has rank less than $2$: $(1, -1)$ is a nonzero vector in its null space. So it is singular, as [Example 5 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#exm-invertible-matrix) found.
+> - $\begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ of [Example 5 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-invertible-matrix) has rank $2$: $c_1 (2, 0) + c_2 (1, 1) = (2c_1 + c_2, c_2)$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ only if $c_2 = 0$ and then $c_1 = 0$. So it is invertible, as that example found by exhibiting the inverse.
+> - $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ has rank less than $2$: $(1, -1)$ is a nonzero vector in its null space. So it is singular, as [Example 5 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-invertible-matrix) found.
 
 > **NOTE:**
 >
@@ -106,7 +106,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Eigenvalues are where** $\mathbf{A} - \lambda\mathbf{I}$ is singular) Let $\mathbf{A}$ be a $p \times p$ matrix and $\lambda$ a real number. Then $\lambda$ is an eigenvalue of $\mathbf{A}$ ([Definition 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#def-eigenvalue)) exactly when $\mathbf{A} - \lambda\,\mathbf{I}_p$ is singular ([Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix)). In particular, $\mathbf{A}$ is singular exactly when $0$ is one of its eigenvalues; and each eigenspace $\mathcal{E}_\lambda$ ([Definition 1](#def-eigenspace)) is a subspace of $\mathbb{R}^p$ consisting of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and the eigenvectors for $\lambda$.
+> **Theorem 2 (Eigenvalues are where** $\mathbf{A} - \lambda\mathbf{I}$ is singular) Let $\mathbf{A}$ be a $p \times p$ matrix and $\lambda$ a real number. Then $\lambda$ is an eigenvalue of $\mathbf{A}$ ([Definition 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#def-eigenvalue)) exactly when $\mathbf{A} - \lambda\,\mathbf{I}_p$ is singular ([Definition 6 in Special Matrices](linear-algebra-special-matrices.llms.md#def-invertible-matrix)). In particular, $\mathbf{A}$ is singular exactly when $0$ is one of its eigenvalues; and each eigenspace $\mathcal{E}_\lambda$ ([Definition 1](#def-eigenspace)) is a subspace of $\mathbb{R}^p$ consisting of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and the eigenvectors for $\lambda$.
 
 > **NOTE:**
 >
@@ -142,7 +142,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > **Theorem 3 (Eigenvalues of shifts and powers)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ be an eigenvector of a $p \times p$ matrix $\mathbf{A}$ for the eigenvalue $\lambda$ ([Definition 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#def-eigenvalue)). Then
 >
 > 1.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is an eigenvector of $\mathbf{A} + s\,\mathbf{I}_p$ for $\lambda+ s$, for every number $s$;
-> 2.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is an eigenvector of $\mathbf{A}^k$ ([Definition 2 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-matrix-power)) for $\lambda^k$, for every positive integer $k$.
+> 2.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is an eigenvector of $\mathbf{A}^k$ ([Definition 2 in Special Matrices](linear-algebra-special-matrices.llms.md#def-matrix-power)) for $\lambda^k$, for every positive integer $k$.
 
 > **NOTE:**
 >
@@ -171,7 +171,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > $$\begin{aligned}
 > \mathbf{A}^k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
 > &= \mathbf{A}\,(\mathbf{A}^{k-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{A}\,(\lambda^{k-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
 > && \text{(induction hypothesis)}
@@ -245,8 +245,8 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > **Theorem 5 (Eigenvalues of idempotent and orthogonal matrices)**  
 >
-> 1.  Every eigenvalue of an idempotent matrix ([Definition 7 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-idempotent-matrix)) is $0$ or $1$.
-> 2.  Every eigenvalue of an orthogonal matrix ([Definition 10 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix)) is $1$ or $-1$.
+> 1.  Every eigenvalue of an idempotent matrix ([Definition 7 in Special Matrices](linear-algebra-special-matrices.llms.md#def-idempotent-matrix)) is $0$ or $1$.
+> 2.  Every eigenvalue of an orthogonal matrix ([Definition 10 in Special Matrices](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix)) is $1$ or $-1$.
 
 > **NOTE:**
 >
@@ -280,7 +280,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 > &= \mathopen{}\left\lVert\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
-> && \text{(}\href{linear-algebra-special-matrices.html#thm-orthogonal-norm}{\text{Theorem~7 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#thm-orthogonal-norm}{\text{Theorem~7 in Special Matrices}}\text{)}
 > \\
 > &= \mathopen{}\left\lVert\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 > && \text{(eigenvector)}
@@ -310,7 +310,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Similar matrices)** Two $p \times p$ [square matrices](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ and $\mathbf{B}$ are **similar** [\[3\]](#ref-wikipedia_matrix_similarity) if $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$ for some invertible $p \times p$ matrix $\mathbf{P}$ ([Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix)).
+> **Definition 3 (Similar matrices)** Two $p \times p$ [square matrices](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ and $\mathbf{B}$ are **similar** [\[3\]](#ref-wikipedia_matrix_similarity) if $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$ for some invertible $p \times p$ matrix $\mathbf{P}$ ([Definition 6 in Special Matrices](linear-algebra-special-matrices.llms.md#def-invertible-matrix)).
 
 > **NOTE:**
 >
@@ -323,7 +323,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > &= \mathbf{I}_p
 > \end{aligned}$$
 >
-> 2.  is the condition of [Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix) for $\mathbf{P}^{-1}$ with $\mathbf{P}$ as the other factor, and that factor is unique ([Remark 3 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#rem-invertible-inverse)). If $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$, then
+> 2.  is the condition of [Definition 6 in Special Matrices](linear-algebra-special-matrices.llms.md#def-invertible-matrix) for $\mathbf{P}^{-1}$ with $\mathbf{P}$ as the other factor, and that factor is unique ([Remark 3 in Special Matrices](linear-algebra-special-matrices.llms.md#rem-invertible-inverse)). If $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$, then
 >
 > $$\begin{aligned}
 > \mathbf{P} \mathbf{B} \mathbf{P}^{-1}
@@ -334,7 +334,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{I}_p\,\mathbf{A}\,\mathbf{I}_p
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices}}\text{)}
 > \\
 > &= \mathbf{A},
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
@@ -414,7 +414,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{P}^{-1} \mathbf{A}\,\mathbf{I}_p\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices}}\text{)}
 > \\
 > &= \mathbf{P}^{-1} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
@@ -500,7 +500,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > **Definition 4 (Diagonalizable matrix)**  
 >
-> A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **diagonalizable** [\[4\]](#ref-wikipedia_diagonalizable_matrix) if $\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}$ for some invertible $p \times p$ matrix $\mathbf{X}$ and diagonal $p \times p$ matrix $\mathbf{\Lambda}$ ([Definition 4 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)); by [Remark 1](#rem-similar-both-ways), that is the same as $\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{A} \mathbf{X}$, so a diagonalizable matrix is one similar to a diagonal matrix ([Definition 3](#def-similar)).
+> A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **diagonalizable** [\[4\]](#ref-wikipedia_diagonalizable_matrix) if $\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}$ for some invertible $p \times p$ matrix $\mathbf{X}$ and diagonal $p \times p$ matrix $\mathbf{\Lambda}$ ([Definition 4 in Special Matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)); by [Remark 1](#rem-similar-both-ways), that is the same as $\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{A} \mathbf{X}$, so a diagonalizable matrix is one similar to a diagonal matrix ([Definition 3](#def-similar)).
 
 > **NOTE:**
 >
@@ -546,7 +546,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{A}\,(\mathbf{X} \mathbf{X}^{-1})
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices}}\text{)}
 > \\
 > &= (\mathbf{A} \mathbf{X})\,\mathbf{X}^{-1}
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
@@ -566,7 +566,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{X} \mathbf{\Lambda}\,\mathbf{I}_p
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices}}\text{)}
 > \\
 > &= \mathbf{X} \mathbf{\Lambda},
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
@@ -603,7 +603,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > $$\begin{aligned}
 > \mathbf{A}^k
 > &= \mathbf{A}^{k-1} \mathbf{A}
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{X} \mathbf{\Lambda}^{k-1} \mathbf{X}^{-1}\,\mathbf{A}
 > && \text{(induction hypothesis)}
@@ -615,13 +615,13 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{X} \mathbf{\Lambda}^{k-1}\,\mathbf{I}_p\,\mathbf{\Lambda} \mathbf{X}^{-1}
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices}}\text{)}
 > \\
 > &= \mathbf{X} \mathbf{\Lambda}^{k-1} \mathbf{\Lambda} \mathbf{X}^{-1}
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{X} \mathbf{\Lambda}^{k} \mathbf{X}^{-1}.
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices}}\text{)}
 > \end{aligned}$$
 
 > **NOTE:**

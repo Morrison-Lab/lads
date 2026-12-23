@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
+Last modified: 2026-12-23 13:32:44 (PST)
 
 # 1 Column space and null space
 
@@ -621,7 +621,7 @@ For two [column vectors](linear-algebra-vectors.llms.md#def-column-vector) it is
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#exm-dot-product-matmul}{\text{Example~3 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathopen{}\left\lVert\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2.
-> && \text{(square both sides of }\href{linear-algebra-vectors.html#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{)}
+> && \text{(square both sides of }\href{linear-algebra-orthogonality.html#eq-norm-dot-product}{\text{Equation~2 in Orthogonality, Length, and Distance}}\text{)}
 > \end{aligned}$$
 >
 > A vector whose Euclidean norm is $0$ has every entry $0$, so $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m$.

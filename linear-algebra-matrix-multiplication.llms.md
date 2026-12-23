@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
+Last modified: 2026-12-23 13:32:44 (PST)
 
 # 1 Matrix multiplication
 
@@ -377,7 +377,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Exercise 8 (Adding the diagonal entries of a square matrix)** The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [diagonal entries](#def-diagonal-entry) of a [square matrix](#def-square-matrix) summarizes that [matrix](linear-algebra-matrices.llms.md#def-matrix) in one number, called its [trace](linear-algebra-special-matrices.llms.md#def-trace). Let
+> **Exercise 8 (Adding the diagonal entries of a square matrix)** The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [diagonal entries](#def-diagonal-entry) of a [square matrix](#def-square-matrix) summarizes that [matrix](linear-algebra-matrices.llms.md#def-matrix) in one number, called its [trace](linear-algebra-trace.llms.md#def-trace). Let
 >
 > $$\mathbf{F} = \begin{bmatrix} 2 & 5 & -1 \\ 0 & -3 & 8 \\ 4 & 1 & 6 \end{bmatrix}.$$
 >

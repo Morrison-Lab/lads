@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
+Last modified: 2026-12-23 13:32:44 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -34,7 +34,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > - $\begin{bmatrix} 2 & 1 & -1 \\ 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & -1 \end{bmatrix}$ is upper triangular: its entries below the diagonal, in positions $(2, 1)$, $(3, 1)$ and $(3, 2)$, are $0$.
 > - $\begin{bmatrix} 1 & 0 \\ 4 & 1 \end{bmatrix}$ is unit lower triangular.
-> - A diagonal matrix ([Definition 4 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)) is both upper and lower triangular.
+> - A diagonal matrix ([Definition 4 in Special Matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)) is both upper and lower triangular.
 > - $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ is neither: its $(2, 1)$ entry is not $0$, and neither is its $(1, 2)$ entry.
 
 > **NOTE:**
@@ -103,7 +103,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > $$\underbrace{\mathbf{A}}_{m \times n} = \underbrace{\mathbf{Q}}_{m \times n}\,\underbrace{\mathbf{R}}_{n \times n},$$
 >
-> where the columns of $\mathbf{Q}$ are orthonormal ([Definition 29 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)) and $\mathbf{R}$ is upper triangular ([Definition 1](#def-triangular-matrix)) with positive diagonal entries.
+> where the columns of $\mathbf{Q}$ are orthonormal ([Definition 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthonormal-vectors)) and $\mathbf{R}$ is upper triangular ([Definition 1](#def-triangular-matrix)) with positive diagonal entries.
 
 > **NOTE:**
 >
@@ -167,7 +167,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Least squares solution)** Let $\mathbf{A}$ be $m \times n$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$. A **least squares solution** [\[4\]](#ref-wikipedia_least_squares) of $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is a [vector](linear-algebra-vectors.llms.md#def-column-vector) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \in \mathbb{R}^n$ that [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which is the square of its [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm):
+> **Definition 4 (Least squares solution)** Let $\mathbf{A}$ be $m \times n$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$. A **least squares solution** [\[4\]](#ref-wikipedia_least_squares) of $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is a [vector](linear-algebra-vectors.llms.md#def-column-vector) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \in \mathbb{R}^n$ that [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which is the square of its [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm):
 >
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
 > \in \arg \min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^n}
@@ -239,7 +239,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= (\mathbf{M}^{-1} \mathbf{M})\,\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
-> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices}}\text{)}
 > \\
 > &= \mathbf{M}^{-1}\,(\mathbf{M} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}})
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
@@ -281,7 +281,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Why they are called the normal equations). The [normal equations](#def-normal-equations) ${\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ say that ${\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n$, as the proof of [Theorem 3](#thm-normal-equations) shows. Entry $j$ of ${\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$ of $\mathbf{A}$ with the [residual](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-residual) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which vector calculus defines later. So the equations hold exactly when the residual is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every [column](linear-algebra-matrices.llms.md#def-matrix-column) of $\mathbf{A}$. “Normal” is the geometric word for perpendicular. It has the same sense in a [normal vector of a hyperplane](linear-algebra-linear-maps.llms.md#def-normal-vector). The equations say that the residual is normal to the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$. [Example 5](#exm-normal-equations) checks this orthogonality for a fitted line. The name has nothing to do with the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) of [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+> *Remark 1* (Why they are called the normal equations). The [normal equations](#def-normal-equations) ${\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ say that ${\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n$, as the proof of [Theorem 3](#thm-normal-equations) shows. Entry $j$ of ${\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$ of $\mathbf{A}$ with the [residual](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-residual) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which vector calculus defines later. So the equations hold exactly when the residual is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to every [column](linear-algebra-matrices.llms.md#def-matrix-column) of $\mathbf{A}$. “Normal” is the geometric word for perpendicular. It has the same sense in a [normal vector of a hyperplane](linear-algebra-affine-maps.llms.md#def-normal-vector). The equations say that the residual is normal to the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$. [Example 5](#exm-normal-equations) checks this orthogonality for a fitted line. The name has nothing to do with the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) of [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 
 > **NOTE:**
 >
@@ -505,7 +505,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (An invertible matrix with no LU factorization)** $\mathbf{P} = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ is invertible: $\mathbf{P}^2 = \mathbf{I}_2$, so $\mathbf{P}^{-1} = \mathbf{P}$ ([Definition 5 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-matrix-inverse)); but it has no LU factorization. If $\mathbf{P} = \mathbf{L} \mathbf{U}$, the $(1, 1)$ entry gives $0 = 1 \cdot u_{11}$, so $u_{11} = 0$, and then the $(2, 1)$ entry gives
+> **Example 10 (An invertible matrix with no LU factorization)** $\mathbf{P} = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ is invertible: $\mathbf{P}^2 = \mathbf{I}_2$, so $\mathbf{P}^{-1} = \mathbf{P}$ ([Definition 5 in Special Matrices](linear-algebra-special-matrices.llms.md#def-matrix-inverse)); but it has no LU factorization. If $\mathbf{P} = \mathbf{L} \mathbf{U}$, the $(1, 1)$ entry gives $0 = 1 \cdot u_{11}$, so $u_{11} = 0$, and then the $(2, 1)$ entry gives
 >
 > $$\begin{aligned}
 > 1 &= \ell_{21}\,u_{11} \\

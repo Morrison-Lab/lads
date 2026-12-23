@@ -1,18 +1,18 @@
-# Special Matrices, Quadratic Forms and Trace
+# Special Matrices
 
 Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
-
-# 1 Special Matrices
+Last modified: 2026-12-23 13:32:44 (PST)
 
 Some special matrices appeared earlier:
 
 - the zero matrix ([Definition 7 in Matrices](linear-algebra-matrices.llms.md#def-zero-matrix)), in the section on matrix addition
 - square matrices ([Definition 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-square-matrix)), in the section on square and identity matrices
 - the identity matrix ([Definition 7 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix)), in that same section
+
+# 1 Powers, symmetry, and diagonal matrices
 
 > **NOTE:**
 >
@@ -95,6 +95,8 @@ Some special matrices appeared earlier:
 > **NOTE:**
 >
 > **Example 4 (A matrix that is not diagonal)** $\mathbf{D} = \begin{bmatrix} 2 & 1 \\ 0 & 5 \end{bmatrix}$ is not diagonal: its off-diagonal entry $d_{12} = 1 \ne 0$.
+
+# 2 Inverse matrices
 
 > **NOTE:**
 >
@@ -375,6 +377,8 @@ Some special matrices appeared earlier:
 > - A nonzero square matrix need not have an inverse ([Example 5](#exm-invertible-matrix)).
 > - $\mathbf{A}\mathbf{B} = \mathbf{0}$ can hold with $\mathbf{A} \neq \mathbf{0}$ and $\mathbf{B} \neq \mathbf{0}$ ([Example 9](#exm-matmul-zero-divisors)), so a factor cannot be canceled from $\mathbf{A}\mathbf{B} = \mathbf{A}\mathbf{C}$ unless it is invertible ([Theorem 3](#thm-invertible-cancel)).
 
+# 3 Idempotent and projection matrices
+
 > **NOTE:**
 >
 > **Definition 7 (Idempotent matrix (projection matrix))** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **idempotent** [\[4\]](#ref-wikipedia_idempotent_matrix), or a **projection matrix** [\[5\]](#ref-wikipedia_projection_linear_algebra), if
@@ -424,7 +428,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 12 (An orthogonal projection matrix)** $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ is [symmetric](#def-symmetric-matrix), and $\mathbf{P}^2 = \mathbf{P}$, so $\mathbf{P}$ is an [orthogonal projection matrix](#def-projection-matrix); it maps $(v_1, v_2)$ to $(v_1, 0)$. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$, $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 0)$, and the [vector](linear-algebra-vectors.llms.md#def-column-vector) from $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (0, 2)$, which is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the horizontal axis: $(0, 2) \cdot (1, 0) = 0$. [Figure 1](#fig-projection-matrix-2d) draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$, $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and the segment between them.
+> **Example 12 (An orthogonal projection matrix)** $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ is [symmetric](#def-symmetric-matrix), and $\mathbf{P}^2 = \mathbf{P}$, so $\mathbf{P}$ is an [orthogonal projection matrix](#def-projection-matrix); it maps $(v_1, v_2)$ to $(v_1, 0)$. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$, $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 0)$, and the [vector](linear-algebra-vectors.llms.md#def-column-vector) from $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (0, 2)$, which is [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to the horizontal axis: $(0, 2) \cdot (1, 0) = 0$. [Figure 1](#fig-projection-matrix-2d) draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$, $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and the segment between them.
 >
 > > **NOTE:**
 > >
@@ -487,7 +491,7 @@ Some special matrices appeared earlier:
 > >
 > > Figure 1: The [orthogonal projection matrix](#def-projection-matrix) $\mathbf{P}$ of [Example 12](#exm-projection-matrix) [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$ to $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 0)$ on the horizontal axis (gray). The segment from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ (dashed) meets the axis at a right [angle](linear-algebra-angles.llms.md#def-angle).
 >
-> The same holds in $\mathbb{R}^3$. $\mathbf{P}_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ is [symmetric](#def-symmetric-matrix), and, since it is [diagonal](#def-diagonal-matrix) with entries $0$ and $1$, $\mathbf{P}_3^2 = \operatorname{diag}(1^2, 1^2, 0^2) = \mathbf{P}_3$. It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2, v_3)$ to $(v_1, v_2, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal plane. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 2)$, $\mathbf{P}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{P}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (0, 0, 2)$ points straight up, [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every [vector](linear-algebra-vectors.llms.md#def-column-vector) $(a, b, 0)$ in the plane: $(0, 0, 2) \cdot (a, b, 0) = 0$. [Figure 2](#fig-projection-matrix-3d) draws them.
+> The same holds in $\mathbb{R}^3$. $\mathbf{P}_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ is [symmetric](#def-symmetric-matrix), and, since it is [diagonal](#def-diagonal-matrix) with entries $0$ and $1$, $\mathbf{P}_3^2 = \operatorname{diag}(1^2, 1^2, 0^2) = \mathbf{P}_3$. It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2, v_3)$ to $(v_1, v_2, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal plane. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 2)$, $\mathbf{P}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{P}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (0, 0, 2)$ points straight up, [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to every [vector](linear-algebra-vectors.llms.md#def-column-vector) $(a, b, 0)$ in the plane: $(0, 0, 2) \cdot (a, b, 0) = 0$. [Figure 2](#fig-projection-matrix-3d) draws them.
 >
 > > **NOTE:**
 > >
@@ -590,7 +594,7 @@ Some special matrices appeared earlier:
 > \end{aligned}
 > \tag{1}$$
 >
-> but ${\mathbf{Q}}^{\top} \neq \mathbf{Q}$, so $\mathbf{Q}$ is an [oblique projection](#def-oblique-projection), not an [orthogonal projection matrix](#def-projection-matrix). It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2)$ to $(v_1 + v_2, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal axis, as $\mathbf{P}$ in [Example 12](#exm-projection-matrix) does, but along a slanted line instead of straight down. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$, $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-2, 2)$, which is not [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the axis: $(-2, 2) \cdot (1, 0) = -2 \neq 0$. Every [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-v_2, v_2)$ lies on the line $\operatorname{span}\mathopen{}\left\{(1, -1)\right\}\mathclose{}$, so $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is the [projection](linear-algebra-direct-sums.llms.md#def-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ onto the horizontal axis along that line. [Figure 3](#fig-oblique-projection-matrix-2d) draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$, $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and the segment between them.
+> but ${\mathbf{Q}}^{\top} \neq \mathbf{Q}$, so $\mathbf{Q}$ is an [oblique projection](#def-oblique-projection), not an [orthogonal projection matrix](#def-projection-matrix). It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2)$ to $(v_1 + v_2, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal axis, as $\mathbf{P}$ in [Example 12](#exm-projection-matrix) does, but along a slanted line instead of straight down. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$, $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-2, 2)$, which is not [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to the axis: $(-2, 2) \cdot (1, 0) = -2 \neq 0$. Every [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-v_2, v_2)$ lies on the line $\operatorname{span}\mathopen{}\left\{(1, -1)\right\}\mathclose{}$, so $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is the [projection](linear-algebra-direct-sums.llms.md#def-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ onto the horizontal axis along that line. [Figure 3](#fig-oblique-projection-matrix-2d) draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$, $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and the segment between them.
 >
 > > **NOTE:**
 > >
@@ -672,7 +676,7 @@ Some special matrices appeared earlier:
 > \end{aligned}
 > \tag{3}$$
 >
-> and ${\mathbf{Q}_3}^{\top} \neq \mathbf{Q}_3$, so $\mathbf{Q}_3$ is an [oblique projection](#def-oblique-projection). It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2, v_3)$ to $(v_1 + v_3, v_2 + v_3, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal plane. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 2)$, $\mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 3, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-2, -2, 2)$, which is not [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the plane: $(-2, -2, 2) \cdot (1, 0, 0) = -2 \neq 0$. Every [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-v_3, -v_3, v_3)$ lies on the line $\operatorname{span}\mathopen{}\left\{(1, 1, -1)\right\}\mathclose{}$, so $\mathbf{Q}_3$ projects onto the plane along that line. [Figure 4](#fig-oblique-projection-matrix-3d) draws them.
+> and ${\mathbf{Q}_3}^{\top} \neq \mathbf{Q}_3$, so $\mathbf{Q}_3$ is an [oblique projection](#def-oblique-projection). It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2, v_3)$ to $(v_1 + v_3, v_2 + v_3, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal plane. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 2)$, $\mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 3, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-2, -2, 2)$, which is not [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to the plane: $(-2, -2, 2) \cdot (1, 0, 0) = -2 \neq 0$. Every [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-v_3, -v_3, v_3)$ lies on the line $\operatorname{span}\mathopen{}\left\{(1, 1, -1)\right\}\mathclose{}$, so $\mathbf{Q}_3$ projects onto the plane along that line. [Figure 4](#fig-oblique-projection-matrix-3d) draws them.
 >
 > > **NOTE:**
 > >
@@ -848,12 +852,14 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 14 (Diagonal of a projection onto a line)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = (1, 1, 0)$. The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P} = \frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}$ is the [orthogonal projection](linear-algebra-projections.llms.md#def-orthogonal-projection) onto the line through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$. To see this, take the [unit vector](linear-algebra-vectors.llms.md#def-unit-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}/\sqrt{2}$, for which $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}}^{\top} = \mathbf{P}$, and apply [projecting with an orthonormal basis](linear-algebra-projections.llms.md#thm-projector-onb):
+> **Example 14 (Diagonal of a projection onto a line)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = (1, 1, 0)$. The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P} = \frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}$ is the [orthogonal projection](linear-algebra-projections.llms.md#def-orthogonal-projection) onto the line through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$. To see this, take the [unit vector](linear-algebra-orthogonality.llms.md#def-unit-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}/\sqrt{2}$, for which $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}}^{\top} = \mathbf{P}$, and apply [projecting with an orthonormal basis](linear-algebra-projections.llms.md#thm-projector-onb):
 >
 > $$\mathbf{P} = \frac{1}{2}
 > \begin{bmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}.$$
 >
 > Its diagonal is $(\frac{1}{2}, \frac{1}{2}, 0)$. Each entry is between $0$ and $1$, as [Theorem 6](#thm-projection-diagonal-bounds) says. The entry $0$ belongs to a coordinate that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ does not involve. For $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ from [Example 12](#exm-projection-matrix) the diagonal is $(1, 0)$, so $p_{ii}$ can be $0$ and can be $1$.
+
+# 4 Orthogonal matrices
 
 > **NOTE:**
 >
@@ -900,7 +906,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> *Remark 6* (The columns of an orthogonal matrix are orthonormal). Entry $(i, j)$ of ${\mathbf{Q}}^{\top}\mathbf{Q}$ is the dot product of column $i$ and column $j$ of $\mathbf{Q}$, so ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p$ says that the columns of $\mathbf{Q}$ are orthonormal ([Definition 29 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)). For a square matrix, ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p$ also implies $\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}_p$, so $\mathbf{Q}^{-1} = {\mathbf{Q}}^{\top}$ ([Definition 5](#def-matrix-inverse)) [\[7, Ch. 8\]](#ref-banerjee2014linear), Theorem 8.1 and Definition 8.1, p. 209.
+> *Remark 6* (The columns of an orthogonal matrix are orthonormal). Entry $(i, j)$ of ${\mathbf{Q}}^{\top}\mathbf{Q}$ is the dot product of column $i$ and column $j$ of $\mathbf{Q}$, so ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p$ says that the columns of $\mathbf{Q}$ are orthonormal ([Definition 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthonormal-vectors)). For a square matrix, ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p$ also implies $\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}_p$, so $\mathbf{Q}^{-1} = {\mathbf{Q}}^{\top}$ ([Definition 5](#def-matrix-inverse)) [\[7, Ch. 8\]](#ref-banerjee2014linear), Theorem 8.1 and Definition 8.1, p. 209.
 >
 > For example, the columns of $\mathbf{Q}$ in [Example 15](#exm-orthogonal-matrix) are $(0.6, 0.8)$ and $(-0.8, 0.6)$. The diagonal entries $0.36 + 0.64 = 1$ of ${\mathbf{Q}}^{\top}\mathbf{Q}$ are their squared norms, and the off-diagonal entries $-0.48 + 0.48 = 0$ are their dot product. Multiplying in the other order also gives $\mathbf{I}_2$:
 >
@@ -1033,7 +1039,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 18 (Rotating a vector keeps its length)** With $\mathbf{Q}$ from [Example 15](#exm-orthogonal-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)$ from [Example 18 in Vectors](linear-algebra-vectors.llms.md#exm-euclidean-norm):
+> **Example 18 (Rotating a vector keeps its length)** With $\mathbf{Q}$ from [Example 15](#exm-orthogonal-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)$ from [Example 2 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#exm-euclidean-norm):
 >
 > $$\begin{aligned}
 > \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
@@ -1086,13 +1092,13 @@ Some special matrices appeared earlier:
 >
 > The second step uses the [transpose of a product](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product).
 >
-> So $\mathbf{Q}$ [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) [orthogonal vectors](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to orthogonal vectors, and, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, [keeps Euclidean norms unchanged](#thm-orthogonal-norm). The [columns](linear-algebra-matrices.llms.md#def-matrix-column) being orthonormal ([Remark 6](#rem-orthogonal-matrix-columns)) is a consequence, which is why some texts prefer the name “[orthonormal matrix](#def-orthogonal-matrix)”.
+> So $\mathbf{Q}$ [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) [orthogonal vectors](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to orthogonal vectors, and, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, [keeps Euclidean norms unchanged](#thm-orthogonal-norm). The [columns](linear-algebra-matrices.llms.md#def-matrix-column) being orthonormal ([Remark 6](#rem-orthogonal-matrix-columns)) is a consequence, which is why some texts prefer the name “[orthonormal matrix](#def-orthogonal-matrix)”.
 >
-> For example, $\mathbf{Q}$ in [Example 15](#exm-orthogonal-matrix) maps $(1, 0)$ and $(0, 1)$, which are [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors), to its columns $(0.6, 0.8)$ and $(-0.8, 0.6)$, whose dot product is $-0.48 + 0.48 = 0$.
+> For example, $\mathbf{Q}$ in [Example 15](#exm-orthogonal-matrix) maps $(1, 0)$ and $(0, 1)$, which are [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors), to its columns $(0.6, 0.8)$ and $(-0.8, 0.6)$, whose dot product is $-0.48 + 0.48 = 0$.
 
 > **NOTE:**
 >
-> *Remark 9* (An orthogonal projection matrix is not an orthogonal matrix). In “[orthogonal projection matrix](#def-projection-matrix)” and “[orthogonal matrix](#def-orthogonal-matrix)”, “orthogonal” has two different senses. In the first, a [vector](linear-algebra-vectors.llms.md#def-column-vector) and its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) differ by a vector [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the [column space](linear-algebra-column-null-space.llms.md#def-column-space) of the [matrix](linear-algebra-matrices.llms.md#def-matrix). In the second, [multiplying](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) by the matrix keeps [dot products](linear-algebra-vectors.llms.md#def-dot-product) unchanged, as [Remark 8](#rem-orthogonal-matrix-name) shows. The only [matrix](linear-algebra-matrices.llms.md#def-matrix) that is both is the [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix) $\mathbf{I}_p$. If $\mathbf{P}$ is a $p \times p$ orthogonal projection matrix and also an orthogonal matrix, then
+> *Remark 9* (An orthogonal projection matrix is not an orthogonal matrix). In “[orthogonal projection matrix](#def-projection-matrix)” and “[orthogonal matrix](#def-orthogonal-matrix)”, “orthogonal” has two different senses. In the first, a [vector](linear-algebra-vectors.llms.md#def-column-vector) and its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) differ by a vector [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to the [column space](linear-algebra-column-null-space.llms.md#def-column-space) of the [matrix](linear-algebra-matrices.llms.md#def-matrix). In the second, [multiplying](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) by the matrix keeps [dot products](linear-algebra-vectors.llms.md#def-dot-product) unchanged, as [Remark 8](#rem-orthogonal-matrix-name) shows. The only [matrix](linear-algebra-matrices.llms.md#def-matrix) that is both is the [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix) $\mathbf{I}_p$. If $\mathbf{P}$ is a $p \times p$ orthogonal projection matrix and also an orthogonal matrix, then
 >
 > $$\begin{aligned}
 > \mathbf{P}
@@ -1109,918 +1115,6 @@ Some special matrices appeared earlier:
 >
 > For example, $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ in [Example 12](#exm-projection-matrix) is an orthogonal projection matrix, but ${\mathbf{P}}^{\top}\,\mathbf{P} = \mathbf{P} \neq \mathbf{I}_2$, so it is not an orthogonal matrix.
 
-# 2 Quadratic Forms
-
-> **NOTE:**
->
-> **Definition 12 (Bilinear form)** The **bilinear form** of a $p \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ [\[9\]](#ref-wikipedia_bilinear_form) is the function ${B_{\mathbf{A}}}$ that [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) each pair of vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ to the [scalar](linear-algebra-vectors.llms.md#def-scalar)
->
-> $${{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.$$
-
-> **NOTE:**
->
-> **Example 19 (A bilinear form that depends on the order of its vectors)**  
->
-> Let
->
-> $$\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}, \quad \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \quad \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \begin{bmatrix} 3 \\ -1 \end{bmatrix}.$$
->
-> The [bilinear form](#def-bilinear-form) of $\mathbf{A}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is
->
-> $$\begin{aligned}
-> {{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}
-> &= \begin{bmatrix} 1 & 2 \end{bmatrix}
-> \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}
-> \begin{bmatrix} 3 \\ -1 \end{bmatrix}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
-> \\
-> &= \begin{bmatrix} 1 & 2 \end{bmatrix}
-> \begin{bmatrix} 1 \cdot 3 + 2 \cdot(-1) \\ 0 \cdot 3 + 3 \cdot(-1) \end{bmatrix}
-> && \text{(multiply the matrix by } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{)}
-> \\
-> &= \begin{bmatrix} 1 & 2 \end{bmatrix}
-> \begin{bmatrix} 1 \\ -3 \end{bmatrix}
-> && \text{(multiply and add)}
-> \\
-> &= 1 \cdot 1 + 2 \cdot(-3)
-> && \text{(multiply the row by the column)}
-> \\
-> &= -5.
-> && \text{(multiply and add)}
-> \end{aligned}$$
->
-> With the vectors swapped, it is
->
-> $$\begin{aligned}
-> {{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
-> &= \begin{bmatrix} 3 & -1 \end{bmatrix}
-> \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}
-> \begin{bmatrix} 1 \\ 2 \end{bmatrix}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
-> \\
-> &= \begin{bmatrix} 3 & -1 \end{bmatrix}
-> \begin{bmatrix} 1 \cdot 1 + 2 \cdot 2 \\ 0 \cdot 1 + 3 \cdot 2 \end{bmatrix}
-> && \text{(multiply the matrix by } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
-> \\
-> &= \begin{bmatrix} 3 & -1 \end{bmatrix}
-> \begin{bmatrix} 5 \\ 6 \end{bmatrix}
-> && \text{(multiply and add)}
-> \\
-> &= 3 \cdot 5 + (-1) \cdot 6
-> && \text{(multiply the row by the column)}
-> \\
-> &= 9.
-> && \text{(multiply and add)}
-> \end{aligned}$$
->
-> The two orders give different values.
-
-> **NOTE:**
->
-> **Definition 13 (Symmetric bilinear form)** A **symmetric bilinear form** [\[9\]](#ref-wikipedia_bilinear_form) is a [bilinear form](#def-bilinear-form) ${B_{\mathbf{A}}}$ whose [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is [symmetric](#def-symmetric-matrix):
->
-> $${\mathbf{A}}^{\top} = \mathbf{A}.$$
-
-> **NOTE:**
->
-> **Theorem 8 (A symmetric bilinear form does not depend on the order of its vectors)** If $\mathbf{A}$ is a $p \times p$ [symmetric matrix](#def-symmetric-matrix), then its [bilinear form](#def-bilinear-form) is the same with its vectors swapped, [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$:
->
-> $${{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}.$$
-
-> **NOTE:**
->
-> *Proof*. Swapping the vectors relies on the fact that [a](linear-algebra-matrix-multiplication.llms.md#thm-scalar-transpose) $1 \times 1$ product equals its own transpose, which justifies the step labeled with that fact:
->
-> $$\begin{aligned}
-> {{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\, \mathbf{A}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\, {\mathbf{A}}^{\top}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(a } 1 \times 1 \text{ product equals its own transpose)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\, \mathbf{A}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(}\href{#def-symmetric-matrix}{\text{Definition~3}}\text{)}
-> \\
-> &= {{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}.
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Example 20 (A symmetric bilinear form)**  
->
-> Let
->
-> $$\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}, \quad \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \quad \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \begin{bmatrix} 3 \\ -1 \end{bmatrix}.$$
->
-> The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{S}$ is [symmetric](#def-symmetric-matrix), because its two [off-diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-off-diagonal-entry) are both $2$, so its [bilinear form](#def-bilinear-form) is a [symmetric bilinear form](#def-symmetric-bilinear-form). At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, that form is
->
-> $$\begin{aligned}
-> {{B_{\mathbf{S}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}
-> &= \begin{bmatrix} 1 & 2 \end{bmatrix}
-> \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
-> \begin{bmatrix} 3 \\ -1 \end{bmatrix}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
-> \\
-> &= \begin{bmatrix} 1 & 2 \end{bmatrix}
-> \begin{bmatrix} 1 \cdot 3 + 2 \cdot(-1) \\ 2 \cdot 3 + 1 \cdot(-1) \end{bmatrix}
-> && \text{(multiply the matrix by } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{)}
-> \\
-> &= \begin{bmatrix} 1 & 2 \end{bmatrix}
-> \begin{bmatrix} 1 \\ 5 \end{bmatrix}
-> && \text{(multiply and add)}
-> \\
-> &= 1 \cdot 1 + 2 \cdot 5
-> && \text{(multiply the row by the column)}
-> \\
-> &= 11.
-> && \text{(multiply and add)}
-> \end{aligned}$$
->
-> With the vectors swapped, it is
->
-> $$\begin{aligned}
-> {{B_{\mathbf{S}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
-> &= \begin{bmatrix} 3 & -1 \end{bmatrix}
-> \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
-> \begin{bmatrix} 1 \\ 2 \end{bmatrix}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
-> \\
-> &= \begin{bmatrix} 3 & -1 \end{bmatrix}
-> \begin{bmatrix} 1 \cdot 1 + 2 \cdot 2 \\ 2 \cdot 1 + 1 \cdot 2 \end{bmatrix}
-> && \text{(multiply the matrix by } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
-> \\
-> &= \begin{bmatrix} 3 & -1 \end{bmatrix}
-> \begin{bmatrix} 5 \\ 4 \end{bmatrix}
-> && \text{(multiply and add)}
-> \\
-> &= 3 \cdot 5 + (-1) \cdot 4
-> && \text{(multiply the row by the column)}
-> \\
-> &= 11,
-> && \text{(multiply and add)}
-> \end{aligned}$$
->
-> the same value, as [Theorem 8](#thm-symmetric-bilinear-form-swap) says it must be. By contrast, $\mathbf{A}$ in [Example 19](#exm-bilinear-form) is not symmetric, so its bilinear form is not a symmetric bilinear form, and swapping the vectors changed its value from $-5$ to $9$.
-
-> **NOTE:**
->
-> **Definition 14 (Quadratic form)** A **quadratic form** [\[10\]](#ref-wikipedia_quadratic_form) is a mathematical expression of the structure
->
-> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\, \mathbf{S}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$$
->
-> where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a $p \times 1$ vector and $\mathbf{S}$ is a $p \times p$ matrix.
-
-> **NOTE:**
->
-> *Remark 10* (Quadratic forms in statistics). A quadratic form extends the scalar expression $c x^2$ to vectors: with $p = 1$ and $\mathbf{S} = [c]$, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,\mathbf{S}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= c x^2$. With $p = 2$,
->
-> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}
-> \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}
-> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> = x_1^2 + 2 x_1 x_2 + 3 x_2^2,$$
->
-> which is $1 + 4 + 12 = 17$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$.
->
-> Quadratic forms occur often in statistics:
->
-> - The residual sum of squares in linear regression (see [Vector Calculus](https://morrison-lab.github.io/mds/vector-calculus.html)) is a quadratic form.
-> - The variance of a linear combination of estimates (see [Inference about Gaussian Linear Regression Models](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#sec-infer-LMs)) is a quadratic form: ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,{\operatorname{Var}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
-
-> **NOTE:**
->
-> *Remark 11* (A quadratic form is a bilinear form with equal vectors).
->
-> Setting $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in the [bilinear form](#def-bilinear-form) of $\mathbf{S}$ gives the [quadratic form](#def-quadratic-form) of $\mathbf{S}$:
->
-> $${{B_{\mathbf{S}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.$$
-
-> **NOTE:**
->
-> **Theorem 9 (A quadratic form is additive in its matrix)** If $\mathbf{A}$ and $\mathbf{B}$ are $p \times p$ matrices, $c$ is a number and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a vector of length $p$, then
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}(\mathbf{A} + \mathbf{B})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}&= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \\
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}(c\,\mathbf{A})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}&= c\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
-> \end{aligned}$$
->
-> So for a fixed $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the map $\mathbf{S} \mapsto {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is linear in $\mathbf{S}$.
-
-> **NOTE:**
->
-> *Proof*. By the distributive law ([Theorem 2 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-matmul-distrib)), applied on the left and then on the right,
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}(\mathbf{A} + \mathbf{B})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> &= \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathbf{A} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathbf{B}\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(distribute } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \text{ over the sum)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(distribute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{ over the sum)}
-> \end{aligned}$$
->
-> For the scalar, a number can be moved out of any product, so ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}(c\,\mathbf{A})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= c\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
-
-> **NOTE:**
->
-> **Example 21 (Combining two quadratic forms into one)** Take $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, $\mathbf{B} = \mathbf{I}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$. Then
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} &= 1 + 4 + 12 = 17, \\
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{I} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} &= 1 + 4 = 5, \\
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}(\mathbf{A} + \mathbf{I})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\begin{bmatrix} 2 & 2 \\ 0 & 4 \end{bmatrix}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\\
-> &= 2 + 4 + 16 \\
-> &= 22,
-> \end{aligned}$$
->
-> which equals $17 + 5$. In particular, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}(\mathbf{A} + c\,\mathbf{I})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + c\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2$ for every number $c$, because ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{I} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2$. This is how two quadratic terms in the same vector combine into a single quadratic form.
-
-> **NOTE:**
->
-> **Theorem 10 (The quadratic form of a sum of vectors has a cross term)** If $\mathbf{S}$ is a $p \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$, then the [quadratic form](#def-quadratic-form) of $\mathbf{S}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is
->
-> $${(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-> = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}. % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
-> \tag{12}$$
-
-> **NOTE:**
->
-> *Proof*. The proof uses the [distributive law for matrix products](linear-algebra-matrix-multiplication.llms.md#thm-matmul-distrib) and the fact that [a](linear-algebra-matrix-multiplication.llms.md#thm-scalar-transpose) $1 \times 1$ product equals its own transpose:
->
-> $$\begin{aligned}
-> {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-> && \text{(transpose the sum, then distribute on the left)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(distribute on the right)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\mathbf{S}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
-> && \text{(a } 1 \times 1 \text{ product equals its own transpose)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\mathbf{S}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
-> && \text{(reorder the terms)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}. % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
-> && \text{(distribute in reverse)}
-> \end{aligned}
-> \tag{13}$$
-
-> **NOTE:**
->
-> **Example 22 (Expanding the quadratic form of a sum of two basis vectors)** Take $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (0, 1)$. The two [quadratic forms](#def-quadratic-form) on the right of [Equation 12](#eq-quadratic-form-sum) are the [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) of $\mathbf{S}$:
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} &= 1,
-> \\
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} &= 3.
-> \end{aligned}
-> \tag{14}$$
->
-> The cross term is the entry in [row](linear-algebra-matrices.llms.md#def-matrix-row) $1$ and [column](linear-algebra-matrices.llms.md#def-matrix-column) $2$ of $\mathbf{S} + {\mathbf{S}}^{\top}$:
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
-> &={\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \begin{bmatrix} 2 & 2 \\ 2 & 6 \end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(add } \mathbf{S} \text{ and its transpose)}
-> \\
-> &= 2.
-> && \text{(row 1, column 2)}
-> \end{aligned}
-> \tag{15}$$
->
-> So [Theorem 10](#thm-quadratic-form-sum) gives $1 + 3 + 2 = 6$. Computing the left side directly agrees. Since $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 1)$, the quadratic form at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the entries of $\mathbf{S}$:
->
-> $$\begin{aligned}
-> {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-> &= 1 + 2 + 0 + 3
-> && \text{(sum of the entries)}
-> \\
-> &= 6.
-> && \text{(add)}
-> \end{aligned}
-> \tag{16}$$
->
-> The cross term is not zero, so the quadratic form of the sum is not the sum of the quadratic forms.
-
-> **NOTE:**
->
-> **Theorem 11 (The quadratic form of a scaled vector is scaled by the square)** If $\mathbf{S}$ is a $p \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ and $c$ is a number, then
->
-> $${(c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{S} (c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = c^2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
-> \tag{17}$$
-
-> **NOTE:**
->
-> *Proof*. A number can be moved out of a [matrix product](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult):
->
-> $$\begin{aligned}
-> {(c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{S} (c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> &= {(c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{S} (c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{#rem-quadratic-form-bilinear}{\text{Remark~11}}\text{)}
-> \\
-> &= c \cdot c\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(move both numbers out of the product)}
-> \\
-> &= c^2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
-> && \text{(multiply)}
-> \end{aligned}
-> \tag{18}$$
-
-> **NOTE:**
->
-> **Example 23 (Doubling the vector multiplies a quadratic form by four)** Take $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$. Then the [quadratic form](#def-quadratic-form) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $6$, by [Equation 16](#eq-quadratic-form-sum-example-direct). Doubling the vector gives $2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (2, 2)$, and each entry of $\mathbf{S}$ is multiplied by $2 \cdot 2$:
->
-> $$\begin{aligned}
-> {(2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{S} (2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> &= 4 \cdot 1 + 4 \cdot 2 + 4 \cdot 0 + 4 \cdot 3
-> && \text{(each term has two entries of } 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
-> \\
-> &= 24
-> && \text{(multiply and add)}
-> \\
-> &= 2^2 \cdot 6,
-> && \text{(factor)}
-> \end{aligned}
-> \tag{19}$$
->
-> as [Theorem 11](#thm-quadratic-form-scaling) says. Doubling the vector did not double the quadratic form.
-
-> **NOTE:**
->
-> **Theorem 12 (A difference of symmetric quadratic forms is a bilinear form of the sum and the difference)** If $\mathbf{S}$ is a $p \times p$ [symmetric matrix](#def-symmetric-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$, then the difference of the [quadratic forms](#def-quadratic-form) of $\mathbf{S}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is
->
-> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> = {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
-> \tag{20}$$
-
-> **NOTE:**
->
-> *Proof*. Start from the right side. The proof uses the [distributive law for matrix products](linear-algebra-matrix-multiplication.llms.md#thm-matmul-distrib) and [Theorem 8](#thm-symmetric-bilinear-form-swap):
->
-> $$\begin{aligned}
-> {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-> && \text{(transpose the sum, then distribute on the left)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(distribute on the right)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(}\href{#thm-symmetric-bilinear-form-swap}{\text{Theorem~8}}\text{)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}
-> && \text{(reorder and group the terms)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + 0
-> && \text{(a number minus itself is } 0 \text{)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.
-> && \text{(adding } 0 \text{ changes nothing)}
-> \end{aligned}
-> \tag{21}$$
-
-> **NOTE:**
->
-> **Example 24 (Factoring a difference of two quadratic forms)** Take the [symmetric matrix](#def-symmetric-matrix) $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 1)$. The left side of [Equation 20](#eq-quadratic-form-difference) is
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> &= 2 - (2 + 1 + 1 + 2)
-> && \text{(the } (1, 1) \text{ entry, and the sum of all entries)}
-> \\
-> &= 2 - 6
-> && \text{(add)}
-> \\
-> &= -4.
-> && \text{(subtract)}
-> \end{aligned}
-> \tag{22}$$
->
-> For the right side, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (2, 1)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (0, -1)$, so
->
-> $$\begin{aligned}
-> {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-> &= \begin{bmatrix} 2 & 1 \end{bmatrix} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix} \begin{bmatrix} 0 \\ -1 \end{bmatrix}
-> && \text{(substitute)}
-> \\
-> &= \begin{bmatrix} 2 & 1 \end{bmatrix} \begin{bmatrix} -1 \\ -2 \end{bmatrix}
-> && \text{(multiply the matrix by the vector)}
-> \\
-> &= -2 - 2
-> && \text{(multiply)}
-> \\
-> &= -4,
-> && \text{(add)}
-> \end{aligned}
-> \tag{23}$$
->
-> as [Theorem 12](#thm-quadratic-form-difference) says.
-
-> **NOTE:**
->
-> **Definition 15 (Symmetric part of a square matrix)** The **symmetric part** of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{S}$ is
->
-> $$\frac{1}{2}\mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{}$$
-
-> **NOTE:**
->
-> **Example 25 (The symmetric part of a** $2 \times 2$ matrix) For $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, the symmetric part is
->
-> $$\begin{aligned}
-> \frac{1}{2}\mathopen{}\left(
-> \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}
-> + \begin{bmatrix} 1 & 0 \\ 2 & 3 \end{bmatrix}
-> \right)\mathclose{}
-> &= \frac{1}{2}\begin{bmatrix} 2 & 2 \\ 2 & 6 \end{bmatrix} \\
-> &= \begin{bmatrix} 1 & 1 \\ 1 & 3 \end{bmatrix},
-> \end{aligned}$$
->
-> which is symmetric.
-
-> **NOTE:**
->
-> **Theorem 13 (A quadratic form depends only on the symmetric part)** If $\mathbf{S}$ is a $p \times p$ matrix and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a vector of length $p$, then
->
-> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> =
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathopen{}\left(\frac{1}{2}(\mathbf{S}+{\mathbf{S}}^{\top})\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.$$
->
-> So the value of a quadratic form depends only on the symmetric part ([Definition 15](#def-symmetric-part)) of $\mathbf{S}$.
-
-> **NOTE:**
->
-> *Proof*. The quadratic form ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a $1 \times 1$ matrix, so it equals its own transpose:
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> &= {\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}
-> && \text{(a } 1 \times 1 \text{ matrix is symmetric)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,{\mathbf{S}}^{\top}\,{\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\right)\mathclose{}}^{\top}
-> && \text{(transpose of a product, twice)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,{\mathbf{S}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(transposing twice changes nothing)}
-> \end{aligned}$$
->
-> Averaging the two expressions for ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> &= \frac{1}{2}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,{\mathbf{S}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
-> && \text{(average of two equal numbers)}
-> \\
-> &= \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(distributive law)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathopen{}\left(\frac{1}{2}(\mathbf{S}+{\mathbf{S}}^{\top})\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(move the scalar } \tfrac{1}{2} \text{ inside)}
-> \end{aligned}$$
->
-> The distributive step is [Theorem 2 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-matmul-distrib), and the transpose step is [Theorem 6 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product).
-
-> **NOTE:**
->
-> **Example 26 (Replacing a matrix by its symmetric part)** With $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ from [Example 25](#exm-symmetric-part) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$:
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> &= 1 + 2 + 0 + 3 \\
-> &= 6 \\
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\begin{bmatrix} 1 & 1 \\ 1 & 3 \end{bmatrix}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> &= 1 + 1 + 1 + 3 \\
-> &= 6
-> \end{aligned}$$
->
-> Both quadratic forms equal the sum of their matrix’s entries, because every entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $1$.
-
-# 3 Trace and Matrix Inner Product
-
-> **NOTE:**
->
-> **Definition 16 (Trace)** The **trace** [\[11\]](#ref-wikipedia_trace_linear_algebra) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{M}$ is the sum of its diagonal entries:
->
-> $$\operatorname{tr}(\mathbf{M}) \stackrel{\text{def}}{=}\sum_{i=1}^pM_{ii}$$
-
-> **NOTE:**
->
-> **Example 27 (The trace of a** $2 \times 2$ matrix) $$\begin{aligned}
-> {\operatorname{tr}\mathopen{}\left(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\right)\mathclose{}}
-> &= 1 + 4 \\
-> &= 5
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Theorem 14 (The trace of a product does not depend on the order)** For an $m \times n$ matrix $\mathbf{A}$ and an $n \times m$ matrix $\mathbf{B}$:
->
-> $${\operatorname{tr}\mathopen{}\left(\underbrace{\mathbf{A}\mathbf{B}}_{m \times m}\right)\mathclose{}}
-> = {\operatorname{tr}\mathopen{}\left(\underbrace{\mathbf{B}\mathbf{A}}_{n \times n}\right)\mathclose{}}$$
-
-> **NOTE:**
->
-> *Proof*. $$\begin{aligned}
-> \operatorname{tr}(\mathbf{A}\mathbf{B})
-> &= \sum_{i=1}^{m} (\mathbf{A}\mathbf{B})_{ii}
-> && \text{(definition of the trace)}
-> \\
-> &= \sum_{i=1}^{m} \sum_{s=1}^{n} a_{is}\, b_{si}
-> && \text{(definition of matrix multiplication)}
-> \\
-> &= \sum_{s=1}^{n} \sum_{i=1}^{m} a_{is}\, b_{si}
-> && \text{(swap the order of two finite sums)}
-> \\
-> &= \sum_{s=1}^{n} \sum_{i=1}^{m} b_{si}\, a_{is}
-> && \text{(multiplication of numbers is commutative)}
-> \\
-> &= \sum_{s=1}^{n} (\mathbf{B}\mathbf{A})_{ss}
-> && \text{(definition of matrix multiplication)}
-> \\
-> &= \operatorname{tr}(\mathbf{B}\mathbf{A})
-> && \text{(definition of the trace)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Example 28 (Traces of the two products of a** $2 \times 3$ and a $3 \times 2$ matrix) Let
->
-> $$\mathbf{A} = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \end{bmatrix}
-> \qquad
-> \mathbf{B} = \begin{bmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 1 \end{bmatrix}$$
->
-> The products are
->
-> $$\mathbf{A}\mathbf{B} = \begin{bmatrix} 5 & 2 \\ 2 & 4 \end{bmatrix}
-> \qquad
-> \mathbf{B}\mathbf{A} = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 5 & 3 \\ 0 & 1 & 3 \end{bmatrix}$$
->
-> The trace needs only the diagonal entries. For $\mathbf{A}\mathbf{B}$, which is $2 \times 2$:
->
-> $$\begin{aligned}
-> \operatorname{tr}(\mathbf{A}\mathbf{B})
-> &= (\mathbf{A}\mathbf{B})_{11} + (\mathbf{A}\mathbf{B})_{22}
-> && \text{(definition of the trace)}
-> \\
-> &= (1 \cdot 1 + 2 \cdot 2 + 0 \cdot 0) + (0 \cdot 0 + 1 \cdot 1 + 3 \cdot 1)
-> && \text{(definition of matrix multiplication)}
-> \\
-> &= (1 + 4 + 0) + (0 + 1 + 3)
-> && \text{(multiply)}
-> \\
-> &= 5 + 4
-> && \text{(add within each entry)}
-> \\
-> &= 9
-> && \text{(add)}
-> \end{aligned}$$
->
-> For $\mathbf{B}\mathbf{A}$, which is $3 \times 3$:
->
-> $$\begin{aligned}
-> \operatorname{tr}(\mathbf{B}\mathbf{A})
-> &= (\mathbf{B}\mathbf{A})_{11} + (\mathbf{B}\mathbf{A})_{22} + (\mathbf{B}\mathbf{A})_{33}
-> && \text{(definition of the trace)}
-> \\
-> &= (1 \cdot 1 + 0 \cdot 0) + (2 \cdot 2 + 1 \cdot 1) + (0 \cdot 0 + 1 \cdot 3)
-> && \text{(definition of matrix multiplication)}
-> \\
-> &= (1 + 0) + (4 + 1) + (0 + 3)
-> && \text{(multiply)}
-> \\
-> &= 1 + 5 + 3
-> && \text{(add within each entry)}
-> \\
-> &= 9
-> && \text{(add)}
-> \end{aligned}$$
->
-> The products have different sizes, but their traces agree.
-
-> **NOTE:**
->
-> *Remark 12* (Moving a factor of a triple product). Let $\mathbf{A}$ be $m \times n$, $\mathbf{B}$ be $n \times k$, and $\mathbf{C}$ be $k \times m$, so that $\mathbf{A}\mathbf{B}$ is $m \times k$ and $\mathbf{A}\mathbf{B}\mathbf{C}$ is square. Applying [Theorem 14](#thm-trace-cyclic) to the $m \times k$ matrix $\mathbf{A}\mathbf{B}$ and the $k \times m$ matrix $\mathbf{C}$ moves the last factor of the triple product to the front [\[7, Ch. 1\]](#ref-banerjee2014linear), Theorem 1.5 and eq. 1.17, p. 19:
->
-> $$\begin{aligned}
-> \operatorname{tr}(\mathbf{A}\mathbf{B}\mathbf{C})
-> &= {\operatorname{tr}\mathopen{}\left((\mathbf{A}\mathbf{B})\,\mathbf{C}\right)\mathclose{}}
-> && \text{(matrix multiplication is associative)}
-> \\
-> &= {\operatorname{tr}\mathopen{}\left(\mathbf{C}\,(\mathbf{A}\mathbf{B})\right)\mathclose{}}
-> && \text{(the theorem, applied to the two factors } \mathbf{A}\mathbf{B} \text{ and } \mathbf{C} \text{)}
-> \\
-> &= \operatorname{tr}(\mathbf{C}\mathbf{A}\mathbf{B})
-> && \text{(matrix multiplication is associative)}
-> \end{aligned}$$
->
-> For example, let
->
-> $$\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}
-> \qquad
-> \mathbf{B} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}
-> \qquad
-> \mathbf{C} = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$$
->
-> Then
->
-> $$\mathbf{A}\mathbf{B}
-> = \begin{bmatrix} 1 \cdot 1 + 2 \cdot 1 & 1 \cdot 0 + 2 \cdot 1 \\ 0 \cdot 1 + 1 \cdot 1 & 0 \cdot 0 + 1 \cdot 1 \end{bmatrix}
-> = \begin{bmatrix} 3 & 2 \\ 1 & 1 \end{bmatrix}
-> \qquad
-> \mathbf{C}\mathbf{A}
-> = \begin{bmatrix} 0 \cdot 1 + 1 \cdot 0 & 0 \cdot 2 + 1 \cdot 1 \\ 1 \cdot 1 + 0 \cdot 0 & 1 \cdot 2 + 0 \cdot 1 \end{bmatrix}
-> = \begin{bmatrix} 0 & 1 \\ 1 & 2 \end{bmatrix}$$
->
-> so
->
-> $$(\mathbf{A}\mathbf{B})\,\mathbf{C}
-> = \begin{bmatrix} 3 \cdot 0 + 2 \cdot 1 & 3 \cdot 1 + 2 \cdot 0 \\ 1 \cdot 0 + 1 \cdot 1 & 1 \cdot 1 + 1 \cdot 0 \end{bmatrix}
-> = \begin{bmatrix} 2 & 3 \\ 1 & 1 \end{bmatrix}
-> \qquad
-> (\mathbf{C}\mathbf{A})\,\mathbf{B}
-> = \begin{bmatrix} 0 \cdot 1 + 1 \cdot 1 & 0 \cdot 0 + 1 \cdot 1 \\ 1 \cdot 1 + 2 \cdot 1 & 1 \cdot 0 + 2 \cdot 1 \end{bmatrix}
-> = \begin{bmatrix} 1 & 1 \\ 3 & 2 \end{bmatrix}$$
->
-> and both traces are the same:
->
-> $$\begin{aligned}
-> \operatorname{tr}(\mathbf{A}\mathbf{B}\mathbf{C}) &= 2 + 1 \\
-> &= 3
-> \end{aligned}$$
->
-> and
->
-> $$\begin{aligned}
-> \operatorname{tr}(\mathbf{C}\mathbf{A}\mathbf{B}) &= 1 + 2 \\
-> &= 3.
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Theorem 15 (The trace of an outer product is a dot product)** For two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ with the same number $n$ of entries, the [trace](#def-trace) of the [outer product](linear-algebra-orthonormal-bases.llms.md#def-outer-product) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}$ and the [dot product](linear-algebra-vectors.llms.md#def-dot-product) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ are the same number:
->
-> $${\operatorname{tr}\mathopen{}\left(\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}}_{n \times n}\right)\mathclose{}}
-> = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$$
-
-> **NOTE:**
->
-> *Proof*. $$\begin{aligned}
-> {\operatorname{tr}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\right)\mathclose{}}
-> &= \sum_{i=1}^{n} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\right)\mathclose{}_{ii}
-> && \text{(definition of the trace)}
-> \\
-> &= \sum_{i=1}^{n} u_i v_i
-> && \text{(entries of an outer product)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-> && \text{(definition of the dot product)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Example 29 (The trace of an outer product)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = (1, 2)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (3, 4)$, [the remark on outer and dot products](linear-algebra-orthonormal-bases.llms.md#rem-outer-vs-dot-product) found the [outer product](linear-algebra-orthonormal-bases.llms.md#def-outer-product) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}^{\top}$ and the [dot product](linear-algebra-vectors.llms.md#def-dot-product) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = 11$. The [trace](#def-trace) of the outer product is
->
-> $$\begin{aligned}
-> {\operatorname{tr}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}^{\top}\right)\mathclose{}}
-> &= {\operatorname{tr}\mathopen{}\left(\begin{bmatrix} 3 & 4 \\ 6 & 8 \end{bmatrix}\right)\mathclose{}}
-> && \text{(the outer product found in the remark)}
-> \\
-> &= 3 + 8
-> && \text{(definition of the trace)}
-> \\
-> &= 11
-> && \text{(add)}
-> \end{aligned}$$
->
-> The trace and the dot product are the same number, as [Theorem 15](#thm-outer-product-trace) says.
-
-> **NOTE:**
->
-> **Corollary 3 (The trace of a self outer product is a squared norm)** For a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the [trace](#def-trace) of the [self outer product](linear-algebra-orthonormal-bases.llms.md#def-self-outer-product) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}$ and the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm) $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}$ are the same number:
->
-> $${\operatorname{tr}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\right)\mathclose{}} = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2$$
-
-> **NOTE:**
->
-> *Proof*. $$\begin{aligned}
-> {\operatorname{tr}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\right)\mathclose{}}
-> &= {\operatorname{tr}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\right)\mathclose{}}
-> && \text{(definition of the self outer product)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(the trace of an outer product is a dot product)}
-> \\
-> &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2
-> && \text{(the Euclidean norm from the dot product, squared)}
-> \end{aligned}$$
->
-> The second step is [Theorem 15](#thm-outer-product-trace), with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in place of both $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$. The third step takes the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of both sides of [the formula for the Euclidean norm from the dot product](linear-algebra-vectors.llms.md#thm-norm-dot-product).
-
-> **NOTE:**
->
-> **Example 30 (The trace of a self outer product)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$, [the example of a self outer product](linear-algebra-orthonormal-bases.llms.md#exm-self-outer-product) found $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. Its [trace](#def-trace) and the squared [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are
->
-> $$\begin{aligned}
-> {\operatorname{tr}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\right)\mathclose{}}
-> &= 1 + 4
-> && \text{(definition of the trace)}
-> \\
-> &= 5
-> && \text{(add)}
-> \\
-> &= 1^2 + 2^2
-> && \text{(write each diagonal entry as a square)}
-> \\
-> &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2
-> && \text{(definition of the Euclidean norm, squared)}
-> \end{aligned}$$
->
-> as [Corollary 3](#cor-self-outer-product-trace) says.
-
-> **NOTE:**
->
-> **Definition 17 (Matrix inner product)** The **inner product** of two $n \times p$ matrices $\mathbf{A}$ and $\mathbf{B}$ is
->
-> $${\mathopen{}\left\langle \mathbf{A}, \mathbf{B}\right\rangle\mathclose{}}
-> \stackrel{\text{def}}{=}
-> {\operatorname{tr}\mathopen{}\left(\underbrace{{\mathbf{A}}^{\top}\mathbf{B}}_{p \times p}\right)\mathclose{}}$$
-
-Banerjee and Roy [\[7, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 defines the same inner product on $n \times p$ matrices with the trace.
-
-> **NOTE:**
->
-> **Theorem 16 (The matrix inner product multiplies matching entries)** For two $n \times p$ matrices $\mathbf{A}$ and $\mathbf{B}$:
->
-> $${\mathopen{}\left\langle \mathbf{A}, \mathbf{B}\right\rangle\mathclose{}} = \sum_{i=1}^n\sum_{j=1}^pa_{ij}\, b_{ij}$$
-
-> **NOTE:**
->
-> *Proof*. $$\begin{aligned}
-> {\mathopen{}\left\langle \mathbf{A}, \mathbf{B}\right\rangle\mathclose{}}
-> &= \operatorname{tr}({\mathbf{A}}^{\top}\mathbf{B})
-> && \text{(definition of the inner product)}
-> \\
-> &= \sum_{j=1}^p({\mathbf{A}}^{\top}\mathbf{B})_{jj}
-> && \text{(definition of the trace)}
-> \\
-> &= \sum_{j=1}^p\sum_{i=1}^n({\mathbf{A}}^{\top})_{ji}\, b_{ij}
-> && \text{(definition of matrix multiplication)}
-> \\
-> &= \sum_{j=1}^p\sum_{i=1}^na_{ij}\, b_{ij}
-> && \text{(definition of the transpose)}
-> \\
-> &= \sum_{i=1}^n\sum_{j=1}^pa_{ij}\, b_{ij}
-> && \text{(swap the order of two finite sums)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Example 31 (The inner product of two** $2 \times 2$ matrices) Let
->
-> $$\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
-> \qquad
-> \mathbf{B} = \begin{bmatrix} 0 & 1 \\ -1 & 2 \end{bmatrix}$$
->
-> From [Definition 17](#def-matrix-inner-product):
->
-> $$\begin{aligned}
-> {\mathopen{}\left\langle \mathbf{A}, \mathbf{B}\right\rangle\mathclose{}}
-> &= {\operatorname{tr}\mathopen{}\left({\mathbf{A}}^{\top}\mathbf{B}\right)\mathclose{}}
-> && \text{(definition of the inner product)}
-> \\
-> &= {\operatorname{tr}\mathopen{}\left(
-> {\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}}^{\top}
-> \begin{bmatrix} 0 & 1 \\ -1 & 2 \end{bmatrix}
-> \right)\mathclose{}}
-> && \text{(substitute)}
-> \\
-> &= {\operatorname{tr}\mathopen{}\left(
-> \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}
-> \begin{bmatrix} 0 & 1 \\ -1 & 2 \end{bmatrix}
-> \right)\mathclose{}}
-> && \text{(definition of the transpose)}
-> \\
-> &= {\operatorname{tr}\mathopen{}\left(\begin{bmatrix} -3 & 7 \\ -4 & 10 \end{bmatrix}\right)\mathclose{}}
-> && \text{(multiply)}
-> \\
-> &= -3 + 10
-> && \text{(definition of the trace)}
-> \\
-> &= 7
-> && \text{(add)}
-> \end{aligned}$$
->
-> From [Theorem 16](#thm-matrix-inner-product-entries):
->
-> $$\begin{aligned}
-> {\mathopen{}\left\langle \mathbf{A}, \mathbf{B}\right\rangle\mathclose{}}
-> &= 1 \cdot 0 + 2 \cdot 1 + 3 \cdot(-1) + 4 \cdot 2
-> && \text{(multiply matching entries and add)}
-> \\
-> &= 0 + 2 - 3 + 8
-> && \text{(multiply)}
-> \\
-> &= 7
-> && \text{(add)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> *Remark 13* (The matrix inner product as a dot product). [Theorem 16](#thm-matrix-inner-product-entries) says that the matrix inner product is the dot product ([Definition 10 in Vectors](linear-algebra-vectors.llms.md#def-dot-product)) of the two matrices’ entries, each listed as one vector of length $np$, with both matrices’ entries listed in the same order.
->
-> For example, listing the entries of $\mathbf{A}$ and $\mathbf{B}$ in [Example 31](#exm-matrix-inner-product) row by row gives $(1, 2, 3, 4)$ and $(0, 1, -1, 2)$, and
->
-> $$\begin{aligned}
-> (1, 2, 3, 4) \cdot (0, 1, -1, 2) &= 7 \\
-> &= {\mathopen{}\left\langle \mathbf{A}, \mathbf{B}\right\rangle\mathclose{}}.
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Definition 18 (Frobenius norm)** The **Frobenius norm** [\[12\]](#ref-wikipedia_frobenius_norm) of an $n \times p$ matrix $\mathbf{A}$ is
->
-> $$\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F \stackrel{\text{def}}{=}\sqrt{{\mathopen{}\left\langle \mathbf{A}, \mathbf{A}\right\rangle\mathclose{}}}$$
->
-> where ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$ is the matrix inner product ([Definition 17](#def-matrix-inner-product)).
-
-> **NOTE:**
->
-> **Example 32 (The Frobenius norm of a** $2 \times 2$ matrix) For $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$:
->
-> $$\begin{aligned}
-> \mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F
-> &= \sqrt{{\mathopen{}\left\langle \mathbf{A}, \mathbf{A}\right\rangle\mathclose{}}}
-> && \text{(definition of the Frobenius norm)}
-> \\
-> &= \sqrt{1 \cdot 1 + 2 \cdot 2 + 3 \cdot 3 + 4 \cdot 4}
-> && \text{(sum of products of matching entries)}
-> \\
-> &= \sqrt{1 + 4 + 9 + 16}
-> && \text{(multiply)}
-> \\
-> &= \sqrt{30}
-> && \text{(add)}
-> \end{aligned}$$
->
-> The second step is [Theorem 16](#thm-matrix-inner-product-entries).
-
-> **NOTE:**
->
-> *Remark 14* (The Frobenius norm is the Euclidean norm of the entries). By [Theorem 16](#thm-matrix-inner-product-entries), $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F^2 = \sum_{i=1}^n\sum_{j=1}^pa_{ij}^2$, a sum of squares, so the square root is always defined. $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F$ is the Euclidean norm ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)) of the entries of $\mathbf{A}$, listed as one vector of length $np$ [\[7, Ch. 15\]](#ref-banerjee2014linear), Definition 15.4, p. 492.
->
-> For example, listing the entries of $\mathbf{A}$ in [Example 32](#exm-frobenius-norm) row by row gives the vector $(1, 2, 3, 4)$ of length $2 \cdot 2 = 4$, and
->
-> $$\begin{aligned}
-> \mathopen{}\left\lVert(1, 2, 3, 4)\right\rVert\mathclose{} &= \sqrt{1 + 4 + 9 + 16} \\
-> &= \sqrt{30} \\
-> &= \mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F.
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Theorem 17 (The squared Frobenius norm adds up the squared column norms)** If $\mathbf{A}$ is an $n \times p$ matrix with columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_p$, then
->
-> $$\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F^2 = \sum_{j=1}^p\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j\right\rVert\mathclose{}^2.$$
-
-> **NOTE:**
->
-> *Proof*. Entry $i$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j$ is $a_{ij}$, so
->
-> $$\begin{aligned}
-> \mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F^2
-> &= \sum_{i=1}^n\sum_{j=1}^pa_{ij}^2
-> && \text{(}\href{#rem-frobenius-norm-entries}{\text{Remark~14}}\text{)}
-> \\
-> &= \sum_{j=1}^p\sum_{i=1}^na_{ij}^2
-> && \text{(swap the order of two finite sums)}
-> \\
-> &= \sum_{j=1}^p\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j\right\rVert\mathclose{}^2
-> && \text{(}\href{linear-algebra-vectors.html#def-euclidean-norm}{\text{Definition~23 in Vectors}}\text{, applied to each column)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Example 33 (The Frobenius norm of a** $2 \times 2$ matrix, column by column) The matrix $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ in [Example 32](#exm-frobenius-norm) has columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1 = (1, 3)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_2 = (2, 4)$, so
->
-> $$\begin{aligned}
-> \mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F^2
-> &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1\right\rVert\mathclose{}^2 + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_2\right\rVert\mathclose{}^2
-> && \text{(}\href{#thm-frobenius-norm-columns}{\text{Theorem~17}}\text{)}
-> \\
-> &= (1^2 + 3^2) + (2^2 + 4^2)
-> && \text{(definition of the norm)}
-> \\
-> &= 10 + 20
-> && \text{(square and add)}
-> \\
-> &= 30
-> && \text{(add)}
-> \end{aligned}$$
->
-> which matches $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F = \sqrt{30}$ from [Example 32](#exm-frobenius-norm).
-
 # Definitions on this page
 
 - [Definition 1 (Order of a square matrix)](#def-matrix-order)
@@ -2034,13 +1128,6 @@ Banerjee and Roy [\[7, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 - [Definition 9 (Oblique projection)](#def-oblique-projection)
 - [Definition 10 (Orthogonal matrix (orthonormal matrix))](#def-orthogonal-matrix)
 - [Definition 11 (Semi-orthogonal matrix (matrix with orthonormal columns))](#def-semi-orthogonal-matrix)
-- [Definition 12 (Bilinear form)](#def-bilinear-form)
-- [Definition 13 (Symmetric bilinear form)](#def-symmetric-bilinear-form)
-- [Definition 14 (Quadratic form)](#def-quadratic-form)
-- [Definition 15 (Symmetric part of a square matrix)](#def-symmetric-part)
-- [Definition 16 (Trace)](#def-trace)
-- [Definition 17 (Matrix inner product)](#def-matrix-inner-product)
-- [Definition 18 (Frobenius norm)](#def-frobenius-norm)
 
 Back to top
 
@@ -2077,19 +1164,3 @@ S. Banerjee and A. Roy, *Linear algebra and matrix analysis for statistics*, vol
 \[8\]
 
 Wikipedia contributors, “Semi-orthogonal matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Semi-orthogonal_matrix>
-
-\[9\]
-
-Wikipedia contributors, “Bilinear form — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bilinear_form>
-
-\[10\]
-
-Wikipedia contributors, “Quadratic form — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quadratic_form>
-
-\[11\]
-
-Wikipedia contributors, “Trace (linear algebra) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Trace_(linear_algebra)>
-
-\[12\]
-
-Wikipedia contributors, “Frobenius norm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Frobenius_norm>

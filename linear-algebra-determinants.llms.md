@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
+Last modified: 2026-12-23 13:32:44 (PST)
 
 # 1 Definition
 
@@ -56,7 +56,7 @@ See also [\[1\]](#ref-wikipedia_determinant).
 
 > **NOTE:**
 >
-> **Theorem 1 (Determinant of a diagonal matrix)** The determinant ([Definition 1](#def-determinant)) of a $p \times p$ diagonal matrix ([Definition 4 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)) is the product of its diagonal entries:
+> **Theorem 1 (Determinant of a diagonal matrix)** The determinant ([Definition 1](#def-determinant)) of a $p \times p$ diagonal matrix ([Definition 4 in Special Matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)) is the product of its diagonal entries:
 >
 > $${\det\mathopen{}\left(
 > \begin{bmatrix}
@@ -237,7 +237,7 @@ See also [\[1\]](#ref-wikipedia_determinant).
 > && \text{(determinant of a diagonal matrix)}
 > \end{aligned}$$
 >
-> The product steps are [Theorem 2](#thm-det-product), the orthogonality step is [Definition 10 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix), and the identity and diagonal steps are [Theorem 1](#thm-det-diagonal) and [Example 2](#exm-det-diagonal).
+> The product steps are [Theorem 2](#thm-det-product), the orthogonality step is [Definition 10 in Special Matrices](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix), and the identity and diagonal steps are [Theorem 1](#thm-det-diagonal) and [Example 2](#exm-det-diagonal).
 
 > **NOTE:**
 >

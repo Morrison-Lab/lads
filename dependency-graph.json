@@ -30,6 +30,10 @@
      "title": "Vectors"
     },
     {
+     "page": "linear-algebra-orthogonality",
+     "title": "Orthogonality, Length, and Distance"
+    },
+    {
      "page": "linear-algebra-matrices",
      "title": "Matrices"
     },
@@ -39,7 +43,11 @@
     },
     {
      "page": "linear-algebra-linear-maps",
-     "title": "Linear and Affine Maps"
+     "title": "Linear Maps"
+    },
+    {
+     "page": "linear-algebra-affine-maps",
+     "title": "Affine Maps"
     }
    ]
   },
@@ -98,7 +106,15 @@
    "pages": [
     {
      "page": "linear-algebra-special-matrices",
-     "title": "Special Matrices, Quadratic Forms and Trace"
+     "title": "Special Matrices"
+    },
+    {
+     "page": "linear-algebra-quadratic-forms",
+     "title": "Quadratic Forms"
+    },
+    {
+     "page": "linear-algebra-trace",
+     "title": "Trace and Matrix Inner Product"
     },
     {
      "page": "linear-algebra-decompositions",
@@ -172,6 +188,136 @@
    "title": "Matrix analysis",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#cor-linear-is-affine",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "cor-linear-is-affine",
+   "kind": "cor",
+   "title": "Every linear map is affine",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-affine-map",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-affine-map",
+   "kind": "def",
+   "title": "Affine map, affine transformation, affine function",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-affine-offset",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-affine-offset",
+   "kind": "def",
+   "title": "Offset of an affine map, intercept, bias",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-augmented-vector",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-augmented-vector",
+   "kind": "def",
+   "title": "Augmented vector",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-hyperplane",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-hyperplane",
+   "kind": "def",
+   "title": "Hyperplane",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-normal-vector",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-normal-vector",
+   "kind": "def",
+   "title": "Normal vector of a hyperplane",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-slope-affine-map",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-slope-affine-map",
+   "kind": "def",
+   "title": "Slope of an input",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-translation",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-translation",
+   "kind": "def",
+   "title": "Translation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "thm-affine-linear-iff",
+   "kind": "thm",
+   "title": "An affine map is linear exactly when its offset is zero",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "thm-affine-map-unique",
+   "kind": "thm",
+   "title": "An affine map determines its matrix and offset",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#thm-affine-map-zero",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "thm-affine-map-zero",
+   "kind": "thm",
+   "title": "An affine map sends zero to its offset",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#thm-augmented-vector-affine",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "thm-augmented-vector-affine",
+   "kind": "thm",
+   "title": "An affine function is a dot product with the augmented vector",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#thm-hyperplane-coefficients-normal",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "thm-hyperplane-coefficients-normal",
+   "kind": "thm",
+   "title": "A hyperplane's coefficient vector is a normal vector of the hyperplane",
+   "external": false,
+   "position": 12
   },
   {
    "id": "lads/linear-algebra-affine-subspaces#def-affine-subspace",
@@ -1904,16 +2050,6 @@
    "position": 8
   },
   {
-   "id": "lads/linear-algebra-linear-maps#cor-linear-is-affine",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "cor-linear-is-affine",
-   "kind": "cor",
-   "title": "Every linear map is affine",
-   "external": false,
-   "position": 20
-  },
-  {
    "id": "lads/linear-algebra-linear-maps#cor-linear-scalar",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -1934,36 +2070,6 @@
    "position": 2
   },
   {
-   "id": "lads/linear-algebra-linear-maps#def-affine-map",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-affine-map",
-   "kind": "def",
-   "title": "Affine map, affine transformation, affine function",
-   "external": false,
-   "position": 13
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#def-affine-offset",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-affine-offset",
-   "kind": "def",
-   "title": "Offset of an affine map, intercept, bias",
-   "external": false,
-   "position": 14
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#def-augmented-vector",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-augmented-vector",
-   "kind": "def",
-   "title": "Augmented vector",
-   "external": false,
-   "position": 16
-  },
-  {
    "id": "lads/linear-algebra-linear-maps#def-homogeneous-function",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -1982,16 +2088,6 @@
    "title": "Homomorphism",
    "external": false,
    "position": 1
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#def-hyperplane",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-hyperplane",
-   "kind": "def",
-   "title": "Hyperplane",
-   "external": false,
-   "position": 22
   },
   {
    "id": "lads/linear-algebra-linear-maps#def-linear-map",
@@ -2024,16 +2120,6 @@
    "position": 10
   },
   {
-   "id": "lads/linear-algebra-linear-maps#def-normal-vector",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-normal-vector",
-   "kind": "def",
-   "title": "Normal vector of a hyperplane",
-   "external": false,
-   "position": 23
-  },
-  {
    "id": "lads/linear-algebra-linear-maps#def-preserves-operation",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -2042,76 +2128,6 @@
    "title": "Preserving an operation",
    "external": false,
    "position": 0
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#def-slope-affine-map",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-slope-affine-map",
-   "kind": "def",
-   "title": "Slope of an input",
-   "external": false,
-   "position": 15
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#def-translation",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-translation",
-   "kind": "def",
-   "title": "Translation",
-   "external": false,
-   "position": 12
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#thm-affine-linear-iff",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "thm-affine-linear-iff",
-   "kind": "thm",
-   "title": "An affine map is linear exactly when its offset is zero",
-   "external": false,
-   "position": 19
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "thm-affine-map-unique",
-   "kind": "thm",
-   "title": "An affine map determines its matrix and offset",
-   "external": false,
-   "position": 21
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#thm-affine-map-zero",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "thm-affine-map-zero",
-   "kind": "thm",
-   "title": "An affine map sends zero to its offset",
-   "external": false,
-   "position": 18
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#thm-augmented-vector-affine",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "thm-augmented-vector-affine",
-   "kind": "thm",
-   "title": "An affine function is a dot product with the augmented vector",
-   "external": false,
-   "position": 17
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "thm-hyperplane-coefficients-normal",
-   "kind": "thm",
-   "title": "A hyperplane's coefficient vector is a normal vector of the hyperplane",
-   "external": false,
-   "position": 24
   },
   {
    "id": "lads/linear-algebra-linear-maps#thm-linear-map-lincom",
@@ -2664,6 +2680,96 @@
    "position": 4
   },
   {
+   "id": "lads/linear-algebra-orthogonality#def-circle",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-circle",
+   "kind": "def",
+   "title": "Circle",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-distance-metric",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-distance-metric",
+   "kind": "def",
+   "title": "Metric (distance function)",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-ellipse",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-ellipse",
+   "kind": "def",
+   "title": "Ellipse",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-euclidean-distance",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-euclidean-distance",
+   "kind": "def",
+   "title": "Euclidean distance",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-euclidean-norm",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-euclidean-norm",
+   "kind": "def",
+   "title": "Euclidean norm (length, $L_2$ norm)",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-orthogonal-vectors",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-orthogonal-vectors",
+   "kind": "def",
+   "title": "Orthogonal vectors",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-orthonormal-vectors",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-orthonormal-vectors",
+   "kind": "def",
+   "title": "Orthonormal vectors",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-unit-vector",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-unit-vector",
+   "kind": "def",
+   "title": "Unit vector",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#thm-norm-dot-product",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "thm-norm-dot-product",
+   "kind": "thm",
+   "title": "Euclidean norm from the dot product",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "lads/linear-algebra-orthonormal-bases#cor-orthonormal-basis-exists",
    "site": "lads",
    "page": "linear-algebra-orthonormal-bases",
@@ -2944,6 +3050,106 @@
    "position": 5
   },
   {
+   "id": "lads/linear-algebra-quadratic-forms#def-bilinear-form",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "def-bilinear-form",
+   "kind": "def",
+   "title": "Bilinear form",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#def-quadratic-form",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "def-quadratic-form",
+   "kind": "def",
+   "title": "Quadratic form",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#def-symmetric-bilinear-form",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "def-symmetric-bilinear-form",
+   "kind": "def",
+   "title": "Symmetric bilinear form",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#def-symmetric-part",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "def-symmetric-part",
+   "kind": "def",
+   "title": "Symmetric part of a square matrix",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#thm-quadratic-form-additive",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "thm-quadratic-form-additive",
+   "kind": "thm",
+   "title": "A quadratic form is additive in its matrix",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#thm-quadratic-form-difference",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "thm-quadratic-form-difference",
+   "kind": "thm",
+   "title": "A difference of symmetric quadratic forms is a bilinear form of the sum and the difference",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#thm-quadratic-form-scaling",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "thm-quadratic-form-scaling",
+   "kind": "thm",
+   "title": "The quadratic form of a scaled vector is scaled by the square",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#thm-quadratic-form-sum",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "thm-quadratic-form-sum",
+   "kind": "thm",
+   "title": "The quadratic form of a sum of vectors has a cross term",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#thm-quadratic-form-symmetric",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "thm-quadratic-form-symmetric",
+   "kind": "thm",
+   "title": "A quadratic form depends only on the symmetric part",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#thm-symmetric-bilinear-form-swap",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "thm-symmetric-bilinear-form-swap",
+   "kind": "thm",
+   "title": "A symmetric bilinear form does not depend on the order of its vectors",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "lads/linear-algebra-rank-nullity#cor-rank-bound",
    "site": "lads",
    "page": "linear-algebra-rank-nullity",
@@ -3084,26 +3290,6 @@
    "position": 10
   },
   {
-   "id": "lads/linear-algebra-special-matrices#cor-self-outer-product-trace",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "cor-self-outer-product-trace",
-   "kind": "cor",
-   "title": "The trace of a self outer product is a squared norm",
-   "external": false,
-   "position": 33
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#def-bilinear-form",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-bilinear-form",
-   "kind": "def",
-   "title": "Bilinear form",
-   "external": false,
-   "position": 20
-  },
-  {
    "id": "lads/linear-algebra-special-matrices#def-diagonal-matrix",
    "site": "lads",
    "page": "linear-algebra-special-matrices",
@@ -3112,16 +3298,6 @@
    "title": "Diagonal matrix",
    "external": false,
    "position": 3
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#def-frobenius-norm",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-frobenius-norm",
-   "kind": "def",
-   "title": "Frobenius norm",
-   "external": false,
-   "position": 36
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-idempotent-matrix",
@@ -3142,16 +3318,6 @@
    "title": "Invertible matrix, non-singular matrix",
    "external": false,
    "position": 5
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#def-matrix-inner-product",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-matrix-inner-product",
-   "kind": "def",
-   "title": "Matrix inner product",
-   "external": false,
-   "position": 34
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
@@ -3214,16 +3380,6 @@
    "position": 12
   },
   {
-   "id": "lads/linear-algebra-special-matrices#def-quadratic-form",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-quadratic-form",
-   "kind": "def",
-   "title": "Quadratic form",
-   "external": false,
-   "position": 23
-  },
-  {
    "id": "lads/linear-algebra-special-matrices#def-semi-orthogonal-matrix",
    "site": "lads",
    "page": "linear-algebra-special-matrices",
@@ -3234,16 +3390,6 @@
    "position": 18
   },
   {
-   "id": "lads/linear-algebra-special-matrices#def-symmetric-bilinear-form",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-symmetric-bilinear-form",
-   "kind": "def",
-   "title": "Symmetric bilinear form",
-   "external": false,
-   "position": 21
-  },
-  {
    "id": "lads/linear-algebra-special-matrices#def-symmetric-matrix",
    "site": "lads",
    "page": "linear-algebra-special-matrices",
@@ -3252,36 +3398,6 @@
    "title": "Symmetric matrix",
    "external": false,
    "position": 2
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#def-symmetric-part",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-symmetric-part",
-   "kind": "def",
-   "title": "Symmetric part of a square matrix",
-   "external": false,
-   "position": 28
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#def-trace",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-trace",
-   "kind": "def",
-   "title": "Trace",
-   "external": false,
-   "position": 30
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-frobenius-norm-columns",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-frobenius-norm-columns",
-   "kind": "thm",
-   "title": "The squared Frobenius norm adds up the squared column norms",
-   "external": false,
-   "position": 37
   },
   {
    "id": "lads/linear-algebra-special-matrices#thm-inverse-product",
@@ -3314,16 +3430,6 @@
    "position": 9
   },
   {
-   "id": "lads/linear-algebra-special-matrices#thm-matrix-inner-product-entries",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-matrix-inner-product-entries",
-   "kind": "thm",
-   "title": "The matrix inner product multiplies matching entries",
-   "external": false,
-   "position": 35
-  },
-  {
    "id": "lads/linear-algebra-special-matrices#thm-orthogonal-norm",
    "site": "lads",
    "page": "linear-algebra-special-matrices",
@@ -3332,16 +3438,6 @@
    "title": "Orthogonal matrices preserve length",
    "external": false,
    "position": 19
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-outer-product-trace",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-outer-product-trace",
-   "kind": "thm",
-   "title": "The trace of an outer product is a dot product",
-   "external": false,
-   "position": 32
   },
   {
    "id": "lads/linear-algebra-special-matrices#thm-projection-complement",
@@ -3372,76 +3468,6 @@
    "title": "Orthogonal projection matrices produce orthogonal decompositions",
    "external": false,
    "position": 15
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-quadratic-form-additive",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-quadratic-form-additive",
-   "kind": "thm",
-   "title": "A quadratic form is additive in its matrix",
-   "external": false,
-   "position": 24
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-quadratic-form-difference",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-quadratic-form-difference",
-   "kind": "thm",
-   "title": "A difference of symmetric quadratic forms is a bilinear form of the sum and the difference",
-   "external": false,
-   "position": 27
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-quadratic-form-scaling",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-quadratic-form-scaling",
-   "kind": "thm",
-   "title": "The quadratic form of a scaled vector is scaled by the square",
-   "external": false,
-   "position": 26
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-quadratic-form-sum",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-quadratic-form-sum",
-   "kind": "thm",
-   "title": "The quadratic form of a sum of vectors has a cross term",
-   "external": false,
-   "position": 25
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-quadratic-form-symmetric",
-   "kind": "thm",
-   "title": "A quadratic form depends only on the symmetric part",
-   "external": false,
-   "position": 29
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-symmetric-bilinear-form-swap",
-   "kind": "thm",
-   "title": "A symmetric bilinear form does not depend on the order of its vectors",
-   "external": false,
-   "position": 22
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#thm-trace-cyclic",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-trace-cyclic",
-   "kind": "thm",
-   "title": "The trace of a product does not depend on the order",
-   "external": false,
-   "position": 31
   },
   {
    "id": "lads/linear-algebra-subspaces#def-full-column-rank",
@@ -3554,14 +3580,84 @@
    "position": 5
   },
   {
-   "id": "lads/linear-algebra-vectors#def-circle",
+   "id": "lads/linear-algebra-trace#cor-self-outer-product-trace",
    "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-circle",
-   "kind": "def",
-   "title": "Circle",
+   "page": "linear-algebra-trace",
+   "div": "cor-self-outer-product-trace",
+   "kind": "cor",
+   "title": "The trace of a self outer product is a squared norm",
    "external": false,
-   "position": 31
+   "position": 3
+  },
+  {
+   "id": "lads/linear-algebra-trace#def-frobenius-norm",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "def-frobenius-norm",
+   "kind": "def",
+   "title": "Frobenius norm",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "lads/linear-algebra-trace#def-matrix-inner-product",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "def-matrix-inner-product",
+   "kind": "def",
+   "title": "Matrix inner product",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-trace#def-trace",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "def-trace",
+   "kind": "def",
+   "title": "Trace",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-trace#thm-frobenius-norm-columns",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "thm-frobenius-norm-columns",
+   "kind": "thm",
+   "title": "The squared Frobenius norm adds up the squared column norms",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "lads/linear-algebra-trace#thm-matrix-inner-product-entries",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "thm-matrix-inner-product-entries",
+   "kind": "thm",
+   "title": "The matrix inner product multiplies matching entries",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-trace#thm-outer-product-trace",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "thm-outer-product-trace",
+   "kind": "thm",
+   "title": "The trace of an outer product is a dot product",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "lads/linear-algebra-trace#thm-trace-cyclic",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "thm-trace-cyclic",
+   "kind": "thm",
+   "title": "The trace of a product does not depend on the order",
+   "external": false,
+   "position": 1
   },
   {
    "id": "lads/linear-algebra-vectors#def-column-vector",
@@ -3574,16 +3670,6 @@
    "position": 0
   },
   {
-   "id": "lads/linear-algebra-vectors#def-distance-metric",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-distance-metric",
-   "kind": "def",
-   "title": "Metric (distance function)",
-   "external": false,
-   "position": 29
-  },
-  {
    "id": "lads/linear-algebra-vectors#def-dot-product",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -3592,36 +3678,6 @@
    "title": "Dot product",
    "external": false,
    "position": 9
-  },
-  {
-   "id": "lads/linear-algebra-vectors#def-ellipse",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-ellipse",
-   "kind": "def",
-   "title": "Ellipse",
-   "external": false,
-   "position": 32
-  },
-  {
-   "id": "lads/linear-algebra-vectors#def-euclidean-distance",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-euclidean-distance",
-   "kind": "def",
-   "title": "Euclidean distance",
-   "external": false,
-   "position": 30
-  },
-  {
-   "id": "lads/linear-algebra-vectors#def-euclidean-norm",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-euclidean-norm",
-   "kind": "def",
-   "title": "Euclidean norm (length, $L_2$ norm)",
-   "external": false,
-   "position": 26
   },
   {
    "id": "lads/linear-algebra-vectors#def-harmonic-mean",
@@ -3682,26 +3738,6 @@
    "title": "Ones vector",
    "external": false,
    "position": 19
-  },
-  {
-   "id": "lads/linear-algebra-vectors#def-orthogonal-vectors",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-orthogonal-vectors",
-   "kind": "def",
-   "title": "Orthogonal vectors",
-   "external": false,
-   "position": 25
-  },
-  {
-   "id": "lads/linear-algebra-vectors#def-orthonormal-vectors",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-orthonormal-vectors",
-   "kind": "def",
-   "title": "Orthonormal vectors",
-   "external": false,
-   "position": 33
   },
   {
    "id": "lads/linear-algebra-vectors#def-real-coordinate-space",
@@ -3772,16 +3808,6 @@
    "title": "Transpose",
    "external": false,
    "position": 7
-  },
-  {
-   "id": "lads/linear-algebra-vectors#def-unit-vector",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-unit-vector",
-   "kind": "def",
-   "title": "Unit vector",
-   "external": false,
-   "position": 28
   },
   {
    "id": "lads/linear-algebra-vectors#def-vector-addition",
@@ -3862,16 +3888,6 @@
    "title": "Dot product is symmetric",
    "external": false,
    "position": 15
-  },
-  {
-   "id": "lads/linear-algebra-vectors#thm-norm-dot-product",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "thm-norm-dot-product",
-   "kind": "thm",
-   "title": "Euclidean norm from the dot product",
-   "external": false,
-   "position": 27
   },
   {
    "id": "lads/linear-algebra-vectors#thm-standard-basis-expansion",
@@ -4398,8 +4414,224 @@
    "mcs/functions#def-function"
   ],
   [
+   "lads/linear-algebra-affine-maps#cor-linear-is-affine",
+   "lads/linear-algebra-affine-maps#def-affine-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#cor-linear-is-affine",
+   "lads/linear-algebra-affine-maps#def-affine-offset"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#cor-linear-is-affine",
+   "lads/linear-algebra-linear-maps#def-linear-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#cor-linear-is-affine",
+   "lads/linear-algebra-linear-maps#def-matrix-of-linear-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#cor-linear-is-affine",
+   "lads/linear-algebra-linear-maps#thm-linear-map-matrix"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-affine-map",
+   "lads/linear-algebra-affine-maps#def-translation"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-affine-map",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-affine-map",
+   "mcs/functions#def-composition"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-affine-map",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-affine-map",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-affine-offset",
+   "lads/linear-algebra-affine-maps#def-affine-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-hyperplane",
+   "lads/linear-algebra-affine-maps#def-affine-offset"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-hyperplane",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-hyperplane",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-hyperplane",
+   "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-normal-vector",
+   "lads/linear-algebra-affine-maps#def-hyperplane"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-normal-vector",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-normal-vector",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-slope-affine-map",
+   "lads/linear-algebra-affine-maps#def-affine-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-slope-affine-map",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-slope-affine-map",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-slope-affine-map",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-slope-affine-map",
+   "mds/algebra-polynomials#def-affine-function"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#def-slope-affine-map",
+   "mds/algebra-polynomials#def-slope"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
+   "lads/linear-algebra-affine-maps#def-affine-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
+   "lads/linear-algebra-affine-maps#def-affine-offset"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
+   "lads/linear-algebra-affine-maps#thm-affine-map-zero"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
+   "lads/linear-algebra-linear-maps#def-linear-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
+   "lads/linear-algebra-linear-maps#thm-linear-map-zero"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
+   "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
+   "mcs/proof-writing#def-iff"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "lads/linear-algebra-affine-maps#def-affine-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "lads/linear-algebra-affine-maps#def-affine-offset"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "lads/linear-algebra-affine-maps#thm-affine-map-zero"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "lads/linear-algebra-linear-maps#def-matrix-of-linear-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "lads/linear-algebra-linear-maps#thm-linear-map-matrix"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "mcs/expressions-algorithms#def-closed-form-expression"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-unique",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-zero",
+   "lads/linear-algebra-affine-maps#def-affine-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-zero",
+   "lads/linear-algebra-affine-maps#def-affine-offset"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-zero",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-zero",
+   "lads/linear-algebra-vectors#def-vector-addition"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-affine-map-zero",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-augmented-vector-affine",
+   "lads/linear-algebra-affine-maps#def-affine-map"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-augmented-vector-affine",
+   "lads/linear-algebra-affine-maps#def-augmented-vector"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-augmented-vector-affine",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-affine-maps#def-hyperplane"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-affine-maps#def-normal-vector"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "lads/linear-algebra-affine-maps#thm-hyperplane-coefficients-normal",
+   "lads/linear-algebra-vectors#def-vector-addition"
+  ],
+  [
    "lads/linear-algebra-affine-subspaces#def-affine-subspace",
-   "lads/linear-algebra-linear-maps#def-translation"
+   "lads/linear-algebra-affine-maps#def-translation"
   ],
   [
    "lads/linear-algebra-affine-subspaces#def-affine-subspace",
@@ -4415,7 +4647,7 @@
   ],
   [
    "lads/linear-algebra-affine-subspaces#def-half-space",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
+   "lads/linear-algebra-affine-maps#def-hyperplane"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-half-space-dimension",
@@ -4431,14 +4663,6 @@
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-graph",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
-  ],
-  [
-   "lads/linear-algebra-affine-subspaces#thm-hyperplane-graph",
-   "lads/linear-algebra-linear-maps#def-normal-vector"
-  ],
-  [
-   "lads/linear-algebra-affine-subspaces#thm-hyperplane-graph",
    "mcs/functions#def-function"
   ],
   [
@@ -4451,7 +4675,7 @@
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-origin",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
+   "lads/linear-algebra-affine-maps#def-hyperplane"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
@@ -4464,14 +4688,6 @@
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
    "lads/linear-algebra-bases#def-dimension"
-  ],
-  [
-   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
-  ],
-  [
-   "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-parametric",
@@ -4523,6 +4739,10 @@
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "lads/linear-algebra-affine-maps#def-hyperplane"
+  ],
+  [
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
    "lads/linear-algebra-affine-subspaces#def-affine-subspace"
   ],
   [
@@ -4539,11 +4759,11 @@
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
+   "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
-   "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
@@ -4570,10 +4790,6 @@
    "lads/linear-algebra-subspaces#thm-matvec-linear"
   ],
   [
-   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
-  ],
-  [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
   ],
@@ -4596,14 +4812,6 @@
   [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
    "lads/linear-algebra-column-null-space#def-null-space"
-  ],
-  [
-   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
-  ],
-  [
-   "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
   ],
   [
    "lads/linear-algebra-affine-subspaces#thm-parametric-hyperplane",
@@ -4707,7 +4915,7 @@
   ],
   [
    "lads/linear-algebra-angles#cor-right-angle-orthogonal",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
   ],
   [
    "lads/linear-algebra-angles#def-angle",
@@ -4736,10 +4944,6 @@
   [
    "lads/linear-algebra-angles#thm-inner-product-sign",
    "lads/linear-algebra-inner-products#def-norm"
-  ],
-  [
-   "lads/linear-algebra-angles#thm-inner-product-sign",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
   ],
   [
    "lads/linear-algebra-angles#thm-inner-product-sign",
@@ -5127,11 +5331,11 @@
   ],
   [
    "lads/linear-algebra-cholesky#thm-pd-invertible",
-   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
   ],
   [
    "lads/linear-algebra-cholesky#thm-pd-invertible",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
   ],
   [
    "lads/linear-algebra-cholesky#thm-pd-operations",
@@ -5679,15 +5883,15 @@
   ],
   [
    "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
+  ],
+  [
+   "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
    "lads/linear-algebra-vectors#def-dot-product"
-  ],
-  [
-   "lads/linear-algebra-decompositions#thm-symmetric-eigenvectors-orthogonal",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
   ],
   [
    "lads/linear-algebra-definite-matrices#cor-condition-number-pd",
@@ -5783,7 +5987,7 @@
   ],
   [
    "lads/linear-algebra-definite-matrices#def-paraboloid",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
   ],
   [
    "lads/linear-algebra-definite-matrices#def-paraboloid",
@@ -5795,7 +5999,7 @@
   ],
   [
    "lads/linear-algebra-definite-matrices#def-positive-definite",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
   ],
   [
    "lads/linear-algebra-definite-matrices#def-positive-definite",
@@ -5807,7 +6011,7 @@
   ],
   [
    "lads/linear-algebra-definite-matrices#def-positive-semidefinite",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
   ],
   [
    "lads/linear-algebra-definite-matrices#def-positive-semidefinite",
@@ -6859,18 +7063,6 @@
   ],
   [
    "lads/linear-algebra-inner-products#cor-euclidean-distance-metric",
-   "lads/linear-algebra-vectors#def-distance-metric"
-  ],
-  [
-   "lads/linear-algebra-inner-products#cor-euclidean-distance-metric",
-   "lads/linear-algebra-vectors#def-euclidean-distance"
-  ],
-  [
-   "lads/linear-algebra-inner-products#cor-euclidean-distance-metric",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "lads/linear-algebra-inner-products#cor-euclidean-distance-metric",
    "mcs/proof-writing#def-universal-quantifier"
   ],
   [
@@ -7090,10 +7282,6 @@
    "lads/linear-algebra-subspaces#def-vector-space"
   ],
   [
-   "lads/linear-algebra-inner-products#thm-norm-metric",
-   "lads/linear-algebra-vectors#def-distance-metric"
-  ],
-  [
    "lads/linear-algebra-inner-products#thm-norm-properties",
    "lads/linear-algebra-matrices#def-scalar-mult"
   ],
@@ -7103,7 +7291,7 @@
   ],
   [
    "lads/linear-algebra-inner-products#thm-norm-sum-square",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
   ],
   [
    "lads/linear-algebra-inner-products#thm-norm-sum-square",
@@ -7127,15 +7315,11 @@
   ],
   [
    "lads/linear-algebra-inner-products#thm-vector-p-norm",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
   ],
   [
    "lads/linear-algebra-least-squares#def-least-squares",
    "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "lads/linear-algebra-least-squares#def-least-squares",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
   ],
   [
    "lads/linear-algebra-least-squares#def-least-squares",
@@ -7295,6 +7479,10 @@
   ],
   [
    "lads/linear-algebra-least-squares#thm-qr",
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
+  ],
+  [
+   "lads/linear-algebra-least-squares#thm-qr",
    "lads/linear-algebra-orthonormal-bases#def-gram-schmidt"
   ],
   [
@@ -7308,10 +7496,6 @@
   [
    "lads/linear-algebra-least-squares#thm-qr",
    "lads/linear-algebra-subspaces#thm-matvec-columns"
-  ],
-  [
-   "lads/linear-algebra-least-squares#thm-qr",
-   "lads/linear-algebra-vectors#def-orthonormal-vectors"
   ],
   [
    "lads/linear-algebra-least-squares#thm-qr-least-squares",
@@ -7350,26 +7534,6 @@
    "lads/linear-algebra-projections#thm-projector-onb"
   ],
   [
-   "lads/linear-algebra-linear-maps#cor-linear-is-affine",
-   "lads/linear-algebra-linear-maps#def-affine-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#cor-linear-is-affine",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#cor-linear-is-affine",
-   "lads/linear-algebra-linear-maps#def-linear-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#cor-linear-is-affine",
-   "lads/linear-algebra-linear-maps#def-matrix-of-linear-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#cor-linear-is-affine",
-   "lads/linear-algebra-linear-maps#thm-linear-map-matrix"
-  ],
-  [
    "lads/linear-algebra-linear-maps#cor-linear-scalar",
    "lads/linear-algebra-linear-maps#def-linear-map"
   ],
@@ -7396,30 +7560,6 @@
   [
    "lads/linear-algebra-linear-maps#def-additive-function",
    "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-affine-map",
-   "lads/linear-algebra-linear-maps#def-translation"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-affine-map",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-affine-map",
-   "mcs/functions#def-composition"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-affine-map",
-   "mcs/functions#def-function"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-affine-map",
-   "mcs/functions#def-inner-function"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-affine-offset",
-   "lads/linear-algebra-linear-maps#def-affine-map"
   ],
   [
    "lads/linear-algebra-linear-maps#def-homogeneous-function",
@@ -7442,22 +7582,6 @@
    "lads/linear-algebra-linear-maps#def-preserves-operation"
   ],
   [
-   "lads/linear-algebra-linear-maps#def-hyperplane",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-hyperplane",
-   "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-hyperplane",
-   "lads/linear-algebra-vectors#def-real-coordinate-space"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-hyperplane",
-   "mcs/sets#def-set"
-  ],
-  [
    "lads/linear-algebra-linear-maps#def-linear-map",
    "lads/linear-algebra-linear-maps#def-additive-function"
   ],
@@ -7478,22 +7602,6 @@
    "lads/linear-algebra-linear-maps#thm-linear-map-matrix"
   ],
   [
-   "lads/linear-algebra-linear-maps#def-normal-vector",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-normal-vector",
-   "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-normal-vector",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-normal-vector",
-   "lads/linear-algebra-vectors#def-real-coordinate-space"
-  ],
-  [
    "lads/linear-algebra-linear-maps#def-preserves-operation",
    "lads/linear-algebra-matrices#def-scalar-mult"
   ],
@@ -7503,154 +7611,6 @@
   ],
   [
    "lads/linear-algebra-linear-maps#def-preserves-operation",
-   "lads/linear-algebra-vectors#def-vector-addition"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-slope-affine-map",
-   "lads/linear-algebra-linear-maps#def-affine-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-slope-affine-map",
-   "lads/linear-algebra-vectors#def-lincom-coefficient"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-slope-affine-map",
-   "lads/linear-algebra-vectors#def-real-vector-valued"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-slope-affine-map",
-   "mcs/functions#def-argument"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-slope-affine-map",
-   "mds/algebra-polynomials#def-affine-function"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#def-slope-affine-map",
-   "mds/algebra-polynomials#def-slope"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-linear-iff",
-   "lads/linear-algebra-linear-maps#def-affine-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-linear-iff",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-linear-iff",
-   "lads/linear-algebra-linear-maps#def-linear-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-linear-iff",
-   "lads/linear-algebra-linear-maps#thm-affine-map-zero"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-linear-iff",
-   "lads/linear-algebra-linear-maps#thm-linear-map-zero"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-linear-iff",
-   "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-linear-iff",
-   "mcs/proof-writing#def-iff"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "lads/linear-algebra-linear-maps#def-affine-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "lads/linear-algebra-linear-maps#def-matrix-of-linear-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "lads/linear-algebra-linear-maps#thm-affine-map-zero"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "lads/linear-algebra-linear-maps#thm-linear-map-matrix"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "mcs/expressions-algorithms#def-closed-form-expression"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-unique",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-zero",
-   "lads/linear-algebra-linear-maps#def-affine-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-zero",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-zero",
-   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-zero",
-   "lads/linear-algebra-vectors#def-vector-addition"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-affine-map-zero",
-   "lads/linear-algebra-vectors#def-zero-vector"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-augmented-vector-affine",
-   "lads/linear-algebra-linear-maps#def-affine-map"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-augmented-vector-affine",
-   "lads/linear-algebra-linear-maps#def-augmented-vector"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-augmented-vector-affine",
-   "lads/linear-algebra-vectors#def-dot-product"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
-   "lads/linear-algebra-linear-maps#def-normal-vector"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
-   "lads/linear-algebra-matrices#def-scalar-mult"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
-   "lads/linear-algebra-vectors#def-dot-product"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
-   "lads/linear-algebra-vectors#def-real-coordinate-space"
-  ],
-  [
-   "lads/linear-algebra-linear-maps#thm-hyperplane-coefficients-normal",
    "lads/linear-algebra-vectors#def-vector-addition"
   ],
   [
@@ -7755,10 +7715,6 @@
   ],
   [
    "lads/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
-   "lads/linear-algebra-special-matrices#def-bilinear-form"
-  ],
-  [
-   "lads/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
@@ -7800,10 +7756,6 @@
   [
    "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
    "lads/linear-algebra-mahalanobis#thm-mahalanobis-symmetric"
-  ],
-  [
-   "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
-   "lads/linear-algebra-vectors#def-distance-metric"
   ],
   [
    "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
@@ -7851,10 +7803,6 @@
   ],
   [
    "lads/linear-algebra-mahalanobis#def-mahalanobis",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "lads/linear-algebra-mahalanobis#def-mahalanobis",
    "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
@@ -7879,10 +7827,6 @@
   ],
   [
    "lads/linear-algebra-mahalanobis#def-mahalanobis-squared",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "lads/linear-algebra-mahalanobis#def-mahalanobis-squared",
    "mds/algebra-basics#def-square"
   ],
   [
@@ -7896,10 +7840,6 @@
   [
    "lads/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
    "lads/linear-algebra-inner-products#def-inner-product"
-  ],
-  [
-   "lads/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
-   "lads/linear-algebra-special-matrices#def-symmetric-bilinear-form"
   ],
   [
    "lads/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
@@ -7932,10 +7872,6 @@
   [
    "lads/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "lads/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
   ],
   [
    "lads/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
@@ -8095,7 +8031,7 @@
   ],
   [
    "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
   ],
   [
    "lads/linear-algebra-orthogonal-complements#thm-complement-null-space",
@@ -8266,6 +8202,98 @@
    "lads/linear-algebra-subspaces#thm-subspace-zero"
   ],
   [
+   "lads/linear-algebra-orthogonality#def-circle",
+   "lads/linear-algebra-orthogonality#def-euclidean-distance"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-circle",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-circle",
+   "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
+   "mcs/sets#def-cartesian-product"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
+   "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-ellipse",
+   "lads/linear-algebra-orthogonality#def-euclidean-distance"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-ellipse",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-ellipse",
+   "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-euclidean-distance",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-euclidean-norm",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-euclidean-norm",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-euclidean-norm",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors",
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-unit-vector",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#thm-norm-dot-product",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#thm-norm-dot-product",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#thm-norm-dot-product",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
    "lads/linear-algebra-orthonormal-bases#cor-orthonormal-basis-exists",
    "lads/linear-algebra-bases#thm-extend-basis"
   ],
@@ -8347,7 +8375,7 @@
   ],
   [
    "lads/linear-algebra-orthonormal-bases#def-orthonormal-basis",
-   "lads/linear-algebra-vectors#def-orthonormal-vectors"
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#def-outer-product",
@@ -8395,6 +8423,10 @@
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
    "lads/linear-algebra-orthonormal-bases#def-gram-schmidt"
   ],
   [
@@ -8420,10 +8452,6 @@
   [
    "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
    "lads/linear-algebra-subspaces#thm-span-subspace"
-  ],
-  [
-   "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
-   "lads/linear-algebra-vectors#def-orthonormal-vectors"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
@@ -8459,6 +8487,10 @@
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-orthonormal-expansion",
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
+  ],
+  [
+   "lads/linear-algebra-orthonormal-bases#thm-orthonormal-expansion",
    "lads/linear-algebra-orthonormal-bases#def-orthonormal-basis"
   ],
   [
@@ -8466,8 +8498,8 @@
    "lads/linear-algebra-orthonormal-bases#thm-dot-linear-sum"
   ],
   [
-   "lads/linear-algebra-orthonormal-bases#thm-orthonormal-expansion",
-   "lads/linear-algebra-vectors#def-orthonormal-vectors"
+   "lads/linear-algebra-orthonormal-bases#thm-orthonormal-independent",
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-orthonormal-independent",
@@ -8476,10 +8508,6 @@
   [
    "lads/linear-algebra-orthonormal-bases#thm-orthonormal-independent",
    "lads/linear-algebra-subspaces#def-linearly-independent"
-  ],
-  [
-   "lads/linear-algebra-orthonormal-bases#thm-orthonormal-independent",
-   "lads/linear-algebra-vectors#def-orthonormal-vectors"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-outer-product-matvec",
@@ -8767,6 +8795,10 @@
   ],
   [
    "lads/linear-algebra-projections#thm-projector-onb",
+   "lads/linear-algebra-orthogonality#def-orthonormal-vectors"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-onb",
    "lads/linear-algebra-orthonormal-bases#cor-orthonormal-basis-exists"
   ],
   [
@@ -8786,8 +8818,104 @@
    "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
-   "lads/linear-algebra-projections#thm-projector-onb",
-   "lads/linear-algebra-vectors#def-orthonormal-vectors"
+   "lads/linear-algebra-quadratic-forms#def-bilinear-form",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#def-bilinear-form",
+   "lads/linear-algebra-vectors#def-scalar"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#def-bilinear-form",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#def-symmetric-bilinear-form",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#def-symmetric-bilinear-form",
+   "lads/linear-algebra-quadratic-forms#def-bilinear-form"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#def-symmetric-bilinear-form",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#def-symmetric-part",
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-additive",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-difference",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-difference",
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-difference",
+   "lads/linear-algebra-quadratic-forms#thm-symmetric-bilinear-form-swap"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-difference",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-scaling",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-scaling",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-sum",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-sum",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-sum",
+   "lads/linear-algebra-matrix-multiplication#thm-scalar-transpose"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-sum",
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-symmetric",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-symmetric",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-quadratic-form-symmetric",
+   "lads/linear-algebra-quadratic-forms#def-symmetric-part"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-symmetric-bilinear-form-swap",
+   "lads/linear-algebra-matrix-multiplication#thm-scalar-transpose"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-symmetric-bilinear-form-swap",
+   "lads/linear-algebra-quadratic-forms#def-bilinear-form"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-symmetric-bilinear-form-swap",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-quadratic-forms#thm-symmetric-bilinear-form-swap",
+   "mcs/proof-writing#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-rank-nullity#cor-rank-bound",
@@ -8994,48 +9122,8 @@
    "lads/linear-algebra-special-matrices#thm-invertible-cancel"
   ],
   [
-   "lads/linear-algebra-special-matrices#cor-self-outer-product-trace",
-   "lads/linear-algebra-orthonormal-bases#def-self-outer-product"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#cor-self-outer-product-trace",
-   "lads/linear-algebra-special-matrices#def-trace"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#cor-self-outer-product-trace",
-   "lads/linear-algebra-special-matrices#thm-outer-product-trace"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#cor-self-outer-product-trace",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#cor-self-outer-product-trace",
-   "lads/linear-algebra-vectors#thm-norm-dot-product"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#cor-self-outer-product-trace",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#def-bilinear-form",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#def-bilinear-form",
-   "lads/linear-algebra-vectors#def-scalar"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#def-bilinear-form",
-   "mcs/functions#def-function"
-  ],
-  [
    "lads/linear-algebra-special-matrices#def-diagonal-matrix",
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#def-frobenius-norm",
-   "lads/linear-algebra-special-matrices#def-matrix-inner-product"
   ],
   [
    "lads/linear-algebra-special-matrices#def-idempotent-matrix",
@@ -9086,32 +9174,8 @@
    "lads/linear-algebra-matrices#def-matrix"
   ],
   [
-   "lads/linear-algebra-special-matrices#def-symmetric-bilinear-form",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#def-symmetric-bilinear-form",
-   "lads/linear-algebra-special-matrices#def-bilinear-form"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#def-symmetric-bilinear-form",
-   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
-  ],
-  [
    "lads/linear-algebra-special-matrices#def-symmetric-matrix",
    "lads/linear-algebra-matrix-multiplication#def-square-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#def-symmetric-part",
-   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#def-trace",
-   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-frobenius-norm-columns",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
   ],
   [
    "lads/linear-algebra-special-matrices#thm-inverse-product",
@@ -9162,18 +9226,6 @@
    "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
   ],
   [
-   "lads/linear-algebra-special-matrices#thm-outer-product-trace",
-   "lads/linear-algebra-orthonormal-bases#def-outer-product"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-outer-product-trace",
-   "lads/linear-algebra-special-matrices#def-trace"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-outer-product-trace",
-   "lads/linear-algebra-vectors#def-dot-product"
-  ],
-  [
    "lads/linear-algebra-special-matrices#thm-projection-complement",
    "lads/linear-algebra-special-matrices#def-projection-matrix"
   ],
@@ -9192,78 +9244,6 @@
   [
    "lads/linear-algebra-special-matrices#thm-projection-orthogonal",
    "lads/linear-algebra-special-matrices#def-projection-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-additive",
-   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-difference",
-   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-difference",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-difference",
-   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-difference",
-   "lads/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-scaling",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-scaling",
-   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-sum",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-sum",
-   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-sum",
-   "lads/linear-algebra-matrix-multiplication#thm-scalar-transpose"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-sum",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
-   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
-   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
-   "lads/linear-algebra-special-matrices#def-symmetric-part"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap",
-   "lads/linear-algebra-matrix-multiplication#thm-scalar-transpose"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap",
-   "lads/linear-algebra-special-matrices#def-bilinear-form"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap",
-   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
-  ],
-  [
-   "lads/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap",
-   "mcs/proof-writing#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-subspaces#def-full-column-rank",
@@ -9334,68 +9314,48 @@
    "lads/linear-algebra-subspaces#def-subspace"
   ],
   [
-   "lads/linear-algebra-vectors#def-circle",
-   "lads/linear-algebra-vectors#def-euclidean-distance"
+   "lads/linear-algebra-trace#cor-self-outer-product-trace",
+   "lads/linear-algebra-orthonormal-bases#def-self-outer-product"
   ],
   [
-   "lads/linear-algebra-vectors#def-circle",
-   "lads/linear-algebra-vectors#def-real-coordinate-space"
+   "lads/linear-algebra-trace#cor-self-outer-product-trace",
+   "lads/linear-algebra-trace#def-trace"
   ],
   [
-   "lads/linear-algebra-vectors#def-circle",
-   "mcs/sets#def-set"
+   "lads/linear-algebra-trace#cor-self-outer-product-trace",
+   "lads/linear-algebra-trace#thm-outer-product-trace"
+  ],
+  [
+   "lads/linear-algebra-trace#cor-self-outer-product-trace",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "lads/linear-algebra-trace#def-frobenius-norm",
+   "lads/linear-algebra-trace#def-matrix-inner-product"
+  ],
+  [
+   "lads/linear-algebra-trace#def-trace",
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-trace#thm-frobenius-norm-columns",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-trace#thm-outer-product-trace",
+   "lads/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
+   "lads/linear-algebra-trace#thm-outer-product-trace",
+   "lads/linear-algebra-trace#def-trace"
+  ],
+  [
+   "lads/linear-algebra-trace#thm-outer-product-trace",
+   "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
    "lads/linear-algebra-vectors#def-column-vector",
    "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-distance-metric",
-   "mcs/functions#def-function"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-distance-metric",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-distance-metric",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-distance-metric",
-   "mcs/sets#def-cartesian-product"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-distance-metric",
-   "mcs/sets#def-set"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-ellipse",
-   "lads/linear-algebra-vectors#def-euclidean-distance"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-ellipse",
-   "lads/linear-algebra-vectors#def-real-coordinate-space"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-ellipse",
-   "mcs/sets#def-set"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-euclidean-distance",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-euclidean-norm",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-euclidean-norm",
-   "mds/algebra-basics#def-square-root"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-euclidean-norm",
-   "mds/algebra-sums#def-summation"
   ],
   [
    "lads/linear-algebra-vectors#def-harmonic-mean",
@@ -9416,22 +9376,6 @@
   [
    "lads/linear-algebra-vectors#def-mean",
    "mds/algebra-sums#def-summation"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-orthogonal-vectors",
-   "lads/linear-algebra-vectors#def-dot-product"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-orthonormal-vectors",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-orthonormal-vectors",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
-  ],
-  [
-   "lads/linear-algebra-vectors#def-orthonormal-vectors",
-   "lads/linear-algebra-vectors#def-unit-vector"
   ],
   [
    "lads/linear-algebra-vectors#def-real-coordinate-space",
@@ -9478,10 +9422,6 @@
    "mcs/functions#def-sequence"
   ],
   [
-   "lads/linear-algebra-vectors#def-unit-vector",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
    "lads/linear-algebra-vectors#def-vector-valued",
    "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
@@ -9516,18 +9456,6 @@
   [
    "lads/linear-algebra-vectors#def-weighted-sum",
    "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "lads/linear-algebra-vectors#thm-norm-dot-product",
-   "lads/linear-algebra-vectors#def-dot-product"
-  ],
-  [
-   "lads/linear-algebra-vectors#thm-norm-dot-product",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "lads/linear-algebra-vectors#thm-norm-dot-product",
-   "mds/algebra-basics#def-square-root"
   ],
   [
    "lads/linear-algebra-vectors#thm-standard-basis-expansion",

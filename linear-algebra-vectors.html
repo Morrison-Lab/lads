@@ -86,7 +86,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./linear-algebra-matrices.html" rel="next">
+<link href="./linear-algebra-orthogonality.html" rel="next">
 <link href="./linear-algebra.html" rel="prev">
 <script src="site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
@@ -213,36 +213,6 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -253,35 +223,15 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -293,15 +243,15 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -323,15 +273,65 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -561,6 +561,10 @@ window.Quarto = {
  <span class="dropdown-text">Vectors</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./linear-algebra-orthogonality.html">
+ <span class="dropdown-text">Orthogonality, Length, and Distance</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./linear-algebra-matrices.html">
  <span class="dropdown-text">Matrices</span></a>
   </li>  
@@ -570,7 +574,11 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="./linear-algebra-linear-maps.html">
- <span class="dropdown-text">Linear and Affine Maps</span></a>
+ <span class="dropdown-text">Linear Maps</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./linear-algebra-affine-maps.html">
+ <span class="dropdown-text">Affine Maps</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">2. Subspaces</li>
@@ -620,7 +628,15 @@ window.Quarto = {
         <li class="dropdown-header">4. Special matrices and eigenvalues</li>
         <li>
     <a class="dropdown-item" href="./linear-algebra-special-matrices.html">
- <span class="dropdown-text">Special Matrices, Quadratic Forms and Trace</span></a>
+ <span class="dropdown-text">Special Matrices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./linear-algebra-quadratic-forms.html">
+ <span class="dropdown-text">Quadratic Forms</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./linear-algebra-trace.html">
+ <span class="dropdown-text">Trace and Matrix Inner Product</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./linear-algebra-decompositions.html">
@@ -729,6 +745,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./linear-algebra-orthogonality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Orthogonality, Length, and Distance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./linear-algebra-matrices.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Matrices</span></a>
   </div>
@@ -742,7 +764,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-linear-maps.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Linear and Affine Maps</span></a>
+ <span class="menu-text">Linear Maps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linear-algebra-affine-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Affine Maps</span></a>
   </div>
 </li>
       </ul>
@@ -832,7 +860,19 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-special-matrices.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Special Matrices, Quadratic Forms and Trace</span></a>
+ <span class="menu-text">Special Matrices</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linear-algebra-quadratic-forms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quadratic Forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linear-algebra-trace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trace and Matrix Inner Product</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -927,8 +967,10 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-<li><a href="#special-vectors" id="toc-special-vectors" class="nav-link active" data-scroll-target="#special-vectors"><span class="header-section-number">1</span> Special vectors</a></li>
-  <li><a href="#orthogonality" id="toc-orthogonality" class="nav-link" data-scroll-target="#orthogonality"><span class="header-section-number">2</span> Orthogonality</a></li>
+<li><a href="#column-vectors" id="toc-column-vectors" class="nav-link active" data-scroll-target="#column-vectors"><span class="header-section-number">1</span> Column vectors</a></li>
+  <li><a href="#scalars-and-vector-valued-functions" id="toc-scalars-and-vector-valued-functions" class="nav-link" data-scroll-target="#scalars-and-vector-valued-functions"><span class="header-section-number">2</span> Scalars and vector-valued functions</a></li>
+  <li><a href="#transposes-addition-and-linear-combinations" id="toc-transposes-addition-and-linear-combinations" class="nav-link" data-scroll-target="#transposes-addition-and-linear-combinations"><span class="header-section-number">3</span> Transposes, addition, and linear combinations</a></li>
+  <li><a href="#special-vectors" id="toc-special-vectors" class="nav-link" data-scroll-target="#special-vectors"><span class="header-section-number">4</span> Special vectors</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/lads/edit/main/linear-algebra-vectors.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/lads/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/lads/blob/main/linear-algebra-vectors.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="linear-algebra-vectors-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="linear-algebra-vectors-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="linear-algebra-vectors.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
@@ -945,7 +987,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-23 06:02:41 (PST)</p>
+      <p class="date">Last modified: 2026-12-23 13:32:44 (PST)</p>
     </div>
   </div>
   
@@ -955,6 +997,8 @@ window.Quarto = {
 
 
 </header><p><span id="vectors"></span></p>
+<section id="column-vectors" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Column vectors</h1>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1331,6 +1375,8 @@ Figure&nbsp;1: The entries of <span class="math inline">\({(0, 3, 0, 0, -1)}^{\t
 </div>
 </div>
 </div>
+</section><section id="scalars-and-vector-valued-functions" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Scalars and vector-valued functions</h1>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1591,6 +1637,8 @@ g\mathopen{}\left(\begin{bmatrix}2 \\ 3\end{bmatrix}\right)\mathclose{} = \begin
 </div>
 </div>
 </div>
+</section><section id="transposes-addition-and-linear-combinations" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Transposes, addition, and linear combinations</h1>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2120,8 +2168,8 @@ w_i \ge 0 \text{ for each } i
 </div>
 </div>
 </div>
-<section id="special-vectors" class="level1" data-number="1"><h1 data-number="1">
-<span class="header-section-number">1</span> Special vectors</h1>
+</section><section id="special-vectors" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Special vectors</h1>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2162,7 +2210,7 @@ w_i \ge 0 \text{ for each } i
 <div id="callout-57" class="callout-57-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-zero-vector-identity" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (The zero vector is the additive identity). </span>Adding the zero vector to a vector leaves it unchanged (<a href="#def-vector-addition" class="quarto-xref">Definition&nbsp;9</a>): <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for any vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of the same length, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-identity-element">identity element</a> for <a href="./linear-algebra-vectors.html#def-vector-addition">vector addition</a>. For example,</p>
+<p><span class="proof-title"><em>Remark 5</em> (The zero vector is the additive identity). </span>Adding the zero vector to a vector leaves it unchanged (<a href="#def-vector-addition" class="quarto-xref">Definition&nbsp;9</a>): <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for any vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of the same length, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-identity-element">identity element</a> for <a href="#def-vector-addition">vector addition</a>. For example,</p>
 <p><span id="eqn-922c94fd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (2, -1) + (0, 0) &amp;= (2 + 0, -1 + 0) \\
@@ -2607,7 +2655,7 @@ H(0.5, 1)
 <div id="callout-78" class="callout-78-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-sum-dot-ones" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (The ones vector sums the entries)</strong></span> For every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span>, the <a href="#def-sum-of-elements">sum of the elements</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a> of the <a href="#def-ones-vector">ones vector</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 2 (The ones vector sums the entries)</strong></span> For every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span>, the <a href="#def-sum-of-elements">sum of the elements</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="#def-dot-product">dot product</a> of the <a href="#def-ones-vector">ones vector</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
 <p><span id="eqn-c1857542" class="equation-anchor-auto"><span class="math display">\[
 {s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
 \]</span></span></p>
@@ -3083,1138 +3131,6 @@ H(0.5, 1)
 </div>
 </div>
 </div>
-</section><section id="orthogonality" class="level1" data-number="2"><h1 data-number="2">
-<span class="header-section-number">2</span> Orthogonality</h1>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-100-contents" aria-controls="callout-100" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-orthogonal-vectors" class="quarto-xref">Definition&nbsp;22</a> (Orthogonal vectors)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-100" class="callout-100-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-orthogonal-vectors" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 22 (Orthogonal vectors)</strong></span> Two vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> of the same length are <strong>orthogonal</strong> <span class="citation" data-cites="wikipedia_orthogonality"><a href="#ref-wikipedia_orthogonality" role="doc-biblioref">[9]</a></span> (written <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>) if their dot product (<a href="#def-dot-product" class="quarto-xref">Definition&nbsp;10</a>) is zero:</p>
-<p><span id="eqn-80e26644" class="equation-anchor-auto"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\iff \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 0\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-101-contents" aria-controls="callout-101" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-orthogonal-perpendicular" class="quarto-xref">Remark&nbsp;8</a> (Orthogonal means perpendicular)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-101" class="callout-101-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="rem-orthogonal-perpendicular" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Orthogonal means perpendicular). </span>Orthogonality extends the geometric idea of perpendicular lines to vectors with any number of entries. In the plane, <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((-2, 1)\)</span> are perpendicular, and their dot product is <span class="math inline">\(1 \cdot(-2) + 2 \cdot 1 = 0\)</span>. The same test works in <span class="math inline">\(\mathbb{R}^3\)</span>, where pictures are harder to draw:</p>
-<p><span id="eqn-440a1270" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(1, 1, 0) \cdot (1, -1, 5) &amp;= 1 - 1 + 0 \\
-&amp;= 0,
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\((1, 1, 0) \perp (1, -1, 5)\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-102-contents" aria-controls="callout-102" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-not-orthogonal" class="quarto-xref">Example&nbsp;17</a> (Vectors that are not orthogonal)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-102" class="callout-102-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-not-orthogonal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Vectors that are not orthogonal)</strong></span> <span id="eqn-e709d9b4" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(1, 2) \cdot (1, 1) &amp;= 1 \cdot 1 + 2 \cdot 1 \\
-&amp;= 3 \\
-&amp;\ne 0,
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((1, 1)\)</span> are not orthogonal.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-104-contents" aria-controls="callout-104" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-orthogonal-vectors-practice" class="quarto-xref">Exercise&nbsp;17</a> (Choosing <span class="math inline">\(c\)</span> to make two vectors orthogonal)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-104" class="callout-104-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-orthogonal-vectors-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 17 (Choosing <span class="math inline">\(c\)</span> to make two vectors orthogonal)</strong></span> Principal component analysis describes data along <a href="#def-orthogonal-vectors">orthogonal vectors</a>, so testing for orthogonality comes up often. For <span class="math inline">\(c \in \mathbb{R}\)</span>, let</p>
-<p><span id="eqn-6a4a980c" class="equation-anchor-auto"><span class="math display">\[
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix}2 \\ c \\ 1\end{bmatrix},
-\qquad
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \begin{bmatrix}1 \\ 3 \\ -5\end{bmatrix}.
-\]</span></span></p>
-<p>Find the value of <span class="math inline">\(c\)</span> for which <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>By <a href="#def-orthogonal-vectors" class="quarto-xref">Definition&nbsp;22</a>, solve <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 0\)</span> for <span class="math inline">\(c\)</span>, using <a href="#def-dot-product" class="quarto-xref">Definition&nbsp;10</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-105-contents" aria-controls="callout-105" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-orthogonal-vectors-practice" class="quarto-xref">Solution&nbsp;17</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-105" class="callout-105-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-orthogonal-vectors-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 17</em>. </span><span class="math inline">\(c = 1\)</span>. By <a href="#def-orthogonal-vectors" class="quarto-xref">Definition&nbsp;22</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> exactly when</p>
-<p><span id="eqn-926ea256" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-0
-&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-&amp;&amp; \text{(}\href{#def-orthogonal-vectors}{\text{Definition~22}}\text{)}
-\\
-&amp;= 2 \cdot 1 + c \cdot 3 + 1 \cdot(-5)
-&amp;&amp; \text{(}\href{#def-dot-product}{\text{Definition~10}}\text{)}
-\\
-&amp;= 3c - 3,
-&amp;&amp; \text{(multiply and collect terms)}
-\end{aligned}
-\]</span></span></p>
-<p>which holds only for <span class="math inline">\(c = 1\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-106-contents" aria-controls="callout-106" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-euclidean-norm" class="quarto-xref">Definition&nbsp;23</a> (Euclidean norm (length, <span class="math inline">\(L_2\)</span> norm))
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-106" class="callout-106-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-euclidean-norm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 23 (Euclidean norm (length, <span class="math inline">\(L_2\)</span> norm))</strong></span> The <strong>Euclidean norm</strong> <span class="citation" data-cites="wikipedia_euclidean_vector"><a href="#ref-wikipedia_euclidean_vector" role="doc-biblioref">[10]</a></span> (or <strong>length</strong>, also called the <strong><span class="math inline">\(L_2\)</span> norm</strong> and written <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_2\)</span>) of a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of length <span class="math inline">\(p\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squares</a> of its entries:</p>
-<p><span id="eq-l2-norm"><span class="math display">\[\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} \stackrel{\text{def}}{=}\sqrt{\sum_{i=1}^px_i^2} \tag{4}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-107-contents" aria-controls="callout-107" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-euclidean-norm" class="quarto-xref">Example&nbsp;18</a> (The length of a vector)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-107" class="callout-107-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-euclidean-norm" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (The length of a vector)</strong></span> For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)\)</span>:</p>
-<p><span id="eqn-078ec04f" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
-&amp;= \sqrt{3^2 + 4^2}
-&amp;&amp; \text{(definition of the norm)}
-\\
-&amp;= \sqrt{25}
-&amp;&amp; \text{(square and add)}
-\\
-&amp;= 5
-\end{aligned}
-\]</span></span></p>
-<p>The vector <span class="math inline">\((0.6, 0.8)\)</span> has norm <span class="math inline">\(\sqrt{0.36 + 0.64} = 1\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-108-contents" aria-controls="callout-108" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-norm-dot-product" class="quarto-xref">Theorem&nbsp;5</a> (Euclidean norm from the dot product)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-108" class="callout-108-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-norm-dot-product" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Euclidean norm from the dot product)</strong></span> The <a href="#def-euclidean-norm">Euclidean norm</a> of a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of the <a href="#def-dot-product">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with itself:</p>
-<p><span id="eq-norm-dot-product"><span class="math display">\[\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \sqrt{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \tag{5}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-109-contents" aria-controls="callout-109" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-109" class="callout-109-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-9dadcc25" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
-&amp;= \sqrt{\sum_{i=1}^px_i^2}
-&amp;&amp; \text{(}\href{#eq-l2-norm}{\text{Equation~4}}\text{)}
-\\
-&amp;= \sqrt{\sum_{i=1}^px_i x_i}
-&amp;&amp; \text{(} x_i^2 = x_i x_i \text{)}
-\\
-&amp;= \sqrt{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
-&amp;&amp; \text{(}\href{#eq-inner-product}{\text{Equation~1}}\text{, with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-110-contents" aria-controls="callout-110" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-norm-dot-product" class="quarto-xref">Example&nbsp;19</a> (The length of a vector from its dot product)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-110" class="callout-110-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-norm-dot-product" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (The length of a vector from its dot product)</strong></span> For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)\)</span> from <a href="#exm-euclidean-norm" class="quarto-xref">Example&nbsp;18</a>:</p>
-<p><span id="eqn-a555a9d8" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;= 3 \cdot 3 + 4 \cdot 4
-&amp;&amp; \text{(}\href{#eq-inner-product}{\text{Equation~1}}\text{)}
-\\
-&amp;= 9 + 16
-&amp;&amp; \text{(multiply)}
-\\
-&amp;= 25
-&amp;&amp; \text{(add)}
-\end{aligned}
-\]</span></span></p>
-<p>so <a href="#thm-norm-dot-product" class="quarto-xref">Theorem&nbsp;5</a> gives <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \sqrt{25} = 5\)</span>, the same <a href="#def-euclidean-norm">length</a> that <a href="#exm-euclidean-norm" class="quarto-xref">Example&nbsp;18</a> found from <a href="#eq-l2-norm" class="quarto-xref">Equation&nbsp;4</a>.</p>
-<!-- no-figure: the example computes one number; @exm-euclidean-norm's vector has no new data to plot -->
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-112-contents" aria-controls="callout-112" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-euclidean-norm-practice" class="quarto-xref">Exercise&nbsp;18</a> (Finding the norm of a vector with four entries)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-112" class="callout-112-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-euclidean-norm-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 18 (Finding the norm of a vector with four entries)</strong></span> The <a href="#def-euclidean-norm">Euclidean norm</a> works the same way in <span class="math inline">\(\mathbb{R}^4\)</span> as in the plane, although there is no picture to draw. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be the vector</p>
-<p><span id="eqn-50708008" class="equation-anchor-auto"><span class="math display">\[
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix}1 \\ 2 \\ 2 \\ 4\end{bmatrix}.
-\]</span></span></p>
-<p>Find <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\)</span>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Use <a href="#def-euclidean-norm" class="quarto-xref">Definition&nbsp;23</a> with <span class="math inline">\(p = 4\)</span>, as in <a href="#exm-euclidean-norm" class="quarto-xref">Example&nbsp;18</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-113-contents" aria-controls="callout-113" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-euclidean-norm-practice" class="quarto-xref">Solution&nbsp;18</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-113" class="callout-113-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-euclidean-norm-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 18</em>. </span>By <a href="#def-euclidean-norm" class="quarto-xref">Definition&nbsp;23</a>,</p>
-<p><span id="eqn-7e018ffe" class="equation-anchor-auto"><span class="math display">\[
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \sqrt{1^2 + 2^2 + 2^2 + 4^2} = \sqrt{25} = 5.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-114-contents" aria-controls="callout-114" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-unit-vector" class="quarto-xref">Definition&nbsp;24</a> (Unit vector)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-114" class="callout-114-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-unit-vector" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 24 (Unit vector)</strong></span> A <strong>unit vector</strong> <span class="citation" data-cites="wikipedia_unit_vector"><a href="#ref-wikipedia_unit_vector" role="doc-biblioref">[11]</a></span> is a vector whose Euclidean norm (<a href="#def-euclidean-norm" class="quarto-xref">Definition&nbsp;23</a>) is <span class="math inline">\(1\)</span>. A unit vector is said to have <em>unit length</em>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-115-contents" aria-controls="callout-115" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-unit-vector" class="quarto-xref">Example&nbsp;20</a> (A unit vector and a vector that is not one)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-115" class="callout-115-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-unit-vector" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (A unit vector and a vector that is not one)</strong></span> For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0.6, 0.8)\)</span>:</p>
-<p><span id="eqn-0c81505f" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
-&amp;= \sqrt{0.6^2 + 0.8^2}
-&amp;&amp; \text{(definition of the norm)}
-\\
-&amp;= \sqrt{0.36 + 0.64}
-&amp;&amp; \text{(square)}
-\\
-&amp;= \sqrt{1}
-&amp;&amp; \text{(add)}
-\\
-&amp;= 1
-&amp;&amp; \text{(take the square root)}
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\((0.6, 0.8)\)</span> is a unit vector. The vector <span class="math inline">\((1, 1)\)</span> is not:</p>
-<p><span id="eqn-502322f8" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert(1, 1)\right\rVert\mathclose{} &amp;= \sqrt{1^2 + 1^2} \\
-&amp;= \sqrt{2} \\
-&amp;\ne 1.
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-116-contents" aria-controls="callout-116" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-euclidean-distance" class="quarto-xref">Exercise&nbsp;19</a> (How far apart are two points?)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-116" class="callout-116-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-euclidean-distance" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 19 (How far apart are two points?)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (4, 6)\)</span>.</p>
-<ol type="1">
-<li>Compute the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</li>
-<li>Compute the length of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, using the <a href="#def-euclidean-norm">Euclidean norm</a>.</li>
-<li>Is the result the same if you compute the length of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> instead?</li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-117-contents" aria-controls="callout-117" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-euclidean-distance" class="quarto-xref">Solution&nbsp;19</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-117" class="callout-117-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-euclidean-distance" class="proof solution">
-<p><span class="proof-title"><em>Solution 19</em>. </span></p>
-<ol type="1">
-<li><p><span id="eqn-dc0f7add" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}&amp;= (1 - 4, 2 - 6) \\
-&amp;= (-3, -4).
-\end{aligned}
-\]</span></span></p></li>
-<li><p><span id="eqn-2d39a226" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} &amp;= \sqrt{(-3)^2 + (-4)^2} \\
-&amp;= \sqrt{25} \\
-&amp;= 5.
-\end{aligned}
-\]</span></span></p></li>
-<li>
-<p><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)\)</span>, and</p>
-<p><span id="eqn-c3d53d07" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} &amp;= \sqrt{3^2 + 4^2} \\
-&amp;= 5.
-\end{aligned}
-\]</span></span></p>
-<p>Yes, the result is the same.</p>
-</li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-118-contents" aria-controls="callout-118" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-distance-metric" class="quarto-xref">Definition&nbsp;25</a> (Metric (distance function))
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-118" class="callout-118-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-distance-metric" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 25 (Metric (distance function))</strong></span> &nbsp;</p>
-<!-- def-equiv-ok: the three displays are the three defining conditions of a metric, not equalities derived from a definition -->
-<!-- no-graph: a metric on an arbitrary set has no single graph; @fig-squared-difference-not-metric draws one function on three points -->
-<p>Let <span class="math inline">\(S\)</span> be a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a>. A <strong>metric</strong> (or <strong>distance function</strong>) on <span class="math inline">\(S\)</span> <span class="citation" data-cites="wikipedia_metric_space"><a href="#ref-wikipedia_metric_space" role="doc-biblioref">[12]</a></span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(d : S \times S \to \mathbb{R}\)</span> from the <a href="https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product">Cartesian product</a> of <span class="math inline">\(S\)</span> with itself to the <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a> that meets three conditions <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> in <span class="math inline">\(S\)</span>. The distance from a point to a different point is never zero, <!-- check-term-links: allow: the value of d at two elements of S, the sense this div defines, not graph distance or a point of real coordinate space --> and the distance from a point to itself is zero: <!-- check-term-links: allow: a value of d, the sense this div defines --></p>
-<p><span id="eq-metric-zero"><span class="math display">\[
-d(x, y) = 0 \iff x = y.
-\tag{6}\]</span></span></p>
-<p>The distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> is the distance from <span class="math inline">\(y\)</span> to <span class="math inline">\(x\)</span>:</p>
-<p><span id="eq-metric-symmetric"><span class="math display">\[
-d(x, y) = d(y, x).
-\tag{7}\]</span></span></p>
-<p>The distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(z\)</span> is at most the distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> plus the distance from <span class="math inline">\(y\)</span> to <span class="math inline">\(z\)</span>:</p>
-<p><span id="eq-metric-triangle"><span class="math display">\[
-d(x, z) \le d(x, y) + d(y, z).
-\tag{8}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-119-contents" aria-controls="callout-119" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-distance-metric" class="quarto-xref">Example&nbsp;21</a> (Absolute difference is a metric, and squared difference is not)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-119" class="callout-119-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-distance-metric" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (Absolute difference is a metric, and squared difference is not)</strong></span> The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of a difference, <span class="math inline">\(d(x, y) = \mathopen{}\left|x - y\right|\mathclose{}\)</span>, is a <a href="#def-distance-metric">metric</a> on <span class="math inline">\(\mathbb{R}\)</span>:</p>
-<ul>
-<li>
-<span class="math inline">\(\mathopen{}\left|x - y\right|\mathclose{} = 0\)</span> exactly when <span class="math inline">\(x - y = 0\)</span>, that is, when <span class="math inline">\(x = y\)</span>;</li>
-<li>
-<span class="math inline">\(\mathopen{}\left|x - y\right|\mathclose{} = \mathopen{}\left|y - x\right|\mathclose{}\)</span>, since <span class="math inline">\(y - x = -(x - y)\)</span>;</li>
-<li>
-<span class="math inline">\(\mathopen{}\left|x - z\right|\mathclose{} = \mathopen{}\left|(x - y) + (y - z)\right|\mathclose{} \le \mathopen{}\left|x - y\right|\mathclose{} + \mathopen{}\left|y - z\right|\mathclose{}\)</span>, by the triangle inequality for numbers <span class="citation" data-cites="wikipedia_triangle_inequality"><a href="#ref-wikipedia_triangle_inequality" role="doc-biblioref">[13]</a></span>. <!-- check-term-links: allow: the inequality for real numbers, cited, while the vector theorem mds links comes on a later page -->
-</li>
-</ul>
-<p>The squared difference, <span class="math inline">\(e(x, y) = (x - y)^2\)</span>, meets the first two conditions but not the third. Take the <a href="#def-real-coordinate-space">points</a> <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span> of <span class="math inline">\(\mathbb{R}\)</span>:</p>
-<p><span id="eq-squared-difference-not-metric"><span class="math display">\[
-\begin{aligned}
-e(0, 2) &amp;= (0 - 2)^2
-&amp;&amp; \text{(definition of } e \text{)}
-\\
-&amp;= 4,
-&amp;&amp; \text{(square } -2 \text{)}
-\\
-e(0, 1) + e(1, 2) &amp;= (0 - 1)^2 + (1 - 2)^2
-&amp;&amp; \text{(definition of } e \text{)}
-\\
-&amp;= 2.
-&amp;&amp; \text{(square and add)}
-\end{aligned}
-\tag{9}\]</span></span></p>
-<p>Since <span class="math inline">\(4 &gt; 2\)</span>, <a href="#eq-metric-triangle" class="quarto-xref">Equation&nbsp;8</a> fails for <span class="math inline">\(e\)</span>, so <span class="math inline">\(e\)</span> is not a metric. <a href="#fig-squared-difference-not-metric" class="quarto-xref">Figure&nbsp;2</a> draws the three points with both <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions’</a> values.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">points</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">2</span>, y <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"point on the real line"</span><span class="op">)</span></span>
-<span><span class="va">pairs</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">from</span>, <span class="op">~</span><span class="va">to</span>, <span class="op">~</span><span class="va">side</span>,</span>
-<span>  <span class="fl">0</span>, <span class="fl">1</span>, <span class="st">"above"</span>,</span>
-<span>  <span class="fl">1</span>, <span class="fl">2</span>, <span class="st">"above"</span>,</span>
-<span>  <span class="fl">0</span>, <span class="fl">2</span>, <span class="st">"below"</span></span>
-<span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    absolute <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">to</span> <span class="op">-</span> <span class="va">from</span><span class="op">)</span>,</span>
-<span>    squared <span class="op">=</span> <span class="op">(</span><span class="va">to</span> <span class="op">-</span> <span class="va">from</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span>,</span>
-<span>    label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"|x - y| = "</span>, <span class="va">absolute</span>, <span class="st">", (x - y)^2 = "</span>, <span class="va">squared</span><span class="op">)</span>,</span>
-<span>    label_x <span class="op">=</span> <span class="op">(</span><span class="va">from</span> <span class="op">+</span> <span class="va">to</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span>,</span>
-<span>    label_y <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">side</span> <span class="op">==</span> <span class="st">"above"</span>, <span class="fl">0.75</span>, <span class="op">-</span><span class="fl">1.12</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span>from <span class="op">=</span> <span class="st">"point on the real line"</span><span class="op">)</span></span>
-<span><span class="va">above</span> <span class="op">&lt;-</span> <span class="va">pairs</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">side</span> <span class="op">==</span> <span class="st">"above"</span><span class="op">)</span></span>
-<span><span class="va">below</span> <span class="op">&lt;-</span> <span class="va">pairs</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">side</span> <span class="op">==</span> <span class="st">"below"</span><span class="op">)</span></span>
-<span><span class="va">vertical_room</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.2</span>, <span class="fl">0.85</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">points</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_curve</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">above</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">from</span>, xend <span class="op">=</span> <span class="va">to</span>, y <span class="op">=</span> <span class="fl">0</span>, yend <span class="op">=</span> <span class="fl">0</span><span class="op">)</span>,</span>
-<span>    curvature <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_curve</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">below</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">from</span>, xend <span class="op">=</span> <span class="va">to</span>, y <span class="op">=</span> <span class="fl">0</span>, yend <span class="op">=</span> <span class="fl">0</span><span class="op">)</span>,</span>
-<span>    curvature <span class="op">=</span> <span class="fl">0.4</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_label</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">pairs</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">label_x</span>, y <span class="op">=</span> <span class="va">label_y</span>, label <span class="op">=</span> <span class="va">label</span><span class="op">)</span>,</span>
-<span>    size <span class="op">=</span> <span class="fl">3.2</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="co"># Ticks only at the three points; the vertical position carries no value.</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span> <span class="op">+</span> <span class="co"># check-unexplained-choices: allow</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian</a></span><span class="op">(</span>ylim <span class="op">=</span> <span class="va">vertical_room</span>, clip <span class="op">=</span> <span class="st">"off"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-squared-difference-not-metric" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-squared-difference-not-metric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The absolute difference and the squared difference between each pair of the <a href="#def-real-coordinate-space">points</a> <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>. The squared difference from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> is more than the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the squared differences from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span> and from <span class="math inline">\(1\)</span> to <span class="math inline">\(2\)</span>, so the squared difference is not a <a href="#def-distance-metric">metric</a>.
-</figcaption><div aria-describedby="fig-squared-difference-not-metric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="linear-algebra-vectors_files/figure-html/squared-difference-not-metric-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The absolute difference and the squared difference between each pair of the points 0, 1 and 2. The squared difference from 0 to 2 is more than the sum of the squared differences from 0 to 1 and from 1 to 2, so the squared difference is not a metric."><img src="linear-algebra-vectors_files/figure-html/squared-difference-not-metric-plot-1.png" class="img-fluid figure-img" alt="Three points at 0, 1 and 2 on a horizontal number line. Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line joins 0 to 2. Each arc is labeled with the absolute difference and the squared difference of its two ends. The arcs above carry 1 and 1 for both functions. The arc below carries 2 for the absolute difference and 4 for the squared difference, which is more than the sum 1 + 1 of the arcs above." width="576"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!--
-Source: Goodfellow, Bengio and Courville (2016), Deep Learning,
-section 2.5, p. 39: the L2 norm "is simply the Euclidean distance
-from the origin to the point identified by x".
-The distance between two arbitrary points, as the norm of their difference,
-is the standard extension of that statement and is not stated on that page.
--->
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-120-contents" aria-controls="callout-120" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-euclidean-distance" class="quarto-xref">Definition&nbsp;26</a> (Euclidean distance)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-120" class="callout-120-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-euclidean-distance" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 26 (Euclidean distance)</strong></span> The <strong>Euclidean distance</strong> <span class="citation" data-cites="wikipedia_euclidean_distance"><a href="#ref-wikipedia_euclidean_distance" role="doc-biblioref">[14]</a></span> between two vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> of length <span class="math inline">\(p\)</span> is the <a href="#def-euclidean-norm">Euclidean norm</a> of their difference:</p>
-<p><span id="eq-euclidean-distance"><span class="math display">\[d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = \sqrt{\sum_{i=1}^p(x_i - y_i)^2} \tag{10}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-121-contents" aria-controls="callout-121" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-distance-from-origin" class="quarto-xref">Remark&nbsp;9</a> (Distance from the origin)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-121" class="callout-121-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="rem-distance-from-origin" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (Distance from the origin). </span>The distance from the origin <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the norm of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
-<p><span id="eqn-69c3136d" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) &amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\rVert\mathclose{} \\
-&amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
-\end{aligned}
-\]</span></span></p>
-<p><span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[15, p. 39]</a></span>.</p>
-<p>For example, the distance from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to <span class="math inline">\((3, 4)\)</span> is <span class="math inline">\(\mathopen{}\left\lVert(3, 4)\right\rVert\mathclose{} = 5\)</span>, as in <a href="#exm-euclidean-norm" class="quarto-xref">Example&nbsp;18</a>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-123-contents" aria-controls="callout-123" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-euclidean-distance-practice" class="quarto-xref">Exercise&nbsp;20</a> (Finding the distance between two customers’ feature vectors)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-123" class="callout-123-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-euclidean-distance-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 20 (Finding the distance between two customers’ feature vectors)</strong></span> A nearest-neighbor method compares two customers through the <a href="#def-euclidean-distance">Euclidean distance</a> between their feature vectors. Two customers have feature vectors</p>
-<p><span id="eqn-a0763a25" class="equation-anchor-auto"><span class="math display">\[
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix}1 \\ 0 \\ 3\end{bmatrix},
-\qquad
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \begin{bmatrix}3 \\ 1 \\ 1\end{bmatrix}.
-\]</span></span></p>
-<p>Find <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Use <a href="#def-euclidean-distance" class="quarto-xref">Definition&nbsp;26</a> with <span class="math inline">\(p = 3\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-124-contents" aria-controls="callout-124" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-euclidean-distance-practice" class="quarto-xref">Solution&nbsp;20</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-124" class="callout-124-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-euclidean-distance-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 20</em>. </span>By <a href="#def-euclidean-distance" class="quarto-xref">Definition&nbsp;26</a>,</p>
-<p><span id="eqn-1fe67da9" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-&amp;= \sqrt{(1 - 3)^2 + (0 - 1)^2 + (3 - 1)^2}
-&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~26}}\text{)}
-\\
-&amp;= \sqrt{4 + 1 + 4}
-&amp;&amp; \text{(subtract and square)}
-\\
-&amp;= 3.
-&amp;&amp; \text{(add and take the square root)}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-125-contents" aria-controls="callout-125" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-circle" class="quarto-xref">Definition&nbsp;27</a> (Circle)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-125" class="callout-125-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-circle" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 27 (Circle)</strong></span> For a <a href="#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> in the <a href="#def-real-coordinate-space">real plane</a> <span class="math inline">\(\mathbb{R}^2\)</span> and a number <span class="math inline">\(r &gt; 0\)</span>, the <strong>circle</strong> <span class="citation" data-cites="wikipedia_circle"><a href="#ref-wikipedia_circle" role="doc-biblioref">[16]</a></span> with center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> and radius <span class="math inline">\(r\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of points in <span class="math inline">\(\mathbb{R}^2\)</span> at <a href="#def-euclidean-distance">Euclidean distance</a> <span class="math inline">\(r\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span>:</p>
-<p><span id="eqn-da500dd9" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{} = r\right\}\mathclose{}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-126-contents" aria-controls="callout-126" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-circle" class="quarto-xref">Example&nbsp;22</a> (Points on a circle)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-126" class="callout-126-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-circle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (Points on a circle)</strong></span> Take the <a href="#def-circle">circle</a> with center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (1, 2)\)</span> and radius <span class="math inline">\(r = 5\)</span>. The <a href="#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (4, 6)\)</span> is on it:</p>
-<p><span id="eqn-d21a8693" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{}
-&amp;= \sqrt{(4 - 1)^2 + (6 - 2)^2}
-&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~26}}\text{)}
-\\
-&amp;= \sqrt{9 + 16}
-&amp;&amp; \text{(subtract and square)}
-\\
-&amp;= 5.
-&amp;&amp; \text{(add and take the square root)}
-\end{aligned}
-\]</span></span></p>
-<p>The center <span class="math inline">\((1, 2)\)</span> itself is not on the circle, because its distance from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> is <span class="math inline">\(0\)</span>, not <span class="math inline">\(5\)</span>.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># The circle with center (1, 2) and radius 5, traced by its angle.</span></span>
-<span><span class="va">angle</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span>, length.out <span class="op">=</span> <span class="fl">400</span><span class="op">)</span></span>
-<span><span class="va">circle</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  x1 <span class="op">=</span> <span class="fl">1</span> <span class="op">+</span> <span class="fl">5</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">cos</a></span><span class="op">(</span><span class="va">angle</span><span class="op">)</span>,</span>
-<span>  x2 <span class="op">=</span> <span class="fl">2</span> <span class="op">+</span> <span class="fl">5</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">angle</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">marks</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">x1</span>, <span class="op">~</span><span class="va">x2</span>, <span class="op">~</span><span class="va">label</span>, <span class="op">~</span><span class="va">kind</span>,</span>
-<span>  <span class="fl">1</span>, <span class="fl">2</span>, <span class="st">"center (1, 2)"</span>, <span class="st">"center"</span>,</span>
-<span>  <span class="fl">4</span>, <span class="fl">6</span>, <span class="st">"(4, 6)"</span>, <span class="st">"on the circle"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">radius</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x1 <span class="op">=</span> <span class="fl">1</span>, x2 <span class="op">=</span> <span class="fl">2</span>, x1_end <span class="op">=</span> <span class="fl">4</span>, x2_end <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
-<span><span class="va">shapes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>center <span class="op">=</span> <span class="fl">1</span>, <span class="st">"on the circle"</span> <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">circle</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">x2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_path</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">radius</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x1_end</span>, yend <span class="op">=</span> <span class="va">x2_end</span><span class="op">)</span>,</span>
-<span>    linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">marks</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>shape <span class="op">=</span> <span class="va">kind</span><span class="op">)</span>,</span>
-<span>    size <span class="op">=</span> <span class="fl">3</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">marks</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">label</span><span class="op">)</span>,</span>
-<span>    vjust <span class="op">=</span> <span class="op">-</span><span class="fl">1</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">shapes</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"first coordinate"</span>, y <span class="op">=</span> <span class="st">"second coordinate"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-circle-example" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-circle-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The <a href="#def-circle">circle</a> with center <span class="math inline">\((1, 2)\)</span> and radius <span class="math inline">\(5\)</span>. The dashed segment from the center to <span class="math inline">\((4, 6)\)</span> is <span class="math inline">\(5\)</span> units long.
-</figcaption><div aria-describedby="fig-circle-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="linear-algebra-vectors_files/figure-html/circle-example-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long."><img src="linear-algebra-vectors_files/figure-html/circle-example-plot-1.png" class="img-fluid figure-img" alt="A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them." width="432"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-127-contents" aria-controls="callout-127" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-ellipse" class="quarto-xref">Definition&nbsp;28</a> (Ellipse)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-127" class="callout-127-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-ellipse" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 28 (Ellipse)</strong></span> For two <a href="#def-real-coordinate-space">points</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> in the <a href="#def-real-coordinate-space">real plane</a> <span class="math inline">\(\mathbb{R}^2\)</span> and a number <span class="math inline">\(s &gt; \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}\)</span>, the <strong>ellipse</strong> <span class="citation" data-cites="wikipedia_ellipse"><a href="#ref-wikipedia_ellipse" role="doc-biblioref">[17]</a></span> with foci <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of points in <span class="math inline">\(\mathbb{R}^2\)</span> whose <a href="#def-euclidean-distance">Euclidean distances</a> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> add up to <span class="math inline">\(s\)</span>:</p>
-<p><span id="eqn-70e2b2d0" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = s\right\}\mathclose{}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-128-contents" aria-controls="callout-128" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-ellipse" class="quarto-xref">Example&nbsp;23</a> (Points on an ellipse)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-128" class="callout-128-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-ellipse" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (Points on an ellipse)</strong></span> Take the <a href="#def-ellipse">ellipse</a> with foci <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (-4, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= (4, 0)\)</span> and <span class="math inline">\(s = 10\)</span>, which is larger than <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = 8\)</span>. The <a href="#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 3)\)</span> is on it:</p>
-<p><span id="eqn-44b94bf2" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
-&amp;= \sqrt{(0 + 4)^2 + 3^2} + \sqrt{(0 - 4)^2 + 3^2}
-&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~26}}\text{)}
-\\
-&amp;= \sqrt{25} + \sqrt{25}
-&amp;&amp; \text{(square and add)}
-\\
-&amp;= 10.
-&amp;&amp; \text{(take the square roots and add)}
-\end{aligned}
-\]</span></span></p>
-<p>So is <span class="math inline">\((5, 0)\)</span>, whose distances to the foci are <span class="math inline">\(9\)</span> and <span class="math inline">\(1\)</span>. When the foci coincide, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>, both distances are <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}\)</span>, so <span class="math inline">\(2\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} = s\)</span>. Every point of the ellipse is therefore at distance <span class="math inline">\(s / 2\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>, so the ellipse is the <a href="#def-circle">circle</a> with center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and radius <span class="math inline">\(s / 2\)</span>.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># With foci (-4, 0) and (4, 0) and s = 10, the ellipse reaches s / 2 = 5 along</span></span>
-<span><span class="co"># the axis through the foci and sqrt(5^2 - 4^2) = 3 across it.</span></span>
-<span><span class="va">angle</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span>, length.out <span class="op">=</span> <span class="fl">400</span><span class="op">)</span></span>
-<span><span class="va">ellipse</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  x1 <span class="op">=</span> <span class="fl">5</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">cos</a></span><span class="op">(</span><span class="va">angle</span><span class="op">)</span>,</span>
-<span>  x2 <span class="op">=</span> <span class="fl">3</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">angle</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">marks</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">x1</span>, <span class="op">~</span><span class="va">x2</span>, <span class="op">~</span><span class="va">label</span>, <span class="op">~</span><span class="va">kind</span>, <span class="op">~</span><span class="va">nudge</span>,</span>
-<span>  <span class="op">-</span><span class="fl">4</span>, <span class="fl">0</span>, <span class="st">"focus (-4, 0)"</span>, <span class="st">"focus"</span>, <span class="op">-</span><span class="fl">0.6</span>,</span>
-<span>  <span class="fl">4</span>, <span class="fl">0</span>, <span class="st">"focus (4, 0)"</span>, <span class="st">"focus"</span>, <span class="op">-</span><span class="fl">0.6</span>,</span>
-<span>  <span class="fl">0</span>, <span class="fl">3</span>, <span class="st">"(0, 3)"</span>, <span class="st">"on the ellipse"</span>, <span class="fl">0.6</span>,</span>
-<span>  <span class="fl">5</span>, <span class="fl">0</span>, <span class="st">"(5, 0)"</span>, <span class="st">"on the ellipse"</span>, <span class="fl">0.6</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">to_foci</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">x1</span>, <span class="op">~</span><span class="va">x2</span>, <span class="op">~</span><span class="va">x1_end</span>, <span class="op">~</span><span class="va">x2_end</span>,</span>
-<span>  <span class="fl">0</span>, <span class="fl">3</span>, <span class="op">-</span><span class="fl">4</span>, <span class="fl">0</span>,</span>
-<span>  <span class="fl">0</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">0</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">shapes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>focus <span class="op">=</span> <span class="fl">1</span>, <span class="st">"on the ellipse"</span> <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">ellipse</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x1</span>, y <span class="op">=</span> <span class="va">x2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_path</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">to_foci</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">x1_end</span>, yend <span class="op">=</span> <span class="va">x2_end</span><span class="op">)</span>,</span>
-<span>    linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">marks</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>shape <span class="op">=</span> <span class="va">kind</span><span class="op">)</span>,</span>
-<span>    size <span class="op">=</span> <span class="fl">3</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">marks</span>,</span>
-<span>    mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">x2</span> <span class="op">+</span> <span class="va">nudge</span>, label <span class="op">=</span> <span class="va">label</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_shape_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">shapes</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"first coordinate"</span>, y <span class="op">=</span> <span class="st">"second coordinate"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-ellipse-example" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ellipse-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: The <a href="#def-ellipse">ellipse</a> with foci <span class="math inline">\((-4, 0)\)</span> and <span class="math inline">\((4, 0)\)</span> and <span class="math inline">\(s = 10\)</span>. The two dashed segments from <span class="math inline">\((0, 3)\)</span> to the foci are each <span class="math inline">\(5\)</span> units long.
-</figcaption><div aria-describedby="fig-ellipse-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="linear-algebra-vectors_files/figure-html/ellipse-example-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long."><img src="linear-algebra-vectors_files/figure-html/ellipse-example-plot-1.png" class="img-fluid figure-img" alt="An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci." width="576"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-129-contents" aria-controls="callout-129" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-orthonormal-vectors" class="quarto-xref">Definition&nbsp;29</a> (Orthonormal vectors)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-129" class="callout-129-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-orthonormal-vectors" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 29 (Orthonormal vectors)</strong></span> A set of vectors <span class="math inline">\(\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\}\)</span> is <strong>orthonormal</strong> if the vectors are mutually orthogonal (<a href="#def-orthogonal-vectors" class="quarto-xref">Definition&nbsp;22</a>) and each has norm <span class="math inline">\(1\)</span> (<a href="#def-euclidean-norm" class="quarto-xref">Definition&nbsp;23</a>), that is, <a href="#def-unit-vector">unit length</a>:</p>
-<p><span id="eqn-6b612b5d" class="equation-anchor-auto"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j =
-\begin{cases}
-1 &amp; \text{if } i = j \\
-0 &amp; \text{if } i \neq j
-\end{cases}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-130-contents" aria-controls="callout-130" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-indicator-orthonormal" class="quarto-xref">Example&nbsp;24</a> (Indicator vectors are orthonormal)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-130" class="callout-130-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-indicator-orthonormal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (Indicator vectors are orthonormal)</strong></span> The indicator vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p\)</span> (<a href="#def-indicator-vector" class="quarto-xref">Definition&nbsp;21</a>) form an orthonormal set. By <a href="#thm-indicator-selection" class="quarto-xref">Theorem&nbsp;3</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> is entry <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, which is <span class="math inline">\(1\)</span> if <span class="math inline">\(i = j\)</span> and <span class="math inline">\(0\)</span> if <span class="math inline">\(i \neq j\)</span>. For <span class="math inline">\(p = 2\)</span>:</p>
-<p><span id="eqn-7c03f4c7" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 &amp;= 1 \cdot 1 + 0 \cdot 0 \\
-&amp;= 1,
-\end{aligned}
-\]</span></span></p>
-<p><span id="eqn-b3c22703" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 &amp;= 0 \cdot 0 + 1 \cdot 1 \\
-&amp;= 1,
-\end{aligned}
-\]</span></span></p>
-<p>and</p>
-<p><span id="eqn-7a92ea26" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 &amp;= 1 \cdot 0 + 0 \cdot 1 \\
-&amp;= 0.
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-131-contents" aria-controls="callout-131" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-not-orthonormal" class="quarto-xref">Example&nbsp;25</a> (Two ways to fail to be orthonormal)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-131" class="callout-131-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-not-orthonormal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Two ways to fail to be orthonormal)</strong></span> &nbsp;</p>
-<ul>
-<li><p><span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> are orthogonal, since <span class="math inline">\(1 \cdot 1 + 1 \cdot(-1) = 0\)</span>, but not orthonormal: <span class="math inline">\((1, 1) \cdot (1, 1) = 2 \ne 1\)</span>.</p></li>
-<li>
-<p><span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0.6, 0.8)\)</span> both have unit length, since <span class="math inline">\((1, 0) \cdot (1, 0) = 1\)</span> and</p>
-<p><span id="eqn-7c3a33f2" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(0.6, 0.8) \cdot (0.6, 0.8) &amp;= 0.36 + 0.64 \\
-&amp;= 1,
-\end{aligned}
-\]</span></span></p>
-<p>but they are not orthonormal: <span class="math inline">\((1, 0) \cdot (0.6, 0.8) = 0.6 \ne 0\)</span>.</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-132-contents" aria-controls="callout-132" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-inner-product" class="quarto-xref">Exercise&nbsp;21</a> (Compute an inner product and a norm)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-132" class="callout-132-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-inner-product" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 21 (Compute an inner product and a norm)</strong></span> Let</p>
-<p><span id="eqn-5b8e0c58" class="equation-anchor-auto"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= \begin{bmatrix} 3 \\ -1 \\ 2 \end{bmatrix},
-\qquad
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \begin{bmatrix} 0 \\ 4 \\ -2 \end{bmatrix}\]</span></span></p>
-<p>Compute <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{}_2\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-133-contents" aria-controls="callout-133" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-inner-product" class="quarto-xref">Solution&nbsp;21</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-133" class="callout-133-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-inner-product" class="proof solution">
-<p><span class="proof-title"><em>Solution 21</em>. </span>Multiply entry by entry and add:</p>
-<p><span id="eqn-6e8755bf" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
-&amp;=(3)(0) + (-1)(4) + (2)(-2) \\
-&amp;= 0 - 4 - 4 \\
-&amp;= -8
-\end{aligned}
-\]</span></span></p>
-<p>For the norm, take the inner product of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> with itself first:</p>
-<p><span id="eqn-733cf6c0" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}
-&amp;= 3^2 + (-1)^2 + 2^2 \\
-&amp;= 9 + 1 + 4 \\
-&amp;= 14
-\end{aligned}
-\]</span></span></p>
-<p>so</p>
-<p><span id="eqn-f145d6a9" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{}_2 = \sqrt{14} \approx 3.742\]</span></span></p>
-<p>The inner product came out negative while the norm cannot: a norm is a square root of a sum of squares, so it is never below zero.</p>
-<p>Python has both operations built in, and R builds them from <code>sum</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="fl">3.0</span>, <span class="op">-</span><span class="fl">1.0</span>, <span class="fl">2.0</span>])</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">4.0</span>, <span class="op">-</span><span class="fl">2.0</span>])</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>inner <span class="op">=</span> <span class="bu">float</span>(a <span class="op">@</span> b)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>norm_a <span class="op">=</span> <span class="bu">round</span>(<span class="bu">float</span>(np.linalg.norm(a)), <span class="dv">3</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(inner, norm_a)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -8.0 3.742</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4</span>, <span class="op">-</span><span class="fl">2</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">a</span> <span class="op">*</span> <span class="va">b</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">a</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -8.000  3.742</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Both print -8 and 3.742.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Video lecture
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Hutchinson’s <a href="https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#linear_function_basics">Linear Function Basics</a> (24 min) covers dot products and the Euclidean norm, and goes on to hyperplanes (<a href="./linear-algebra-linear-maps.html#def-hyperplane">Definition&nbsp;13 in Linear and Affine Maps</a>) and <a href="https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-level-set">level sets</a> <span class="citation" data-cites="hutchinson_wwu_ml_videos"><a href="#ref-hutchinson_wwu_ml_videos" role="doc-biblioref">[18]</a></span>. The login for the video site is posted <a href="https://wwu.instructure.com/courses/1906010/modules#module_3922392">on Canvas</a>.</p>
-</div>
-</div>
 
 
 <!-- -->
@@ -4668,6 +3584,18 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
+</script><script>
+(function () {
+  var moved = {"a-unit-vector-and-a-vector-that-is-not-one":"linear-algebra-orthogonality.html","absolute-difference-is-a-metric-and-squared-difference-is-not":"linear-algebra-orthogonality.html","choosing-c-to-make-two-vectors-orthogonal":"linear-algebra-orthogonality.html","circle":"linear-algebra-orthogonality.html","circle-example-plot":"linear-algebra-orthogonality.html","circles-and-ellipses":"linear-algebra-orthogonality.html","compute-an-inner-product-and-a-norm":"linear-algebra-orthogonality.html","def-circle":"linear-algebra-orthogonality.html","def-distance-metric":"linear-algebra-orthogonality.html","def-ellipse":"linear-algebra-orthogonality.html","def-euclidean-distance":"linear-algebra-orthogonality.html","def-euclidean-norm":"linear-algebra-orthogonality.html","def-orthogonal-vectors":"linear-algebra-orthogonality.html","def-orthonormal-vectors":"linear-algebra-orthogonality.html","def-unit-vector":"linear-algebra-orthogonality.html","distance":"linear-algebra-orthogonality.html","distance-from-the-origin":"linear-algebra-orthogonality.html","ellipse":"linear-algebra-orthogonality.html","ellipse-example-plot":"linear-algebra-orthogonality.html","eq-euclidean-distance":"linear-algebra-orthogonality.html","eq-l2-norm":"linear-algebra-orthogonality.html","eq-metric-symmetric":"linear-algebra-orthogonality.html","eq-metric-triangle":"linear-algebra-orthogonality.html","eq-metric-zero":"linear-algebra-orthogonality.html","eq-norm-dot-product":"linear-algebra-orthogonality.html","eq-squared-difference-not-metric":"linear-algebra-orthogonality.html","euclidean-distance":"linear-algebra-orthogonality.html","euclidean-norm-from-the-dot-product":"linear-algebra-orthogonality.html","euclidean-norm-length-l_2-norm":"linear-algebra-orthogonality.html","exm-circle":"linear-algebra-orthogonality.html","exm-distance-metric":"linear-algebra-orthogonality.html","exm-ellipse":"linear-algebra-orthogonality.html","exm-euclidean-norm":"linear-algebra-orthogonality.html","exm-indicator-orthonormal":"linear-algebra-orthogonality.html","exm-norm-dot-product":"linear-algebra-orthogonality.html","exm-not-orthogonal":"linear-algebra-orthogonality.html","exm-not-orthonormal":"linear-algebra-orthogonality.html","exm-unit-vector":"linear-algebra-orthogonality.html","exr-euclidean-distance":"linear-algebra-orthogonality.html","exr-euclidean-distance-practice":"linear-algebra-orthogonality.html","exr-euclidean-norm-practice":"linear-algebra-orthogonality.html","exr-inner-product":"linear-algebra-orthogonality.html","exr-orthogonal-vectors-practice":"linear-algebra-orthogonality.html","fig-circle-example":"linear-algebra-orthogonality.html","fig-ellipse-example":"linear-algebra-orthogonality.html","fig-squared-difference-not-metric":"linear-algebra-orthogonality.html","finding-the-distance-between-two-customers-feature-vectors":"linear-algebra-orthogonality.html","finding-the-norm-of-a-vector-with-four-entries":"linear-algebra-orthogonality.html","how-far-apart-are-two-points":"linear-algebra-orthogonality.html","indicator-vectors-are-orthonormal":"linear-algebra-orthogonality.html","metric-distance-function":"linear-algebra-orthogonality.html","orthogonal-means-perpendicular":"linear-algebra-orthogonality.html","orthogonal-vectors":"linear-algebra-orthogonality.html","orthogonal-vectors-1":"linear-algebra-orthogonality.html","orthonormal-vectors":"linear-algebra-orthogonality.html","orthonormal-vectors-1":"linear-algebra-orthogonality.html","points-on-a-circle":"linear-algebra-orthogonality.html","points-on-an-ellipse":"linear-algebra-orthogonality.html","rem-distance-from-origin":"linear-algebra-orthogonality.html","rem-orthogonal-perpendicular":"linear-algebra-orthogonality.html","sol-euclidean-distance":"linear-algebra-orthogonality.html","sol-euclidean-distance-practice":"linear-algebra-orthogonality.html","sol-euclidean-norm-practice":"linear-algebra-orthogonality.html","sol-inner-product":"linear-algebra-orthogonality.html","sol-orthogonal-vectors-practice":"linear-algebra-orthogonality.html","squared-difference-not-metric-plot":"linear-algebra-orthogonality.html","the-length-of-a-vector":"linear-algebra-orthogonality.html","the-length-of-a-vector-1":"linear-algebra-orthogonality.html","the-length-of-a-vector-from-its-dot-product":"linear-algebra-orthogonality.html","thm-norm-dot-product":"linear-algebra-orthogonality.html","two-ways-to-fail-to-be-orthonormal":"linear-algebra-orthogonality.html","unit-vector":"linear-algebra-orthogonality.html","vectors-that-are-not-orthogonal":"linear-algebra-orthogonality.html"};
+  function follow() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id && !document.getElementById(id) && moved[id]) {
+      location.replace(moved[id] + location.hash);
+    }
+  }
+  follow();
+  window.addEventListener('hashchange', follow);
+})();
 </script></section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-column-vector"><span class="quarto-xref">Definition&nbsp;1</span> (Column vector)</a></li>
@@ -4691,14 +3619,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <li><a href="#def-ones-vector"><span class="quarto-xref">Definition&nbsp;19</span> (Ones vector)</a></li>
 <li><a href="#def-sum-of-elements"><span class="quarto-xref">Definition&nbsp;20</span> (Sum of the elements of a vector)</a></li>
 <li><a href="#def-indicator-vector"><span class="quarto-xref">Definition&nbsp;21</span> (Indicator vector, standard basis vector)</a></li>
-<li><a href="#def-orthogonal-vectors"><span class="quarto-xref">Definition&nbsp;22</span> (Orthogonal vectors)</a></li>
-<li><a href="#def-euclidean-norm"><span class="quarto-xref">Definition&nbsp;23</span> (Euclidean norm (length, <span class="math inline">\(L_2\)</span> norm))</a></li>
-<li><a href="#def-unit-vector"><span class="quarto-xref">Definition&nbsp;24</span> (Unit vector)</a></li>
-<li><a href="#def-distance-metric"><span class="quarto-xref">Definition&nbsp;25</span> (Metric (distance function))</a></li>
-<li><a href="#def-euclidean-distance"><span class="quarto-xref">Definition&nbsp;26</span> (Euclidean distance)</a></li>
-<li><a href="#def-circle"><span class="quarto-xref">Definition&nbsp;27</span> (Circle)</a></li>
-<li><a href="#def-ellipse"><span class="quarto-xref">Definition&nbsp;28</span> (Ellipse)</a></li>
-<li><a href="#def-orthonormal-vectors"><span class="quarto-xref">Definition&nbsp;29</span> (Orthonormal vectors)</a></li>
 </ul>
 
 </section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -4739,56 +3659,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div id="ref-wikipedia_standard_basis" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Standard basis — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Standard_basis">https://en.wikipedia.org/wiki/Standard_basis</a>
-</div>
-</div>
-<div id="ref-wikipedia_orthogonality" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Orthogonality — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Orthogonality">https://en.wikipedia.org/wiki/Orthogonality</a>
-</div>
-</div>
-<div id="ref-wikipedia_euclidean_vector" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Euclidean vector — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Euclidean_vector">https://en.wikipedia.org/wiki/Euclidean_vector</a>
-</div>
-</div>
-<div id="ref-wikipedia_unit_vector" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Unit vector — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Unit_vector">https://en.wikipedia.org/wiki/Unit_vector</a>
-</div>
-</div>
-<div id="ref-wikipedia_metric_space" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Metric space — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Metric_space">https://en.wikipedia.org/wiki/Metric_space</a>
-</div>
-</div>
-<div id="ref-wikipedia_triangle_inequality" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Triangle inequality — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Triangle_inequality">https://en.wikipedia.org/wiki/Triangle_inequality</a>
-</div>
-</div>
-<div id="ref-wikipedia_euclidean_distance" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Euclidean distance — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Euclidean_distance">https://en.wikipedia.org/wiki/Euclidean_distance</a>
-</div>
-</div>
-<div id="ref-goodfellow2016deep" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
-<div class="csl-right-inline">I. Goodfellow, Y. Bengio, and A. Courville, <em>Deep learning</em>. MIT Press, 2016. Available: <a href="https://www.deeplearningbook.org/">https://www.deeplearningbook.org/</a>
-</div>
-</div>
-<div id="ref-wikipedia_circle" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Circle — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Circle">https://en.wikipedia.org/wiki/Circle</a>
-</div>
-</div>
-<div id="ref-wikipedia_ellipse" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Ellipse — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Ellipse">https://en.wikipedia.org/wiki/Ellipse</a>
-</div>
-</div>
-<div id="ref-hutchinson_wwu_ml_videos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
-<div class="csl-right-inline">B. Hutchinson, <span>“<span>DATA</span> 471/571 (machine learning) and <span>CSCI</span> 481/581 (deep learning) video lectures.”</span> Western Washington University. Accessed: Sep. 28, 2026. [Online]. Available: <a href="https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/">https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/</a>
 </div>
 </div>
 </div></section></div></main><!-- /main --><script>
@@ -5880,30 +4750,30 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./linear-algebra-matrices.html" class="pagination-link" aria-label="Matrices">
-        <span class="nav-page-text">Matrices</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./linear-algebra-orthogonality.html" class="pagination-link" aria-label="Orthogonality, Length, and Distance">
+        <span class="nav-page-text">Orthogonality, Length, and Distance</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Vectors"</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-vectors-slides.html</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-vectors-handout.pdf</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-vectors.docx</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">  - split-page-headings.lua</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="fu"># Vectors</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>{{&lt; include lads/_subfiles/linear-algebra/_sec_linear_algebra_vectors.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Vectors"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-vectors-slides.html</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-vectors-handout.pdf</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-vectors.docx</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">  - split-page-headings.lua</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu"># Vectors</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>{{&lt; include lads/_subfiles/linear-algebra/_sec_linear_algebra_vectors.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

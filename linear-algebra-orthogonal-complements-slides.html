@@ -287,7 +287,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 06:02:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 13:32:42 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -416,7 +416,7 @@ a\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 <section class="slide level2">
 
 <div id="def-orthogonal-complement" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Orthogonal complement)</strong></span> The <strong>orthogonal complement</strong> <span class="citation" data-cites="wikipedia_orthogonal_complement"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> of a set <span class="math inline">\(\mathcal{X}\)</span> of vectors in <span class="math inline">\(\mathbb{R}^p\)</span> is the set of vectors orthogonal (<a href="./linear-algebra-vectors.html#def-orthogonal-vectors">Definition&nbsp;22 in Vectors</a>) to every vector of <span class="math inline">\(\mathcal{X}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Orthogonal complement)</strong></span> The <strong>orthogonal complement</strong> <span class="citation" data-cites="wikipedia_orthogonal_complement"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> of a set <span class="math inline">\(\mathcal{X}\)</span> of vectors in <span class="math inline">\(\mathbb{R}^p\)</span> is the set of vectors orthogonal (<a href="./linear-algebra-orthogonality.html#def-orthogonal-vectors">Definition&nbsp;1 in Orthogonality, Length, and Distance</a>) to every vector of <span class="math inline">\(\mathcal{X}\)</span>:</p>
 <p><span id="eqn-55784d42" class="equation-anchor-auto"><span class="math display">\[
 \mathcal{X}^\perp
 \stackrel{\text{def}}{=}
@@ -460,7 +460,7 @@ u_1 &amp;= u_2 \\
 <section class="slide level2">
 
 <div id="exr-orthogonal-complement-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Testing whether a vector is in an orthogonal complement)</strong></span> A vector is in the <a href="#/def-orthogonal-complement">orthogonal complement</a> of a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> when it is <a href="./linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to every vector of the set. Let <span class="math inline">\(\mathcal{X} = \mathopen{}\left\{(1, 2, 0), (0, 3, 1)\right\}\mathclose{}\)</span>, a set of two vectors in <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Testing whether a vector is in an orthogonal complement)</strong></span> A vector is in the <a href="#/def-orthogonal-complement">orthogonal complement</a> of a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> when it is <a href="./linear-algebra-orthogonality.html#def-orthogonal-vectors">orthogonal</a> to every vector of the set. Let <span class="math inline">\(\mathcal{X} = \mathopen{}\left\{(1, 2, 0), (0, 3, 1)\right\}\mathclose{}\)</span>, a set of two vectors in <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
 <p>Decide whether the vector <span class="math inline">\((2, -1, 3)\)</span> is in <span class="math inline">\(\mathcal{X}^\perp\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -488,7 +488,7 @@ u_1 &amp;= u_2 \\
 (0, 3, 1) \cdot (2, -1, 3) &amp;= 0 - 3 + 3 = 0,
 \end{aligned}
 \]</span></span></p>
-<p>so <span class="math inline">\((2, -1, 3)\)</span> is <a href="./linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to both vectors of <span class="math inline">\(\mathcal{X}\)</span>, and it is in <span class="math inline">\(\mathcal{X}^\perp\)</span>.</p>
+<p>so <span class="math inline">\((2, -1, 3)\)</span> is <a href="./linear-algebra-orthogonality.html#def-orthogonal-vectors">orthogonal</a> to both vectors of <span class="math inline">\(\mathcal{X}\)</span>, and it is in <span class="math inline">\(\mathcal{X}^\perp\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -560,7 +560,7 @@ u_1 &amp;= u_2 \\
 &amp;= u_2\,(-2, 1).
 \end{aligned}
 \]</span></span></p>
-<p>That set is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(-2, 1)\right\}\mathclose{}\)</span>, a subspace by <a href="./linear-algebra-subspaces.html#thm-span-subspace">Theorem&nbsp;2 in Subspaces and Rank</a>, as <a href="#/thm-orthogonal-complement-subspace" class="quarto-xref">Theorem&nbsp;2</a> says it must be. It contains <span class="math inline">\((-2, 1)\)</span>, the vector <a href="./linear-algebra-vectors.html#rem-orthogonal-perpendicular">Remark&nbsp;8 in Vectors</a> found perpendicular to <span class="math inline">\((1, 2)\)</span>.</p>
+<p>That set is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(-2, 1)\right\}\mathclose{}\)</span>, a subspace by <a href="./linear-algebra-subspaces.html#thm-span-subspace">Theorem&nbsp;2 in Subspaces and Rank</a>, as <a href="#/thm-orthogonal-complement-subspace" class="quarto-xref">Theorem&nbsp;2</a> says it must be. It contains <span class="math inline">\((-2, 1)\)</span>, the vector <a href="./linear-algebra-orthogonality.html#rem-orthogonal-perpendicular">Remark&nbsp;1 in Orthogonality, Length, and Distance</a> found perpendicular to <span class="math inline">\((1, 2)\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -703,7 +703,7 @@ u_1 &amp;= u_2 \\
 <p><span id="eqn-89110d34" class="equation-anchor-auto"><span class="math display">\[
 \mathcal{C}(\mathbf{A})^\perp = \operatorname{span}\mathopen{}\left\{(-1, -1, 1)\right\}\mathclose{}.
 \]</span></span></p>
-<p>As a check, <span class="math inline">\((-1, -1, 1)\)</span> is <a href="./linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to both <a href="./linear-algebra-matrices.html#def-matrix-column">columns of <span class="math inline">\(\mathbf{A}\)</span></a>: <span class="math inline">\(-1 + 0 + 1 = 0\)</span> and <span class="math inline">\(0 - 1 + 1 = 0\)</span>.</p>
+<p>As a check, <span class="math inline">\((-1, -1, 1)\)</span> is <a href="./linear-algebra-orthogonality.html#def-orthogonal-vectors">orthogonal</a> to both <a href="./linear-algebra-matrices.html#def-matrix-column">columns of <span class="math inline">\(\mathbf{A}\)</span></a>: <span class="math inline">\(-1 + 0 + 1 = 0\)</span> and <span class="math inline">\(0 - 1 + 1 = 0\)</span>.</p>
 </div>
 </section>
 <section class="slide level2 scrollable">
@@ -825,7 +825,7 @@ a &amp;= c \\
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = t\,(1, 2)\)</span>, and choose <span class="math inline">\(t\)</span> so that <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> is <a href="./linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to <span class="math inline">\((1, 2)\)</span>.</p>
+<p>Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = t\,(1, 2)\)</span>, and choose <span class="math inline">\(t\)</span> so that <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> is <a href="./linear-algebra-orthogonality.html#def-orthogonal-vectors">orthogonal</a> to <span class="math inline">\((1, 2)\)</span>.</p>
 </div>
 </div>
 </div>
@@ -900,7 +900,7 @@ a &amp;= c \\
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>A vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> is <a href="./linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to every multiple of <span class="math inline">\((-2, 1)\)</span> exactly when <span class="math inline">\(-2 w_1 + w_2 = 0\)</span>.</p>
+<p>A vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> is <a href="./linear-algebra-orthogonality.html#def-orthogonal-vectors">orthogonal</a> to every multiple of <span class="math inline">\((-2, 1)\)</span> exactly when <span class="math inline">\(-2 w_1 + w_2 = 0\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1019,7 +1019,7 @@ a &amp;= c \\
 <section class="slide level2">
 
 <div id="exr-fundamental-subspaces-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Testing whether a linear system has a solution through the left null space)</strong></span> Part 2 of <a href="#/thm-fundamental-subspaces" class="quarto-xref">Theorem&nbsp;6</a> says that <span class="math inline">\(\mathcal{C}(\mathbf{A}) = \mathcal{N}({\mathbf{A}}^{\top})^\perp\)</span>, so a <a href="./linear-algebra-matrix-multiplication.html#def-linear-system">linear system</a> <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> has a solution exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is <a href="./linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to every vector of the <a href="./linear-algebra-column-null-space.html#def-left-null-space">left null space</a>. Let</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Testing whether a linear system has a solution through the left null space)</strong></span> Part 2 of <a href="#/thm-fundamental-subspaces" class="quarto-xref">Theorem&nbsp;6</a> says that <span class="math inline">\(\mathcal{C}(\mathbf{A}) = \mathcal{N}({\mathbf{A}}^{\top})^\perp\)</span>, so a <a href="./linear-algebra-matrix-multiplication.html#def-linear-system">linear system</a> <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> has a solution exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is <a href="./linear-algebra-orthogonality.html#def-orthogonal-vectors">orthogonal</a> to every vector of the <a href="./linear-algebra-column-null-space.html#def-left-null-space">left null space</a>. Let</p>
 <p><span id="eqn-5e8abebf" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix}1 &amp; 1 \\ 1 &amp; 1 \\ 0 &amp; 0\end{bmatrix},
 \qquad

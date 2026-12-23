@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:41 (PST)
+Last modified: 2026-12-23 13:32:44 (PST)
 
 # 1 Matrix Decompositions
 
@@ -112,7 +112,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Spectral theorem for symmetric matrices)** If $\mathbf{A}$ is a $p \times p$ symmetric matrix ([Definition 3 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-symmetric-matrix)) with real entries, then there are a $p \times p$ orthogonal matrix $\mathbf{Q}$ ([Definition 10 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix)) and a $p \times p$ diagonal matrix $\mathbf{\Lambda}$ ([Definition 4 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)) with real diagonal entries $\lambda_1, \ldots, \lambda_p$ such that
+> **Theorem 1 (Spectral theorem for symmetric matrices)** If $\mathbf{A}$ is a $p \times p$ symmetric matrix ([Definition 3 in Special Matrices](linear-algebra-special-matrices.llms.md#def-symmetric-matrix)) with real entries, then there are a $p \times p$ orthogonal matrix $\mathbf{Q}$ ([Definition 10 in Special Matrices](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix)) and a $p \times p$ diagonal matrix $\mathbf{\Lambda}$ ([Definition 4 in Special Matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)) with real diagonal entries $\lambda_1, \ldots, \lambda_p$ such that
 >
 > $$\underbrace{\mathbf{A}}_{p \times p}
 > = \underbrace{\mathbf{Q}}_{p \times p}\,
@@ -130,7 +130,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > &= \mathbf{I}_p
 > \end{aligned}$$
 >
-> ([Remark 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#rem-orthogonal-matrix-columns)). Multiplying $\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$ by ${\mathbf{Q}}^{\top}$ on the left and by $\mathbf{Q}$ on the right gives
+> ([Remark 6 in Special Matrices](linear-algebra-special-matrices.llms.md#rem-orthogonal-matrix-columns)). Multiplying $\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$ by ${\mathbf{Q}}^{\top}$ on the left and by $\mathbf{Q}$ on the right gives
 >
 > $$\begin{aligned}
 > {\mathbf{Q}}^{\top}\mathbf{A}\mathbf{Q}
@@ -220,7 +220,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Eigenvectors of a symmetric matrix for distinct eigenvalues are orthogonal)** Let $\mathbf{A}$ be a symmetric $p \times p$ matrix ([Definition 3 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-symmetric-matrix)), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ be [eigenvectors](linear-algebra-decompositions.llms.md#def-eigenvector) of $\mathbf{A}$ ([Definition 2](#def-eigenvector)) for [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $\lambda_1 \ne \lambda_2$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ ([Definition 22 in Vectors](linear-algebra-vectors.llms.md#def-orthogonal-vectors)).
+> **Theorem 2 (Eigenvectors of a symmetric matrix for distinct eigenvalues are orthogonal)** Let $\mathbf{A}$ be a symmetric $p \times p$ matrix ([Definition 3 in Special Matrices](linear-algebra-special-matrices.llms.md#def-symmetric-matrix)), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ be [eigenvectors](linear-algebra-decompositions.llms.md#def-eigenvector) of $\mathbf{A}$ ([Definition 2](#def-eigenvector)) for [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $\lambda_1 \ne \lambda_2$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ ([Definition 1 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors)).
 
 > **NOTE:**
 >
@@ -265,11 +265,11 @@ Last modified: 2026-12-23 06:02:41 (PST)
 >
 > $$\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$$
 >
-> with $\mathbf{Q}$ a $p \times p$ orthogonal matrix ([Definition 10 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix)) and $\mathbf{\Lambda}$ a $p \times p$ diagonal matrix ([Definition 4 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)).
+> with $\mathbf{Q}$ a $p \times p$ orthogonal matrix ([Definition 10 in Special Matrices](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix)) and $\mathbf{\Lambda}$ a $p \times p$ diagonal matrix ([Definition 4 in Special Matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)).
 
 > **NOTE:**
 >
-> **Example 4 (An eigendecomposition of a** $2 \times 2$ symmetric matrix) For $\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, [Example 1](#exm-eigenvalue) found the eigenvectors $(1, 1)$ for $3$ and $(1, -1)$ for $1$. They are orthogonal ([Definition 22 in Vectors](linear-algebra-vectors.llms.md#def-orthogonal-vectors)):
+> **Example 4 (An eigendecomposition of a** $2 \times 2$ symmetric matrix) For $\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, [Example 1](#exm-eigenvalue) found the eigenvectors $(1, 1)$ for $3$ and $(1, -1)$ for $1$. They are orthogonal ([Definition 1 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors)):
 >
 > $$\begin{aligned}
 > (1, 1) \cdot (1, -1)
@@ -283,7 +283,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 > && \text{(add)}
 > \end{aligned}$$
 >
-> Each has norm $\sqrt{1^2 + 1^2} = \sqrt{2}$ ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)), so dividing each by $\sqrt{2}$ gives two orthonormal eigenvectors ([Definition 29 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)). Put them in the columns of $\mathbf{Q}$, and the matching eigenvalues on the diagonal of $\mathbf{\Lambda}$:
+> Each has norm $\sqrt{1^2 + 1^2} = \sqrt{2}$ ([Definition 2 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-euclidean-norm)), so dividing each by $\sqrt{2}$ gives two orthonormal eigenvectors ([Definition 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthonormal-vectors)). Put them in the columns of $\mathbf{Q}$, and the matching eigenvalues on the diagonal of $\mathbf{\Lambda}$:
 >
 > $$\mathbf{Q} = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}
 > \qquad
@@ -477,7 +477,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Singular value decomposition)** Let $\mathbf{A}$ be an $n \times p$ matrix with real entries and $\operatorname{rank}(\mathbf{A}) = r$ ([Definition 2 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-rank)). Then there are an $n \times n$ orthogonal matrix $\mathbf{U}$, a $p \times p$ orthogonal matrix $\mathbf{V}$ ([Definition 10 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix)), and numbers $\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0$ such that
+> **Theorem 3 (Singular value decomposition)** Let $\mathbf{A}$ be an $n \times p$ matrix with real entries and $\operatorname{rank}(\mathbf{A}) = r$ ([Definition 2 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-rank)). Then there are an $n \times n$ orthogonal matrix $\mathbf{U}$, a $p \times p$ orthogonal matrix $\mathbf{V}$ ([Definition 10 in Special Matrices](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix)), and numbers $\sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_r > 0$ such that
 >
 > $$\underbrace{\mathbf{A}}_{n \times p}
 > = \underbrace{\mathbf{U}}_{n \times n}\,
@@ -796,7 +796,7 @@ Last modified: 2026-12-23 06:02:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (An SVD gives an eigendecomposition of** ${\mathbf{A}}^{\top}\mathbf{A}$) Let $\mathbf{A} = \mathbf{U}\mathbf{D}{\mathbf{V}}^{\top}$ be a singular value decomposition ([Definition 4](#def-svd)) of an $n \times p$ matrix $\mathbf{A}$ with singular values $\sigma_1, \ldots, \sigma_r$. Then ${\mathbf{A}}^{\top}\mathbf{A}$ is symmetric ([Definition 3 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-symmetric-matrix)), and
+> **Theorem 4 (An SVD gives an eigendecomposition of** ${\mathbf{A}}^{\top}\mathbf{A}$) Let $\mathbf{A} = \mathbf{U}\mathbf{D}{\mathbf{V}}^{\top}$ be a singular value decomposition ([Definition 4](#def-svd)) of an $n \times p$ matrix $\mathbf{A}$ with singular values $\sigma_1, \ldots, \sigma_r$. Then ${\mathbf{A}}^{\top}\mathbf{A}$ is symmetric ([Definition 3 in Special Matrices](linear-algebra-special-matrices.llms.md#def-symmetric-matrix)), and
 >
 > $$\underbrace{{\mathbf{A}}^{\top}\mathbf{A}}_{p \times p}
 > = \underbrace{\mathbf{V}}_{p \times p}\,
