@@ -1,0 +1,15 @@
+---
+title: "Orthogonality, Length, and Distance"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-orthogonality-slides.html
+  pdf:
+    output-file: linear-algebra-orthogonality-handout.pdf
+  docx:
+    output-file: linear-algebra-orthogonality.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_vectors_orthogonality.qmd >}}

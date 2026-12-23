@@ -1,5 +1,5 @@
 ---
-title: "Special Matrices, Quadratic Forms and Trace"
+title: "Special Matrices"
 format:
   html: default
   revealjs:
@@ -12,14 +12,4 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-# Special Matrices {#sec-special-matrices}
-
 {{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_special_matrices.qmd >}}
-
-# Quadratic Forms {#sec-quadratic-forms}
-
-{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_quadratic_forms.qmd >}}
-
-# Trace and Matrix Inner Product {#sec-trace}
-
-{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_trace.qmd >}}

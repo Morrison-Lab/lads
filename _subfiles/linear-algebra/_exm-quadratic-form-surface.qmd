@@ -1,0 +1,108 @@
+:::{#exm-quadratic-form-surface}
+#### The graph of a quadratic form in two variables
+
+For $\matr{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$,
+the [quadratic form](#def-quadratic-form)
+$\qform{\matr{S}}{\vx} = x_1^2 + 2 x_1 x_2 + 3 x_2^2$ of @rem-quadratic-forms-in-statistics
+gives one number for each [vector](linear-algebra-vectors.qmd#def-column-vector) $\vx = (x_1, x_2)$,
+so its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) is a surface in $\reals^3$ (@fig-quadratic-form-surface).
+At $\vx = (1, 2)$ the height is $1 + 4 + 12 = 17$.
+At $-\vx = (-1, -2)$ the height is also $17$,
+because each term multiplies two entries of $\vx$,
+and changing the sign of both leaves the term unchanged.
+
+:::{#fig-quadratic-form-surface}
+
+```{r}
+#| label: quadratic-form-surface-html
+#| code-fold: true
+#| message: false
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| fig-alt: >-
+#|   Interactive 3D plot of a bowl-shaped surface over the square from -2 to 2
+#|   in x1 and x2. Its lowest point, at height 0, is at the origin.
+#|   Two marked points, over (1, 2) and (-1, -2), are both at height 17.
+grid_values <- seq(-2, 2, length.out = 41)
+form_values <- outer(
+  grid_values, grid_values,
+  \(x1, x2) x1^2 + 2 * x1 * x2 + 3 * x2^2
+)
+marked_points <- tibble::tribble(
+  ~x1, ~x2, ~value, ~label, ~label_side,
+  1, 2, 17, "(1, 2): 17", "top left",
+  -1, -2, 17, "(-1, -2): 17", "middle left"
+)
+form_scene <- list(
+  xaxis = list(title = "x<sub>1</sub>"),
+  yaxis = list(title = "x<sub>2</sub>"),
+  zaxis = list(title = "quadratic form"),
+  aspectmode = "cube",
+  camera = list(eye = list(x = 1.9, y = -0.95, z = 0.8))
+)
+point_marker <- list(size = 5, color = "#D55E00")
+# plotly reads the rows of z as values of y, so the matrix is transposed
+form_heights <- t(form_values)
+plotly::plot_ly() |>
+  plotly::add_surface(
+    x = grid_values,
+    y = grid_values,
+    z = form_heights,
+    colorscale = "Viridis",
+    opacity = 0.85,
+    showscale = FALSE,
+    name = "quadratic form"
+  ) |>
+  plotly::add_trace(
+    data = marked_points,
+    x = ~x1,
+    y = ~x2,
+    z = ~value,
+    text = ~label,
+    type = "scatter3d",
+    mode = "markers+text",
+    marker = point_marker,
+    textposition = ~label_side,
+    showlegend = FALSE,
+    name = "marked points"
+  ) |>
+  plotly::layout(scene = form_scene)
+```
+
+```{r}
+#| label: quadratic-form-surface-static
+#| echo: !expr isFALSE(knitr::is_html_output())
+#| eval: !expr isFALSE(knitr::is_html_output())
+#| fig-alt: >-
+#|   3D perspective plot of a bowl-shaped surface over the square from -2 to 2
+#|   in x1 and x2. Its lowest point, at height 0, is at the origin.
+#|   Two marked points, over (1, 2) and (-1, -2), are both at height 17.
+# persp() labels each axis with the name of the object passed to it
+x1 <- seq(-2, 2, length.out = 13)
+x2 <- x1
+height <- outer(x1, x2, \(x1, x2) x1^2 + 2 * x1 * x2 + 3 * x2^2)
+view <- graphics::persp(
+  x = x1,
+  y = x2,
+  z = height,
+  theta = 60,
+  phi = 25,
+  col = "#56B4E9",
+  ticktype = "detailed"
+)
+point_ends <- grDevices::trans3d(
+  x = c(1, -1),
+  y = c(2, -2),
+  z = c(17, 17),
+  pmat = view
+)
+graphics::points(point_ends, pch = 19, col = "#D55E00")
+```
+
+The surface $y = x_1^2 + 2 x_1 x_2 + 3 x_2^2$ over $[-2, 2]^2$.
+The two marked [points](linear-algebra-vectors.qmd#def-real-coordinate-space), over $(1, 2)$ and $(-1, -2)$,
+are both at height $17$.
+
+:::
+
+:::

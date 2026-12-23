@@ -4,6 +4,10 @@
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_vectors.qmd >}}
 
+# Orthogonality, Length, and Distance
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_vectors_orthogonality.qmd >}}
+
 # Matrices
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices.qmd >}}

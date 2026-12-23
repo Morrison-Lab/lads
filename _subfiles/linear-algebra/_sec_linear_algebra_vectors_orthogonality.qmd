@@ -1,3 +1,10 @@
+```{r}
+#| include: false
+reticulate::py_require("numpy")
+```
+
+# Orthogonal vectors
+
 {{< include /lads/_subfiles/linear-algebra/_def-orthogonal-vectors.qmd >}}
 
 {{< include /lads/_subfiles/linear-algebra/_note-def-orthogonal-vectors.qmd >}}
@@ -10,7 +17,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_sol-orthogonal-vectors-practice.qmd >}}
 
-{{< slidebreak >}}
+# The length of a vector
 
 {{< include /lads/_subfiles/linear-algebra/_def-euclidean-norm.qmd >}}
 
@@ -38,7 +45,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_def-unit-vector.qmd >}}
 
-{{< slidebreak >}}
+# Distance
 
 {{< include /lads/_subfiles/linear-algebra/_exr-euclidean-distance.qmd >}}
 
@@ -70,7 +77,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_sol-euclidean-distance-practice.qmd >}}
 
-{{< slidebreak >}}
+# Circles and ellipses
 
 {{< include /lads/_subfiles/linear-algebra/_def-circle.qmd >}}
 
@@ -86,7 +93,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-ellipse.qmd >}}
 
-{{< slidebreak >}}
+# Orthonormal vectors
 
 {{< include /lads/_subfiles/linear-algebra/_def-orthonormal-vectors.qmd >}}
 

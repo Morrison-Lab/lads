@@ -32,4 +32,6 @@
 
 ## Linear and affine maps
 
-{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_linear_affine_maps.qmd >}}
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_linear_maps.qmd >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_affine_maps.qmd >}}
