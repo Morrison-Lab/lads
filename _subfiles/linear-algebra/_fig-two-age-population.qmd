@@ -112,8 +112,7 @@ plt.show()
 
 :::
 
-The population of @exr-two-age-population over ten years,
-from the formula (R) and by multiplying year by year (Python).
+The population of @exr-two-age-population over ten years.
 The numbers settle into growth of $20\%$ a year,
 and the number of young per adult settles at $4/3$ (dashed line).
 

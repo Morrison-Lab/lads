@@ -9,8 +9,9 @@
 - $\matr{A} \vv_2 = \tp{\paren{-1.6,\; 0.4}} = -0.4\,\vv_2$.
 
 The starting [vector](#def-vector) is $\iterpoint{\vx}{0} = \tp{\paren{0, 40}} = 10\,\vv_1 - 10\,\vv_2$.
-Each year multiplies it by $\matr{A}$ once more,
-so
+Each year multiplies it by $\matr{A}$ once more.
+By @thm-matmul-distrib and @thm-scalar-matmul,
+after $k$ years it is
 
 $$
 \ba
@@ -22,10 +23,10 @@ $$
 && \text{(the starting vector)}
 \\
 &= \matr{A}^k \paren{10\,\vv_1} - \matr{A}^k \paren{10\,\vv_2}
-&& \text{(@thm-matmul-distrib)}
+&& \text{(distribute)}
 \\
 &= 10\,\matr{A}^k \vv_1 - 10\,\matr{A}^k \vv_2
-&& \text{(@thm-scalar-matmul)}
+&& \text{(move the scalars out)}
 \\
 &= 10 \cd 1.2^k\,\vv_1 - 10\,\paren{-0.4}^k\,\vv_2.
 && \text{(@thm-eigen-shift-power)}
