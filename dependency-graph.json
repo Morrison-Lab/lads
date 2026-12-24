@@ -421,7 +421,7 @@
    "kind": "cor",
    "title": "Cosine similarity of unit vectors is their inner product",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "lads/linear-algebra-angles#cor-pearson-angle",
@@ -431,7 +431,7 @@
    "kind": "cor",
    "title": "Pearson correlation is the cosine of the angle between the centered vectors",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "lads/linear-algebra-angles#cor-right-angle-orthogonal",
@@ -471,7 +471,17 @@
    "kind": "def",
    "title": "Cosine similarity in an inner product space",
    "external": false,
-   "position": 4
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "site": "lads",
+   "page": "linear-algebra-angles",
+   "div": "thm-angle-unit-circle",
+   "kind": "thm",
+   "title": "The angle between two vectors equals the angle between their directions on the unit circle",
+   "external": false,
+   "position": 3
   },
   {
    "id": "lads/linear-algebra-angles#thm-inner-product-sign",
@@ -481,7 +491,7 @@
    "kind": "thm",
    "title": "The sign of the inner product",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "lads/linear-algebra-angles#thm-pearson-cosine-centered",
@@ -491,7 +501,7 @@
    "kind": "thm",
    "title": "Pearson correlation is the cosine similarity of the centered vectors",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "lads/linear-algebra-bases#def-basis",
@@ -4936,6 +4946,42 @@
   [
    "lads/linear-algebra-angles#def-cosine-similarity-inner-product-space",
    "lads/linear-algebra-inner-products#def-inner-product-space"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-angles#def-angle"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-angles#def-cosine-similarity"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-inner-products#thm-norm-properties"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-inner-products#thm-norm-sum-square"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-orthogonality#def-circle"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "lads/linear-algebra-angles#thm-inner-product-sign",
