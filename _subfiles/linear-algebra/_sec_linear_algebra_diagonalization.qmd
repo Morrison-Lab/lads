@@ -101,3 +101,15 @@
 {{< slidebreak >}}
 
 {{< include /lads/_subfiles/linear-algebra/_exm-diagonalizable-powers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exr-two-age-population.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-two-age-population.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-two-age-population.qmd >}}
