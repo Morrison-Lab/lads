@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 07:38:16 (PST)
+Last modified: 2026-12-24 09:26:20 (PST)
 
 # 1 Orthogonal vectors
 
@@ -16,7 +16,7 @@ Last modified: 2026-12-24 07:38:16 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Orthogonal means perpendicular). Orthogonality extends the geometric idea of perpendicular lines to vectors with any number of entries. In the plane, $(1, 2)$ and $(-2, 1)$ are perpendicular, and their dot product is $1 \cdot(-2) + 2 \cdot 1 = 0$. The same test works in $\mathbb{R}^3$, where pictures are harder to draw:
+> *Remark 1* (Orthogonal means perpendicular). Orthogonality extends the geometric idea of [perpendicular lines](https://en.wikipedia.org/wiki/Perpendicular) to vectors with any number of entries. In the plane, $(1, 2)$ and $(-2, 1)$ are perpendicular, and their dot product is $1 \cdot(-2) + 2 \cdot 1 = 0$. The same test works in $\mathbb{R}^3$, where pictures are harder to draw:
 >
 > $$\begin{aligned}
 > (1, 1, 0) \cdot (1, -1, 5) &= 1 - 1 + 0 \\
