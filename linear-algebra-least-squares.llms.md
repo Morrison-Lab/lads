@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -18,11 +18,11 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Upper triangular matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{U}$ is **upper triangular** [\[3\]](#ref-wikipedia_triangular_matrix) if every entry below the diagonal is $0$: $u_{ij} = 0$ whenever $i > j$.
+> **Definition 1 (Upper triangular matrix)** A [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{U}$ is **upper triangular** [\[3\]](#ref-wikipedia_triangular_matrix) if every entry below the diagonal is $0$: $u_{ij} = 0$ whenever $i > j$.
 
 > **NOTE:**
 >
-> **Definition 2 (Lower triangular matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{L}$ is **lower triangular** if every entry above the diagonal is $0$: $\ell_{ij} = 0$ whenever $i < j$.
+> **Definition 2 (Lower triangular matrix)** A [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{L}$ is **lower triangular** if every entry above the diagonal is $0$: $\ell_{ij} = 0$ whenever $i < j$.
 
 > **NOTE:**
 >
@@ -52,7 +52,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > $$\begin{aligned}
 > b_i
 > &= \sum_{j=1}^nu_{ij}\,x_j
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \sum_{j=i}^{n} u_{ij}\,x_j
 > && \text{(} u_{ij} = 0 \text{ for } j < i \text{)}
@@ -301,7 +301,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(substitute } \mathbf{A} = \mathbf{Q} \mathbf{R} \text{)}
 > \\
 > &= {\mathbf{R}}^{\top}\,{\mathbf{Q}}^{\top}\,(\mathbf{Q} \mathbf{R})\,\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 > \\
 > &= {\mathbf{R}}^{\top}\,({\mathbf{Q}}^{\top} \mathbf{Q})\,(\mathbf{R} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}})
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
@@ -319,7 +319,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= {(\mathbf{Q} \mathbf{R})}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 > \\
 > &= {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}},
 > && \text{(} \mathbf{A} = \mathbf{Q} \mathbf{R} \text{)}
@@ -394,7 +394,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && ({\mathbf{P}}^{\top} = \mathbf{P})
 > \\
 > &= {\mathbf{A}}^{\top} - {(\mathbf{P}\mathbf{A})}^{\top}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 > \\
 > &= {\mathbf{A}}^{\top} - {\mathbf{A}}^{\top}
 > && (\mathbf{P}\mathbf{A} = \mathbf{A})
@@ -413,7 +413,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}
 > &= {(\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top}\,{\mathbf{A}}^{\top}(\mathbf{I} - \mathbf{P})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 > \\
 > &= 0,
 > && ({\mathbf{A}}^{\top}(\mathbf{I} - \mathbf{P}) = \mathbf{0})
@@ -449,7 +449,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(condition 4 of }\href{linear-algebra-generalized-inverses.html#def-moore-penrose}{\text{Definition~2 in Generalized Inverses and Linear Systems}}\text{)}
 > \\
 > &= {\mathbf{A}}^{\top}\,{(\mathbf{A}^+)}^{\top}\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 > \\
 > &= {\mathbf{A}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}.
 > && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \text{)}
@@ -463,7 +463,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && (\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = {\mathbf{A}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 > \\
 > &= 0.
 > && (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 Translations and affine maps
 
@@ -77,7 +77,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > \qquad
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \begin{bmatrix}1 \\ -3\end{bmatrix}.$$
 >
-> By [Definition 8 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult), $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(2 x_1, x_2)}^{\top}$, so
+> By [Definition 4 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult), $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(2 x_1, x_2)}^{\top}$, so
 >
 > $$\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \begin{bmatrix}2 x_1 + 1 \\ x_2 - 3\end{bmatrix} = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$$
 >
@@ -286,7 +286,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > $$\begin{aligned}
 > (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})_i
 > &= \sum_{j=1}^pa_{ij} \cdot 0
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\&= \sum_{j=1}^p0
 > && \text{(any number times } 0 \text{ is } 0 \text{)}
 > \\&= 0
@@ -332,7 +332,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > \\&= \begin{bmatrix}3 \\ 0\end{bmatrix}.
 > \end{aligned}$$
 >
-> By [Definition 8 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult), $\mathbf{A} {(1, 0)}^{\top}$ is the first [column of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$, which is therefore ${(3, 0)}^{\top}$.
+> By [Definition 4 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult), $\mathbf{A} {(1, 0)}^{\top}$ is the first [column of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$, which is therefore ${(3, 0)}^{\top}$.
 
 > **NOTE:**
 >

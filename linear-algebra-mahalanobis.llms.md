@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 Matrix-induced inner products
 
@@ -44,13 +44,13 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(substitute vectors and matrix)}
 > \\
 > &= \begin{bmatrix} 1 & 2 \end{bmatrix} \begin{bmatrix} 2 \cdot 3 + 1 \cdot(-1) \\ 1 \cdot 3 + 2 \cdot(-1) \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \begin{bmatrix} 1 & 2 \end{bmatrix} \begin{bmatrix} 5 \\ 1 \end{bmatrix}
 > && \text{(multiply and add)}
 > \\
 > &= 1 \cdot 5 + 2 \cdot 1
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= 7.
 > && \text{(multiply and add)}
@@ -121,7 +121,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >   && \text{(definition of } {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}_{\mathbf{A}} \text{)}
 >   \\
 >   &= (a\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} + b\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top})\,\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
->   && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-sum}{\text{Theorem~5 in Matrix Multiplication}}\text{, }\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
+>   && \text{(}\href{linear-algebra-transposes.html#thm-transpose-sum}{\text{Theorem~1 in Transposes of Sums and Products}}\text{, }\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
 >   \\
 >   &= a\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + b\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
 >   && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
@@ -138,7 +138,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >   && \text{(a scalar equals its transpose)}
 >   \\
 >   &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}{\mathbf{A}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
->   && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+>   && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{, twice)}
 >   \\
 >   &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 >   && \text{($\mathbf{A}$ is symmetric)}
@@ -161,7 +161,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(define } A_{ij} \stackrel{\text{def}}{=}{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\right\rangle\mathclose{}} \text{)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \end{aligned}$$
 >
 > Symmetry of ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$ ensures
@@ -242,13 +242,13 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(substitute the vector and the matrix)}
 > \\
 > &= \sqrt{\begin{bmatrix} 1 & 2 \end{bmatrix} \begin{bmatrix} 2 \cdot 1 + 1 \cdot 2 \\ 1 \cdot 1 + 2 \cdot 2 \end{bmatrix}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \sqrt{\begin{bmatrix} 1 & 2 \end{bmatrix} \begin{bmatrix} 4 \\ 5 \end{bmatrix}}
 > && \text{(multiply and add)}
 > \\
 > &= \sqrt{1 \cdot 4 + 2 \cdot 5}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \sqrt{14}.
 > && \text{(multiply and add)}
@@ -298,7 +298,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > \\
 > &= \frac{1}{3} \begin{bmatrix} a & b \end{bmatrix}
 > \begin{bmatrix} 2a - b \\ -a + 2b \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \frac{1}{3} \mathopen{}\left(2a^2 - 2ab + 2b^2\right)\mathclose{}
 > && \text{(multiply and add)}
@@ -336,7 +336,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > \\
 > &= \frac{1}{3} \begin{bmatrix} 1 & 1 \end{bmatrix}
 > \begin{bmatrix} 1 \\ 1 \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \frac{2}{3},
 > && \text{(multiply and add)}
@@ -349,7 +349,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > \\
 > &= \frac{1}{3} \begin{bmatrix} 1 & -1 \end{bmatrix}
 > \begin{bmatrix} 3 \\ -3 \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= 2.
 > && \text{(multiply and add)}
@@ -456,7 +456,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > \\
 > &= \frac{1}{3} \begin{bmatrix} 2 & 2 \end{bmatrix}
 > \begin{bmatrix} 2 \\ 2 \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \frac{8}{3},
 > && \text{(multiply and add)}
@@ -546,7 +546,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Mahalanobis distance for diagonal matrices)** Let $\mathbf{\Sigma}$ be a [diagonal matrix](linear-algebra-special-matrices.llms.md#def-diagonal-matrix) with positive [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) $\sigma^2_1, \ldots, \sigma^2_p$. Its [inverse](linear-algebra-special-matrices.llms.md#def-matrix-inverse) ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ is diagonal with diagonal entries $1/\sigma^2_1, \ldots, 1/\sigma^2_p$, because the [product](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) of the two diagonal matrices is $\mathbf{I}_p$. The [quadratic form](linear-algebra-quadratic-forms.llms.md#def-quadratic-form) in [Equation 3](#eq-mahalanobis) then has no cross terms:
+> **Example 8 (Mahalanobis distance for diagonal matrices)** Let $\mathbf{\Sigma}$ be a [diagonal matrix](linear-algebra-special-matrices.llms.md#def-diagonal-matrix) with positive [diagonal entries](linear-algebra-matrices.llms.md#def-diagonal-entry) $\sigma^2_1, \ldots, \sigma^2_p$. Its [inverse](linear-algebra-special-matrices.llms.md#def-matrix-inverse) ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ is diagonal with diagonal entries $1/\sigma^2_1, \ldots, 1/\sigma^2_p$, because the [product](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) of the two diagonal matrices is $\mathbf{I}_p$. The [quadratic form](linear-algebra-quadratic-forms.llms.md#def-quadratic-form) in [Equation 3](#eq-mahalanobis) then has no cross terms:
 >
 > $$\begin{aligned}
 > \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})^2
@@ -604,7 +604,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > >
 > > [![Two closed curves centered at the origin, drawn on equal axes. A circle of radius 1 is the set of points at Mahalanobis distance 1 for the identity matrix. An ellipse with semi-axes 2 along the first coordinate and 1 along the second is the set of points at Mahalanobis distance 1 for the diagonal matrix with diagonal entries 4 and 1. The ellipse's axes lie along the coordinate axes.](linear-algebra-mahalanobis_files/figure-html/mahalanobis-diagonal-plot-1.png)](linear-algebra-mahalanobis_files/figure-html/mahalanobis-diagonal-plot-1.png "Figure 3: Points at Mahalanobis distance 1 from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} for \mathbf{\Sigma} = \mathbf{I}_2 (a circle) and for the diagonal \mathbf{\Sigma} with diagonal entries 4 and 1 (an ellipse with its axes along the coordinate axes).")
 > >
-> > Figure 3: [Points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at [Mahalanobis distance](#def-mahalanobis) $1$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ for $\mathbf{\Sigma} = \mathbf{I}_2$ (a [circle](linear-algebra-orthogonality.llms.md#def-circle)) and for the diagonal $\mathbf{\Sigma}$ with [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) $4$ and $1$ (an [ellipse](linear-algebra-orthogonality.llms.md#def-ellipse) with its axes along the coordinate axes).
+> > Figure 3: [Points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at [Mahalanobis distance](#def-mahalanobis) $1$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ for $\mathbf{\Sigma} = \mathbf{I}_2$ (a [circle](linear-algebra-orthogonality.llms.md#def-circle)) and for the diagonal $\mathbf{\Sigma}$ with [diagonal entries](linear-algebra-matrices.llms.md#def-diagonal-entry) $4$ and $1$ (an [ellipse](linear-algebra-orthogonality.llms.md#def-ellipse) with its axes along the coordinate axes).
 
 > **NOTE:**
 >
@@ -651,7 +651,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > \\
 > &= \frac{1}{3} \begin{bmatrix} -1 & -1 \end{bmatrix}
 > \begin{bmatrix} -1 \\ -1 \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \frac{2}{3}.
 > && \text{(multiply and add)}
@@ -705,7 +705,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > \\
 > &= \frac{1}{3} \begin{bmatrix} 0 & 2 \end{bmatrix}
 > \begin{bmatrix} -2 \\ 4 \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \frac{8}{3}.
 > && \text{(multiply and add)}
@@ -779,7 +779,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (The squared Mahalanobis distance is a weighted sum of squared eigenvector coordinates)** Let $\mathbf{\Sigma}$ be a $p \times p$ [positive definite matrix](linear-algebra-definite-matrices.llms.md#def-positive-definite) with [eigendecomposition](linear-algebra-decompositions.llms.md#def-eigendecomposition) $\mathbf{\Sigma} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$, where $\mathbf{Q}$ has [columns](linear-algebra-matrices.llms.md#def-matrix-column) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_p$ and $\mathbf{\Lambda}$ has [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) $\lambda_1, \ldots, \lambda_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ be vectors in $\mathbb{R}^p$. The [squared Mahalanobis distance](#def-mahalanobis-squared) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $i$ of the squared coordinate of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i$, divided by $\lambda_i$:
+> **Theorem 3 (The squared Mahalanobis distance is a weighted sum of squared eigenvector coordinates)** Let $\mathbf{\Sigma}$ be a $p \times p$ [positive definite matrix](linear-algebra-definite-matrices.llms.md#def-positive-definite) with [eigendecomposition](linear-algebra-decompositions.llms.md#def-eigendecomposition) $\mathbf{\Sigma} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$, where $\mathbf{Q}$ has [columns](linear-algebra-matrices.llms.md#def-matrix-column) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_p$ and $\mathbf{\Lambda}$ has [diagonal entries](linear-algebra-matrices.llms.md#def-diagonal-entry) $\lambda_1, \ldots, \lambda_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ be vectors in $\mathbb{R}^p$. The [squared Mahalanobis distance](#def-mahalanobis-squared) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $i$ of the squared coordinate of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i$, divided by $\lambda_i$:
 >
 > $$\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})^2
 > = \sum_{i=1}^p\frac{\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})\right)\mathclose{}^2}{\lambda_i}.
@@ -954,13 +954,13 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(substitute the vectors and the matrix)}
 > \\
 > &= \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} 2 \cdot 1 + 1 \cdot(-2) \\ 1 \cdot 1 + 2 \cdot(-2) \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} 0 \\ -3 \end{bmatrix}
 > && \text{(multiply and add)}
 > \\
 > &= 1 \cdot 0 + 0 \cdot(-3)
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= 0,
 > && \text{(multiply and add)}
@@ -991,16 +991,16 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(substitute the vectors and the matrix)}
 > \\
 > &= \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= 1
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\
 > &\ne 0.
 > \end{aligned}
 > \tag{20}$$
 >
-> The [off-diagonal entry](linear-algebra-matrix-multiplication.llms.md#def-off-diagonal-entry) $A_{12} = 1$ couples the two coordinate [directions](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction), so the coordinate axes are not $\mathbf{A}$-orthogonal.
+> The [off-diagonal entry](linear-algebra-matrices.llms.md#def-off-diagonal-entry) $A_{12} = 1$ couples the two coordinate [directions](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction), so the coordinate axes are not $\mathbf{A}$-orthogonal.
 
 > **NOTE:**
 >

@@ -287,7 +287,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:32:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:40:08 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -428,7 +428,7 @@
 &amp;= {\mathbf{X}}^{\top}\mathbf{X}
 \end{aligned}
 \tag{5}\]</span></span></p>
-<p>(<a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>), so its inverse is symmetric too (<a href="./linear-algebra-special-matrices.html#cor-inverse-symmetric">Corollary&nbsp;1 in Special Matrices</a>).</p>
+<p>(<a href="./linear-algebra-transposes.html#thm-transpose-product">Theorem&nbsp;2 in Transposes of Sums and Products</a>), so its inverse is symmetric too (<a href="./linear-algebra-special-matrices.html#cor-inverse-symmetric">Corollary&nbsp;1 in Special Matrices</a>).</p>
 <p><strong>Symmetry:</strong> <span id="eq-column-space-projector-symmetric"><span class="math display">\[\begin{aligned}
 {\mathbf{P}_{\mathbf{X}}}^{\top}
 &amp;= {\mathopen{}\left(\mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}\right)\mathclose{}}^{\top}
@@ -592,7 +592,7 @@
 &amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 \end{aligned}
 \]</span></span></p>
-<p>which is <span class="math inline">\(1\)</span> if <span class="math inline">\(i = j\)</span> and <span class="math inline">\(0\)</span> otherwise (<a href="./linear-algebra-orthogonality.html#def-orthonormal-vectors">Definition&nbsp;8 in Orthogonality, Length, and Distance</a>), so <span class="math inline">\({\mathbf{Q}}^{\top} \mathbf{Q} = \mathbf{I}_r\)</span> (<a href="./linear-algebra-matrix-multiplication.html#def-identity-matrix">Definition&nbsp;7 in Matrix Multiplication</a>).</p>
+<p>which is <span class="math inline">\(1\)</span> if <span class="math inline">\(i = j\)</span> and <span class="math inline">\(0\)</span> otherwise (<a href="./linear-algebra-orthogonality.html#def-orthonormal-vectors">Definition&nbsp;8 in Orthogonality, Length, and Distance</a>), so <span class="math inline">\({\mathbf{Q}}^{\top} \mathbf{Q} = \mathbf{I}_r\)</span> (<a href="./linear-algebra-matrix-multiplication.html#def-identity-matrix">Definition&nbsp;3 in Matrix Multiplication</a>).</p>
 <p><strong>The split.</strong> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = \mathbf{Q} {\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>. <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = \mathbf{Q}\,({\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>) is in <span class="math inline">\(\mathcal{C}(\mathbf{Q})\)</span> (<a href="./linear-algebra-column-null-space.html#def-column-space">Definition&nbsp;1 in Column Space and Null Space</a>), which is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_r\right\}\mathclose{} = \mathcal{S}\)</span> (<a href="./linear-algebra-column-null-space.html#thm-column-space-span">Theorem&nbsp;1 in Column Space and Null Space</a>). For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>,</p>
 <p><span id="eqn-72284a10" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -629,7 +629,7 @@
 \begin{aligned}
 {(\mathbf{Q} {\mathbf{Q}}^{\top})}^{\top}
 &amp;= {({\mathbf{Q}}^{\top})}^{\top}\,{\mathbf{Q}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= \mathbf{Q} {\mathbf{Q}}^{\top},
 &amp;&amp; \text{(transposing twice, }\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}

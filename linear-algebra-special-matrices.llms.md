@@ -4,23 +4,23 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 Some special matrices appeared earlier:
 
 - the zero matrix ([Definition 7 in Matrices](linear-algebra-matrices.llms.md#def-zero-matrix)), in the section on matrix addition
-- square matrices ([Definition 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-square-matrix)), in the section on square and identity matrices
-- the identity matrix ([Definition 7 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix)), in that same section
+- [square matrices](linear-algebra-matrices.llms.md#def-square-matrix), in the section that also defines [diagonal entries](linear-algebra-matrices.llms.md#def-diagonal-entry)
+- the [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix), in the section on identity matrices
 
 # 1 Powers, symmetry, and diagonal matrices
 
 > **NOTE:**
 >
-> **Definition 1 (Order of a square matrix)** The **order** of a square matrix ([Definition 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-square-matrix)) is its number of rows, which equals its number of columns.
+> **Definition 1 (Order of a square matrix)** The **order** of a square matrix ([Definition 10 in Matrices](linear-algebra-matrices.llms.md#def-square-matrix)) is its number of rows, which equals its number of columns.
 
 > **NOTE:**
 >
-> **Example 1 (Orders of square matrices)** $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ has order $2$, and $[5]$ has order $1$. A $2 \times 3$ matrix has no order, since it is not square ([Example 5 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#exm-square-matrix)).
+> **Example 1 (Orders of square matrices)** $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ has order $2$, and $[5]$ has order $1$. A $2 \times 3$ matrix has no order, since it is not square ([Example 8 in Matrices](linear-algebra-matrices.llms.md#exm-square-matrix)).
 
 > **NOTE:**
 >
@@ -50,11 +50,11 @@ Some special matrices appeared earlier:
 > && \text{(multiply and add)}
 > \end{aligned}$$
 >
-> A $2 \times 3$ matrix $\mathbf{B}$ is not square ([Definition 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-square-matrix)), so $\mathbf{B}^2$ is not defined; indeed $\mathbf{B} \mathbf{B}$ would multiply a matrix with $3$ columns by one with $2$ rows, which [Definition 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) does not allow.
+> A $2 \times 3$ matrix $\mathbf{B}$ is not square ([Definition 10 in Matrices](linear-algebra-matrices.llms.md#def-square-matrix)), so $\mathbf{B}^2$ is not defined; indeed $\mathbf{B} \mathbf{B}$ would multiply a matrix with $3$ columns by one with $2$ rows, which [Definition 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) does not allow.
 
 > **NOTE:**
 >
-> **Definition 3 (Symmetric matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **symmetric** [\[1\]](#ref-wikipedia_symmetric_matrix) if ${\mathbf{A}}^{\top} = \mathbf{A}$, i.e., $a_{ij} = a_{ji}$ for all $i$ and $j$.
+> **Definition 3 (Symmetric matrix)** A [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$ is **symmetric** [\[1\]](#ref-wikipedia_symmetric_matrix) if ${\mathbf{A}}^{\top} = \mathbf{A}$, i.e., $a_{ij} = a_{ji}$ for all $i$ and $j$.
 
 > **NOTE:**
 >
@@ -74,7 +74,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 4 (Diagonal matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{D}$ is a **diagonal matrix** [\[2\]](#ref-wikipedia_diagonal_matrix) if all off-diagonal entries are zero: $d_{ij} = 0$ whenever $i \neq j$:
+> **Definition 4 (Diagonal matrix)** A [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{D}$ is a **diagonal matrix** [\[2\]](#ref-wikipedia_diagonal_matrix) if all off-diagonal entries are zero: $d_{ij} = 0$ whenever $i \neq j$:
 >
 > $$\mathbf{D} =
 > \begin{bmatrix}
@@ -102,7 +102,7 @@ Some special matrices appeared earlier:
 >
 > **Definition 5 (Matrix inverse)**  
 >
-> For a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$, the **inverse** $\mathbf{A}^{-1}$ (if it exists) is the unique matrix satisfying:
+> For a $p \times p$ [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$, the **inverse** $\mathbf{A}^{-1}$ (if it exists) is the unique matrix satisfying:
 >
 > $$\begin{aligned}
 > \mathbf{A}\,\mathbf{A}^{-1}
@@ -114,7 +114,7 @@ Some special matrices appeared earlier:
 >
 > **Definition 6 (Invertible matrix, non-singular matrix)**  
 >
-> A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **invertible** [\[3\]](#ref-wikipedia_invertible_matrix) (or **non-singular**) if some $p \times p$ matrix $\mathbf{B}$ satisfies
+> A $p \times p$ [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$ is **invertible** [\[3\]](#ref-wikipedia_invertible_matrix) (or **non-singular**) if some $p \times p$ matrix $\mathbf{B}$ satisfies
 >
 > $$\begin{aligned}
 > \mathbf{A}\mathbf{B}
@@ -122,7 +122,7 @@ Some special matrices appeared earlier:
 > &= \mathbf{I}_p,
 > \end{aligned}$$
 >
-> where $\mathbf{I}_p$ is the identity matrix ([Definition 7 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix)). A square matrix that is not invertible is **singular**.
+> where $\mathbf{I}_p$ is the identity matrix ([Definition 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix)). A square matrix that is not invertible is **singular**.
 
 > **NOTE:**
 >
@@ -260,7 +260,7 @@ Some special matrices appeared earlier:
 > && \text{(} \mathbf{I}_p \text{ is symmetric)}
 > \end{aligned}$$
 >
-> So ${\mathopen{}\left(\mathbf{A}^{-1}\right)\mathclose{}}^{\top}$ satisfies [Definition 5](#def-matrix-inverse) for ${\mathbf{A}}^{\top}$. The first step of each display is [Theorem 6 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product).
+> So ${\mathopen{}\left(\mathbf{A}^{-1}\right)\mathclose{}}^{\top}$ satisfies [Definition 5](#def-matrix-inverse) for ${\mathbf{A}}^{\top}$. The first step of each display is [Theorem 2 in Transposes of Sums and Products](linear-algebra-transposes.llms.md#thm-transpose-product).
 
 > **NOTE:**
 >
@@ -381,7 +381,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 7 (Idempotent matrix (projection matrix))** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **idempotent** [\[4\]](#ref-wikipedia_idempotent_matrix), or a **projection matrix** [\[5\]](#ref-wikipedia_projection_linear_algebra), if
+> **Definition 7 (Idempotent matrix (projection matrix))** A [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$ is **idempotent** [\[4\]](#ref-wikipedia_idempotent_matrix), or a **projection matrix** [\[5\]](#ref-wikipedia_projection_linear_algebra), if
 >
 > $$\mathbf{A}^2 = \mathbf{A}$$
 
@@ -416,7 +416,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 8 (Orthogonal projection matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{P}$ is an **orthogonal projection matrix** (also called an **orthogonal projector**) if it is both symmetric ([Definition 3](#def-symmetric-matrix)) and idempotent ([Definition 7](#def-idempotent-matrix)):
+> **Definition 8 (Orthogonal projection matrix)** A [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{P}$ is an **orthogonal projection matrix** (also called an **orthogonal projector**) if it is both symmetric ([Definition 3](#def-symmetric-matrix)) and idempotent ([Definition 7](#def-idempotent-matrix)):
 >
 > $${\mathbf{P}}^{\top} = \mathbf{P}
 > \qquad \text{and} \qquad
@@ -863,7 +863,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 10 (Orthogonal matrix (orthonormal matrix))** A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{Q}$ is **orthogonal** (also called **orthonormal**) [\[6\]](#ref-wikipedia_orthogonal_matrix) if
+> **Definition 10 (Orthogonal matrix (orthonormal matrix))** A $p \times p$ [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{Q}$ is **orthogonal** (also called **orthonormal**) [\[6\]](#ref-wikipedia_orthogonal_matrix) if
 >
 > $$\underbrace{{\mathbf{Q}}^{\top}}_{p \times p}\,\underbrace{\mathbf{Q}}_{p \times p} = \mathbf{I}_p$$
 
@@ -963,7 +963,7 @@ Some special matrices appeared earlier:
 > \end{aligned}
 > \tag{7}$$
 >
-> so $\mathbf{Q}$ is [semi-orthogonal](#def-semi-orthogonal-matrix). It is not a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix), so it is not an [orthogonal matrix](#def-orthogonal-matrix). [Multiplying](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) in the other order does not give $\mathbf{I}_3$:
+> so $\mathbf{Q}$ is [semi-orthogonal](#def-semi-orthogonal-matrix). It is not a [square matrix](linear-algebra-matrices.llms.md#def-square-matrix), so it is not an [orthogonal matrix](#def-orthogonal-matrix). [Multiplying](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) in the other order does not give $\mathbf{I}_3$:
 >
 > $$\begin{aligned}
 > \mathbf{Q}{\mathbf{Q}}^{\top}
@@ -1001,7 +1001,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> *Remark 7* (“Orthonormal matrix” is ambiguous). For a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix), “[orthogonal matrix](#def-orthogonal-matrix)” and “[orthonormal matrix](#def-orthogonal-matrix)” are two names for the same [matrices](linear-algebra-matrices.llms.md#def-matrix), and its [columns](linear-algebra-matrices.llms.md#def-matrix-column) are orthonormal ([Remark 6](#rem-orthogonal-matrix-columns)). Some texts also say “orthonormal matrix”, or even “orthogonal matrix”, for a non-square [matrix with orthonormal columns](#def-semi-orthogonal-matrix) [\[6\]](#ref-wikipedia_orthogonal_matrix). These notes call such a [matrix](linear-algebra-matrices.llms.md#def-matrix) [semi-orthogonal](#def-semi-orthogonal-matrix), and keep the names “orthogonal matrix” and “orthonormal matrix” for square matrices, because only for a square matrix $\mathbf{Q}$ does ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}$ imply $\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}$ ([Example 17](#exm-semi-orthogonal-matrix)).
+> *Remark 7* (“Orthonormal matrix” is ambiguous). For a [square matrix](linear-algebra-matrices.llms.md#def-square-matrix), “[orthogonal matrix](#def-orthogonal-matrix)” and “[orthonormal matrix](#def-orthogonal-matrix)” are two names for the same [matrices](linear-algebra-matrices.llms.md#def-matrix), and its [columns](linear-algebra-matrices.llms.md#def-matrix-column) are orthonormal ([Remark 6](#rem-orthogonal-matrix-columns)). Some texts also say “orthonormal matrix”, or even “orthogonal matrix”, for a non-square [matrix with orthonormal columns](#def-semi-orthogonal-matrix) [\[6\]](#ref-wikipedia_orthogonal_matrix). These notes call such a [matrix](linear-algebra-matrices.llms.md#def-matrix) [semi-orthogonal](#def-semi-orthogonal-matrix), and keep the names “orthogonal matrix” and “orthonormal matrix” for square matrices, because only for a square matrix $\mathbf{Q}$ does ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}$ imply $\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}$ ([Example 17](#exm-semi-orthogonal-matrix)).
 
 > **NOTE:**
 >
@@ -1035,7 +1035,7 @@ Some special matrices appeared earlier:
 > && \text{(definition of the Euclidean norm)}
 > \end{aligned}$$
 >
-> Both norms are nonnegative square roots, so equal squares give $\mathopen{}\left\lVert\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}$. The second step is [Example 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#exm-dot-product-matmul), the third is [Theorem 6 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product), and the fourth is [Theorem 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-matmul-assoc).
+> Both norms are nonnegative square roots, so equal squares give $\mathopen{}\left\lVert\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}$. The second step is [Example 4 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#exm-dot-product-matmul), the third is [Theorem 2 in Transposes of Sums and Products](linear-algebra-transposes.llms.md#thm-transpose-product), and the fourth is [Theorem 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-matmul-assoc).
 
 > **NOTE:**
 >
@@ -1090,7 +1090,7 @@ Some special matrices appeared earlier:
 > \end{aligned}
 > \tag{10}$$
 >
-> The second step uses the [transpose of a product](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product).
+> The second step uses the [transpose of a product](linear-algebra-transposes.llms.md#thm-transpose-product).
 >
 > So $\mathbf{Q}$ [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) [orthogonal vectors](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) to orthogonal vectors, and, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, [keeps Euclidean norms unchanged](#thm-orthogonal-norm). The [columns](linear-algebra-matrices.llms.md#def-matrix-column) being orthonormal ([Remark 6](#rem-orthogonal-matrix-columns)) is a consequence, which is why some texts prefer the name “[orthonormal matrix](#def-orthogonal-matrix)”.
 >

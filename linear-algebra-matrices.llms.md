@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
@@ -569,6 +569,140 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(multiply)}
 > \end{aligned}$$
 
+# 4 Square matrices and diagonal entries
+
+> **NOTE:**
+>
+> **Definition 10 (Square matrix)** A [matrix](#def-matrix) is **square** [\[7\]](#ref-wikipedia_square_matrix) if it has the same number of rows as columns.
+
+> **NOTE:**
+>
+> **Example 8 (Square and not square)** $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ is square ($2$ rows, $2$ columns); $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}$ is not ($2$ rows, $3$ columns).
+
+> **NOTE:**
+>
+> **Definition 11 (Main diagonal)** The **main diagonal** [\[8\]](#ref-wikipedia_main_diagonal) of an $m \times n$ matrix $\mathbf{A}$ is the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of its entries $a_{11}, a_{22}, \ldots, a_{kk}$, where $k$ is the smaller of $m$ and $n$.
+
+> **NOTE:**
+>
+> **Definition 12 (Diagonal entry)** The entries on the main diagonal ([Definition 11](#def-main-diagonal)) of a matrix $\mathbf{A}$ are the **diagonal entries** of $\mathbf{A}$.
+
+> **NOTE:**
+>
+> **Definition 13 (Off-diagonal entry)** In an $m \times n$ matrix $\mathbf{A}$ with main diagonal ([Definition 11](#def-main-diagonal)), every entry $a_{ij}$ with $i \ne j$ is an **off-diagonal entry**.
+
+> **NOTE:**
+>
+> **Example 9 (Diagonal entries of a square and a non-square matrix)**  
+>
+> - For $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, the [diagonal entries](#def-diagonal-entry) are $a_{11} = 1$ and $a_{22} = 4$, and the [off-diagonal entries](#def-off-diagonal-entry) are $a_{12} = 2$ and $a_{21} = 3$.
+> - For $\mathbf{B} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}$, which has two [rows](#def-matrix-row) and three [columns](#def-matrix-column), the [main diagonal](#def-main-diagonal) stops at the second column. The diagonal entries are $b_{11} = 1$ and $b_{22} = 5$. The other four entries, $2$, $3$, $4$, and $6$, are off-diagonal.
+>
+> [Figure 1](#fig-main-diagonal) shades the diagonal entries of both [matrices](#def-matrix).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > entries_a <- c(1, 3, 2, 4)
+> > entries_b <- c(1, 4, 2, 5, 3, 6)
+> > mat_a <- matrix(entries_a, nrow = 2)
+> > mat_b <- matrix(entries_b, nrow = 2)
+> > matrices <- list(mat_a, mat_b)
+> > panel_names <- c("A", "B")
+> > panels <- tibble::tibble(panel = panel_names, mat = matrices)
+> > cells <- panels |>
+> >   dplyr::rowwise(panel) |>
+> >   dplyr::reframe(
+> >     row = as.vector(row(mat)),
+> >     column = as.vector(col(mat)),
+> >     entry = as.vector(mat)
+> >   ) |>
+> >   dplyr::mutate(
+> >     is_shaded = row == column,
+> >     row = as.character(row),
+> >     column = as.character(column)
+> >   )
+> > shades <- c("TRUE" = "#E69F00", "FALSE" = "white")
+> > # No tick labels: the panels differ in size, so shared ticks would number
+> > # rows and columns that the smaller matrices do not have.
+> > blank <- ggplot2::element_blank()
+> > large_text <- ggplot2::element_text(size = 13)
+> >
+> > cells |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = column, y = row, fill = is_shaded) +
+> >   ggplot2::geom_tile(colour = "grey40") +
+> >   ggplot2::geom_text(ggplot2::aes(label = entry), size = 5) +
+> >   ggplot2::facet_wrap(
+> >     ggplot2::vars(panel),
+> >     nrow = 1,
+> >     labeller = ggplot2::label_parsed
+> >   ) +
+> >   ggplot2::scale_y_discrete(limits = rev) +
+> >   ggplot2::scale_fill_manual(values = shades, guide = "none") +
+> >   ggplot2::coord_fixed() +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(
+> >     panel.grid = blank,
+> >     axis.text = blank,
+> >     strip.text = large_text
+> >   )
+> > ```
+> >
+> > [![Two number grids. A has rows 1, 2 and 3, 4, and its shaded entries, 1 and 4, run from corner to corner. B has rows 1, 2, 3 and 4, 5, 6, and its shaded entries, 1 and 5, stop at the second column.](linear-algebra-matrices_files/figure-html/main-diagonal-plot-1.png)](linear-algebra-matrices_files/figure-html/main-diagonal-plot-1.png "Figure 1: The diagonal entries, shaded, are the ones whose row number equals their column number.")
+> >
+> > Figure 1: The [diagonal entries](#def-diagonal-entry), shaded, are the ones whose [row](#def-matrix-row) number equals their [column](#def-matrix-column) number.
+
+> **NOTE:**
+>
+> **Exercise 16 (The main diagonal of a tall matrix)** The [main diagonal](#def-main-diagonal) of a [matrix](#def-matrix) that is not [square](#def-square-matrix) stops when it runs out of [row](#def-matrix-row)s or [column](#def-matrix-column)s, whichever comes first. A tall matrix, with more rows than columns, runs out of columns first. Let
+>
+> $$\mathbf{E} = \begin{bmatrix} 7 & -2 \\ 1 & 3 \\ 0 & 5 \\ 4 & -6 \end{bmatrix}.$$
+>
+> Find the main diagonal of $\mathbf{E}$.
+>
+> > **TIP:**
+> >
+> > Find $m$, $n$ and $k$ in [Definition 11](#def-main-diagonal).
+
+> **NOTE:**
+>
+> *Solution 16*. Let $e_{ij}$ denote the entry of $\mathbf{E}$ in [row](#def-matrix-row) $i$ and [column](#def-matrix-column) $j$. $\mathbf{E}$ is $4 \times 2$, so $m = 4$, $n = 2$ and $k = 2$. The [main diagonal](#def-main-diagonal) of $\mathbf{E}$ is therefore the list $e_{11}, e_{22}$, that is, $7, 3$. The list stops at $e_{22}$ because $\mathbf{E}$ has no third [column](#def-matrix-column). It therefore has no entry $e_{33}$.
+
+> **NOTE:**
+>
+> **Exercise 17 (Adding the diagonal entries of a square matrix)** The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [diagonal entries](#def-diagonal-entry) of a [square matrix](#def-square-matrix) summarizes that [matrix](#def-matrix) in one number, called its [trace](linear-algebra-trace.llms.md#def-trace). Let
+>
+> $$\mathbf{F} = \begin{bmatrix} 2 & 5 & -1 \\ 0 & -3 & 8 \\ 4 & 1 & 6 \end{bmatrix}.$$
+>
+> Find the sum of the diagonal entries of $\mathbf{F}$.
+>
+> > **TIP:**
+> >
+> > Find the [main diagonal](#def-main-diagonal) of $\mathbf{F}$ first.
+
+> **NOTE:**
+>
+> *Solution 17*. Let $f_{ij}$ denote the entry of $\mathbf{F}$ in [row](#def-matrix-row) $i$ and [column](#def-matrix-column) $j$. $\mathbf{F}$ is $3 \times 3$, so its [diagonal entries](#def-diagonal-entry) are $f_{11} = 2$, $f_{22} = -3$ and $f_{33} = 6$, and adding them gives
+>
+> $$f_{11} + f_{22} + f_{33} = 2 + (-3) + 6 = 5.$$
+
+> **NOTE:**
+>
+> **Exercise 18 (Counting the off-diagonal entries of a square matrix)** In a table of pairwise comparisons among several items, the [off-diagonal entries](#def-off-diagonal-entry) are the comparisons between two different items, so counting them counts the ordered pairs of different items. Let $\mathbf{A}$ be a $5 \times 5$ [matrix](#def-matrix), so $\mathbf{A}$ is [square](#def-square-matrix).
+>
+> How many off-diagonal entries does $\mathbf{A}$ have?
+>
+> > **TIP:**
+> >
+> > Count all the entries, then subtract the [diagonal entries](#def-diagonal-entry).
+
+> **NOTE:**
+>
+> *Solution 18*. $\mathbf{A}$ has $5 \cdot 5 = 25$ entries. Its [diagonal entries](#def-diagonal-entry) are the $5$ entries $a_{ii}$, $i = 1, \ldots, 5$, and every other entry has $i \ne j$, so $\mathbf{A}$ has $25 - 5 = 20$ [off-diagonal entries](#def-off-diagonal-entry).
+
 # Definitions on this page
 
 - [Definition 1 (Matrix)](#def-matrix)
@@ -580,6 +714,10 @@ Last modified: 2026-12-23 13:32:44 (PST)
 - [Definition 7 (Zero matrix)](#def-zero-matrix)
 - [Definition 8 (Matrix addition)](#def-matrix-addition)
 - [Definition 9 (Scalar multiplication)](#def-scalar-mult)
+- [Definition 10 (Square matrix)](#def-square-matrix)
+- [Definition 11 (Main diagonal)](#def-main-diagonal)
+- [Definition 12 (Diagonal entry)](#def-diagonal-entry)
+- [Definition 13 (Off-diagonal entry)](#def-off-diagonal-entry)
 
 Back to top
 
@@ -608,3 +746,11 @@ Wikipedia contributors, “Matrix addition — Wikipedia, the free encyclopedia.
 \[6\]
 
 Wikipedia contributors, “Scalar multiplication — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scalar_multiplication>
+
+\[7\]
+
+Wikipedia contributors, “Square matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Square_matrix>
+
+\[8\]
+
+Wikipedia contributors, “Main diagonal — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Main_diagonal>

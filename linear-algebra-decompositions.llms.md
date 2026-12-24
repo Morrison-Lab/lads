@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 Matrix Decompositions
 
 > **NOTE:**
 >
-> **Definition 1 (Eigenvalue)** Let $\mathbf{A}$ be a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix). A real number $\lambda$ is an **eigenvalue** of $\mathbf{A}$ if some real vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of length $p$ satisfies
+> **Definition 1 (Eigenvalue)** Let $\mathbf{A}$ be a $p \times p$ [square matrix](linear-algebra-matrices.llms.md#def-square-matrix). A real number $\lambda$ is an **eigenvalue** of $\mathbf{A}$ if some real vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of length $p$ satisfies
 >
 > $$\underbrace{\mathbf{A}}_{p \times p}\,\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{p \times 1}
 > = \lambda\,\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{p \times 1}$$
@@ -236,7 +236,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\,{\mathbf{A}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\,\mathbf{A}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
 > && \text{(} \mathbf{A} \text{ is symmetric)}
@@ -818,7 +818,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(transposing twice changes nothing)}
 > \end{aligned}$$
 >
-> The first step is [Theorem 6 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product), and the second follows from [Definition 6 in Matrices](linear-algebra-matrices.llms.md#def-matrix-transpose), which swaps rows and columns, so swapping them again restores $\mathbf{A}$.
+> The first step is [Theorem 2 in Transposes of Sums and Products](linear-algebra-transposes.llms.md#thm-transpose-product), and the second follows from [Definition 6 in Matrices](linear-algebra-matrices.llms.md#def-matrix-transpose), which swaps rows and columns, so swapping them again restores $\mathbf{A}$.
 >
 > **The factorization.**
 >

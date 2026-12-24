@@ -348,7 +348,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:32:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:40:08 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-generalized-inverse" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Generalized inverses and linear systems</h2>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
@@ -609,19 +609,19 @@
 &amp;&amp; \text{(condition 3 for } \mathbf{G}_1 \text{)}
 \\
 &amp;= {\mathbf{G}_1}^{\top}\,{\mathbf{A}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{G}_1}^{\top}\,{(\mathbf{A} \mathbf{G}_2 \mathbf{A})}^{\top}
 &amp;&amp; \text{(condition 1 for } \mathbf{G}_2 \text{)}
 \\
 &amp;= {\mathbf{G}_1}^{\top}\,{\mathbf{A}}^{\top}\,{\mathbf{G}_2}^{\top}\,{\mathbf{A}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{, twice)}
 \\
 &amp;= ({\mathbf{G}_1}^{\top}\,{\mathbf{A}}^{\top})\,({\mathbf{G}_2}^{\top}\,{\mathbf{A}}^{\top})
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{A} \mathbf{G}_1)}^{\top}\,{(\mathbf{A} \mathbf{G}_2)}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{, twice)}
 \\
 &amp;= (\mathbf{A} \mathbf{G}_1)(\mathbf{A} \mathbf{G}_2)
 &amp;&amp; \text{(condition 3 for } \mathbf{G}_1 \text{ and } \mathbf{G}_2 \text{)}
@@ -641,19 +641,19 @@
 &amp;&amp; \text{(condition 4 for } \mathbf{G}_1 \text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}\,{\mathbf{G}_1}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {(\mathbf{A} \mathbf{G}_2 \mathbf{A})}^{\top}\,{\mathbf{G}_1}^{\top}
 &amp;&amp; \text{(condition 1 for } \mathbf{G}_2 \text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}\,{\mathbf{G}_2}^{\top}\,{\mathbf{A}}^{\top}\,{\mathbf{G}_1}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{, twice)}
 \\
 &amp;= ({\mathbf{A}}^{\top}\,{\mathbf{G}_2}^{\top})\,({\mathbf{A}}^{\top}\,{\mathbf{G}_1}^{\top})
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{G}_2 \mathbf{A})}^{\top}\,{(\mathbf{G}_1 \mathbf{A})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{, twice)}
 \\
 &amp;= (\mathbf{G}_2 \mathbf{A})(\mathbf{G}_1 \mathbf{A})
 &amp;&amp; \text{(condition 4 for } \mathbf{G}_2 \text{ and } \mathbf{G}_1 \text{)}
@@ -726,7 +726,7 @@ r
 &amp;&amp; \text{(}\href{linear-algebra-rank-nullity.html#cor-rank-bound}{\text{Corollary~1 in Rank-Nullity and Rank Factorization}}\text{, } \mathbf{C} \text{ has } r \text{ columns)}
 \end{aligned}
 \]</span></span></p>
-<p>and, using <span class="math inline">\({(\mathbf{C} \mathbf{R})}^{\top} = {\mathbf{R}}^{\top} {\mathbf{C}}^{\top}\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>),</p>
+<p>and, using <span class="math inline">\({(\mathbf{C} \mathbf{R})}^{\top} = {\mathbf{R}}^{\top} {\mathbf{C}}^{\top}\)</span> (<a href="./linear-algebra-transposes.html#thm-transpose-product">Theorem&nbsp;2 in Transposes of Sums and Products</a>),</p>
 <p><span id="eqn-a0b8c969" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 r
@@ -747,7 +747,7 @@ r
 &amp;= {\mathbf{C}}^{\top} \mathbf{C}
 \end{aligned}
 \]</span></span></p>
-<p>(<a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>, <a href="./linear-algebra-matrices.html#def-matrix-transpose">Definition&nbsp;6 in Matrices</a>), and likewise for <span class="math inline">\(\mathbf{R} {\mathbf{R}}^{\top}\)</span>. Write <span class="math inline">\(\mathbf{S} \stackrel{\text{def}}{=}(\mathbf{R} {\mathbf{R}}^{\top})^{-1}\)</span> and <span class="math inline">\(\mathbf{T} \stackrel{\text{def}}{=}({\mathbf{C}}^{\top} \mathbf{C})^{-1}\)</span>, both symmetric (<a href="./linear-algebra-special-matrices.html#cor-inverse-symmetric">Corollary&nbsp;1 in Special Matrices</a>), and <span class="math inline">\(\mathbf{G} \stackrel{\text{def}}{=}{\mathbf{R}}^{\top} \mathbf{S} \mathbf{T} {\mathbf{C}}^{\top}\)</span>.</p>
+<p>(<a href="./linear-algebra-transposes.html#thm-transpose-product">Theorem&nbsp;2 in Transposes of Sums and Products</a>, <a href="./linear-algebra-matrices.html#def-matrix-transpose">Definition&nbsp;6 in Matrices</a>), and likewise for <span class="math inline">\(\mathbf{R} {\mathbf{R}}^{\top}\)</span>. Write <span class="math inline">\(\mathbf{S} \stackrel{\text{def}}{=}(\mathbf{R} {\mathbf{R}}^{\top})^{-1}\)</span> and <span class="math inline">\(\mathbf{T} \stackrel{\text{def}}{=}({\mathbf{C}}^{\top} \mathbf{C})^{-1}\)</span>, both symmetric (<a href="./linear-algebra-special-matrices.html#cor-inverse-symmetric">Corollary&nbsp;1 in Special Matrices</a>), and <span class="math inline">\(\mathbf{G} \stackrel{\text{def}}{=}{\mathbf{R}}^{\top} \mathbf{S} \mathbf{T} {\mathbf{C}}^{\top}\)</span>.</p>
 <p><strong>Two products.</strong></p>
 <p><span id="eqn-76ff11ad" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -792,10 +792,10 @@ r
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{T} {\mathbf{C}}^{\top})}^{\top}\,{\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {({\mathbf{C}}^{\top})}^{\top}\,{\mathbf{T}}^{\top}\,{\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= \mathbf{C}\,{\mathbf{T}}^{\top}\,{\mathbf{C}}^{\top}
 &amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
@@ -814,10 +814,10 @@ r
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{S} \mathbf{R})}^{\top}\,{({\mathbf{R}}^{\top})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top}\,{\mathbf{S}}^{\top}\,{({\mathbf{R}}^{\top})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top}\,{\mathbf{S}}^{\top}\,\mathbf{R}
 &amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
@@ -921,7 +921,7 @@ r
 = \mathbf{A}\,{\mathopen{}\left({\mathopen{}\left(({\mathbf{A}}^{\top} \mathbf{A})\right)\mathclose{}}^{-1}\right)\mathclose{}}^{\top}\,{\mathbf{A}}^{\top}
 = \mathbf{A}\,{\mathopen{}\left({({\mathbf{A}}^{\top} \mathbf{A})}^{\top}\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top}
 = \mathbf{A}\,{\mathopen{}\left(({\mathbf{A}}^{\top} \mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top}
-= \mathbf{A} \mathbf{G}\)</span>, by <a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>, <a href="./linear-algebra-special-matrices.html#thm-inverse-transpose">Theorem&nbsp;2 in Special Matrices</a>, and because <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A}\)</span> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>.</li>
+= \mathbf{A} \mathbf{G}\)</span>, by <a href="./linear-algebra-transposes.html#thm-transpose-product">Theorem&nbsp;2 in Transposes of Sums and Products</a>, <a href="./linear-algebra-special-matrices.html#thm-inverse-transpose">Theorem&nbsp;2 in Special Matrices</a>, and because <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A}\)</span> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>.</li>
 </ul>
 <p><strong>Part 2.</strong> <span class="math inline">\(\operatorname{rank}(\mathbf{A} {\mathbf{A}}^{\top}) = \operatorname{rank}(\mathbf{A}) = m\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-transpose">Theorem&nbsp;4 in Rank-Nullity and Rank Factorization</a>), and <span class="math inline">\(\mathbf{A} {\mathbf{A}}^{\top}\)</span> is <span class="math inline">\(m \times m\)</span>, so it is invertible (<a href="./linear-algebra-diagonalization.html#thm-invertible-rank">Theorem&nbsp;1 in Similarity and Diagonalization</a>). Let <span class="math inline">\(\mathbf{G} = {\mathbf{A}}^{\top}\,{\mathopen{}\left((\mathbf{A} {\mathbf{A}}^{\top})\right)\mathclose{}}^{-1}\)</span>. Then <span class="math inline">\(\mathbf{A} \mathbf{G} = \mathbf{A} {\mathbf{A}}^{\top}\,{\mathopen{}\left((\mathbf{A} {\mathbf{A}}^{\top})\right)\mathclose{}}^{-1} = \mathbf{I}_m\)</span> (<a href="./linear-algebra-special-matrices.html#def-matrix-inverse">Definition&nbsp;5 in Special Matrices</a>).</p>
 <ul>
@@ -931,7 +931,7 @@ r
 <li>Condition 4: <span class="math inline">\({(\mathbf{G} \mathbf{A})}^{\top}
 = {\mathbf{A}}^{\top}\,{\mathopen{}\left({\mathopen{}\left((\mathbf{A} {\mathbf{A}}^{\top})\right)\mathclose{}}^{-1}\right)\mathclose{}}^{\top}\,\mathbf{A}
 = {\mathbf{A}}^{\top}\,{\mathopen{}\left((\mathbf{A} {\mathbf{A}}^{\top})\right)\mathclose{}}^{-1}\,\mathbf{A}
-= \mathbf{G} \mathbf{A}\)</span>, by <a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>, <a href="./linear-algebra-special-matrices.html#thm-inverse-transpose">Theorem&nbsp;2 in Special Matrices</a>, and because <span class="math inline">\(\mathbf{A} {\mathbf{A}}^{\top}\)</span> is symmetric.</li>
+= \mathbf{G} \mathbf{A}\)</span>, by <a href="./linear-algebra-transposes.html#thm-transpose-product">Theorem&nbsp;2 in Transposes of Sums and Products</a>, <a href="./linear-algebra-special-matrices.html#thm-inverse-transpose">Theorem&nbsp;2 in Special Matrices</a>, and because <span class="math inline">\(\mathbf{A} {\mathbf{A}}^{\top}\)</span> is symmetric.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-moore-penrose-full-rank" class="theorem example">
@@ -952,14 +952,14 @@ r
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-moore-penrose-eigendecomposition" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (The Moore-Penrose inverse of a symmetric matrix from its eigendecomposition)</strong></span> Let <span class="math inline">\(\mathbf{S} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}\)</span> be an eigendecomposition (<a href="./linear-algebra-decompositions.html#def-eigendecomposition">Definition&nbsp;3 in Eigenvalues and Matrix Decompositions</a>) of a <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric matrix</a> <span class="math inline">\(\mathbf{S}\)</span>, with <a href="./linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entries</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_p\)</span> in the <a href="./linear-algebra-special-matrices.html#def-diagonal-matrix">diagonal matrix</a> <span class="math inline">\(\mathbf{\Lambda}\)</span>. Let <span class="math inline">\(\mathbf{\Lambda}^+\)</span> be the diagonal matrix with <span class="math inline">\(j\)</span>th <a href="./linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entry</a> <span class="math inline">\(1/\lambda_j\)</span> if <span class="math inline">\(\lambda_j \ne 0\)</span> and <span class="math inline">\(0\)</span> if <span class="math inline">\(\lambda_j = 0\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Theorem 8 (The Moore-Penrose inverse of a symmetric matrix from its eigendecomposition)</strong></span> Let <span class="math inline">\(\mathbf{S} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}\)</span> be an eigendecomposition (<a href="./linear-algebra-decompositions.html#def-eigendecomposition">Definition&nbsp;3 in Eigenvalues and Matrix Decompositions</a>) of a <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric matrix</a> <span class="math inline">\(\mathbf{S}\)</span>, with <a href="./linear-algebra-matrices.html#def-diagonal-entry">diagonal entries</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_p\)</span> in the <a href="./linear-algebra-special-matrices.html#def-diagonal-matrix">diagonal matrix</a> <span class="math inline">\(\mathbf{\Lambda}\)</span>. Let <span class="math inline">\(\mathbf{\Lambda}^+\)</span> be the diagonal matrix with <span class="math inline">\(j\)</span>th <a href="./linear-algebra-matrices.html#def-diagonal-entry">diagonal entry</a> <span class="math inline">\(1/\lambda_j\)</span> if <span class="math inline">\(\lambda_j \ne 0\)</span> and <span class="math inline">\(0\)</span> if <span class="math inline">\(\lambda_j = 0\)</span>. Then</p>
 <p><span id="eqn-3c6ad3d4" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{S}^+ = \mathbf{Q}\mathbf{\Lambda}^+{\mathbf{Q}}^{\top}.
 \]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{G} = \mathbf{Q}\mathbf{\Lambda}^+{\mathbf{Q}}^{\top}\)</span>. By <a href="#/thm-moore-penrose-unique" class="quarto-xref">Theorem&nbsp;5</a>, it is enough to show that <span class="math inline">\(\mathbf{G}\)</span> satisfies the four conditions of <a href="#/def-moore-penrose" class="quarto-xref">Definition&nbsp;2</a> for <span class="math inline">\(\mathbf{S}\)</span>.</p>
-<p><strong>Two facts about the diagonal matrices.</strong> The <span class="math inline">\(j\)</span>th <a href="./linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entry</a> of <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\mathbf{\Lambda}\)</span> is <span class="math inline">\(\lambda_j \cdot (1/\lambda_j) \cdot \lambda_j = \lambda_j\)</span> if <span class="math inline">\(\lambda_j \ne 0\)</span>, and <span class="math inline">\(0 = \lambda_j\)</span> if <span class="math inline">\(\lambda_j = 0\)</span>. So <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\mathbf{\Lambda} = \mathbf{\Lambda}\)</span>. In the same way, <span class="math inline">\(\mathbf{\Lambda}^+\mathbf{\Lambda}\mathbf{\Lambda}^+ = \mathbf{\Lambda}^+\)</span>. Both <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\)</span> and <span class="math inline">\(\mathbf{\Lambda}^+\mathbf{\Lambda}\)</span> are diagonal, so each is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>.</p>
+<p><strong>Two facts about the diagonal matrices.</strong> The <span class="math inline">\(j\)</span>th <a href="./linear-algebra-matrices.html#def-diagonal-entry">diagonal entry</a> of <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\mathbf{\Lambda}\)</span> is <span class="math inline">\(\lambda_j \cdot (1/\lambda_j) \cdot \lambda_j = \lambda_j\)</span> if <span class="math inline">\(\lambda_j \ne 0\)</span>, and <span class="math inline">\(0 = \lambda_j\)</span> if <span class="math inline">\(\lambda_j = 0\)</span>. So <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\mathbf{\Lambda} = \mathbf{\Lambda}\)</span>. In the same way, <span class="math inline">\(\mathbf{\Lambda}^+\mathbf{\Lambda}\mathbf{\Lambda}^+ = \mathbf{\Lambda}^+\)</span>. Both <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\)</span> and <span class="math inline">\(\mathbf{\Lambda}^+\mathbf{\Lambda}\)</span> are diagonal, so each is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>.</p>
 <p><strong>Conditions 1 and 2.</strong></p>
 <p><span id="eqn-6d2ad48e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1046,7 +1046,7 @@ r
 &amp;&amp; \text{(condition 3 for } \mathbf{A}^+ \text{)}
 \\
 &amp;= {(\mathbf{A}\mathbf{A}^+\mathbf{A})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}.
 &amp;&amp; \text{(condition 1 for } \mathbf{A}^+ \text{)}
@@ -1063,7 +1063,7 @@ r
 &amp;&amp; ({\mathbf{A}}^{\top}\,\mathbf{A}\mathbf{A}^+ = {\mathbf{A}}^{\top})
 \\
 &amp;= {(\mathbf{A}^+\mathbf{A})}^{\top},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \end{aligned}
 \]</span></span></p>
 <p>which is <span class="math inline">\(\mathbf{A}^+\mathbf{A}\)</span> by condition 4 for <span class="math inline">\(\mathbf{A}^+\)</span>. Hence <span class="math inline">\(\mathbf{M}\mathbf{G} = \mathbf{A}^+\mathbf{A}\)</span>, and it is symmetric, which is condition 3 for <span class="math inline">\(\mathbf{G}\)</span>.</p>
@@ -1075,7 +1075,7 @@ r
 &amp;&amp; \text{(definitions of } \mathbf{G} \text{ and } \mathbf{M} \text{)}
 \\
 &amp;= \mathbf{A}^+\,{(\mathbf{A}\mathbf{A}^+)}^{\top}\,\mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= \mathbf{A}^+\mathbf{A}\mathbf{A}^+\mathbf{A}
 &amp;&amp; \text{(condition 3 for } \mathbf{A}^+ \text{)}
@@ -1096,7 +1096,7 @@ r
 &amp;&amp; \text{(condition 4 for } \mathbf{A}^+ \text{)}
 \\
 &amp;= {(\mathbf{A}\mathbf{A}^+\mathbf{A})}^{\top}\,\mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}\mathbf{A}
 &amp;&amp; \text{(condition 1 for } \mathbf{A}^+ \text{)}
@@ -1146,7 +1146,7 @@ r
 &amp;&amp; \text{(}\href{#thm-moore-penrose-gram}{\text{Theorem~9}}\text{)}
 \\
 &amp;= \mathbf{A}^+\,{(\mathbf{A}\mathbf{A}^+)}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= \mathbf{A}^+\mathbf{A}\mathbf{A}^+
 &amp;&amp; \text{(condition 3 of }\href{#def-moore-penrose}{\text{Definition~2}}\text{)}
@@ -1169,10 +1169,10 @@ r
 <p>which is <span class="math inline">\(\mathbf{A}^+\)</span>, as <a href="#/cor-moore-penrose-gram" class="quarto-xref">Corollary&nbsp;1</a> states.</p>
 </div>
 </section><section class="slide level2"><div id="def-consistent-system" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Consistent linear system)</strong></span> A linear system (<a href="./linear-algebra-matrix-multiplication.html#def-linear-system">Definition&nbsp;9 in Matrix Multiplication</a>) <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, with <span class="math inline">\(\mathbf{A}\)</span> an <span class="math inline">\(m \times n\)</span> matrix and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>, is <strong>consistent</strong> <span class="citation" data-cites="wikipedia_consistent_and_inconsistent_equations"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> if it has at least one solution <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^n\)</span>, and <strong>inconsistent</strong> otherwise.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Consistent linear system)</strong></span> A linear system (<a href="./linear-algebra-matrix-multiplication.html#def-linear-system">Definition&nbsp;5 in Matrix Multiplication</a>) <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, with <span class="math inline">\(\mathbf{A}\)</span> an <span class="math inline">\(m \times n\)</span> matrix and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>, is <strong>consistent</strong> <span class="citation" data-cites="wikipedia_consistent_and_inconsistent_equations"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> if it has at least one solution <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^n\)</span>, and <strong>inconsistent</strong> otherwise.</p>
 </div>
 </section><section class="slide level2"><div id="exm-consistent-system" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (A consistent system and an inconsistent one)</strong></span> With <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{A}\,(x_1, x_2) = (x_1, 0)\)</span> (<a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">Definition&nbsp;8 in Matrix Multiplication</a>).</p>
+<p><span class="theorem-title"><strong>Example 13 (A consistent system and an inconsistent one)</strong></span> With <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{A}\,(x_1, x_2) = (x_1, 0)\)</span> (<a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">Definition&nbsp;4 in Matrix Multiplication</a>).</p>
 <ul>
 <li>
 <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (2, 0)\)</span> is consistent: <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (2, 0)\)</span> is a solution.</li>

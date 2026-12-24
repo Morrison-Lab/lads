@@ -9,16 +9,18 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Linear Algebra for Data Science – Matrices</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Linear Algebra for Data Science – Matrices</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -36,6 +38,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -57,9 +125,8 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
-  
-  <script type="text/javascript" charset="UTF-8">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
+<script type="text/javascript" charset="UTF-8">
   document.addEventListener('DOMContentLoaded', function () {
   cookieconsent.run({
     "notice_banner_type":"simple",
@@ -74,13 +141,11 @@
   "language":"en"
     });
   });
-  </script> 
-    
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -168,7 +233,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -180,8 +245,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -210,7 +274,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -275,27 +339,21 @@
       init();
     }
   })();
-  </script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Matrices</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Matrices</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:32:42 (PST)</p>
-</section>
-<section class="slide level2">
-
-<p><span id="matrices"></span></p>
-</section>
-<section class="slide level2">
-
-<div id="def-matrix" class="theorem definition">
+  <p class="date">Last modified: 2026-12-23 16:40:08 (PST)</p>
+</section><section class="slide level2"><p><span id="matrices"></span></p>
+</section><section class="slide level2"><div id="def-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Matrix)</strong></span> A <strong>matrix</strong> <span class="citation" data-cites="wikipedia_matrix_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> of dimensions <span class="math inline">\(m \times n\)</span> is a rectangular array of <span class="math inline">\(m \cdot n\)</span> numbers, arranged in <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns:</p>
 <p><span id="eqn-8b602840" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} =
@@ -307,10 +365,7 @@ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
 \end{bmatrix}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-matrix-entries" class="proof remark">
+</section><section class="slide level2"><div id="rem-matrix-entries" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Matrix entries, and vectors as matrices). </span>The entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span> is written <span class="math inline">\(a_{ij}\)</span> or <span class="math inline">\((\mathbf{A})_{ij}\)</span>. For example, for the <span class="math inline">\(2 \times 3\)</span> matrix</p>
 <p><span id="eqn-92d2e40b" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} =
@@ -322,16 +377,10 @@ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
 <p><span class="math inline">\(a_{12} = 2\)</span> and <span class="math inline">\(a_{23} = 6\)</span>.</p>
 <p>A column vector of length <span class="math inline">\(p\)</span> is a <span class="math inline">\(p \times 1\)</span> matrix, and a row vector of length <span class="math inline">\(p\)</span> is a <span class="math inline">\(1 \times p\)</span> matrix. For example, the column vector <span class="math inline">\((7, 8)\)</span> is a <span class="math inline">\(2 \times 1\)</span> matrix, and the row vector <span class="math inline">\([7,\; 8]\)</span> is a <span class="math inline">\(1 \times 2\)</span> matrix.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-matrix-equality" class="theorem definition">
+</section><section class="slide level2"><div id="def-matrix-equality" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Equal matrices)</strong></span> Two <a href="#/def-matrix">matrices</a> <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are <strong>equal</strong>, written <span class="math inline">\(\mathbf{A} = \mathbf{B}\)</span>, if both are <span class="math inline">\(m \times n\)</span> and <span class="math inline">\(a_{ij} = b_{ij}\)</span> for every <span class="math inline">\(i = 1, \ldots, m\)</span> and <span class="math inline">\(j = 1, \ldots, n\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-matrix-equality" class="theorem example">
+</section><section class="slide level2"><div id="exm-matrix-equality" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Equal and unequal matrices)</strong></span> <span id="eqn-d30d09f4" class="equation-anchor-auto"><span class="math display">\[
 \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix},
 \qquad
@@ -342,10 +391,7 @@ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
 <p>The second pair differs in one entry. The third pair lists the same four numbers in the same order, but one <a href="#/def-matrix">matrix</a> is <span class="math inline">\(1 \times 4\)</span> and the other <span class="math inline">\(2 \times 2\)</span>, so the two are not <a href="#/def-matrix-equality">equal</a>.</p>
 <!-- no-figure: the displayed matrices are the whole example -->
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matrix-equality-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matrix-equality-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Solving for an unknown entry)</strong></span> Two <a href="#/def-matrix">matrices</a> are <a href="#/def-matrix-equality">equal</a> only when every pair of matching entries agrees, so one matrix equation stands for several equations between numbers. Let</p>
 <p><span id="eqn-7eaf06b2" class="equation-anchor-auto"><span class="math display">\[
 \begin{bmatrix} 2 &amp; x + 1 \\ 0 &amp; 5 \end{bmatrix}
@@ -366,10 +412,7 @@ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matrix-equality-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-matrix-equality-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Both <a href="#/def-matrix">matrices</a> are <span class="math inline">\(2 \times 2\)</span>, so they are <a href="#/def-matrix-equality">equal</a> when their entries in each position agree. Three positions already agree, and the entries in position <span class="math inline">\((1, 2)\)</span> give</p>
 <p><span id="eqn-95526859" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -381,36 +424,24 @@ x &amp;= 3.
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-matrix-row" class="theorem definition">
+</section><section class="slide level2"><div id="def-matrix-row" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Row of a matrix)</strong></span> The <span class="math inline">\(i\)</span>th <strong>row</strong> of an <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the <span class="math inline">\(1 \times n\)</span> row vector of the entries in row <span class="math inline">\(i\)</span>:</p>
 <p><span id="eqn-a20d448e" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A}_{i,:} = \begin{bmatrix} a_{i1} &amp; a_{i2} &amp; \cdots &amp; a_{in} \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-matrix-column" class="theorem definition">
+</section><section class="slide level2"><div id="def-matrix-column" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Column of a matrix)</strong></span> The <span class="math inline">\(j\)</span>th <strong>column</strong> of an <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the <a href="./linear-algebra-vectors.html#def-column-vector">column vector</a> of the entries in column <span class="math inline">\(j\)</span>:</p>
 <p><span id="eqn-90337214" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A}_{:,j} =
 \begin{bmatrix} a_{1j} \\ a_{2j} \\ \vdots \\ a_{mj} \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-matrix-rows-columns" class="theorem example">
+</section><section class="slide level2"><div id="exm-matrix-rows-columns" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Rows and columns of a matrix)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>, the <a href="#/def-matrix-row">rows</a> are <span class="math inline">\(\mathbf{A}_{1,:} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{A}_{2,:} = \begin{bmatrix} 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>, and the <a href="#/def-matrix-column">columns</a> are <span class="math inline">\(\mathbf{A}_{:,1} = \begin{bmatrix} 1 \\ 4 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{A}_{:,2} = \begin{bmatrix} 2 \\ 5 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{A}_{:,3} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}\)</span>.</p>
 <!-- no-figure: the example lists the rows and columns of one small matrix -->
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matrix-column-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matrix-column-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Reading off a column of a matrix)</strong></span> When each <a href="#/def-matrix-row">row of a matrix</a> records one observation, each <a href="#/def-matrix-column">column</a> holds one measured quantity for every observation, so reading off a column extracts that quantity’s values. Let</p>
 <p><span id="eqn-45c9cd3d" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix} 2 &amp; 0 &amp; -1 \\ 5 &amp; 3 &amp; 4 \end{bmatrix}.
@@ -430,20 +461,14 @@ x &amp;= 3.
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matrix-column-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-matrix-column-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(\mathbf{A}\)</span> has <span class="math inline">\(m = 2\)</span> <a href="#/def-matrix-row">row</a>s, so its second <a href="#/def-matrix-column">column</a> holds the two entries <span class="math inline">\(a_{12}\)</span> and <span class="math inline">\(a_{22}\)</span>:</p>
 <p><span id="eqn-12c368f6" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A}_{:,2} = \begin{bmatrix} a_{12} \\ a_{22} \end{bmatrix}
 = \begin{bmatrix} 0 \\ 3 \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matrix-size-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matrix-size-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Counting the rows and columns of a matrix)</strong></span> Data with one <a href="#/def-matrix-row">row</a> per observation and one <a href="#/def-matrix-column">column</a> per measured quantity is stored as a <a href="#/def-matrix">matrix</a>, so the matrix’s number of rows is the number of observations and its number of columns is the number of quantities. Let</p>
 <p><span id="eqn-33572c53" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{C} = \begin{bmatrix} 4 &amp; 0 \\ 1 &amp; -3 \\ 2 &amp; 7 \end{bmatrix}.
@@ -463,16 +488,10 @@ x &amp;= 3.
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matrix-size-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-matrix-size-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span><span class="math inline">\(\mathbf{C}\)</span> has three <a href="#/def-matrix-row">row</a>s, <span class="math inline">\(\begin{bmatrix} 4 &amp; 0 \end{bmatrix}\)</span>, <span class="math inline">\(\begin{bmatrix} 1 &amp; -3 \end{bmatrix}\)</span> and <span class="math inline">\(\begin{bmatrix} 2 &amp; 7 \end{bmatrix}\)</span>, and each row has two entries, so <span class="math inline">\(\mathbf{C}\)</span> has two <a href="#/def-matrix-column">column</a>s. So <span class="math inline">\(m = 3\)</span> and <span class="math inline">\(n = 2\)</span>: <span class="math inline">\(\mathbf{C}\)</span> is a <span class="math inline">\(3 \times 2\)</span> <a href="#/def-matrix">matrix</a>, with <span class="math inline">\(3 \cdot 2 = 6\)</span> entries.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matrix-row-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matrix-row-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Reading off a row of a matrix)</strong></span> When each <a href="#/def-matrix-row">row of a matrix</a> records one observation, reading off a <a href="#/def-matrix-row">row</a> extracts every measured quantity for that one observation. Let</p>
 <p><span id="eqn-52207046" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{D} = \begin{bmatrix} 1 &amp; -4 &amp; 2 \\ 0 &amp; 6 &amp; 3 \\ 5 &amp; 5 &amp; -1 \end{bmatrix}.
@@ -492,20 +511,14 @@ x &amp;= 3.
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matrix-row-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-matrix-row-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span>Write <span class="math inline">\(d_{ij}\)</span> for the entry of <span class="math inline">\(\mathbf{D}\)</span> in <a href="#/def-matrix-row">row</a> <span class="math inline">\(i\)</span> and <a href="#/def-matrix-column">column</a> <span class="math inline">\(j\)</span>. <span class="math inline">\(\mathbf{D}\)</span> has <span class="math inline">\(n = 3\)</span> columns, so its third <a href="#/def-matrix-row">row</a> holds the three entries <span class="math inline">\(d_{31}\)</span>, <span class="math inline">\(d_{32}\)</span> and <span class="math inline">\(d_{33}\)</span>:</p>
 <p><span id="eqn-18715fd6" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{D}_{3,:} = \begin{bmatrix} d_{31} &amp; d_{32} &amp; d_{33} \end{bmatrix}
 = \begin{bmatrix} 5 &amp; 5 &amp; -1 \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-matrix-column-of-rows" class="theorem">
+</section><section class="slide level2"><div id="thm-matrix-column-of-rows" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (A matrix is a column of its rows)</strong></span> An <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the <a href="./linear-algebra-vectors.html#def-column-vector">column vector</a> whose entries are its <a href="#/def-matrix-row">rows</a>:</p>
 <p><span id="eqn-2194e077" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} =
@@ -516,10 +529,7 @@ x &amp;= 3.
 \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matrix-from-rows-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matrix-from-rows-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Stacking rows into a matrix)</strong></span> <a href="#/thm-matrix-column-of-rows" class="quarto-xref">Theorem&nbsp;1</a> says that a <a href="#/def-matrix">matrix</a> is determined by its <a href="#/def-matrix-row">row</a>s, so data recorded one observation at a time can be assembled into a matrix by stacking those records. Let <span class="math inline">\(\mathbf{M}\)</span> be the <span class="math inline">\(3 \times 2\)</span> matrix with</p>
 <p><span id="eqn-c618ca45" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{M}_{1,:} = \begin{bmatrix} 1 &amp; 2 \end{bmatrix},
@@ -543,10 +553,7 @@ x &amp;= 3.
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matrix-from-rows-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-matrix-from-rows-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span>Stacking the three <a href="#/def-matrix-row">row</a>s from top to bottom gives</p>
 <p><span id="eqn-e301d72a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -563,10 +570,7 @@ x &amp;= 3.
 \mathbf{M}_{:,2} = \begin{bmatrix} 2 \\ -1 \\ 4 \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-matrix-row-of-columns" class="theorem">
+</section><section class="slide level2"><div id="thm-matrix-row-of-columns" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (A matrix is a row of its columns)</strong></span> An <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the row vector whose entries are its <a href="#/def-matrix-column">columns</a>:</p>
 <p><span id="eqn-fc1ee231" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} =
@@ -575,10 +579,7 @@ x &amp;= 3.
 \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matrix-from-columns-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matrix-from-columns-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Placing columns side by side)</strong></span> <a href="#/thm-matrix-row-of-columns" class="quarto-xref">Theorem&nbsp;2</a> says that a <a href="#/def-matrix">matrix</a> is determined by its <a href="#/def-matrix-column">column</a>s, so measurements recorded one quantity at a time can be assembled into a matrix by placing those lists side by side. Let <span class="math inline">\(\mathbf{N}\)</span> be the <span class="math inline">\(2 \times 3\)</span> matrix with</p>
 <p><span id="eqn-cdf5f67a" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{N}_{:,1} = \begin{bmatrix} 2 \\ -1 \end{bmatrix},
@@ -602,10 +603,7 @@ x &amp;= 3.
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matrix-from-columns-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-matrix-from-columns-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 6</em>. </span>Placing the three <a href="#/def-matrix-column">column</a>s from left to right gives</p>
 <p><span id="eqn-90907c3a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -622,33 +620,23 @@ x &amp;= 3.
 \mathbf{N}_{2,:} = \begin{bmatrix} -1 &amp; 3 &amp; 1 \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<!--
+</section><section class="slide level2"><!--
 Source: Goodfellow, Bengio and Courville (2016), Deep Learning,
 section 2.1, p. 33 ("an array of numbers arranged on a regular grid
 with a variable number of axes is known as a tensor").
 The term "order" for the number of indices, the notation $\mathcal{A}$,
 and the image examples in @exm-tensor are this repository's own illustration,
 not taken from that page.
--->
-<div id="def-tensor" class="theorem definition">
+--><div id="def-tensor" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Tensor)</strong></span> A <strong>tensor</strong> <span class="citation" data-cites="wikipedia_tensor"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> of order <span class="math inline">\(k \ge 1\)</span> is an array of numbers with <span class="math inline">\(k\)</span> indices, <span id="eqn-afc756be" class="equation-anchor-auto"><span class="math display">\[
 \mathcal{A} = \mathopen{}\left(a_{i_1 i_2 \cdots i_k}\right)\mathclose{},
 \quad i_1 = 1, \ldots, n_1, \ \ldots, \ i_k = 1, \ldots, n_k,
 \]</span></span> and its dimensions are <span class="math inline">\(n_1 \times n_2 \times \cdots \times n_k\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-tensor" class="theorem example">
+</section><section class="slide level2"><div id="exm-tensor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Vectors, matrices and images as tensors)</strong></span> A vector of length <span class="math inline">\(p\)</span> is a tensor of order <span class="math inline">\(1\)</span>, and an <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrix</a> is a tensor of order <span class="math inline">\(2\)</span>. A <span class="math inline">\(28 \times 28\)</span> grayscale image is a matrix: the entry <span class="math inline">\(a_{ij}\)</span> is the brightness of the pixel in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>. A <span class="math inline">\(28 \times 28\)</span> color image stores three numbers per pixel (red, green, blue), so it is an order-3 tensor with dimensions <span class="math inline">\(28 \times 28 \times 3\)</span>, and <span class="math inline">\(a_{ijc}\)</span> is the value of color channel <span class="math inline">\(c\)</span> at the pixel in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>. It has <span class="math inline">\(28 \cdot 28 \cdot 3 = 2352\)</span> entries.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-tensor-entries-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-tensor-entries-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Counting the entries of a batch of photos)</strong></span> Software for neural networks often stores a batch of color photos as one <a href="#/def-tensor">tensor</a>, with one index for the photo, two for the pixel’s position, and one for the color channel, and the software stores one number per entry, so the count of entries determines how much memory the batch needs. Let <span class="math inline">\(\mathcal{B}\)</span> be the order-4 tensor for a batch of <span class="math inline">\(10\)</span> color photos of <span class="math inline">\(32 \times 32\)</span> pixels, with <span class="math inline">\(n_1 = 10\)</span>, <span class="math inline">\(n_2 = 32\)</span>, <span class="math inline">\(n_3 = 32\)</span> and <span class="math inline">\(n_4 = 3\)</span>.</p>
 <p>How many entries does <span class="math inline">\(\mathcal{B}\)</span> have?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -665,10 +653,7 @@ not taken from that page.
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-tensor-entries-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-tensor-entries-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 7</em>. </span>An entry of <span class="math inline">\(\mathcal{B}\)</span> is picked by choosing <span class="math inline">\(i_1\)</span> from <span class="math inline">\(10\)</span> values, <span class="math inline">\(i_2\)</span> and <span class="math inline">\(i_3\)</span> from <span class="math inline">\(32\)</span> values each, and <span class="math inline">\(i_4\)</span> from <span class="math inline">\(3\)</span> values, so the number of entries is</p>
 <p><span id="eqn-9fbd4f87" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -681,17 +666,13 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section id="sec-matrix-transpose" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Matrix transpose</h2>
+</section><section id="sec-matrix-transpose" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Matrix transpose</h2>
 <div id="def-matrix-transpose" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Matrix transpose)</strong></span> The <strong>transpose</strong> <span class="citation" data-cites="wikipedia_transpose"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> of an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is the <span class="math inline">\(n \times m\)</span> matrix <span class="math inline">\({\mathbf{A}}^{\top}\)</span> obtained by swapping the rows and columns of <span class="math inline">\(\mathbf{A}\)</span>:</p>
 <p><span id="eqn-102fcd14" class="equation-anchor-auto"><span class="math display">\[({\mathbf{A}}^{\top})_{ij} = a_{ji}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-matrix-transpose" class="theorem example">
+</section><section class="slide level2"><div id="exm-matrix-transpose" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Transposing a <span class="math inline">\(2 \times 3\)</span> matrix)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>,</p>
 <p><span id="eqn-24002226" class="equation-anchor-auto"><span class="math display">\[
 {\mathbf{A}}^{\top}
@@ -699,10 +680,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>a <span class="math inline">\(3 \times 2\)</span> matrix. For instance, entry <span class="math inline">\((1, 2)\)</span> of the transpose is <span class="math inline">\(a_{21} = 4\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matrix-transpose-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matrix-transpose-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Transposing a <span class="math inline">\(3 \times 2\)</span> matrix)</strong></span> The <a href="#/def-matrix-transpose">transpose</a> turns the <a href="#/def-matrix-row">row</a>s of a <a href="#/def-matrix">matrix</a> into <a href="#/def-matrix-column">column</a>s, just as the <a href="./linear-algebra-vectors.html#def-transpose">transpose of a vector</a> turns a column into a row. Let</p>
 <p><span id="eqn-397744f0" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{B} = \begin{bmatrix} 1 &amp; -2 \\ 0 &amp; 3 \\ 4 &amp; 5 \end{bmatrix}.
@@ -722,19 +700,15 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matrix-transpose-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-matrix-transpose-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span><span class="math inline">\(\mathbf{B}\)</span> is <span class="math inline">\(3 \times 2\)</span>, so its <a href="#/def-matrix-transpose">transpose</a> is <span class="math inline">\(2 \times 3\)</span>. The <span class="math inline">\(i\)</span>th <a href="#/def-matrix-row">row of <span class="math inline">\({\mathbf{B}}^{\top}\)</span></a> is the <span class="math inline">\(i\)</span>th <a href="#/def-matrix-column">column of <span class="math inline">\(\mathbf{B}\)</span></a>:</p>
 <p><span id="eqn-7370618f" class="equation-anchor-auto"><span class="math display">\[
 {\mathbf{B}}^{\top} = \begin{bmatrix} 1 &amp; 0 &amp; 4 \\ -2 &amp; 3 &amp; 5 \end{bmatrix}.
 \]</span></span></p>
 <p>For instance, entry <span class="math inline">\((2, 3)\)</span> of <span class="math inline">\({\mathbf{B}}^{\top}\)</span> is <span class="math inline">\(b_{32} = 5\)</span>.</p>
 </div>
-</section>
-<section id="matrix-addition" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> Matrix addition</h2>
+</section><section id="matrix-addition" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Matrix addition</h2>
 <div id="def-zero-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Zero matrix)</strong></span> The <span class="math inline">\(m \times n\)</span> <strong>zero matrix</strong> <span class="citation" data-cites="wikipedia_zero_matrix"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> <span class="math inline">\(\mathbf{0}_{m \times n}\)</span> (or <span class="math inline">\(\mathbf{0}\)</span> when dimensions are clear from context) has all entries equal to zero:</p>
 <p><span id="eqn-c9d38ac7" class="equation-anchor-auto"><span class="math display">\[
@@ -747,10 +721,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \end{bmatrix}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-zero-matrix" class="theorem example">
+</section><section class="slide level2"><div id="exm-zero-matrix" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Zero matrices of two shapes)</strong></span> <span id="eqn-8bef7441" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{0}_{2 \times 3} = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix},
 \qquad
@@ -758,10 +729,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>Both have all entries <span class="math inline">\(0\)</span>, but one is <span class="math inline">\(2 \times 3\)</span> and the other <span class="math inline">\(3 \times 2\)</span>, so they are different matrices.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-zero-matrix-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-zero-matrix-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9 (Whether a matrix of zeros is a given zero matrix)</strong></span> A <a href="#/def-zero-matrix">zero matrix</a> carries its shape in its subscript, because, as <a href="#/exm-zero-matrix" class="quarto-xref">Example&nbsp;5</a> shows, <a href="#/def-zero-matrix">zero matrices</a> of different shapes are different <a href="#/def-matrix">matrices</a>. Let</p>
 <p><span id="eqn-8b397d88" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{Z} = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.
@@ -781,23 +749,14 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-zero-matrix-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-zero-matrix-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em>. </span>No. <span class="math inline">\(\mathbf{Z}\)</span> has three <a href="#/def-matrix-row">row</a>s and two <a href="#/def-matrix-column">column</a>s, so it is <span class="math inline">\(3 \times 2\)</span>. But <span class="math inline">\(\mathbf{0}_{2 \times 3}\)</span> is <span class="math inline">\(2 \times 3\)</span>. Two <a href="#/def-matrix">matrices</a> of different shapes are not <a href="#/def-matrix-equality">equal</a>, even when every entry of both is <span class="math inline">\(0\)</span>. Instead, <span class="math inline">\(\mathbf{Z}\)</span> is the <a href="#/def-zero-matrix">zero matrix</a> <span class="math inline">\(\mathbf{0}_{3 \times 2}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-matrix-addition" class="theorem definition">
+</section><section class="slide level2"><div id="def-matrix-addition" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Matrix addition)</strong></span> Two matrices <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> of the same dimensions <span class="math inline">\(m \times n\)</span> can be added element-wise; their <strong>matrix sum</strong> <span class="citation" data-cites="wikipedia_matrix_addition"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> is:</p>
 <p><span id="eqn-b2c14528" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A} + \mathbf{B})_{ij} = a_{ij} + b_{ij}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-matrix-addition" class="theorem example">
+</section><section class="slide level2"><div id="exm-matrix-addition" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Adding matrices, and a sum that is not defined)</strong></span> <span id="eqn-6cd9faed" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}
@@ -811,10 +770,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>A <span class="math inline">\(2 \times 2\)</span> matrix and a <span class="math inline">\(2 \times 3\)</span> matrix cannot be added: they do not have the same dimensions, so entry <span class="math inline">\((1, 3)\)</span> of the sum would have no first term.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matrix-addition-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matrix-addition-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10 (Adding two <span class="math inline">\(2 \times 2\)</span> matrices)</strong></span> A <a href="#/def-matrix-addition">matrix sum</a> combines two tables of the same shape entry by entry, such as two months of counts recorded in the same <a href="#/def-matrix-row">row</a>s and <a href="#/def-matrix-column">column</a>s. Let</p>
 <p><span id="eqn-6fbeb264" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix} 1 &amp; -1 \\ 2 &amp; 0 \end{bmatrix},
@@ -836,10 +792,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matrix-addition-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-matrix-addition-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 10</em>. </span>Both <a href="#/def-matrix">matrices</a> are <span class="math inline">\(2 \times 2\)</span>, so the <a href="#/def-matrix-addition">matrix sum</a> is defined:</p>
 <p><span id="eqn-8ed60dd5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -852,17 +805,11 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-matadd-commutative" class="theorem">
+</section><section class="slide level2"><div id="thm-matadd-commutative" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Matrix addition is commutative)</strong></span> For <span class="math inline">\(m \times n\)</span> matrices <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span>, <a href="#/def-matrix-addition">matrix addition</a> is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative">commutative</a>:</p>
 <p><span id="eqn-db258d2f" class="equation-anchor-auto"><span class="math display">\[\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matadd-commutative-proof" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matadd-commutative-proof" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 11 (Proving that matrix addition is commutative)</strong></span> <a href="#/thm-matadd-commutative" class="quarto-xref">Theorem&nbsp;3</a> lets two <a href="#/def-matrix">matrices</a> be added in either order, just as two numbers can be (<a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-symmetric">sums are symmetric</a>).</p>
 <p>Prove <a href="#/thm-matadd-commutative" class="quarto-xref">Theorem&nbsp;3</a>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -879,10 +826,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matadd-commutative-proof" class="proof solution">
+</section><section class="slide level2"><div id="sol-matadd-commutative-proof" class="proof solution">
 <p><span class="proof-title"><em>Solution 11</em>. </span>Both sides are <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrices</a>, so they are <a href="#/def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. For each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>,</p>
 <p><span id="eqn-b3d41b65" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -899,17 +843,11 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>where the middle step uses <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-symmetric">the symmetry of sums of numbers</a>. So <span class="math inline">\(\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-matadd-assoc" class="theorem">
+</section><section class="slide level2"><div id="thm-matadd-assoc" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Matrix addition is associative)</strong></span> For <span class="math inline">\(m \times n\)</span> matrices <span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{B}\)</span>, and <span class="math inline">\(\mathbf{C}\)</span>, <a href="#/def-matrix-addition">matrix addition</a> is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-associative">associative</a>:</p>
 <p><span id="eqn-8e2ad5e5" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A} + \mathbf{B}) + \mathbf{C} = \mathbf{A} + (\mathbf{B} + \mathbf{C})\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matadd-assoc-proof" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matadd-assoc-proof" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 12 (Proving that matrix addition is associative)</strong></span> <a href="#/thm-matadd-assoc" class="quarto-xref">Theorem&nbsp;4</a> lets three <a href="#/def-matrix">matrices</a> be added without parentheses, just as three numbers can be (<a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-assoc">sums are associative</a>).</p>
 <p>Prove <a href="#/thm-matadd-assoc" class="quarto-xref">Theorem&nbsp;4</a>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -926,10 +864,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matadd-assoc-proof" class="proof solution">
+</section><section class="slide level2"><div id="sol-matadd-assoc-proof" class="proof solution">
 <p><span class="proof-title"><em>Solution 12</em>. </span>Both sides are <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrices</a>, so they are <a href="#/def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. For each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>,</p>
 <p><span id="eqn-fdd187b8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -952,17 +887,11 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>where the middle step uses <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-assoc">the associativity of sums of numbers</a>. So <span class="math inline">\((\mathbf{A} + \mathbf{B}) + \mathbf{C} = \mathbf{A} + (\mathbf{B} + \mathbf{C})\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-matadd-identity" class="theorem">
+</section><section class="slide level2"><div id="thm-matadd-identity" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Zero matrix is the additive identity)</strong></span> For an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>:</p>
 <p><span id="eqn-5baa5bef" class="equation-anchor-auto"><span class="math display">\[\mathbf{A} + \mathbf{0}_{m \times n} = \mathbf{A}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matadd-identity-proof" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matadd-identity-proof" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 13 (Proving that the zero matrix is the additive identity)</strong></span> <a href="#/thm-matadd-identity" class="quarto-xref">Theorem&nbsp;5</a> says that adding the <a href="#/def-zero-matrix">zero matrix</a> leaves a <a href="#/def-matrix">matrix</a> unchanged, just as adding the number <span class="math inline">\(0\)</span> leaves a number unchanged.</p>
 <p>Prove <a href="#/thm-matadd-identity" class="quarto-xref">Theorem&nbsp;5</a>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -979,10 +908,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matadd-identity-proof" class="proof solution">
+</section><section class="slide level2"><div id="sol-matadd-identity-proof" class="proof solution">
 <p><span class="proof-title"><em>Solution 13</em>. </span>Both sides are <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrices</a>, so they are <a href="#/def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. For each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>,</p>
 <p><span id="eqn-2d77b9a3" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -999,17 +925,11 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>So <span class="math inline">\(\mathbf{A} + \mathbf{0}_{m \times n} = \mathbf{A}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-matadd-inverse" class="theorem">
+</section><section class="slide level2"><div id="thm-matadd-inverse" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Additive inverse)</strong></span> For any <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>, the <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(-\mathbf{A}\)</span> (defined by <span class="math inline">\((-\mathbf{A})_{ij} = -a_{ij}\)</span>) satisfies:</p>
 <p><span id="eqn-316217ed" class="equation-anchor-auto"><span class="math display">\[\mathbf{A} + (-\mathbf{A}) = \mathbf{0}_{m \times n}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-matadd-inverse-proof" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-matadd-inverse-proof" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 14 (Proving that a matrix plus its negation is zero)</strong></span> <a href="#/thm-matadd-inverse" class="quarto-xref">Theorem&nbsp;6</a> says that adding <span class="math inline">\(-\mathbf{A}\)</span> to a <a href="#/def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> gives the <a href="#/def-zero-matrix">zero matrix</a>, just as adding <span class="math inline">\(-a\)</span> to a number <span class="math inline">\(a\)</span> gives <span class="math inline">\(0\)</span>. Here <span class="math inline">\(-\mathbf{A}\)</span>, the negation of <span class="math inline">\(\mathbf{A}\)</span>, negates every entry of <span class="math inline">\(\mathbf{A}\)</span>.</p>
 <p>Prove <a href="#/thm-matadd-inverse" class="quarto-xref">Theorem&nbsp;6</a>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -1026,10 +946,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-matadd-inverse-proof" class="proof solution">
+</section><section class="slide level2"><div id="sol-matadd-inverse-proof" class="proof solution">
 <p><span class="proof-title"><em>Solution 14</em>. </span>Both sides are <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrices</a>, so they are <a href="#/def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. For each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>,</p>
 <p><span id="eqn-fa448b49" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1049,17 +966,13 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>So <span class="math inline">\(\mathbf{A} + (-\mathbf{A}) = \mathbf{0}_{m \times n}\)</span>.</p>
 </div>
-</section>
-<section id="scalar-multiplication" class="slide level2" data-number="3">
-<h2><span class="header-section-number">3</span> Scalar multiplication</h2>
+</section><section id="scalar-multiplication" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Scalar multiplication</h2>
 <div id="def-scalar-mult" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Scalar multiplication)</strong></span> The <strong>scalar multiple</strong> <span class="citation" data-cites="wikipedia_scalar_multiplication"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> of a matrix <span class="math inline">\(\mathbf{A}\)</span> by a scalar <span class="math inline">\(c\)</span> is:</p>
 <p><span id="eqn-83e5620b" class="equation-anchor-auto"><span class="math display">\[(c\mathbf{A})_{ij} = c \cdot a_{ij}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-scalar-mult" class="theorem example">
+</section><section class="slide level2"><div id="exm-scalar-mult" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (A scalar multiple)</strong></span> <span id="eqn-65ad17d8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 3 \begin{bmatrix} 1 &amp; -2 \\ 0 &amp; 4 \end{bmatrix}
@@ -1068,10 +981,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-scalar-mult-practice" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-scalar-mult-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 15 (Multiplying a matrix by a negative factor)</strong></span> A <a href="#/def-scalar-mult">scalar multiple</a> rescales every entry of a <a href="#/def-matrix">matrix</a> by the same factor, as when a table of distances is converted from meters to centimeters. A negative factor flips the sign of every entry, and a factor between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span> shrinks every entry toward <span class="math inline">\(0\)</span>. Let</p>
 <p><span id="eqn-f23e8037" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{C} = \begin{bmatrix} 4 &amp; -2 \\ 0 &amp; 6 \end{bmatrix}.
@@ -1091,10 +1001,7 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="sol-scalar-mult-practice" class="proof solution">
+</section><section class="slide level2"><div id="sol-scalar-mult-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 15</em>. </span><span id="eqn-1b48d924" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 -\frac{1}{2} \mathbf{C}
@@ -1108,6 +1015,159 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 &amp;&amp; \text{(multiply)}
 \end{aligned}
 \]</span></span></p>
+</div>
+</section><section id="square-matrices-and-diagonal-entries" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Square matrices and diagonal entries</h2>
+<div id="def-square-matrix" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Square matrix)</strong></span> A <a href="#/def-matrix">matrix</a> is <strong>square</strong> <span class="citation" data-cites="wikipedia_square_matrix"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> if it has the same number of rows as columns.</p>
+</div>
+</section><section class="slide level2"><div id="exm-square-matrix" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Square and not square)</strong></span> <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> is square (<span class="math inline">\(2\)</span> rows, <span class="math inline">\(2\)</span> columns); <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span> is not (<span class="math inline">\(2\)</span> rows, <span class="math inline">\(3\)</span> columns).</p>
+</div>
+</section><section class="slide level2"><div id="def-main-diagonal" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Main diagonal)</strong></span> The <strong>main diagonal</strong> <span class="citation" data-cites="wikipedia_main_diagonal"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> of an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence">sequence</a> of its entries <span class="math inline">\(a_{11}, a_{22}, \ldots, a_{kk}\)</span>, where <span class="math inline">\(k\)</span> is the smaller of <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-diagonal-entry" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Diagonal entry)</strong></span> The entries on the main diagonal (<a href="#/def-main-diagonal" class="quarto-xref">Definition&nbsp;11</a>) of a matrix <span class="math inline">\(\mathbf{A}\)</span> are the <strong>diagonal entries</strong> of <span class="math inline">\(\mathbf{A}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-off-diagonal-entry" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Off-diagonal entry)</strong></span> In an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> with main diagonal (<a href="#/def-main-diagonal" class="quarto-xref">Definition&nbsp;11</a>), every entry <span class="math inline">\(a_{ij}\)</span> with <span class="math inline">\(i \ne j\)</span> is an <strong>off-diagonal entry</strong>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: A and B are generic matrices, as in the definition of the main diagonal --><div id="exm-main-diagonal" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Diagonal entries of a square and a non-square matrix)</strong></span> &nbsp;</p>
+<ul>
+<li>For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span>, the <a href="#/def-diagonal-entry">diagonal entries</a> are <span class="math inline">\(a_{11} = 1\)</span> and <span class="math inline">\(a_{22} = 4\)</span>, and the <a href="#/def-off-diagonal-entry">off-diagonal entries</a> are <span class="math inline">\(a_{12} = 2\)</span> and <span class="math inline">\(a_{21} = 3\)</span>.</li>
+<li>For <span class="math inline">\(\mathbf{B} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>, which has two <a href="#/def-matrix-row">rows</a> and three <a href="#/def-matrix-column">columns</a>, the <a href="#/def-main-diagonal">main diagonal</a> stops at the second column. The diagonal entries are <span class="math inline">\(b_{11} = 1\)</span> and <span class="math inline">\(b_{22} = 5\)</span>. The other four entries, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(4\)</span>, and <span class="math inline">\(6\)</span>, are off-diagonal.</li>
+</ul>
+<p><a href="#/fig-main-diagonal" class="quarto-xref">Figure&nbsp;1</a> shades the diagonal entries of both <a href="#/def-matrix">matrices</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>entries_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>entries_b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">6</span>)</span>
+<span id="cb1-3"><a aria-label="3"></a>mat_a <span class="ot">&lt;-</span> <span class="fu">matrix</span>(entries_a, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb1-4"><a aria-label="4"></a>mat_b <span class="ot">&lt;-</span> <span class="fu">matrix</span>(entries_b, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb1-5"><a aria-label="5"></a>matrices <span class="ot">&lt;-</span> <span class="fu">list</span>(mat_a, mat_b)</span>
+<span id="cb1-6"><a aria-label="6"></a>panel_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>)</span>
+<span id="cb1-7"><a aria-label="7"></a>panels <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">panel =</span> panel_names, <span class="at">mat =</span> matrices)</span>
+<span id="cb1-8"><a aria-label="8"></a>cells <span class="ot">&lt;-</span> panels <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">rowwise</span>(panel) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="at">row =</span> <span class="fu">as.vector</span>(<span class="fu">row</span>(mat)),</span>
+<span id="cb1-12"><a aria-label="12"></a>    <span class="at">column =</span> <span class="fu">as.vector</span>(<span class="fu">col</span>(mat)),</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="at">entry =</span> <span class="fu">as.vector</span>(mat)</span>
+<span id="cb1-14"><a aria-label="14"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb1-16"><a aria-label="16"></a>    <span class="at">is_shaded =</span> row <span class="sc">==</span> column,</span>
+<span id="cb1-17"><a aria-label="17"></a>    <span class="at">row =</span> <span class="fu">as.character</span>(row),</span>
+<span id="cb1-18"><a aria-label="18"></a>    <span class="at">column =</span> <span class="fu">as.character</span>(column)</span>
+<span id="cb1-19"><a aria-label="19"></a>  )</span>
+<span id="cb1-20"><a aria-label="20"></a>shades <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span>, <span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"white"</span>)</span>
+<span id="cb1-21"><a aria-label="21"></a><span class="co"># No tick labels: the panels differ in size, so shared ticks would number</span></span>
+<span id="cb1-22"><a aria-label="22"></a><span class="co"># rows and columns that the smaller matrices do not have.</span></span>
+<span id="cb1-23"><a aria-label="23"></a>blank <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>()</span>
+<span id="cb1-24"><a aria-label="24"></a>large_text <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">13</span>)</span>
+<span id="cb1-25"><a aria-label="25"></a></span>
+<span id="cb1-26"><a aria-label="26"></a>cells <span class="sc">|&gt;</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> column, <span class="at">y =</span> row, <span class="at">fill =</span> is_shaded) <span class="sc">+</span></span>
+<span id="cb1-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"grey40"</span>) <span class="sc">+</span></span>
+<span id="cb1-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> entry), <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb1-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
+<span id="cb1-32"><a aria-label="32"></a>    ggplot2<span class="sc">::</span><span class="fu">vars</span>(panel),</span>
+<span id="cb1-33"><a aria-label="33"></a>    <span class="at">nrow =</span> <span class="dv">1</span>,</span>
+<span id="cb1-34"><a aria-label="34"></a>    <span class="at">labeller =</span> ggplot2<span class="sc">::</span>label_parsed</span>
+<span id="cb1-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_discrete</span>(<span class="at">limits =</span> rev) <span class="sc">+</span></span>
+<span id="cb1-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">values =</span> shades, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb1-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb1-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb1-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
+<span id="cb1-41"><a aria-label="41"></a>    <span class="at">panel.grid =</span> blank,</span>
+<span id="cb1-42"><a aria-label="42"></a>    <span class="at">axis.text =</span> blank,</span>
+<span id="cb1-43"><a aria-label="43"></a>    <span class="at">strip.text =</span> large_text</span>
+<span id="cb1-44"><a aria-label="44"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-main-diagonal" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-main-diagonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="#/def-diagonal-entry">diagonal entries</a>, shaded, are the ones whose <a href="#/def-matrix-row">row</a> number equals their <a href="#/def-matrix-column">column</a> number.
+</figcaption><div aria-describedby="fig-main-diagonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-algebra-matrices_files/figure-revealjs/main-diagonal-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The diagonal entries, shaded, are the ones whose row number equals their column number."><img data-src="linear-algebra-matrices_files/figure-revealjs/main-diagonal-plot-1.png" alt="Two number grids. A has rows 1, 2 and 3, 4, and its shaded entries, 1 and 4, run from corner to corner. B has rows 1, 2, 3 and 4, 5, 6, and its shaded entries, 1 and 5, stop at the second column." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-main-diagonal-practice" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 16 (The main diagonal of a tall matrix)</strong></span> The <a href="#/def-main-diagonal">main diagonal</a> of a <a href="#/def-matrix">matrix</a> that is not <a href="#/def-square-matrix">square</a> stops when it runs out of <a href="#/def-matrix-row">row</a>s or <a href="#/def-matrix-column">column</a>s, whichever comes first. A tall matrix, with more rows than columns, runs out of columns first. Let</p>
+<p><span id="eqn-36b4eb2e" class="equation-anchor-auto"><span class="math display">\[
+\mathbf{E} = \begin{bmatrix} 7 &amp; -2 \\ 1 &amp; 3 \\ 0 &amp; 5 \\ 4 &amp; -6 \end{bmatrix}.
+\]</span></span></p>
+<p>Find the main diagonal of <span class="math inline">\(\mathbf{E}\)</span>.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>Find <span class="math inline">\(m\)</span>, <span class="math inline">\(n\)</span> and <span class="math inline">\(k\)</span> in <a href="#/def-main-diagonal" class="quarto-xref">Definition&nbsp;11</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="sol-main-diagonal-practice" class="proof solution">
+<p><span class="proof-title"><em>Solution 16</em>. </span>Let <span class="math inline">\(e_{ij}\)</span> denote the entry of <span class="math inline">\(\mathbf{E}\)</span> in <a href="#/def-matrix-row">row</a> <span class="math inline">\(i\)</span> and <a href="#/def-matrix-column">column</a> <span class="math inline">\(j\)</span>. <span class="math inline">\(\mathbf{E}\)</span> is <span class="math inline">\(4 \times 2\)</span>, so <span class="math inline">\(m = 4\)</span>, <span class="math inline">\(n = 2\)</span> and <span class="math inline">\(k = 2\)</span>. The <a href="#/def-main-diagonal">main diagonal</a> of <span class="math inline">\(\mathbf{E}\)</span> is therefore the list <span class="math inline">\(e_{11}, e_{22}\)</span>, that is, <span class="math inline">\(7, 3\)</span>. The list stops at <span class="math inline">\(e_{22}\)</span> because <span class="math inline">\(\mathbf{E}\)</span> has no third <a href="#/def-matrix-column">column</a>. It therefore has no entry <span class="math inline">\(e_{33}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-diagonal-entries-practice" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 17 (Adding the diagonal entries of a square matrix)</strong></span> The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="#/def-diagonal-entry">diagonal entries</a> of a <a href="#/def-square-matrix">square matrix</a> summarizes that <a href="#/def-matrix">matrix</a> in one number, called its <a href="./linear-algebra-trace.html#def-trace">trace</a>. Let</p>
+<p><span id="eqn-751793b0" class="equation-anchor-auto"><span class="math display">\[
+\mathbf{F} = \begin{bmatrix} 2 &amp; 5 &amp; -1 \\ 0 &amp; -3 &amp; 8 \\ 4 &amp; 1 &amp; 6 \end{bmatrix}.
+\]</span></span></p>
+<p>Find the sum of the diagonal entries of <span class="math inline">\(\mathbf{F}\)</span>.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>Find the <a href="#/def-main-diagonal">main diagonal</a> of <span class="math inline">\(\mathbf{F}\)</span> first.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="sol-diagonal-entries-practice" class="proof solution">
+<p><span class="proof-title"><em>Solution 17</em>. </span>Let <span class="math inline">\(f_{ij}\)</span> denote the entry of <span class="math inline">\(\mathbf{F}\)</span> in <a href="#/def-matrix-row">row</a> <span class="math inline">\(i\)</span> and <a href="#/def-matrix-column">column</a> <span class="math inline">\(j\)</span>. <span class="math inline">\(\mathbf{F}\)</span> is <span class="math inline">\(3 \times 3\)</span>, so its <a href="#/def-diagonal-entry">diagonal entries</a> are <span class="math inline">\(f_{11} = 2\)</span>, <span class="math inline">\(f_{22} = -3\)</span> and <span class="math inline">\(f_{33} = 6\)</span>, and adding them gives</p>
+<p><span id="eqn-0a616f84" class="equation-anchor-auto"><span class="math display">\[
+f_{11} + f_{22} + f_{33} = 2 + (-3) + 6 = 5.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-off-diagonal-count" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 18 (Counting the off-diagonal entries of a square matrix)</strong></span> In a table of pairwise comparisons among several items, the <a href="#/def-off-diagonal-entry">off-diagonal entries</a> are the comparisons between two different items, so counting them counts the ordered pairs of different items. Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\(5 \times 5\)</span> <a href="#/def-matrix">matrix</a>, so <span class="math inline">\(\mathbf{A}\)</span> is <a href="#/def-square-matrix">square</a>.</p>
+<p>How many off-diagonal entries does <span class="math inline">\(\mathbf{A}\)</span> have?</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>Count all the entries, then subtract the <a href="#/def-diagonal-entry">diagonal entries</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><div id="sol-off-diagonal-count" class="proof solution">
+<p><span class="proof-title"><em>Solution 18</em>. </span><span class="math inline">\(\mathbf{A}\)</span> has <span class="math inline">\(5 \cdot 5 = 25\)</span> entries. Its <a href="#/def-diagonal-entry">diagonal entries</a> are the <span class="math inline">\(5\)</span> entries <span class="math inline">\(a_{ii}\)</span>, <span class="math inline">\(i = 1, \ldots, 5\)</span>, and every other entry has <span class="math inline">\(i \ne j\)</span>, so <span class="math inline">\(\mathbf{A}\)</span> has <span class="math inline">\(25 - 5 = 20\)</span> <a href="#/def-off-diagonal-entry">off-diagonal entries</a>.</p>
 </div>
 
 
@@ -1384,9 +1444,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1500,53 +1558,57 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_matrix_mathematics" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Matrix (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_(mathematics)">https://en.wikipedia.org/wiki/Matrix_(mathematics)</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Matrix (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_(mathematics)">https://en.wikipedia.org/wiki/Matrix_(mathematics)</a>
+</div>
 </div>
 <div id="ref-wikipedia_tensor" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Tensor — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Tensor">https://en.wikipedia.org/wiki/Tensor</a></div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Tensor — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Tensor">https://en.wikipedia.org/wiki/Tensor</a>
+</div>
 </div>
 <div id="ref-wikipedia_transpose" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Transpose — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Transpose">https://en.wikipedia.org/wiki/Transpose</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Transpose — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Transpose">https://en.wikipedia.org/wiki/Transpose</a>
+</div>
 </div>
 <div id="ref-wikipedia_zero_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Zero matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Zero_matrix">https://en.wikipedia.org/wiki/Zero_matrix</a></div>
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Zero matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Zero_matrix">https://en.wikipedia.org/wiki/Zero_matrix</a>
+</div>
 </div>
 <div id="ref-wikipedia_matrix_addition" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Matrix addition — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_addition">https://en.wikipedia.org/wiki/Matrix_addition</a></div>
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Matrix addition — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_addition">https://en.wikipedia.org/wiki/Matrix_addition</a>
+</div>
 </div>
 <div id="ref-wikipedia_scalar_multiplication" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Scalar multiplication — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Scalar_multiplication">https://en.wikipedia.org/wiki/Scalar_multiplication</a></div>
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Scalar multiplication — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Scalar_multiplication">https://en.wikipedia.org/wiki/Scalar_multiplication</a>
+</div>
+</div>
+<div id="ref-wikipedia_square_matrix" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Square matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Square_matrix">https://en.wikipedia.org/wiki/Square_matrix</a>
+</div>
+</div>
+<div id="ref-wikipedia_main_diagonal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Main diagonal — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Main_diagonal">https://en.wikipedia.org/wiki/Main_diagonal</a>
+</div>
 </div>
 </div>
 </section>
-    </div>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1737,8 +1799,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1782,8 +1843,42 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -2013,7 +2108,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>

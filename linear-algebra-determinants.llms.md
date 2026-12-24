@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 Definition
 
 > **NOTE:**
 >
-> **Definition 1 (Determinant)** The **determinant** [\[1\]](#ref-wikipedia_determinant) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ with entries $a_{ij}$, written $\det(\mathbf{A})$ or $\mathopen{}\left|\mathbf{A}\right|\mathclose{}$, is the number defined recursively in $p$:
+> **Definition 1 (Determinant)** The **determinant** [\[1\]](#ref-wikipedia_determinant) of a $p \times p$ [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$ with entries $a_{ij}$, written $\det(\mathbf{A})$ or $\mathopen{}\left|\mathbf{A}\right|\mathclose{}$, is the number defined recursively in $p$:
 >
 > - For $p = 1$, $\det(\mathbf{A}) = a_{11}$.
 > - For $p \ge 2$, $$\det(\mathbf{A}) = \sum_{j=1}^p(-1)^{1+j}\, a_{1j} {\det\mathopen{}\left(\mathbf{A}_{(1j)}\right)\mathclose{}},$$ where $\mathbf{A}_{(1j)}$ is the $(p-1) \times (p-1)$ matrix left after deleting row $1$ and column $j$ of $\mathbf{A}$.
@@ -154,7 +154,7 @@ See also [\[1\]](#ref-wikipedia_determinant).
 > $$(c\,\mathbf{I}_p)\mathbf{A} = c\mathbf{A}.
 > \tag{2}$$
 >
-> Also, $c\,\mathbf{I}_p$ is a [diagonal matrix](linear-algebra-special-matrices.llms.md#def-diagonal-matrix), with every [diagonal entry](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) equal to $c$. So:
+> Also, $c\,\mathbf{I}_p$ is a [diagonal matrix](linear-algebra-special-matrices.llms.md#def-diagonal-matrix), with every [diagonal entry](linear-algebra-matrices.llms.md#def-diagonal-entry) equal to $c$. So:
 >
 > $$\begin{aligned}
 > \det(c\mathbf{A})

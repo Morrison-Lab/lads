@@ -287,7 +287,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:32:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:40:08 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -322,13 +322,13 @@
 <section class="slide level2">
 
 <div id="def-triangular-matrix" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Upper triangular matrix)</strong></span> A <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{U}\)</span> is <strong>upper triangular</strong> <span class="citation" data-cites="wikipedia_triangular_matrix"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> if every entry below the diagonal is <span class="math inline">\(0\)</span>: <span class="math inline">\(u_{ij} = 0\)</span> whenever <span class="math inline">\(i &gt; j\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Upper triangular matrix)</strong></span> A <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{U}\)</span> is <strong>upper triangular</strong> <span class="citation" data-cites="wikipedia_triangular_matrix"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> if every entry below the diagonal is <span class="math inline">\(0\)</span>: <span class="math inline">\(u_{ij} = 0\)</span> whenever <span class="math inline">\(i &gt; j\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-lower-triangular-matrix" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Lower triangular matrix)</strong></span> A <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{L}\)</span> is <strong>lower triangular</strong> if every entry above the diagonal is <span class="math inline">\(0\)</span>: <span class="math inline">\(\ell_{ij} = 0\)</span> whenever <span class="math inline">\(i &lt; j\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Lower triangular matrix)</strong></span> A <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{L}\)</span> is <strong>lower triangular</strong> if every entry above the diagonal is <span class="math inline">\(0\)</span>: <span class="math inline">\(\ell_{ij} = 0\)</span> whenever <span class="math inline">\(i &lt; j\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -364,7 +364,7 @@ x_i = \frac{1}{u_{ii}} \mathopen{}\left(b_i - \sum_{j=i+1}^{n} u_{ij}\,x_j\right
 \begin{aligned}
 b_i
 &amp;= \sum_{j=1}^nu_{ij}\,x_j
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \sum_{j=i}^{n} u_{ij}\,x_j
 &amp;&amp; \text{(} u_{ij} = 0 \text{ for } j &lt; i \text{)}
@@ -636,7 +636,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 &amp;&amp; \text{(substitute } \mathbf{A} = \mathbf{Q} \mathbf{R} \text{)}
 \\
 &amp;= {\mathbf{R}}^{\top}\,{\mathbf{Q}}^{\top}\,(\mathbf{Q} \mathbf{R})\,\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top}\,({\mathbf{Q}}^{\top} \mathbf{Q})\,(\mathbf{R} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}})
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
@@ -654,7 +654,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{Q} \mathbf{R})}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}},
 &amp;&amp; \text{(} \mathbf{A} = \mathbf{Q} \mathbf{R} \text{)}
@@ -734,7 +734,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 &amp;&amp; ({\mathbf{P}}^{\top} = \mathbf{P})
 \\
 &amp;= {\mathbf{A}}^{\top} - {(\mathbf{P}\mathbf{A})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{A}}^{\top} - {\mathbf{A}}^{\top}
 &amp;&amp; (\mathbf{P}\mathbf{A} = \mathbf{A})
@@ -753,7 +753,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}
 &amp;= {(\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top}\,{\mathbf{A}}^{\top}(\mathbf{I} - \mathbf{P})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= 0,
 &amp;&amp; ({\mathbf{A}}^{\top}(\mathbf{I} - \mathbf{P}) = \mathbf{0})
@@ -789,7 +789,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 &amp;&amp; \text{(condition 4 of }\href{linear-algebra-generalized-inverses.html#def-moore-penrose}{\text{Definition~2 in Generalized Inverses and Linear Systems}}\text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}\,{(\mathbf{A}^+)}^{\top}\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}.
 &amp;&amp; \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \text{)}
@@ -803,7 +803,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 &amp;&amp; (\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = {\mathbf{A}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= 0.
 &amp;&amp; (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})

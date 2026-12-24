@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 The trace of a square matrix
 
 > **NOTE:**
 >
-> **Definition 1 (Trace)** The **trace** [\[1\]](#ref-wikipedia_trace_linear_algebra) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{M}$ is the sum of its diagonal entries:
+> **Definition 1 (Trace)** The **trace** [\[1\]](#ref-wikipedia_trace_linear_algebra) of a $p \times p$ [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{M}$ is the sum of its diagonal entries:
 >
 > $$\operatorname{tr}(\mathbf{M}) \stackrel{\text{def}}{=}\sum_{i=1}^pM_{ii}$$
 
@@ -29,7 +29,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > $$\mathbf{A}= \begin{bmatrix} 2 & 5 & 1 \\ 0 & 3 & 7 \\ 4 & 6 & -1 \end{bmatrix}.
 > \tag{1}$$
 >
-> Its [trace](#def-trace) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) shaded in [Figure 1](#fig-trace-diagonal):
+> Its [trace](#def-trace) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [diagonal entries](linear-algebra-matrices.llms.md#def-diagonal-entry) shaded in [Figure 1](#fig-trace-diagonal):
 >
 > $$\begin{aligned}
 > {\operatorname{tr}\mathopen{}\left(\mathbf{A}\right)\mathclose{}}
@@ -67,7 +67,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > >
 > > [![A 3 by 3 grid of the entries of M. The first row is 2, 5, 1, the second is 0, 3, 7, and the third is 4, 6, -1. The diagonal cells, from top left to bottom right, are shaded and hold 2, 3, and -1.](linear-algebra-trace_files/figure-html/trace-diagonal-plot-1.png)](linear-algebra-trace_files/figure-html/trace-diagonal-plot-1.png "Figure 1: The entries of \mathbf{A}, with the diagonal shaded. The trace adds the shaded entries only.")
 > >
-> > Figure 1: The entries of $\mathbf{A}$, with the [diagonal](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) shaded. The [trace](#def-trace) adds the shaded entries only.
+> > Figure 1: The entries of $\mathbf{A}$, with the [diagonal](linear-algebra-matrices.llms.md#def-diagonal-entry) shaded. The [trace](#def-trace) adds the shaded entries only.
 
 > **NOTE:**
 >

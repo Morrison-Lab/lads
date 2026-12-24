@@ -351,11 +351,11 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:32:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:40:08 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-trace" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The trace of a square matrix</h2>
 </section><section class="slide level2"><div id="def-trace" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Trace)</strong></span> The <strong>trace</strong> <span class="citation" data-cites="wikipedia_trace_linear_algebra"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> of a <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{M}\)</span> is the sum of its diagonal entries:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Trace)</strong></span> The <strong>trace</strong> <span class="citation" data-cites="wikipedia_trace_linear_algebra"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> of a <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{M}\)</span> is the sum of its diagonal entries:</p>
 <p><span id="eqn-2e6d7171" class="equation-anchor-auto"><span class="math display">\[\operatorname{tr}(\mathbf{M}) \stackrel{\text{def}}{=}\sum_{i=1}^pM_{ii}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-trace" class="theorem example">
@@ -372,7 +372,7 @@
 <p><span id="eq-trace-diagonal-matrix"><span class="math display">\[
 \mathbf{A}= \begin{bmatrix} 2 &amp; 5 &amp; 1 \\ 0 &amp; 3 &amp; 7 \\ 4 &amp; 6 &amp; -1 \end{bmatrix}.
 \tag{1}\]</span></span></p>
-<p>Its <a href="#/def-trace">trace</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the three <a href="./linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entries</a> shaded in <a href="#/fig-trace-diagonal" class="quarto-xref">Figure&nbsp;1</a>:</p>
+<p>Its <a href="#/def-trace">trace</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the three <a href="./linear-algebra-matrices.html#def-diagonal-entry">diagonal entries</a> shaded in <a href="#/fig-trace-diagonal" class="quarto-xref">Figure&nbsp;1</a>:</p>
 <p><span id="eq-trace-diagonal-value"><span class="math display">\[
 \begin{aligned}
 {\operatorname{tr}\mathopen{}\left(\mathbf{A}\right)\mathclose{}}
@@ -401,7 +401,7 @@
 <span id="cb1-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">panel.grid =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-trace-diagonal" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-trace-diagonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The entries of <span class="math inline">\(\mathbf{A}\)</span>, with the <a href="./linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal</a> shaded. The <a href="#/def-trace">trace</a> adds the shaded entries only.
+Figure&nbsp;1: The entries of <span class="math inline">\(\mathbf{A}\)</span>, with the <a href="./linear-algebra-matrices.html#def-diagonal-entry">diagonal</a> shaded. The <a href="#/def-trace">trace</a> adds the shaded entries only.
 </figcaption><div aria-describedby="fig-trace-diagonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">

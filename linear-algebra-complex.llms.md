@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
@@ -297,7 +297,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Hermitian matrix, self-adjoint matrix)** A [square](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) [complex matrix](#def-complex-matrix) $\mathbf{A} \in \mathbb{C}^{n \times n}$ is **Hermitian** [\[3\]](#ref-wikipedia_hermitian_matrix) (or **self-adjoint**) if it equals its conjugate transpose ([Definition 4](#def-conjugate-transpose)):
+> **Definition 5 (Hermitian matrix, self-adjoint matrix)** A [square](linear-algebra-matrices.llms.md#def-square-matrix) [complex matrix](#def-complex-matrix) $\mathbf{A} \in \mathbb{C}^{n \times n}$ is **Hermitian** [\[3\]](#ref-wikipedia_hermitian_matrix) (or **self-adjoint**) if it equals its conjugate transpose ([Definition 4](#def-conjugate-transpose)):
 >
 > $$\mathbf{A}^{\mathsf{H}} = \mathbf{A}.$$
 
@@ -336,7 +336,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Skew-Hermitian matrix, anti-Hermitian matrix)** A [square](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) [complex matrix](#def-complex-matrix) $\mathbf{A} \in \mathbb{C}^{n \times n}$ is **skew-Hermitian** [\[4\]](#ref-wikipedia_skew_hermitian_matrix) (or **anti-Hermitian**) if it equals the negative of its conjugate transpose ([Definition 4](#def-conjugate-transpose)):
+> **Definition 6 (Skew-Hermitian matrix, anti-Hermitian matrix)** A [square](linear-algebra-matrices.llms.md#def-square-matrix) [complex matrix](#def-complex-matrix) $\mathbf{A} \in \mathbb{C}^{n \times n}$ is **skew-Hermitian** [\[4\]](#ref-wikipedia_skew_hermitian_matrix) (or **anti-Hermitian**) if it equals the negative of its conjugate transpose ([Definition 4](#def-conjugate-transpose)):
 >
 > $$\mathbf{A}^{\mathsf{H}} = -\mathbf{A}.$$
 
@@ -455,7 +455,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Complex eigenvalue)** A **complex eigenvalue** of a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) is a [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) for which some nonzero [complex vector](#def-complex-vector) gives the same result whether it is multiplied by the number or by the [matrix](linear-algebra-matrices.llms.md#def-matrix) [\[2\]](#ref-axler2024linear), Definition 5.5, p. 134, [\[5\]](#ref-wiktionary_complex), [\[6\]](#ref-wiktionary_eigenvalue). In symbols, $\lambda\in \mathbb{C}$ is a complex eigenvalue of the $p\times p$ matrix $\mathbf{A}$ when
+> **Definition 7 (Complex eigenvalue)** A **complex eigenvalue** of a [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) is a [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) for which some nonzero [complex vector](#def-complex-vector) gives the same result whether it is multiplied by the number or by the [matrix](linear-algebra-matrices.llms.md#def-matrix) [\[2\]](#ref-axler2024linear), Definition 5.5, p. 134, [\[5\]](#ref-wiktionary_complex), [\[6\]](#ref-wiktionary_eigenvalue). In symbols, $\lambda\in \mathbb{C}$ is a complex eigenvalue of the $p\times p$ matrix $\mathbf{A}$ when
 >
 > $$\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
 > \quad \text{for some } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\in \mathbb{C}^{p} \text{ with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
@@ -553,7 +553,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Characteristic polynomial)** The **characteristic polynomial** of a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) is the [determinant](linear-algebra-determinants.llms.md#def-determinant) of a variable times the [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix), minus the [matrix](linear-algebra-matrices.llms.md#def-matrix), as a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of that variable [\[2\]](#ref-axler2024linear), Definition 9.63, p. 363, [\[8\]](#ref-wiktionary_characteristic_polynomial). In symbols, for an $p\times p$ matrix $\mathbf{A}$ and $z\in \mathbb{C}$,
+> **Definition 9 (Characteristic polynomial)** The **characteristic polynomial** of a [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) is the [determinant](linear-algebra-determinants.llms.md#def-determinant) of a variable times the [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix), minus the [matrix](linear-algebra-matrices.llms.md#def-matrix), as a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of that variable [\[2\]](#ref-axler2024linear), Definition 9.63, p. 363, [\[8\]](#ref-wiktionary_characteristic_polynomial). In symbols, for an $p\times p$ matrix $\mathbf{A}$ and $z\in \mathbb{C}$,
 >
 > $${{\chi_{\mathbf{A}}}\mathopen{}\left(z\right)\mathclose{}} \stackrel{\text{def}}{=}{\det\mathopen{}\left(z\, \mathbb{I}_{p} - \mathbf{A}\right)\mathclose{}}.
 > \tag{5}$$
@@ -582,7 +582,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (The complex eigenvalues of a matrix are the roots of its characteristic polynomial)** A [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) is a [complex eigenvalue](#def-complex-eigenvalue) of a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) exactly when it is a [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of the [characteristic polynomial](#def-characteristic-polynomial) of the [matrix](linear-algebra-matrices.llms.md#def-matrix) [\[2\]](#ref-axler2024linear), Result 9.51, p. 358. In symbols, for an $p\times p$ matrix $\mathbf{A}$ and $\lambda\in \mathbb{C}$,
+> **Theorem 5 (The complex eigenvalues of a matrix are the roots of its characteristic polynomial)** A [complex number](https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number) is a [complex eigenvalue](#def-complex-eigenvalue) of a [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) exactly when it is a [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of the [characteristic polynomial](#def-characteristic-polynomial) of the [matrix](linear-algebra-matrices.llms.md#def-matrix) [\[2\]](#ref-axler2024linear), Result 9.51, p. 358. In symbols, for an $p\times p$ matrix $\mathbf{A}$ and $\lambda\in \mathbb{C}$,
 >
 > $$\lambda\text{ is a complex eigenvalue of } \mathbf{A}
 > \quad \text{exactly when} \quad
@@ -629,7 +629,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> *Remark 6* (These notes do not prove that the roots are the eigenvalues). Axler [\[2\]](#ref-axler2024linear), Result 9.51, p. 358 proves [Theorem 5](#thm-characteristic-roots). The proof uses a fact that these notes do not cover: a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) is [invertible](linear-algebra-special-matrices.llms.md#def-invertible-matrix) exactly when its [determinant](linear-algebra-determinants.llms.md#def-determinant) is not zero.
+> *Remark 6* (These notes do not prove that the roots are the eigenvalues). Axler [\[2\]](#ref-axler2024linear), Result 9.51, p. 358 proves [Theorem 5](#thm-characteristic-roots). The proof uses a fact that these notes do not cover: a [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) is [invertible](linear-algebra-special-matrices.llms.md#def-invertible-matrix) exactly when its [determinant](linear-algebra-determinants.llms.md#def-determinant) is not zero.
 
 > **NOTE:**
 >
@@ -680,7 +680,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (The algebraic multiplicities of the complex eigenvalues of a matrix add up to its number of columns)** Every [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) has at least one [complex eigenvalue](#def-complex-eigenvalue), and by [Theorem 6](#thm-characteristic-degree) the [algebraic multiplicities](#def-algebraic-multiplicity) of its different complex eigenvalues add up to its number of [columns](linear-algebra-matrices.llms.md#def-matrix-column). In symbols, for an $p\times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$,
+> **Corollary 1 (The algebraic multiplicities of the complex eigenvalues of a matrix add up to its number of columns)** Every [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) has at least one [complex eigenvalue](#def-complex-eigenvalue), and by [Theorem 6](#thm-characteristic-degree) the [algebraic multiplicities](#def-algebraic-multiplicity) of its different complex eigenvalues add up to its number of [columns](linear-algebra-matrices.llms.md#def-matrix-column). In symbols, for an $p\times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$,
 >
 > $$\sum_{\lambda\in \mathbb{C}: \, {{\chi_{\mathbf{A}}}\mathopen{}\left(\lambda\right)\mathclose{}} = 0} \mathopen{}\left(\text{algebraic multiplicity of } \lambda\right)\mathclose{} = p.
 > \tag{14}$$

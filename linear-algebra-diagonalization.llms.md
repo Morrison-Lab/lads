@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 Similarity and diagonalization
 
@@ -39,7 +39,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n \text{)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n,
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \end{aligned}$$
 >
 > so $\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}$, the nullity is $0$, and $\operatorname{rank}(\mathbf{A}) = n$ ([Theorem 2 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-nullity)).
@@ -72,7 +72,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Eigenspace)** Let $\lambda$ be an [eigenvalue](linear-algebra-decompositions.llms.md#def-eigenvalue) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$. The **eigenspace** [\[2\]](#ref-wikipedia_eigenvalues_and_eigenvectors) of $\lambda$ is $\mathcal{E}_\lambda\stackrel{\text{def}}{=}\mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)$. It is a subspace of $\mathbb{R}^p$ ([Theorem 2 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#thm-null-space-subspace)).
+> **Definition 1 (Eigenspace)** Let $\lambda$ be an [eigenvalue](linear-algebra-decompositions.llms.md#def-eigenvalue) of a $p \times p$ [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$. The **eigenspace** [\[2\]](#ref-wikipedia_eigenvalues_and_eigenvectors) of $\lambda$ is $\mathcal{E}_\lambda\stackrel{\text{def}}{=}\mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)$. It is a subspace of $\mathbb{R}^p$ ([Theorem 2 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#thm-null-space-subspace)).
 
 > **NOTE:**
 >
@@ -207,7 +207,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> *Proof*. $\mathbf{U} - \lambda\,\mathbf{I}_p$ is upper triangular, with diagonal entries $u_{ii} - \lambda$ ([Definition 7 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix), [Definition 8 in Matrices](linear-algebra-matrices.llms.md#def-matrix-addition)).
+> *Proof*. $\mathbf{U} - \lambda\,\mathbf{I}_p$ is upper triangular, with diagonal entries $u_{ii} - \lambda$ ([Definition 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix), [Definition 8 in Matrices](linear-algebra-matrices.llms.md#def-matrix-addition)).
 >
 > **If** $\lambda$ is not a diagonal entry, every $u_{ii} - \lambda\ne 0$, so $(\mathbf{U} - \lambda\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ has exactly one solution, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ ([Theorem 1 in Solving Linear Systems and Least Squares](linear-algebra-least-squares.llms.md#thm-back-substitution)), and $\lambda$ is not an eigenvalue ([Theorem 2](#thm-eigenvalue-singular)).
 >
@@ -310,7 +310,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Similar matrices)** Two $p \times p$ [square matrices](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ and $\mathbf{B}$ are **similar** [\[3\]](#ref-wikipedia_matrix_similarity) if $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$ for some invertible $p \times p$ matrix $\mathbf{P}$ ([Definition 6 in Special Matrices](linear-algebra-special-matrices.llms.md#def-invertible-matrix)).
+> **Definition 3 (Similar matrices)** Two $p \times p$ [square matrices](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$ and $\mathbf{B}$ are **similar** [\[3\]](#ref-wikipedia_matrix_similarity) if $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$ for some invertible $p \times p$ matrix $\mathbf{P}$ ([Definition 6 in Special Matrices](linear-algebra-special-matrices.llms.md#def-invertible-matrix)).
 
 > **NOTE:**
 >
@@ -355,7 +355,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(arithmetic)}
 > \\
 > &= 2\,\mathbf{I}_2,
-> && \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-matrix-multiplication.html#def-identity-matrix}{\text{Definition~7 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-matrix-multiplication.html#def-identity-matrix}{\text{Definition~3 in Matrix Multiplication}}\text{)}
 > \end{aligned}$$
 >
 > so
@@ -438,7 +438,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 > \end{aligned}$$
 >
-> ([Theorem 4 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-identity), 2, [Theorem 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-matmul-assoc), [Definition 8 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult)), which is false.
+> ([Theorem 4 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-identity), 2, [Theorem 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-matmul-assoc), [Definition 4 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult)), which is false.
 >
 > **From** $\mathbf{B}$ to $\mathbf{A}$. By [Remark 1](#rem-similar-both-ways),
 >
@@ -500,7 +500,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >
 > **Definition 4 (Diagonalizable matrix)**  
 >
-> A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **diagonalizable** [\[4\]](#ref-wikipedia_diagonalizable_matrix) if $\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}$ for some invertible $p \times p$ matrix $\mathbf{X}$ and diagonal $p \times p$ matrix $\mathbf{\Lambda}$ ([Definition 4 in Special Matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)); by [Remark 1](#rem-similar-both-ways), that is the same as $\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{A} \mathbf{X}$, so a diagonalizable matrix is one similar to a diagonal matrix ([Definition 3](#def-similar)).
+> A $p \times p$ [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$ is **diagonalizable** [\[4\]](#ref-wikipedia_diagonalizable_matrix) if $\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}$ for some invertible $p \times p$ matrix $\mathbf{X}$ and diagonal $p \times p$ matrix $\mathbf{\Lambda}$ ([Definition 4 in Special Matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)); by [Remark 1](#rem-similar-both-ways), that is the same as $\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{A} \mathbf{X}$, so a diagonalizable matrix is one similar to a diagonal matrix ([Definition 3](#def-similar)).
 
 > **NOTE:**
 >

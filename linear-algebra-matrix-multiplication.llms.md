@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 Matrix multiplication
 
@@ -13,6 +13,97 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > **Definition 1 (Matrix multiplication)** The **product** [\[1\]](#ref-wikipedia_matrix_multiplication) of an $m \times k$ matrix $\mathbf{A}$ and a $k \times n$ matrix $\mathbf{B}$ is the $m \times n$ matrix $\mathbf{C} = \mathbf{A}\mathbf{B}$ with entries:
 >
 > $$c_{ij} = \sum_{s=1}^{k} a_{is}\, b_{sj}$$
+
+> **NOTE:**
+>
+> **Example 1 (Each entry of a product comes from one row and one column)** Take
+>
+> $$\mathbf{A} = \begin{bmatrix} 1 & 2 & 0 \\ 3 & 0 & 1 \end{bmatrix},
+> \qquad
+> \mathbf{B} = \begin{bmatrix} 2 & 1 \\ 0 & 4 \\ 1 & 5 \end{bmatrix}.
+> \tag{1}$$
+>
+> $\mathbf{A}$ is $2 \times 3$ and $\mathbf{B}$ is $3 \times 2$, so the [product](#def-matrix-mult) $\mathbf{C} = \mathbf{A}\mathbf{B}$ is $2 \times 2$. Its entry $c_{12}$ uses the first [row of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{A}$ and the second [column of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{B}$, which [Figure 1](#fig-matrix-mult-entry) shades:
+>
+> $$\begin{aligned}
+> c_{12}
+> &= a_{11}\, b_{12} + a_{12}\, b_{22} + a_{13}\, b_{32}
+> && \text{(definition of matrix multiplication)}
+> \\
+> &= 1 \cdot 1 + 2 \cdot 4 + 0 \cdot 5
+> && \text{(substitute the entries)}
+> \\
+> &= 9.
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{2}$$
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > entries_a <- c(1, 3, 2, 0, 0, 1)
+> > entries_b <- c(2, 0, 1, 1, 4, 5)
+> > mat_a <- matrix(entries_a, nrow = 2)
+> > mat_b <- matrix(entries_b, nrow = 3)
+> > mat_ab <- mat_a %*% mat_b
+> > matrices <- list(mat_a, mat_b, mat_ab)
+> > panel_names <- c("A", "B", "A~B")
+> > panel_order <- factor(panel_names, levels = panel_names)
+> > # The shaded row and column of each panel; NA shades every row or column.
+> > shaded_rows <- c(1, NA, 1)
+> > shaded_columns <- c(NA, 2, 2)
+> > panels <- tibble::tibble(
+> >   panel = panel_order,
+> >   mat = matrices,
+> >   shaded_row = shaded_rows,
+> >   shaded_column = shaded_columns
+> > )
+> > cells <- panels |>
+> >   dplyr::rowwise(panel, shaded_row, shaded_column) |>
+> >   dplyr::reframe(
+> >     row = as.vector(row(mat)),
+> >     column = as.vector(col(mat)),
+> >     entry = as.vector(mat)
+> >   ) |>
+> >   dplyr::mutate(
+> >     in_row = is.na(shaded_row) | row == shaded_row,
+> >     in_column = is.na(shaded_column) | column == shaded_column,
+> >     is_shaded = in_row & in_column,
+> >     row = as.character(row),
+> >     column = as.character(column)
+> >   )
+> > shades <- c("TRUE" = "#E69F00", "FALSE" = "white")
+> > # No tick labels: the panels differ in size, so shared ticks would number
+> > # rows and columns that the smaller matrices do not have.
+> > blank <- ggplot2::element_blank()
+> > large_text <- ggplot2::element_text(size = 13)
+> >
+> > cells |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = column, y = row, fill = is_shaded) +
+> >   ggplot2::geom_tile(colour = "grey40") +
+> >   ggplot2::geom_text(ggplot2::aes(label = entry), size = 5) +
+> >   ggplot2::facet_wrap(
+> >     ggplot2::vars(panel),
+> >     nrow = 1,
+> >     labeller = ggplot2::label_parsed
+> >   ) +
+> >   ggplot2::scale_y_discrete(limits = rev) +
+> >   ggplot2::scale_fill_manual(values = shades, guide = "none") +
+> >   ggplot2::coord_fixed() +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(
+> >     panel.grid = blank,
+> >     axis.text = blank,
+> >     strip.text = large_text
+> >   )
+> > ```
+> >
+> > [![Three number grids, for A, B, and their product AB. The first row of A holds 1, 2, 0 and is shaded. The second column of B holds 1, 4, 5 and is shaded. The rows of AB are 2, 9 and 7, 8, and the 9, in the first row and second column, is shaded.](linear-algebra-matrix-multiplication_files/figure-html/matrix-mult-entry-plot-1.png)](linear-algebra-matrix-multiplication_files/figure-html/matrix-mult-entry-plot-1.png "Figure 1: The shaded row of \mathbf{A} and the shaded column of \mathbf{B} give the shaded entry of \mathbf{A}\mathbf{B}.")
+> >
+> > Figure 1: The shaded [row of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{A}$ and the shaded [column of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{B}$ give the shaded entry of $\mathbf{A}\mathbf{B}$.
 
 > **NOTE:**
 >
@@ -35,11 +126,11 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >
 > **Definition 2 (Shape rule)** The **shape rule** of [matrix multiplication](#def-matrix-mult) says that an $m \times k$ [matrix](linear-algebra-matrices.llms.md#def-matrix) times a $k \times n$ matrix is an $m \times n$ matrix, and that the multiplication is defined only when the inner pair of sizes matches:
 >
-> $$(m \times k)(k \times n) \;\longrightarrow\; m \times n \tag{1}$$
+> $$(m \times k)(k \times n) \;\longrightarrow\; m \times n \tag{3}$$
 
 > **NOTE:**
 >
-> **Example 1 (Shape of a product of three matrices)**  
+> **Example 2 (Shape of a product of three matrices)**  
 >
 > Let $\mathbf{A}$ be $2 \times 3$, let $\mathbf{B}$ be $3 \times 4$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^4$, which is a $4 \times 1$ [matrix](linear-algebra-matrices.llms.md#def-matrix). Apply the [shape rule](#def-shape-rule) one [product](#def-matrix-mult) at a time:
 >
@@ -48,13 +139,13 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (A product that the shape rule rules out)**  
+> **Example 3 (A product that the shape rule rules out)**  
 >
 > Let $\mathbf{A}$ be $2 \times 3$, and let $\mathbf{B}$ be $3 \times 4$. The [product](#def-matrix-mult) $\mathbf{B}\mathbf{A}$ is $(3 \times 4)(2 \times 3)$. Its inner pair $4, 2$ does not match, so the [shape rule](#def-shape-rule) says that $\mathbf{B}\mathbf{A}$ is not defined, although $\mathbf{A}\mathbf{B}$ is.
 
 > **NOTE:**
 >
-> **Example 3 (Dot product as matrix multiplication)** The dot product of two column vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ can be written as a matrix product of the row vector ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}$ with the column vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+> **Example 4 (Dot product as matrix multiplication)** The dot product of two column vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ can be written as a matrix product of the row vector ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}$ with the column vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
@@ -178,7 +269,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Matrix multiplication is distributive over addition)** [Matrix multiplication](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) [distributes over](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributes-over) addition from the left and from the right. For an $m \times k$ matrix $\mathbf{A}$ and $k \times n$ matrices $\mathbf{B}$ and $\mathbf{C}$:
+> **Theorem 2 (Matrix multiplication is distributive over addition)** [Matrix multiplication](#def-matrix-mult) [distributes over](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributes-over) addition from the left and from the right. For an $m \times k$ matrix $\mathbf{A}$ and $k \times n$ matrices $\mathbf{B}$ and $\mathbf{C}$:
 >
 > $$\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$$
 >
@@ -246,7 +337,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Why the middle terms do not combine)** Take $\mathbf{A} = \mathbf{C} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ and $\mathbf{B} = \mathbf{D} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}$. Then $\mathbf{A} + \mathbf{B} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, so
+> **Example 5 (Why the middle terms do not combine)** Take $\mathbf{A} = \mathbf{C} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ and $\mathbf{B} = \mathbf{D} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}$. Then $\mathbf{A} + \mathbf{B} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, so
 >
 > $$\begin{aligned}
 > (\mathbf{A} + \mathbf{B})^2 &= \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}, \\
@@ -316,19 +407,9 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >
 > The last two use the same two vectors and differ only in order, and they return objects of different kinds. Reading a transpose as decoration rather than as a shape change is the commonest way to lose track of an expression.
 
-# 2 Square and identity matrices
-
 > **NOTE:**
 >
-> **Definition 3 (Square matrix)** A [matrix](linear-algebra-matrices.llms.md#def-matrix) is **square** [\[2\]](#ref-wikipedia_square_matrix) if it has the same number of rows as columns.
-
-> **NOTE:**
->
-> **Example 5 (Square and not square)** $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ is square ($2$ rows, $2$ columns); $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}$ is not ($2$ rows, $3$ columns).
-
-> **NOTE:**
->
-> **Exercise 6 (Whether a data matrix times its transpose is square)** Many statistical methods start from an $n \times p$ data [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{X}$, with one [row](linear-algebra-matrices.llms.md#def-matrix-row) per observation, and form the [product](#def-matrix-mult) ${\mathbf{X}}^{\top}\mathbf{X}$ of its [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) with itself. Whether that product is [square](#def-square-matrix) matters, because some operations, such as taking the [inverse of a matrix](linear-algebra-special-matrices.llms.md#def-matrix-inverse), apply only to [square matrices](#def-square-matrix).
+> **Exercise 6 (Whether a data matrix times its transpose is square)** Many statistical methods start from an $n \times p$ data [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{X}$, with one [row](linear-algebra-matrices.llms.md#def-matrix-row) per observation, and form the [product](#def-matrix-mult) ${\mathbf{X}}^{\top}\mathbf{X}$ of its [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) with itself. Whether that product is [square](linear-algebra-matrices.llms.md#def-square-matrix) matters, because some operations, such as taking the [inverse of a matrix](linear-algebra-special-matrices.llms.md#def-matrix-inverse), apply only to [square matrices](linear-algebra-matrices.llms.md#def-square-matrix).
 >
 > Is ${\mathbf{X}}^{\top}\mathbf{X}$ square?
 >
@@ -338,78 +419,13 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> *Solution 6*. Yes. The [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) ${\mathbf{X}}^{\top}$ is $p \times n$, so ${\mathbf{X}}^{\top}$ has $n$ [column](linear-algebra-matrices.llms.md#def-matrix-column)s. $\mathbf{X}$ has $n$ [row](linear-algebra-matrices.llms.md#def-matrix-row)s, so the [product](#def-matrix-mult) ${\mathbf{X}}^{\top}\mathbf{X}$ is defined and is $p \times p$. It has $p$ rows and $p$ columns, so it is [square](#def-square-matrix) for every $n$ and $p$.
+> *Solution 6*. Yes. The [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) ${\mathbf{X}}^{\top}$ is $p \times n$, so ${\mathbf{X}}^{\top}$ has $n$ [column](linear-algebra-matrices.llms.md#def-matrix-column)s. $\mathbf{X}$ has $n$ [row](linear-algebra-matrices.llms.md#def-matrix-row)s, so the [product](#def-matrix-mult) ${\mathbf{X}}^{\top}\mathbf{X}$ is defined and is $p \times p$. It has $p$ rows and $p$ columns, so it is [square](linear-algebra-matrices.llms.md#def-square-matrix) for every $n$ and $p$.
+
+# 2 Identity matrices
 
 > **NOTE:**
 >
-> **Definition 4 (Main diagonal)** The **main diagonal** [\[3\]](#ref-wikipedia_main_diagonal) of an $m \times n$ matrix $\mathbf{A}$ is the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of its entries $a_{11}, a_{22}, \ldots, a_{kk}$, where $k$ is the smaller of $m$ and $n$.
-
-> **NOTE:**
->
-> **Definition 5 (Diagonal entry)** The entries on the main diagonal ([Definition 4](#def-main-diagonal)) of a matrix $\mathbf{A}$ are the **diagonal entries** of $\mathbf{A}$.
-
-> **NOTE:**
->
-> **Definition 6 (Off-diagonal entry)** In an $m \times n$ matrix $\mathbf{A}$ with main diagonal ([Definition 4](#def-main-diagonal)), every entry $a_{ij}$ with $i \ne j$ is an **off-diagonal entry**.
-
-> **NOTE:**
->
-> **Example 6 (Diagonal entries of a square and a non-square matrix)**  
->
-> - For $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, the diagonal entries are $a_{11} = 1$ and $a_{22} = 4$, and the off-diagonal entries are $a_{12} = 2$ and $a_{21} = 3$.
-> - For $\mathbf{B} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}$, $m = 2$ and $n = 3$, so $k = 2$, and the diagonal entries are $b_{11} = 1$ and $b_{22} = 5$; the other four entries, $2$, $3$, $4$ and $6$, are off-diagonal.
-
-> **NOTE:**
->
-> **Exercise 7 (The main diagonal of a tall matrix)** The [main diagonal](#def-main-diagonal) of a [matrix](linear-algebra-matrices.llms.md#def-matrix) that is not [square](#def-square-matrix) stops when it runs out of [row](linear-algebra-matrices.llms.md#def-matrix-row)s or [column](linear-algebra-matrices.llms.md#def-matrix-column)s, whichever comes first. A tall matrix, with more rows than columns, runs out of columns first. Let
->
-> $$\mathbf{E} = \begin{bmatrix} 7 & -2 \\ 1 & 3 \\ 0 & 5 \\ 4 & -6 \end{bmatrix}.$$
->
-> Find the main diagonal of $\mathbf{E}$.
->
-> > **TIP:**
-> >
-> > Find $m$, $n$ and $k$ in [Definition 4](#def-main-diagonal).
-
-> **NOTE:**
->
-> *Solution 7*. Let $e_{ij}$ denote the entry of $\mathbf{E}$ in [row](linear-algebra-matrices.llms.md#def-matrix-row) $i$ and [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$. $\mathbf{E}$ is $4 \times 2$, so $m = 4$, $n = 2$ and $k = 2$. The [main diagonal](#def-main-diagonal) of $\mathbf{E}$ is therefore the list $e_{11}, e_{22}$, that is, $7, 3$. The list stops at $e_{22}$ because $\mathbf{E}$ has no third [column](linear-algebra-matrices.llms.md#def-matrix-column). It therefore has no entry $e_{33}$.
-
-> **NOTE:**
->
-> **Exercise 8 (Adding the diagonal entries of a square matrix)** The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [diagonal entries](#def-diagonal-entry) of a [square matrix](#def-square-matrix) summarizes that [matrix](linear-algebra-matrices.llms.md#def-matrix) in one number, called its [trace](linear-algebra-trace.llms.md#def-trace). Let
->
-> $$\mathbf{F} = \begin{bmatrix} 2 & 5 & -1 \\ 0 & -3 & 8 \\ 4 & 1 & 6 \end{bmatrix}.$$
->
-> Find the sum of the diagonal entries of $\mathbf{F}$.
->
-> > **TIP:**
-> >
-> > Find the [main diagonal](#def-main-diagonal) of $\mathbf{F}$ first.
-
-> **NOTE:**
->
-> *Solution 8*. Let $f_{ij}$ denote the entry of $\mathbf{F}$ in [row](linear-algebra-matrices.llms.md#def-matrix-row) $i$ and [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$. $\mathbf{F}$ is $3 \times 3$, so its [diagonal entries](#def-diagonal-entry) are $f_{11} = 2$, $f_{22} = -3$ and $f_{33} = 6$, and adding them gives
->
-> $$f_{11} + f_{22} + f_{33} = 2 + (-3) + 6 = 5.$$
-
-> **NOTE:**
->
-> **Exercise 9 (Counting the off-diagonal entries of a square matrix)** In a table of pairwise comparisons among several items, the [off-diagonal entries](#def-off-diagonal-entry) are the comparisons between two different items, so counting them counts the ordered pairs of different items. Let $\mathbf{A}$ be a $5 \times 5$ [matrix](linear-algebra-matrices.llms.md#def-matrix), so $\mathbf{A}$ is [square](#def-square-matrix).
->
-> How many off-diagonal entries does $\mathbf{A}$ have?
->
-> > **TIP:**
-> >
-> > Count all the entries, then subtract the [diagonal entries](#def-diagonal-entry).
-
-> **NOTE:**
->
-> *Solution 9*. $\mathbf{A}$ has $5 \cdot 5 = 25$ entries. Its [diagonal entries](#def-diagonal-entry) are the $5$ entries $a_{ii}$, $i = 1, \ldots, 5$, and every other entry has $i \ne j$, so $\mathbf{A}$ has $25 - 5 = 20$ [off-diagonal entries](#def-off-diagonal-entry).
-
-> **NOTE:**
->
-> **Definition 7 (Identity matrix)** The $p \times p$ **identity matrix** [\[4\]](#ref-wikipedia_identity_matrix) $\mathbf{I}_p$ (or $\mathbf{I}$ when the size is clear from context) has ones on the [main diagonal](#def-main-diagonal) and zeros elsewhere:
+> **Definition 3 (Identity matrix)** The $p \times p$ **identity matrix** [\[2\]](#ref-wikipedia_identity_matrix) $\mathbf{I}_p$ (or $\mathbf{I}$ when the size is clear from context) has ones on the [main diagonal](linear-algebra-matrices.llms.md#def-main-diagonal) and zeros elsewhere:
 >
 > $$(\mathbf{I}_p)_{ij} =
 > \begin{cases}
@@ -427,13 +443,13 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The** $3 \times 3$ identity) $$\mathbf{I}_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix},$$
+> **Example 6 (The** $3 \times 3$ identity) $$\mathbf{I}_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix},$$
 >
 > so, for instance, $(\mathbf{I}_3)_{22} = 1$ and $(\mathbf{I}_3)_{23} = 0$.
 
 > **NOTE:**
 >
-> **Exercise 10 (Whether a matrix with the identity pattern is an identity matrix)** An [identity matrix](#def-identity-matrix) has ones on its [main diagonal](#def-main-diagonal) and zeros elsewhere. The [matrix](linear-algebra-matrices.llms.md#def-matrix) below has the same pattern of ones and zeros. Let
+> **Exercise 7 (Whether a matrix with the identity pattern is an identity matrix)** An [identity matrix](#def-identity-matrix) has ones on its [main diagonal](linear-algebra-matrices.llms.md#def-main-diagonal) and zeros elsewhere. The [matrix](linear-algebra-matrices.llms.md#def-matrix) below has the same pattern of ones and zeros. Let
 >
 > $$\mathbf{J} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}.$$
 >
@@ -441,11 +457,11 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >
 > > **TIP:**
 > >
-> > Compare the shape of $\mathbf{J}$ with the shape of $\mathbf{I}_p$ in [Definition 7](#def-identity-matrix).
+> > Compare the shape of $\mathbf{J}$ with the shape of $\mathbf{I}_p$ in [Definition 3](#def-identity-matrix).
 
 > **NOTE:**
 >
-> *Solution 10*. No. Every [identity matrix](#def-identity-matrix) $\mathbf{I}_p$ is $p \times p$, so it is [square](#def-square-matrix). $\mathbf{J}$ is $2 \times 3$, so it is not square. Therefore $\mathbf{J}$ is not an identity matrix, even though its [main diagonal](#def-main-diagonal) holds ones and its other entries are zeros.
+> *Solution 7*. No. Every [identity matrix](#def-identity-matrix) $\mathbf{I}_p$ is $p \times p$, so it is [square](linear-algebra-matrices.llms.md#def-square-matrix). $\mathbf{J}$ is $2 \times 3$, so it is not square. Therefore $\mathbf{J}$ is not an identity matrix, even though its [main diagonal](linear-algebra-matrices.llms.md#def-main-diagonal) holds ones and its other entries are zeros.
 
 > **NOTE:**
 >
@@ -461,7 +477,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Exercise 11 (Multiplying by an identity matrix)** [Theorem 4](#thm-identity) says that an [identity matrix](#def-identity-matrix) of the right size leaves a [matrix](linear-algebra-matrices.llms.md#def-matrix) unchanged under [matrix multiplication](#def-matrix-mult), just as multiplying a number by $1$ leaves it unchanged. Let
+> **Exercise 8 (Multiplying by an identity matrix)** [Theorem 4](#thm-identity) says that an [identity matrix](#def-identity-matrix) of the right size leaves a [matrix](linear-algebra-matrices.llms.md#def-matrix) unchanged under [matrix multiplication](#def-matrix-mult), just as multiplying a number by $1$ leaves it unchanged. Let
 >
 > $$\mathbf{A} = \begin{bmatrix} 2 & 0 & -1 \\ 5 & 3 & 4 \end{bmatrix}.$$
 >
@@ -469,11 +485,11 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >
 > > **TIP:**
 > >
-> > Entry $(i, j)$ of $\mathbf{I}_2 \mathbf{A}$ is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of the $i$th [row of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{I}_2$ with the $j$th [column of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$, as in [Example 3](#exm-dot-product-matmul).
+> > Entry $(i, j)$ of $\mathbf{I}_2 \mathbf{A}$ is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of the $i$th [row of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{I}_2$ with the $j$th [column of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$, as in [Example 4](#exm-dot-product-matmul).
 
 > **NOTE:**
 >
-> *Solution 11*. $\mathbf{I}_2$ is $2 \times 2$ and $\mathbf{A}$ is $2 \times 3$, so the [product](#def-matrix-mult) is defined and is $2 \times 3$. The first [row of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{I}_2$ is $\begin{bmatrix} 1 & 0 \end{bmatrix}$ and the second is $\begin{bmatrix} 0 & 1 \end{bmatrix}$, so by [Definition 1](#def-matrix-mult)
+> *Solution 8*. $\mathbf{I}_2$ is $2 \times 2$ and $\mathbf{A}$ is $2 \times 3$, so the [product](#def-matrix-mult) is defined and is $2 \times 3$. The first [row of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{I}_2$ is $\begin{bmatrix} 1 & 0 \end{bmatrix}$ and the second is $\begin{bmatrix} 0 & 1 \end{bmatrix}$, so by [Definition 1](#def-matrix-mult)
 >
 > $$\begin{aligned}
 > \mathbf{I}_2 \mathbf{A}
@@ -495,7 +511,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Matrix-vector multiplication)** The **matrix-vector product** of an $m \times p$ matrix $\mathbf{A}$ and a $p \times 1$ column vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the $m \times 1$ column vector $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with entries:
+> **Definition 4 (Matrix-vector multiplication)** The **matrix-vector product** of an $m \times p$ matrix $\mathbf{A}$ and a $p \times 1$ column vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the $m \times 1$ column vector $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with entries:
 >
 > $$(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_i = \sum_{j=1}^pa_{ij}\, x_j$$
 
@@ -514,7 +530,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Exercise 12 (A matrix-vector product with more columns than rows)** A [matrix-vector product](#def-matvec-mult) $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ computes one [weighted sum](linear-algebra-vectors.llms.md#def-weighted-sum) of the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ for each [row of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{A}$, so one multiplication computes several weighted sums at once. The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ below has more [column](linear-algebra-matrices.llms.md#def-matrix-column)s than [row](linear-algebra-matrices.llms.md#def-matrix-row)s, so $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is shorter than $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Let
+> **Exercise 9 (A matrix-vector product with more columns than rows)** A [matrix-vector product](#def-matvec-mult) $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ computes one [weighted sum](linear-algebra-vectors.llms.md#def-weighted-sum) of the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ for each [row of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{A}$, so one multiplication computes several weighted sums at once. The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ below has more [column](linear-algebra-matrices.llms.md#def-matrix-column)s than [row](linear-algebra-matrices.llms.md#def-matrix-row)s, so $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is shorter than $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Let
 >
 > $$\mathbf{A} = \begin{bmatrix} 2 & 0 & -1 \\ 5 & 3 & 4 \end{bmatrix},
 > \qquad
@@ -528,7 +544,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> *Solution 12*. $\mathbf{A}$ is $2 \times 3$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $3 \times 1$, so the [matrix-vector product](#def-matvec-mult) is defined and is $2 \times 1$:
+> *Solution 9*. $\mathbf{A}$ is $2 \times 3$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $3 \times 1$, so the [matrix-vector product](#def-matvec-mult) is defined and is $2 \times 1$:
 >
 > $$\begin{aligned}
 > \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
@@ -536,7 +552,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > 2 \cdot 1 + 0 \cdot 2 + (-1) \cdot 3 \\
 > 5 \cdot 1 + 3 \cdot 2 + 4 \cdot 3
 > \end{bmatrix}
-> && \text{(}\href{#def-matvec-mult}{\text{Definition~8}}\text{)}
+> && \text{(}\href{#def-matvec-mult}{\text{Definition~4}}\text{)}
 > \\
 > &= \begin{bmatrix} 2 + 0 - 3 \\ 5 + 6 + 12 \end{bmatrix}
 > && \text{(multiply)}
@@ -547,17 +563,17 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Linear system, system of linear equations)** A **linear system** [\[5\]](#ref-wikipedia_system_of_linear_equations) (or **system of linear equations**) with $m$ equations in $n$ unknowns is an equation $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ in which the $m \times n$ matrix $\mathbf{A}$ and the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$ are given. A **solution** of the system is a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$ for which $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ holds.
+> **Definition 5 (Linear system, system of linear equations)** A **linear system** [\[3\]](#ref-wikipedia_system_of_linear_equations) (or **system of linear equations**) with $m$ equations in $n$ unknowns is an equation $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ in which the $m \times n$ matrix $\mathbf{A}$ and the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$ are given. A **solution** of the system is a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$ for which $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ holds.
 
 > **NOTE:**
 >
-> **Example 8 (Two equations in two unknowns)** By [Definition 8](#def-matvec-mult), row $i$ of $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is the equation $a_{i1} x_1 + \cdots + a_{in} x_n = b_i$. So the two equations $x_1 + 2 x_2 = 5$ and $3 x_1 + 4 x_2 = 6$ form the linear system $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix} 5 \\ 6 \end{bmatrix}$. The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (-4, 4.5)$ is a solution:
+> **Example 7 (Two equations in two unknowns)** By [Definition 4](#def-matvec-mult), row $i$ of $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is the equation $a_{i1} x_1 + \cdots + a_{in} x_n = b_i$. So the two equations $x_1 + 2 x_2 = 5$ and $3 x_1 + 4 x_2 = 6$ form the linear system $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix} 5 \\ 6 \end{bmatrix}$. The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (-4, 4.5)$ is a solution:
 >
 > $$\begin{aligned}
 > \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
 > \begin{bmatrix} -4 \\ 4.5 \end{bmatrix}
 > &= \begin{bmatrix} 1 \cdot(-4) + 2 \cdot 4.5 \\ 3 \cdot(-4) + 4 \cdot 4.5 \end{bmatrix}
-> && \text{(}\href{#def-matvec-mult}{\text{Definition~8}}\text{)}
+> && \text{(}\href{#def-matvec-mult}{\text{Definition~4}}\text{)}
 > \\
 > &= \begin{bmatrix} -4 + 9 \\ -12 + 18 \end{bmatrix}
 > && \text{(multiply)}
@@ -570,7 +586,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 
 > **NOTE:**
 >
-> **Exercise 13 (Checking whether a vector solves a linear system)** Checking whether a vector solves a [linear system](#def-linear-system) takes only one [matrix-vector product](#def-matvec-mult), which is much less work than solving the system. Let
+> **Exercise 10 (Checking whether a vector solves a linear system)** Checking whether a vector solves a [linear system](#def-linear-system) takes only one [matrix-vector product](#def-matvec-mult), which is much less work than solving the system. Let
 >
 > $$\mathbf{A} = \begin{bmatrix} 3 & 1 \\ 1 & -2 \end{bmatrix},
 > \qquad
@@ -582,16 +598,16 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >
 > > **TIP:**
 > >
-> > Compute $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with [Definition 8](#def-matvec-mult). Then compare it with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$, as in [Example 8](#exm-linear-system).
+> > Compute $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with [Definition 4](#def-matvec-mult). Then compare it with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$, as in [Example 7](#exm-linear-system).
 
 > **NOTE:**
 >
-> *Solution 13*. Yes. The [matrix-vector product](#def-matvec-mult) is
+> *Solution 10*. Yes. The [matrix-vector product](#def-matvec-mult) is
 >
 > $$\begin{aligned}
 > \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > &= \begin{bmatrix} 3 \cdot 2 + 1 \cdot(-1) \\ 1 \cdot 2 + (-2) \cdot(-1) \end{bmatrix}
-> && \text{(}\href{#def-matvec-mult}{\text{Definition~8}}\text{)}
+> && \text{(}\href{#def-matvec-mult}{\text{Definition~4}}\text{)}
 > \\
 > &= \begin{bmatrix} 5 \\ 4 \end{bmatrix},
 > && \text{(multiply and add)}
@@ -599,240 +615,13 @@ Last modified: 2026-12-23 13:32:44 (PST)
 >
 > which matches $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ entry by entry, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [solution of the system](#def-linear-system).
 
-# 4 Transposes of sums and products
-
-> **NOTE:**
->
-> **Theorem 5 (Transpose of a sum)** For $m \times n$ matrices $\mathbf{A}$ and $\mathbf{B}$:
->
-> $${(\mathbf{A} + \mathbf{B})}^{\top} = {\mathbf{A}}^{\top} + {\mathbf{B}}^{\top}$$
->
-> In particular, for column vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of the same length:
->
-> $${(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}$$
-
-> **NOTE:**
->
-> *Proof*. Entry $(i, j)$ of each side:
->
-> $$\begin{aligned}
-> \mathopen{}\left[{(\mathbf{A} + \mathbf{B})}^{\top}\right]\mathclose{}_{ij}
-> &= (\mathbf{A} + \mathbf{B})_{ji}
-> && \text{(definition of the transpose)}
-> \\
-> &= a_{ji} + b_{ji}
-> && \text{(definition of matrix addition)}
-> \\
-> &= ({\mathbf{A}}^{\top})_{ij} + ({\mathbf{B}}^{\top})_{ij}
-> && \text{(definition of the transpose)}
-> \\
-> &= \mathopen{}\left[{\mathbf{A}}^{\top} + {\mathbf{B}}^{\top}\right]\mathclose{}_{ij}
-> && \text{(definition of matrix addition)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Exercise 14 (Transposing a sum of two matrices)** [Theorem 5](#thm-transpose-sum) lets a [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) be taken before or after adding, whichever is less work. Let
->
-> $$\mathbf{A} = \begin{bmatrix}1 & 2 & 0 \\ 3 & -1 & 4\end{bmatrix},
-> \qquad
-> \mathbf{B} = \begin{bmatrix}0 & 1 & 1 \\ 2 & 2 & -3\end{bmatrix}.$$
->
-> Find ${(\mathbf{A} + \mathbf{B})}^{\top}$.
->
-> > **TIP:**
-> >
-> > Add first with [Definition 8 in Matrices](linear-algebra-matrices.llms.md#def-matrix-addition), then take the [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose).
-
-> **NOTE:**
->
-> *Solution 14*. Adding entry by entry,
->
-> $$\mathbf{A} + \mathbf{B} = \begin{bmatrix}1 & 3 & 1 \\ 5 & 1 & 1\end{bmatrix},$$
->
-> so
->
-> $${(\mathbf{A} + \mathbf{B})}^{\top} = \begin{bmatrix}1 & 5 \\ 3 & 1 \\ 1 & 1\end{bmatrix}.$$
->
-> By [Theorem 5](#thm-transpose-sum), adding ${\mathbf{A}}^{\top} = \begin{bmatrix}1 & 3 \\ 2 & -1 \\ 0 & 4\end{bmatrix}$ and ${\mathbf{B}}^{\top} = \begin{bmatrix}0 & 2 \\ 1 & 2 \\ 1 & -3\end{bmatrix}$ gives the same [matrix](linear-algebra-matrices.llms.md#def-matrix).
-
-> **NOTE:**
->
-> **Theorem 6 (Transpose of a product)** For an $m \times k$ matrix $\mathbf{A}$ and a $k \times n$ matrix $\mathbf{B}$:
->
-> $$\underbrace{{(\mathbf{A}\mathbf{B})}^{\top}}_{n \times m}
-> = \underbrace{{\mathbf{B}}^{\top}}_{n \times k}\,\underbrace{{\mathbf{A}}^{\top}}_{k \times m}$$
-
-> **NOTE:**
->
-> *Proof*. Entry $(i, j)$ of each side:
->
-> $$\begin{aligned}
-> \mathopen{}\left[{(\mathbf{A}\mathbf{B})}^{\top}\right]\mathclose{}_{ij}
-> &= (\mathbf{A}\mathbf{B})_{ji}
-> && \text{(definition of the transpose)}
-> \\
-> &= \sum_{s=1}^{k} a_{js}\, b_{si}
-> && \text{(definition of matrix multiplication)}
-> \\
-> &= \sum_{s=1}^{k} ({\mathbf{B}}^{\top})_{is}\, ({\mathbf{A}}^{\top})_{sj}
-> && \text{(definition of the transpose; reorder each product)}
-> \\
-> &= \mathopen{}\left[{\mathbf{B}}^{\top}\,{\mathbf{A}}^{\top}\right]\mathclose{}_{ij}
-> && \text{(definition of matrix multiplication)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> *Remark 4* (The order of the factors reverses). Transposing a product reverses the order of the factors. Keeping the original order usually gives an undefined product or a different matrix. For example, with $\mathbf{A} = [1,\; 2]$ ($1 \times 2$) and $\mathbf{B} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$ ($2 \times 1$),
->
-> $$\begin{aligned}
-> \mathbf{A}\mathbf{B} &= 1 \cdot 3 + 2 \cdot 4 \\
-> &= 11,
-> \end{aligned}$$
->
-> so ${(\mathbf{A}\mathbf{B})}^{\top} = 11$, and
->
-> $${\mathbf{B}}^{\top}\,{\mathbf{A}}^{\top}
-> = [3,\; 4] \begin{bmatrix} 1 \\ 2 \end{bmatrix}
-> = 11,
-> \qquad
-> {\mathbf{A}}^{\top}\,{\mathbf{B}}^{\top}
-> = \begin{bmatrix} 1 \\ 2 \end{bmatrix} [3,\; 4]
-> = \begin{bmatrix} 3 & 4 \\ 6 & 8 \end{bmatrix}.$$
->
-> If instead $\mathbf{A}$ is $2 \times 3$ and $\mathbf{B}$ is $3 \times 1$, then ${\mathbf{B}}^{\top}\,{\mathbf{A}}^{\top}$ is a $(1 \times 3)(3 \times 2)$ product, but ${\mathbf{A}}^{\top}\,{\mathbf{B}}^{\top}$ is a $(3 \times 2)(1 \times 3)$ product, which is undefined.
-
-> **NOTE:**
->
-> **Exercise 15 (The order of the factors in a transposed square product)** [Remark 4](#rem-transpose-product-order) shows that, for factors that are not [square](#def-square-matrix), keeping the original order of the factors in the [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) of a [product](#def-matrix-mult) can give an undefined product. For two [square matrices](#def-square-matrix) of the same size, both ${\mathbf{A}}^{\top}{\mathbf{B}}^{\top}$ and ${\mathbf{B}}^{\top}{\mathbf{A}}^{\top}$ are defined, so the shapes alone cannot settle which order gives ${(\mathbf{A}\mathbf{B})}^{\top}$. Let
->
-> $$\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix},
-> \qquad
-> \mathbf{B} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}.$$
->
-> Does ${\mathbf{A}}^{\top}{\mathbf{B}}^{\top}$ equal ${(\mathbf{A}\mathbf{B})}^{\top}$ for these $\mathbf{A}$ and $\mathbf{B}$?
->
-> > **TIP:**
-> >
-> > Compute $\mathbf{A}\mathbf{B}$ with [Definition 1](#def-matrix-mult) and take its [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose), then compute ${\mathbf{A}}^{\top}{\mathbf{B}}^{\top}$ and compare the two entry by entry.
-
-> **NOTE:**
->
-> *Solution 15*. No: the two [matrices](linear-algebra-matrices.llms.md#def-matrix) differ, so keeping the order of the factors gives the wrong [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose).
->
-> The [product](#def-matrix-mult) $\mathbf{A}\mathbf{B}$ and its transpose are
->
-> $$\begin{aligned}
-> \mathbf{A}\mathbf{B}
-> &= \begin{bmatrix}
-> 1 \cdot 1 + 2 \cdot 1 & 1 \cdot 0 + 2 \cdot 1 \\
-> 0 \cdot 1 + 1 \cdot 1 & 0 \cdot 0 + 1 \cdot 1
-> \end{bmatrix}
-> && \text{(}\href{#def-matrix-mult}{\text{Definition~1}}\text{)}
-> \\
-> &= \begin{bmatrix} 3 & 2 \\ 1 & 1 \end{bmatrix},
-> && \text{(multiply and add)}
-> \end{aligned}$$
->
-> so ${(\mathbf{A}\mathbf{B})}^{\top} = \begin{bmatrix} 3 & 1 \\ 2 & 1 \end{bmatrix}$.
->
-> The transposes are ${\mathbf{A}}^{\top} = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}$ and ${\mathbf{B}}^{\top} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, so
->
-> $$\begin{aligned}
-> {\mathbf{A}}^{\top}{\mathbf{B}}^{\top}
-> &= \begin{bmatrix}
-> 1 \cdot 1 + 0 \cdot 0 & 1 \cdot 1 + 0 \cdot 1 \\
-> 2 \cdot 1 + 1 \cdot 0 & 2 \cdot 1 + 1 \cdot 1
-> \end{bmatrix}
-> && \text{(}\href{#def-matrix-mult}{\text{Definition~1}}\text{)}
-> \\
-> &= \begin{bmatrix} 1 & 1 \\ 2 & 3 \end{bmatrix}.
-> && \text{(multiply and add)}
-> \end{aligned}$$
->
-> Entry $(1, 1)$ is $3$ in ${(\mathbf{A}\mathbf{B})}^{\top}$ and $1$ in ${\mathbf{A}}^{\top}{\mathbf{B}}^{\top}$. In the reversed order, as [Theorem 6](#thm-transpose-product) says, ${\mathbf{B}}^{\top}{\mathbf{A}}^{\top}
-> = \begin{bmatrix} 1 \cdot 1 + 1 \cdot 2 & 1 \cdot 0 + 1 \cdot 1 \\ 0 \cdot 1 + 1 \cdot 2 & 0 \cdot 0 + 1 \cdot 1 \end{bmatrix}
-> = \begin{bmatrix} 3 & 1 \\ 2 & 1 \end{bmatrix}$, which matches ${(\mathbf{A}\mathbf{B})}^{\top}$.
-
-> **NOTE:**
->
-> **Theorem 7 (A** $1 \times 1$ product equals its own transpose) If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ are vectors of length $p$ and $\mathbf{M}$ is a $p \times p$ matrix, then ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is a number, and
->
-> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-> = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,{\mathbf{M}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}.$$
->
-> In particular, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$.
-
-> **NOTE:**
->
-> *Proof*. The product ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is a $(1 \times p)(p \times p)(p \times 1)$ product, so it is a $1 \times 1$ matrix. The transpose of a $1 \times 1$ matrix is itself, so
->
-> $$\begin{aligned}
-> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-> &= {\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{}}^{\top}
-> && \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,{\mathbf{M}}^{\top}\,{\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\right)\mathclose{}}^{\top}
-> && \text{(transpose of a product, twice)}
-> \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,{\mathbf{M}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}
-> && \text{(transposing twice changes nothing)}
-> \end{aligned}$$
->
-> The transpose step is [Theorem 6](#thm-transpose-product). Taking $\mathbf{M} = \mathbf{I}$ gives the last statement.
-
-> **NOTE:**
->
-> **Example 9 (Two ways to write the same number)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = (1, 2)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, -1)$ and $\mathbf{M} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$. Then $\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, -3)$, so
->
-> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = 1 \cdot 1 + 2 \cdot (-3) = -5.$$
->
-> Also ${\mathbf{M}}^{\top} = \begin{bmatrix} 1 & 0 \\ 2 & 3 \end{bmatrix}$ and ${\mathbf{M}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = (1, 8)$, so
->
-> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,{\mathbf{M}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = 3 \cdot 1 + (-1) \cdot 8 = -5.$$
->
-> The two products are equal, as the theorem says. In least squares, this is why the two cross terms of ${(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top}(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ are equal and can be combined.
-
-> **NOTE:**
->
-> **Exercise 16 (Evaluating a product of a vector, a matrix and a vector)** [Theorem 7](#thm-scalar-transpose) turns ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,{\mathbf{M}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ back into ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$, which can be the easier [product](#def-matrix-mult) of a vector, a [matrix](linear-algebra-matrices.llms.md#def-matrix) and a vector to compute. Let
->
-> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = \begin{bmatrix}1 \\ -1\end{bmatrix},
-> \qquad
-> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \begin{bmatrix}2 \\ 3\end{bmatrix},
-> \qquad
-> \mathbf{M} = \begin{bmatrix}0 & 1 \\ 2 & 0\end{bmatrix}.$$
->
-> Find ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,{\mathbf{M}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$.
->
-> > **TIP:**
-> >
-> > By [Theorem 7](#thm-scalar-transpose), it is enough to compute ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$.
-
-> **NOTE:**
->
-> *Solution 16*. By [Theorem 7](#thm-scalar-transpose), ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,{\mathbf{M}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$. By [Definition 8](#def-matvec-mult),
->
-> $$\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \begin{bmatrix}0 \cdot 2 + 1 \cdot 3 \\ 2 \cdot 2 + 0 \cdot 3\end{bmatrix} = \begin{bmatrix}3 \\ 4\end{bmatrix},$$
->
-> so
->
-> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = 1 \cdot 3 + (-1) \cdot 4 = -1.$$
->
-> The answer is $-1$.
-
 # Definitions on this page
 
 - [Definition 1 (Matrix multiplication)](#def-matrix-mult)
 - [Definition 2 (Shape rule)](#def-shape-rule)
-- [Definition 3 (Square matrix)](#def-square-matrix)
-- [Definition 4 (Main diagonal)](#def-main-diagonal)
-- [Definition 5 (Diagonal entry)](#def-diagonal-entry)
-- [Definition 6 (Off-diagonal entry)](#def-off-diagonal-entry)
-- [Definition 7 (Identity matrix)](#def-identity-matrix)
-- [Definition 8 (Matrix-vector multiplication)](#def-matvec-mult)
-- [Definition 9 (Linear system, system of linear equations)](#def-linear-system)
+- [Definition 3 (Identity matrix)](#def-identity-matrix)
+- [Definition 4 (Matrix-vector multiplication)](#def-matvec-mult)
+- [Definition 5 (Linear system, system of linear equations)](#def-linear-system)
 
 Back to top
 
@@ -844,16 +633,8 @@ Wikipedia contributors, “Matrix multiplication — Wikipedia, the free encyclo
 
 \[2\]
 
-Wikipedia contributors, “Square matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Square_matrix>
-
-\[3\]
-
-Wikipedia contributors, “Main diagonal — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Main_diagonal>
-
-\[4\]
-
 Wikipedia contributors, “Identity matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Identity_matrix>
 
-\[5\]
+\[3\]
 
 Wikipedia contributors, “System of linear equations — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/System_of_linear_equations>

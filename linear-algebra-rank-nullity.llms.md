@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:44 (PST)
+Last modified: 2026-12-23 16:40:08 (PST)
 
 # 1 Rank-nullity and rank factorization
 
@@ -336,7 +336,7 @@ Last modified: 2026-12-23 13:32:44 (PST)
 > && \text{(}\href{#thm-rank-transpose}{\text{Theorem~4}}\text{)}
 > \\
 > &= \operatorname{rank}({\mathbf{B}}^{\top}\,{\mathbf{A}}^{\top})
-> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 > \\
 > &\le \operatorname{rank}({\mathbf{B}}^{\top})
 > && \text{(}\href{#thm-rank-product}{\text{Theorem~3}}\text{, with } {\mathbf{B}}^{\top} \text{ on the left)}

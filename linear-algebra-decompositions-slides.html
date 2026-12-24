@@ -287,7 +287,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:32:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:40:08 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -299,7 +299,7 @@
 <section class="slide level2">
 
 <div id="def-eigenvalue" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Eigenvalue)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a>. A real number <span class="math inline">\(\lambda\)</span> is an <strong>eigenvalue</strong> of <span class="math inline">\(\mathbf{A}\)</span> if some real vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> of length <span class="math inline">\(p\)</span> satisfies</p>
+<p><span class="theorem-title"><strong>Definition 1 (Eigenvalue)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a>. A real number <span class="math inline">\(\lambda\)</span> is an <strong>eigenvalue</strong> of <span class="math inline">\(\mathbf{A}\)</span> if some real vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> of length <span class="math inline">\(p\)</span> satisfies</p>
 <p><span id="eqn-064dd9d9" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\mathbf{A}}_{p \times p}\,\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{p \times 1}
 = \lambda\,\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{p \times 1}
@@ -555,7 +555,7 @@ v_1 &amp;= \lambda v_2 \\
 &amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 \\
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\,{\mathbf{A}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-transposes.html#thm-transpose-product}{\text{Theorem~2 in Transposes of Sums and Products}}\text{)}
 \\
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\,\mathbf{A}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
 &amp;&amp; \text{(} \mathbf{A} \text{ is symmetric)}
@@ -1163,7 +1163,7 @@ v_1 &amp;= \lambda v_2 \\
 &amp;&amp; \text{(transposing twice changes nothing)}
 \end{aligned}
 \]</span></span></p>
-<p>The first step is <a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>, and the second follows from <a href="./linear-algebra-matrices.html#def-matrix-transpose">Definition&nbsp;6 in Matrices</a>, which swaps rows and columns, so swapping them again restores <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<p>The first step is <a href="./linear-algebra-transposes.html#thm-transpose-product">Theorem&nbsp;2 in Transposes of Sums and Products</a>, and the second follows from <a href="./linear-algebra-matrices.html#def-matrix-transpose">Definition&nbsp;6 in Matrices</a>, which swaps rows and columns, so swapping them again restores <span class="math inline">\(\mathbf{A}\)</span>.</p>
 <p><strong>The factorization.</strong></p>
 <p><span id="eqn-c21f9363" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
