@@ -90,7 +90,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ta_steps_la = np.array([[0, 1.6], [0.3, 0.8]])
-ta_years_la = np.arange(11)
+ta_years_la = range(11)
 ta_counts_la = np.zeros((11, 2))
 ta_counts_la[0] = [0, 40]
 for year in range(10):
