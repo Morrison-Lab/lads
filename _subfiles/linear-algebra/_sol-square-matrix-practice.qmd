@@ -6,6 +6,6 @@ so $\tp{\matr{X}}$ has $n$ [column](linear-algebra-matrices.qmd#def-matrix-colum
 $\matr{X}$ has $n$ [row](linear-algebra-matrices.qmd#def-matrix-row)s,
 so the [product](#def-matrix-mult) $\tp{\matr{X}}\matr{X}$ is defined and is $p \times p$.
 It has $p$ rows and $p$ columns,
-so it is [square](#def-square-matrix) for every $n$ and $p$.
+so it is [square](linear-algebra-matrices.qmd#def-square-matrix) for every $n$ and $p$.
 
 :::

@@ -1,5 +1,9 @@
 {{< include /lads/_subfiles/linear-algebra/_def-matrix-mult.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-matrix-mult-entry.qmd >}}
+
 {{< include /lads/_subfiles/linear-algebra/_note-def-matrix-mult.qmd >}}
 
 {{< slidebreak >}}
@@ -71,3 +75,11 @@
 {{< include /lads/_subfiles/linear-algebra/_exr-shape-rule.qmd >}}
 
 {{< include /lads/_subfiles/linear-algebra/_sol-shape-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exr-square-matrix-practice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-square-matrix-practice.qmd >}}

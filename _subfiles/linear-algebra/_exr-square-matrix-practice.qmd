@@ -4,9 +4,9 @@
 Many statistical methods start from an $n \times p$ data [matrix](linear-algebra-matrices.qmd#def-matrix) $\matr{X}$,
 with one [row](linear-algebra-matrices.qmd#def-matrix-row) per observation,
 and form the [product](#def-matrix-mult) $\tp{\matr{X}}\matr{X}$ of its [transpose](linear-algebra-matrices.qmd#def-matrix-transpose) with itself.
-Whether that product is [square](#def-square-matrix) matters,
+Whether that product is [square](linear-algebra-matrices.qmd#def-square-matrix) matters,
 because some operations, such as taking the [inverse of a matrix](linear-algebra-special-matrices.qmd#def-matrix-inverse),
-apply only to [square matrices](#def-square-matrix).
+apply only to [square matrices](linear-algebra-matrices.qmd#def-square-matrix).
 
 Is $\tp{\matr{X}}\matr{X}$ square?
 

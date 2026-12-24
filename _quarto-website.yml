@@ -67,6 +67,7 @@ website:
           - href: linear-algebra-orthogonality.qmd
           - href: linear-algebra-matrices.qmd
           - href: linear-algebra-matrix-multiplication.qmd
+          - href: linear-algebra-transposes.qmd
           - href: linear-algebra-linear-maps.qmd
           - href: linear-algebra-affine-maps.qmd
           - text: "---"
@@ -132,6 +133,7 @@ website:
           - linear-algebra-orthogonality.qmd
           - linear-algebra-matrices.qmd
           - linear-algebra-matrix-multiplication.qmd
+          - linear-algebra-transposes.qmd
           - linear-algebra-linear-maps.qmd
           - linear-algebra-affine-maps.qmd
       - section: "2. Subspaces"

@@ -2,9 +2,9 @@
 #### The order of the factors in a transposed square product
 
 @rem-transpose-product-order shows that,
-for factors that are not [square](#def-square-matrix),
-keeping the original order of the factors in the [transpose](linear-algebra-matrices.qmd#def-matrix-transpose) of a [product](#def-matrix-mult) can give an undefined product.
-For two [square matrices](#def-square-matrix) of the same size,
+for factors that are not [square](linear-algebra-matrices.qmd#def-square-matrix),
+keeping the original order of the factors in the [transpose](linear-algebra-matrices.qmd#def-matrix-transpose) of a [product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) can give an undefined product.
+For two [square matrices](linear-algebra-matrices.qmd#def-square-matrix) of the same size,
 both $\tp{\matr{A}}\tp{\matr{B}}$ and $\tp{\matr{B}}\tp{\matr{A}}$ are defined,
 so the shapes alone cannot settle which order gives $\tp{(\matr{A}\matr{B})}$.
 Let

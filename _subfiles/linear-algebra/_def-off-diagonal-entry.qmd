@@ -1,0 +1,7 @@
+:::{#def-off-diagonal-entry}
+#### Off-diagonal entry
+
+In an $m \times n$ matrix $\matr{A}$ with main diagonal (@def-main-diagonal),
+every entry $a_{ij}$ with $i \ne j$ is an **off-diagonal entry**.
+
+:::

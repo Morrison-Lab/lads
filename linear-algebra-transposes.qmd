@@ -1,0 +1,17 @@
+---
+title: "Transposes of Sums and Products"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-transposes-slides.html
+  pdf:
+    output-file: linear-algebra-transposes-handout.pdf
+  docx:
+    output-file: linear-algebra-transposes.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+[]{#transposes-of-sums-and-products}
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transposes_sums_products.qmd >}}
