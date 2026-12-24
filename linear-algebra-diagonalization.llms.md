@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:18:30 (PST)
+Last modified: 2026-12-24 06:02:45 (PST)
 
-# 1 Similarity and diagonalization
+# 1 Eigenspaces
 
 > **NOTE:**
 >
@@ -136,6 +136,8 @@ Last modified: 2026-12-23 19:18:30 (PST)
 > \end{aligned}$$
 >
 > (subtract twice the second entry from the first: $-3c_2 = 0$, and then the second entry gives $c_1 = 0$); so it is invertible ([Theorem 1](#thm-invertible-rank)), and $0$ is not an eigenvalue. The singular matrix $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ has eigenvalue $0$, with eigenvector $(1, -1)$.
+
+# 2 Eigenvalues of shifts, powers, and special matrices
 
 > **NOTE:**
 >
@@ -308,6 +310,8 @@ Last modified: 2026-12-23 19:18:30 (PST)
 >
 >   forcing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$; $\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ reads $1.6\,v_1 - 0.8\,v_2 = 0$ and $0.8\,v_1 + 1.6\,v_2 = 0$, so $v_2 = 2 v_1$ and $0.8\,v_1 + 3.2\,v_1 = 0$, forcing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ again.
 
+# 3 Similar matrices
+
 > **NOTE:**
 >
 > **Definition 3 (Similar matrices)** Two $p \times p$ [square matrices](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{A}$ and $\mathbf{B}$ are **similar** [\[3\]](#ref-wikipedia_matrix_similarity) if $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$ for some invertible $p \times p$ matrix $\mathbf{P}$ ([Definition 6 in Special Matrices](linear-algebra-special-matrices.llms.md#def-invertible-matrix)).
@@ -460,6 +464,8 @@ Last modified: 2026-12-23 19:18:30 (PST)
 >
 > **Example 9 (Eigenvectors carried across a similarity)** In [Example 8](#exm-similar), $\mathbf{B} = \operatorname{diag}(3, 1)$ has eigenvectors $(1, 0)$ for $3$ and $(0, 1)$ for $1$: $\operatorname{diag}(3, 1)\,(1, 0) = (3, 0)$ and $\operatorname{diag}(3, 1)\,(0, 1) = (0, 1)$. $\mathbf{P}\,(1, 0) = (1, 1)$ and $\mathbf{P}\,(0, 1) = (1, -1)$ are the eigenvectors of $\mathbf{A}$ for $3$ and $1$ found in [Example 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#exm-eigenvalue).
 
+# 4 Diagonalizable matrices
+
 > **NOTE:**
 >
 > **Theorem 7 (Eigenvectors for distinct eigenvalues are linearly independent)** If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k$ are eigenvectors of a $p \times p$ matrix $\mathbf{A}$ for eigenvalues $\lambda_1, \ldots, \lambda_k$ that are all different, then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k$ are linearly independent ([Definition 1 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-linearly-independent)).
@@ -590,6 +596,8 @@ Last modified: 2026-12-23 19:18:30 (PST)
 >
 > **Example 13 (A triangular matrix with distinct diagonal entries)** $\mathbf{U}$ of [Example 6](#exm-eigen-triangular) has the three different eigenvalues $2$, $\tfrac{1}{2}$ and $-1$ ([Theorem 4](#thm-eigen-triangular)), so it is diagonalizable, even though it is not symmetric, so [Theorem 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#thm-spectral) does not apply to it. The converse fails: $\mathbf{I}_2$ is diagonal, hence diagonalizable ($\mathbf{I}_2 = \mathbf{I}_2\,\mathbf{I}_2\,\mathbf{I}_2^{-1}$), but has only the eigenvalue $1$.
 
+# 5 Powers of a diagonalizable matrix
+
 > **NOTE:**
 >
 > **Theorem 9 (Powers of a diagonalizable matrix)** If $\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}$ ([Definition 4](#def-diagonalizable)) with $\mathbf{\Lambda} = \operatorname{diag}(\lambda_1, \ldots, \lambda_p)$, then for every positive integer $k$, $\mathbf{A}^k = \mathbf{X} \mathbf{\Lambda}^k \mathbf{X}^{-1}$ and $\mathbf{\Lambda}^k = \operatorname{diag}(\lambda_1^k, \ldots, \lambda_p^k)$.
@@ -647,6 +655,158 @@ Last modified: 2026-12-23 19:18:30 (PST)
 > \end{aligned}$$
 >
 > For $k = 2$ this gives $\tfrac{1}{2} \begin{bmatrix} 10 & 8 \\ 8 & 10 \end{bmatrix} = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}$, which matches $\mathbf{A}^2$ in [Example 5](#exm-eigen-shift-power).
+
+> **NOTE:**
+>
+> **Exercise 1 (Follow a population of young and adult animals)**  
+>
+> Each year, the adults in a population have $1.6$ young apiece. By the next year, $30\%$ of the young survive and become adults, and $80\%$ of the adults survive. Let ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}}$ hold the numbers of young and of adults after $k$ years, so that
+>
+> $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k + 1)}} = \mathbf{A}\,{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}},
+> \qquad
+> \mathbf{A} = \begin{bmatrix} 0 & 1.6 \\ 0.3 & 0.8 \end{bmatrix}.
+> \tag{2}$$
+>
+> The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ has [eigenvectors](linear-algebra-decompositions.llms.md#def-eigenvector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(4, 3\right)\mathclose{}}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {\mathopen{}\left(4, -1\right)\mathclose{}}^{\top}$.
+>
+> If the population starts with $40$ adults and no young, how many of each does it have after $k$ years?
+
+> **NOTE:**
+>
+> *Solution 1* (Follow a population of young and adult animals). [Multiplying](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) gives the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue):
+>
+> - $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(4.8,\; 3.6\right)\mathclose{}}^{\top} = 1.2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1$, and
+> - $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {\mathopen{}\left(-1.6,\; 0.4\right)\mathclose{}}^{\top} = -0.4\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2$.
+>
+> The starting [vector](linear-algebra-vectors.llms.md#def-column-vector) is ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(0, 40\right)\mathclose{}}^{\top} = 10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2$. Each year multiplies it by $\mathbf{A}$ once more. By [Theorem 2 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#thm-matmul-distrib) and [Theorem 1 in Generalized Inverses and Linear Systems](linear-algebra-generalized-inverses.llms.md#thm-scalar-matmul), after $k$ years it is
+>
+> $$\begin{aligned}
+> {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}}
+> &= \mathbf{A}^k\,{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}
+> && \text{(apply }\href{#eq-two-age-step}{\text{Equation~2}}\text{ } k \text{ times)}
+> \\
+> &= \mathbf{A}^k \mathopen{}\left(10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\right)\mathclose{}
+> && \text{(the starting vector)}
+> \\
+> &= \mathbf{A}^k \mathopen{}\left(10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\right)\mathclose{} - \mathbf{A}^k \mathopen{}\left(10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\right)\mathclose{}
+> && \text{(distribute)}
+> \\
+> &= 10\,\mathbf{A}^k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 10\,\mathbf{A}^k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2
+> && \text{(move the scalars out)}
+> \\
+> &= 10 \cdot 1.2^k\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 10\,\mathopen{}\left(-0.4\right)\mathclose{}^k\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2.
+> && \text{(}\href{#thm-eigen-shift-power}{\text{Theorem~3}}\text{)}
+> \end{aligned}
+> \tag{3}$$
+>
+> So after $k$ years the population has $40 \mathopen{}\left\{1.2^k - \mathopen{}\left(-0.4\right)\mathclose{}^k\right\}\mathclose{}$ young and $30 \cdot 1.2^k + 10\,\mathopen{}\left(-0.4\right)\mathclose{}^k$ adults.
+
+> **NOTE:**
+>
+> **Example 15 (One eigenvalue sets this population’s long-run growth)** In [Equation 3](#eq-two-age-solution), $1.2^k$ grows and $\mathopen{}\left(-0.4\right)\mathclose{}^k$ goes to $0$ as $k$ grows. So after a few years the first term is nearly the whole population:
+>
+> $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}} \approx 10 \cdot 1.2^k\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1.
+> \tag{4}$$
+>
+> The [eigenvalue](linear-algebra-decompositions.llms.md#def-eigenvalue) $1.2$ gives the growth [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), $20\%$ a year. Its [eigenvector](linear-algebra-decompositions.llms.md#def-eigenvector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(4, 3\right)\mathclose{}}^{\top}$ gives the mix, $4$ young for every $3$ adults. [Figure 1](#fig-two-age-population) shows both.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > ta_years_la <- 0:10
+> > ta_young_la <- 40 * (1.2^ta_years_la - (-0.4)^ta_years_la)
+> > ta_adult_la <- 30 * 1.2^ta_years_la + 10 * (-0.4)^ta_years_la
+> > ta_young_rows_la <- tibble::tibble(
+> >   year = ta_years_la,
+> >   value = ta_young_la,
+> >   series = "Young",
+> >   panel = "Number of animals"
+> > )
+> > ta_adult_rows_la <- tibble::tibble(
+> >   year = ta_years_la,
+> >   value = ta_adult_la,
+> >   series = "Adults",
+> >   panel = "Number of animals"
+> > )
+> > ta_ratio_rows_la <- tibble::tibble(
+> >   year = ta_years_la,
+> >   value = ta_young_la / ta_adult_la,
+> >   series = "Young per adult",
+> >   panel = "Young per adult"
+> > )
+> > ta_data_la <- dplyr::bind_rows(
+> >   ta_young_rows_la,
+> >   ta_adult_rows_la,
+> >   ta_ratio_rows_la
+> > )
+> > ta_data_la <- labelled::set_variable_labels(
+> >   ta_data_la,
+> >   year = "Year",
+> >   value = "Animals (left), young per adult (right)",
+> >   series = "Series"
+> > )
+> > ta_limit_la <- tibble::tibble(panel = "Young per adult", limit = 4 / 3)
+> > ta_colours_la <- c(
+> >   "Young" = "#0072B2",
+> >   "Adults" = "#D55E00",
+> >   "Young per adult" = "black"
+> > )
+> > ta_limit_aes_la <- ggplot2::aes(yintercept = limit)
+> > ta_data_la |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = year, y = value, colour = series, shape = series) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_hline(
+> >     data = ta_limit_la,
+> >     mapping = ta_limit_aes_la,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::facet_wrap("panel", scales = "free_y") +
+> >   ggplot2::scale_colour_manual(values = ta_colours_la) +
+> >   ggplot2::scale_x_continuous(n.breaks = 6) + # check-unexplained-choices: allow
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > ta_steps_la = np.array([[0, 1.6], [0.3, 0.8]])
+> > ta_years_la = range(11)
+> > ta_counts_la = np.zeros((11, 2))
+> > ta_counts_la[0] = [0, 40]
+> > for year in range(10):
+> >     ta_counts_la[year + 1] = ta_steps_la @ ta_counts_la[year]
+> > young, adults = ta_counts_la.T
+> > fig, axes = plt.subplots(1, 2, figsize=(7, 4), layout="constrained")
+> > axes[0].plot(ta_years_la, young, "o-", color="#0072B2", label="Young")
+> > axes[0].plot(ta_years_la, adults, "^-", color="#D55E00", label="Adults")
+> > axes[0].set_title("Number of animals")
+> > axes[0].set_ylabel("Animals")
+> > axes[0].legend()
+> > axes[1].plot(ta_years_la, young / adults, "s-", color="black")
+> > axes[1].axhline(4 / 3, color="black", linestyle="--")
+> > axes[1].set_title("Young per adult")
+> > axes[1].set_ylabel("Young per adult")
+> > for ax in axes:
+> >     ax.set_xlabel("Year")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Two panels over years 0 to 10. In the left panel, the number of young jumps from 0 to 64, dips in year 2, and then climbs. The number of adults dips from 40 to 32 in year 1 and then climbs, and is below the number of young from year 1 on. In the right panel, the number of young per adult starts at 0, jumps to 2, and zigzags with shrinking swings toward a dashed line at 4/3.](linear-algebra-diagonalization_files/figure-html/two-age-population-plot-r-1.png)](linear-algebra-diagonalization_files/figure-html/two-age-population-plot-r-1.png "Figure 1: The population of Exercise 1 over ten years. The numbers settle into growth of 20\% a year, and the number of young per adult settles at 4/3 (dashed line).")
+> >
+> > ## Python
+> >
+> > [![Two panels over years 0 to 10. In the left panel, the number of young jumps from 0 to 64, dips in year 2, and then climbs. The number of adults dips from 40 to 32 in year 1 and then climbs, and is below the number of young from year 1 on. In the right panel, the number of young per adult starts at 0, jumps to 2, and zigzags with shrinking swings toward a dashed line at 4/3.](linear-algebra-diagonalization_files/figure-html/two-age-population-plot-python-1.png)](linear-algebra-diagonalization_files/figure-html/two-age-population-plot-python-1.png "Figure 1: The population of Exercise 1 over ten years. The numbers settle into growth of 20\% a year, and the number of young per adult settles at 4/3 (dashed line).")
+> >
+> > Figure 1: The population of [Exercise 1](#exr-two-age-population) over ten years. The numbers settle into growth of $20\%$ a year, and the number of young per adult settles at $4/3$ (dashed line).
 
 # Definitions on this page
 

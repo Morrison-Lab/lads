@@ -9,16 +9,18 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Linear Algebra for Data Science – Similarity and Diagonalization</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Linear Algebra for Data Science – Similarity and Diagonalization</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -36,6 +38,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -57,9 +125,8 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
-  
-  <script type="text/javascript" charset="UTF-8">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
+<script type="text/javascript" charset="UTF-8">
   document.addEventListener('DOMContentLoaded', function () {
   cookieconsent.run({
     "notice_banner_type":"simple",
@@ -74,13 +141,11 @@
   "language":"en"
     });
   });
-  </script> 
-    
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -168,7 +233,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -180,8 +245,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -210,7 +274,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -275,30 +339,22 @@
       init();
     }
   })();
-  </script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Similarity and Diagonalization</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Similarity and Diagonalization</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 19:18:30 (PST)</p>
-</section>
-<section class="slide level2">
-
-
-</section>
-<section id="sec-diagonalization" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Similarity and diagonalization</h2>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-default">
+  <p class="date">Last modified: 2026-12-24 06:02:44 (PST)</p>
+</section><section class="slide level2"></section><section id="eigenspaces" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Eigenspaces</h2>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -318,10 +374,7 @@
 </div>
 <!-- check-term-links: ignore-file -->
 <!-- This note names source material by its own words, so its terms are mentions, not first uses. -->
-</section>
-<section class="slide level2">
-
-<div id="thm-invertible-rank" class="theorem">
+</section><section class="slide level2"><div id="thm-invertible-rank" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (A square matrix is invertible exactly when it has full column rank)</strong></span> An <span class="math inline">\(n \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is invertible (<a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices</a>) exactly when <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span> (full column rank, <a href="./linear-algebra-subspaces.html#def-full-column-rank">Definition&nbsp;3 in Subspaces and Rank</a>), that is, exactly when <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>.</p>
 </div>
 <div class="proof">
@@ -365,36 +418,27 @@
 \]</span></span></p>
 <p>so every column of <span class="math inline">\(\mathbf{B} \mathbf{A} - \mathbf{I}_n\)</span> is in <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span> (1), and <span class="math inline">\(\mathbf{B} \mathbf{A} = \mathbf{I}_n\)</span>. So <span class="math inline">\(\mathbf{B}\)</span> satisfies <a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices</a>. The two conditions in the statement are equivalent by <a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>: the nullity is <span class="math inline">\(0\)</span> exactly when <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>, because a subspace of dimension <span class="math inline">\(0\)</span> has the empty list as a basis, whose span is <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>, <a href="./linear-algebra-subspaces.html#def-span">Definition&nbsp;6 in Subspaces and Rank</a>), and <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> has dimension <span class="math inline">\(0\)</span> (<a href="./linear-algebra-bases.html#exm-dimension">Example&nbsp;6 in Bases and Dimension</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-invertible-rank" class="theorem example">
+</section><section class="slide level2"><div id="exm-invertible-rank" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Rank decides invertibility)</strong></span> &nbsp;</p>
 <ul>
-<li><span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-invertible-matrix">Example&nbsp;5 in Special Matrices</a> has rank <span class="math inline">\(2\)</span>: <span class="math inline">\(c_1 (2, 0) + c_2 (1, 1) = (2c_1 + c_2, c_2)\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only if <span class="math inline">\(c_2 = 0\)</span> and then <span class="math inline">\(c_1 = 0\)</span>. So it is invertible, as that example found by exhibiting the inverse.</li>
-<li><span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> has rank less than <span class="math inline">\(2\)</span>: <span class="math inline">\((1, -1)\)</span> is a nonzero vector in its null space. So it is singular, as <a href="./linear-algebra-special-matrices.html#exm-invertible-matrix">Example&nbsp;5 in Special Matrices</a> found.</li>
+<li>
+<span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-invertible-matrix">Example&nbsp;5 in Special Matrices</a> has rank <span class="math inline">\(2\)</span>: <span class="math inline">\(c_1 (2, 0) + c_2 (1, 1) = (2c_1 + c_2, c_2)\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only if <span class="math inline">\(c_2 = 0\)</span> and then <span class="math inline">\(c_1 = 0\)</span>. So it is invertible, as that example found by exhibiting the inverse.</li>
+<li>
+<span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> has rank less than <span class="math inline">\(2\)</span>: <span class="math inline">\((1, -1)\)</span> is a nonzero vector in its null space. So it is singular, as <a href="./linear-algebra-special-matrices.html#exm-invertible-matrix">Example&nbsp;5 in Special Matrices</a> found.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-eigenspace" class="theorem definition">
+</section><section class="slide level2"><div id="def-eigenspace" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Eigenspace)</strong></span> Let <span class="math inline">\(\lambda\)</span> be an <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a> of a <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{A}\)</span>. The <strong>eigenspace</strong> <span class="citation" data-cites="wikipedia_eigenvalues_and_eigenvectors"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> of <span class="math inline">\(\lambda\)</span> is <span class="math inline">\(\mathcal{E}_\lambda\stackrel{\text{def}}{=}\mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)\)</span>. It is a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> (<a href="./linear-algebra-column-null-space.html#thm-null-space-subspace">Theorem&nbsp;2 in Column Space and Null Space</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-geometric-multiplicity" class="theorem definition">
+</section><section class="slide level2"><div id="def-geometric-multiplicity" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Geometric multiplicity)</strong></span> The dimension (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>) of the eigenspace <span class="math inline">\(\mathcal{E}_\lambda\)</span> (<a href="#/def-eigenspace" class="quarto-xref">Definition&nbsp;1</a>) of an eigenvalue <span class="math inline">\(\lambda\)</span> is the <strong>geometric multiplicity</strong> of <span class="math inline">\(\lambda\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-eigenspace" class="theorem example">
+</section><section class="slide level2"><div id="exm-eigenspace" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Eigenspaces of two matrices)</strong></span> &nbsp;</p>
 <ul>
 <li><p>For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> of <a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a>, <span class="math inline">\(\mathbf{A} - 3\,\mathbf{I}_2 = \begin{bmatrix} -1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\)</span> sends <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> to <span class="math inline">\((v_2 - v_1)\,(1, -1)\)</span>, so <span class="math inline">\(\mathcal{E}_3 = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}\)</span>, with geometric multiplicity <span class="math inline">\(1\)</span>.</p></li>
-<li><p>For <span class="math inline">\(\mathbf{J} = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (v_2, 0)\)</span>.</p>
+<li>
+<p>For <span class="math inline">\(\mathbf{J} = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (v_2, 0)\)</span>.</p>
 <p><span id="eqn-be7f90e8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{J}\,(1, 0) &amp;= (0, 0) \\
@@ -408,19 +452,14 @@
 &amp;= \mathopen{}\left\{(t, 0) : t \in \mathbb{R}\right\}\mathclose{},
 \end{aligned}
 \]</span></span></p>
-<p>with geometric multiplicity <span class="math inline">\(1\)</span>.</p></li>
+<p>with geometric multiplicity <span class="math inline">\(1\)</span>.</p>
+</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-not-eigenspace" class="theorem example">
+</section><section class="slide level2"><div id="exm-not-eigenspace" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (A number that is not an eigenvalue has no eigenspace)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> and <span class="math inline">\(\lambda= 2\)</span>, <span class="math inline">\(\mathbf{A} - 2\,\mathbf{I}_2 = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> sends <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> to <span class="math inline">\((v_2, v_1)\)</span>, which is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, so <span class="math inline">\(\mathcal{N}(\mathbf{A} - 2\,\mathbf{I}_2) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span>. And <span class="math inline">\(2\)</span> is not an eigenvalue (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>): <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = 2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> reads <span class="math inline">\((2v_1 + v_2, v_1 + 2v_2) = (2v_1, 2v_2)\)</span>, so <span class="math inline">\(v_2 = 0\)</span> and <span class="math inline">\(v_1 = 0\)</span>. So <a href="#/def-eigenspace" class="quarto-xref">Definition&nbsp;1</a> does not apply to <span class="math inline">\(2\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-eigenvalue-singular" class="theorem">
+</section><section class="slide level2"><div id="thm-eigenvalue-singular" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Eigenvalues are where <span class="math inline">\(\mathbf{A} - \lambda\mathbf{I}\)</span> is singular)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\(p \times p\)</span> matrix and <span class="math inline">\(\lambda\)</span> a real number. Then <span class="math inline">\(\lambda\)</span> is an eigenvalue of <span class="math inline">\(\mathbf{A}\)</span> (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>) exactly when <span class="math inline">\(\mathbf{A} - \lambda\,\mathbf{I}_p\)</span> is singular (<a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices</a>). In particular, <span class="math inline">\(\mathbf{A}\)</span> is singular exactly when <span class="math inline">\(0\)</span> is one of its eigenvalues; and each eigenspace <span class="math inline">\(\mathcal{E}_\lambda\)</span> (<a href="#/def-eigenspace" class="quarto-xref">Definition&nbsp;1</a>) is a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> consisting of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and the eigenvectors for <span class="math inline">\(\lambda\)</span>.</p>
 </div>
 <div class="proof">
@@ -440,10 +479,7 @@
 \]</span></span></p>
 <p>so <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)\)</span>; the nonzero such <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> are the eigenvectors for <span class="math inline">\(\lambda\)</span>. So <span class="math inline">\(\lambda\)</span> is an eigenvalue exactly when that null space contains a nonzero vector, which by <a href="#/thm-invertible-rank" class="quarto-xref">Theorem&nbsp;1</a> is exactly when <span class="math inline">\(\mathbf{A} - \lambda\,\mathbf{I}_p\)</span> is singular. With <span class="math inline">\(\lambda= 0\)</span>, <span class="math inline">\(\mathbf{A} - 0\,\mathbf{I}_p = \mathbf{A}\)</span>. An eigenspace is a null space, so it is a subspace (<a href="./linear-algebra-column-null-space.html#thm-null-space-subspace">Theorem&nbsp;2 in Column Space and Null Space</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-eigenvalue-singular" class="theorem example">
+</section><section class="slide level2"><div id="exm-eigenvalue-singular" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Eigenvalues and singular matrices)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{A} - 3\,\mathbf{I}_2 = \begin{bmatrix} -1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\)</span> is singular (its columns are negatives of each other, so its rank is <span class="math inline">\(1\)</span>), matching the eigenvalue <span class="math inline">\(3\)</span> of <a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a>. <span class="math inline">\(\mathbf{A}\)</span> itself has rank <span class="math inline">\(2\)</span>, since <span class="math inline">\(c_1 (2, 1) + c_2 (1, 2) = (2c_1 + c_2, c_1 + 2c_2)\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only if</p>
 <p><span id="eqn-f84258c1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -453,14 +489,15 @@ c_1 &amp;= c_2 \\
 \]</span></span></p>
 <p>(subtract twice the second entry from the first: <span class="math inline">\(-3c_2 = 0\)</span>, and then the second entry gives <span class="math inline">\(c_1 = 0\)</span>); so it is invertible (<a href="#/thm-invertible-rank" class="quarto-xref">Theorem&nbsp;1</a>), and <span class="math inline">\(0\)</span> is not an eigenvalue. The singular matrix <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> has eigenvalue <span class="math inline">\(0\)</span>, with eigenvector <span class="math inline">\((1, -1)\)</span>.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="thm-eigen-shift-power" class="theorem">
+</section><section id="eigenvalues-of-shifts-powers-and-special-matrices" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Eigenvalues of shifts, powers, and special matrices</h2>
+</section><section class="slide level2 scrollable"><div id="thm-eigen-shift-power" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Eigenvalues of shifts and powers)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> be an eigenvector of a <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> for the eigenvalue <span class="math inline">\(\lambda\)</span> (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>). Then</p>
 <ol type="1">
-<li><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A} + s\,\mathbf{I}_p\)</span> for <span class="math inline">\(\lambda+ s\)</span>, for every number <span class="math inline">\(s\)</span>;</li>
-<li><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A}^k\)</span> (<a href="./linear-algebra-special-matrices.html#def-matrix-power">Definition&nbsp;2 in Special Matrices</a>) for <span class="math inline">\(\lambda^k\)</span>, for every positive integer <span class="math inline">\(k\)</span>.</li>
+<li>
+<span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A} + s\,\mathbf{I}_p\)</span> for <span class="math inline">\(\lambda+ s\)</span>, for every number <span class="math inline">\(s\)</span>;</li>
+<li>
+<span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A}^k\)</span> (<a href="./linear-algebra-special-matrices.html#def-matrix-power">Definition&nbsp;2 in Special Matrices</a>) for <span class="math inline">\(\lambda^k\)</span>, for every positive integer <span class="math inline">\(k\)</span>.</li>
 </ol>
 </div>
 <div class="proof">
@@ -506,14 +543,12 @@ c_1 &amp;= c_2 \\
 \]</span></span></p>
 <p>In both parts <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exm-eigen-shift-power" class="theorem example">
+</section><section class="slide level2 scrollable"><div id="exm-eigen-shift-power" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Shifting and squaring)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with eigenvector <span class="math inline">\((1, 1)\)</span> for <span class="math inline">\(3\)</span> (<a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a>):</p>
 <ul>
 <li><p><span class="math inline">\(\mathbf{A} - 2\,\mathbf{I}_2 = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> sends <span class="math inline">\((1, 1)\)</span> to <span class="math inline">\((1, 1) = (3 - 2)\,(1, 1)\)</span>;</p></li>
-<li><p><span id="eqn-437424f4" class="equation-anchor-auto"><span class="math display">\[
+<li>
+<p><span id="eqn-437424f4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}^2 &amp;= \begin{bmatrix} 2 \cdot 2 + 1 \cdot 1 &amp; 2 \cdot 1 + 1 \cdot 2 \\ 1 \cdot 2 + 2 \cdot 1 &amp; 1 \cdot 1 + 2 \cdot 2 \end{bmatrix} \\
 &amp;= \begin{bmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{bmatrix}
@@ -521,13 +556,11 @@ c_1 &amp;= c_2 \\
 \]</span></span></p>
 <ol class="example" type="1">
 <li>sends <span class="math inline">\((1, 1)\)</span> to <span class="math inline">\((9, 9) = 3^2\,(1, 1)\)</span>.</li>
-</ol></li>
+</ol>
+</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-eigen-triangular" class="theorem">
+</section><section class="slide level2"><div id="thm-eigen-triangular" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (The eigenvalues of an upper triangular matrix are its diagonal entries)</strong></span> The eigenvalues (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>) of an upper triangular <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{U}\)</span> (<a href="./linear-algebra-least-squares.html#def-triangular-matrix">Definition&nbsp;1 in Solving Linear Systems and Least Squares</a>) are exactly its diagonal entries <span class="math inline">\(u_{11}, \ldots, u_{pp}\)</span>.</p>
 </div>
 <div class="proof">
@@ -552,10 +585,7 @@ c_1 &amp;= c_2 \\
 </ul>
 <p>So <span class="math inline">\(\mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> with <span class="math inline">\(v_k = 1\)</span>, hence <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, and <span class="math inline">\(\lambda\)</span> is an eigenvalue.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-eigen-triangular" class="theorem example">
+</section><section class="slide level2"><div id="exm-eigen-triangular" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Eigenvalues read off the diagonal)</strong></span> <span class="math inline">\(\mathbf{U} = \begin{bmatrix} 2 &amp; 1 &amp; -1 \\ 0 &amp; \frac{1}{2} &amp; \frac{1}{2} \\ 0 &amp; 0 &amp; -1 \end{bmatrix}\)</span> of <a href="./linear-algebra-least-squares.html#exm-triangular-matrix">Example&nbsp;1 in Solving Linear Systems and Least Squares</a> has eigenvalues <span class="math inline">\(2\)</span>, <span class="math inline">\(\tfrac{1}{2}\)</span> and <span class="math inline">\(-1\)</span>. For <span class="math inline">\(\lambda= \tfrac{1}{2}\)</span> (so <span class="math inline">\(k = 2\)</span>), take <span class="math inline">\(v_2 = 1\)</span>, <span class="math inline">\(v_3 = 0\)</span>; row 1 of <span class="math inline">\((\mathbf{U} - \tfrac{1}{2}\,\mathbf{I}_3)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is <span class="math inline">\(\tfrac{3}{2}\,v_1 + 1 = 0\)</span>, so <span class="math inline">\(v_1 = -\tfrac{2}{3}\)</span>. Check:</p>
 <p><span id="eqn-e0a00afd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -565,10 +595,7 @@ c_1 &amp;= c_2 \\
 \]</span></span></p>
 <p>The matrix <span class="math inline">\(\mathbf{J}\)</span> of <a href="#/exm-eigenspace" class="quarto-xref">Example&nbsp;2</a> is upper triangular with both diagonal entries <span class="math inline">\(0\)</span>, and <span class="math inline">\(0\)</span> is its only eigenvalue.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="thm-eigen-idempotent-orthogonal" class="theorem">
+</section><section class="slide level2 scrollable"><div id="thm-eigen-idempotent-orthogonal" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Eigenvalues of idempotent and orthogonal matrices)</strong></span> &nbsp;</p>
 <ol type="1">
 <li>Every eigenvalue of an idempotent matrix (<a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">Definition&nbsp;7 in Special Matrices</a>) is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>.</li>
@@ -615,35 +642,30 @@ c_1 &amp;= c_2 \\
 \]</span></span></p>
 <p>and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} &gt; 0\)</span> (<a href="./linear-algebra-inner-products.html#thm-norm-properties">Theorem&nbsp;1 in Inner Products and the Cauchy-Schwarz Inequality</a>, part 1), so dividing by <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}\)</span> gives <span class="math inline">\(\mathopen{}\left|\lambda\right|\mathclose{} = 1\)</span>; since <span class="math inline">\(\lambda\)</span> is real (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>), <span class="math inline">\(\lambda= 1\)</span> or <span class="math inline">\(\lambda= -1\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-eigen-idempotent-orthogonal" class="theorem example">
+</section><section class="slide level2"><div id="exm-eigen-idempotent-orthogonal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Projections and reflections)</strong></span> &nbsp;</p>
 <!-- no-figure: eigenvectors of 2 x 2 matrices, checked by multiplication -->
 <ul>
 <li><p>The <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent matrix</a> <span class="math inline">\(\begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix}\)</span> of <a href="./linear-algebra-projections.html#exm-column-space-projector-projection">the column-of-ones projection example</a> sends <span class="math inline">\((1, 1)\)</span> to <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> to <span class="math inline">\((0, 0)\)</span>: eigenvalues <span class="math inline">\(1\)</span> and <span class="math inline">\(0\)</span>.</p></li>
 <li><p>The matrix <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span>, which swaps the two entries, is <a href="./linear-algebra-special-matrices.html#def-orthogonal-matrix">orthogonal</a>: its <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((1, 0)\)</span> are orthonormal, <a href="./linear-algebra-special-matrices.html#rem-orthogonal-matrix-columns">as an orthogonal matrix’s columns are</a>. It sends <span class="math inline">\((1, 1)\)</span> to <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> to <span class="math inline">\((-1, 1)\)</span>: eigenvalues <span class="math inline">\(1\)</span> and <span class="math inline">\(-1\)</span>.</p></li>
-<li><p>The rotation <span class="math inline">\(\mathbf{Q}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-orthogonal-matrix">the orthogonal-matrix example</a> has no <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> eigenvalue. By part 2 the only candidates are <span class="math inline">\(\pm 1\)</span>. <span class="math inline">\(\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> reads <span class="math inline">\(-0.4\,v_1 - 0.8\,v_2 = 0\)</span> and <span class="math inline">\(0.8\,v_1 - 0.4\,v_2 = 0\)</span>, so <span class="math inline">\(v_1 = -2 v_2\)</span> and</p>
+<li>
+<p>The rotation <span class="math inline">\(\mathbf{Q}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-orthogonal-matrix">the orthogonal-matrix example</a> has no <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> eigenvalue. By part 2 the only candidates are <span class="math inline">\(\pm 1\)</span>. <span class="math inline">\(\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> reads <span class="math inline">\(-0.4\,v_1 - 0.8\,v_2 = 0\)</span> and <span class="math inline">\(0.8\,v_1 - 0.4\,v_2 = 0\)</span>, so <span class="math inline">\(v_1 = -2 v_2\)</span> and</p>
 <p><span id="eqn-4a232aae" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 v_2 &amp;= 2 v_1 \\
 &amp;= -4 v_2,
 \end{aligned}
 \]</span></span></p>
-<p>forcing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>; <span class="math inline">\(\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> reads <span class="math inline">\(1.6\,v_1 - 0.8\,v_2 = 0\)</span> and <span class="math inline">\(0.8\,v_1 + 1.6\,v_2 = 0\)</span>, so <span class="math inline">\(v_2 = 2 v_1\)</span> and <span class="math inline">\(0.8\,v_1 + 3.2\,v_1 = 0\)</span>, forcing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> again.</p></li>
+<p>forcing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>; <span class="math inline">\(\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> reads <span class="math inline">\(1.6\,v_1 - 0.8\,v_2 = 0\)</span> and <span class="math inline">\(0.8\,v_1 + 1.6\,v_2 = 0\)</span>, so <span class="math inline">\(v_2 = 2 v_1\)</span> and <span class="math inline">\(0.8\,v_1 + 3.2\,v_1 = 0\)</span>, forcing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> again.</p>
+</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-similar" class="theorem definition">
+</section><section id="similar-matrices" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Similar matrices</h2>
+</section><section class="slide level2"><div id="def-similar" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Similar matrices)</strong></span> Two <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrices.html#def-square-matrix">square matrices</a> <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are <strong>similar</strong> <span class="citation" data-cites="wikipedia_matrix_similarity"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> if <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span> for some invertible <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{P}\)</span> (<a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices</a>).</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="rem-similar-both-ways" class="proof remark">
+</section><section class="slide level2 scrollable"><div id="rem-similar-both-ways" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Similarity read both ways). </span></p>
 <!-- check-results-in-remarks: allow -->
 <p>If <span class="math inline">\(\mathbf{P}\)</span> is invertible, then <span class="math inline">\(\mathbf{P}^{-1}\)</span> is invertible with inverse <span class="math inline">\(\mathbf{P}\)</span>:</p>
@@ -674,10 +696,7 @@ v_2 &amp;= 2 v_1 \\
 \]</span></span></p>
 <p>and the same steps with <span class="math inline">\(\mathbf{P}\)</span> and <span class="math inline">\(\mathbf{P}^{-1}\)</span> exchanged turn <span class="math inline">\(\mathbf{A} = \mathbf{P} \mathbf{B} \mathbf{P}^{-1}\)</span> back into <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span>. So <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span> exactly when <span class="math inline">\(\mathbf{A} = \mathbf{P} \mathbf{B} \mathbf{P}^{-1}\)</span>, and similarity goes both ways: <span class="math inline">\(\mathbf{A}\)</span> is similar to <span class="math inline">\(\mathbf{B}\)</span> through <span class="math inline">\(\mathbf{P}^{-1}\)</span>, whose inverse is <span class="math inline">\(\mathbf{P}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-similar" class="theorem example">
+</section><section class="slide level2"><div id="exm-similar" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (A matrix similar to a diagonal one)</strong></span> Let <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{P} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\)</span>. Then</p>
 <p><span id="eqn-b3a94af7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -731,10 +750,7 @@ v_2 &amp;= 2 v_1 \\
 \]</span></span></p>
 <p>for every invertible <span class="math inline">\(\mathbf{P}\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-identity">Theorem&nbsp;4 in Matrix Multiplication</a>, 2).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-similar-eigenvalues" class="theorem">
+</section><section class="slide level2"><div id="thm-similar-eigenvalues" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Similar matrices have the same eigenvalues)</strong></span> If <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span> (<a href="#/def-similar" class="quarto-xref">Definition&nbsp;3</a>), then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A}\)</span> for <span class="math inline">\(\lambda\)</span> exactly when <span class="math inline">\(\mathbf{P}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{B}\)</span> for <span class="math inline">\(\lambda\)</span>. So <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> have the same eigenvalues.</p>
 </div>
 <div class="proof">
@@ -790,16 +806,12 @@ v_2 &amp;= 2 v_1 \\
 \]</span></span></p>
 <p>(<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>, 2, <a href="./linear-algebra-matrix-multiplication.html#thm-identity">Theorem&nbsp;4 in Matrix Multiplication</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-similar-eigenvalues" class="theorem example">
+</section><section class="slide level2"><div id="exm-similar-eigenvalues" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Eigenvectors carried across a similarity)</strong></span> In <a href="#/exm-similar" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\(\mathbf{B} = \operatorname{diag}(3, 1)\)</span> has eigenvectors <span class="math inline">\((1, 0)\)</span> for <span class="math inline">\(3\)</span> and <span class="math inline">\((0, 1)\)</span> for <span class="math inline">\(1\)</span>: <span class="math inline">\(\operatorname{diag}(3, 1)\,(1, 0) = (3, 0)\)</span> and <span class="math inline">\(\operatorname{diag}(3, 1)\,(0, 1) = (0, 1)\)</span>. <span class="math inline">\(\mathbf{P}\,(1, 0) = (1, 1)\)</span> and <span class="math inline">\(\mathbf{P}\,(0, 1) = (1, -1)\)</span> are the eigenvectors of <span class="math inline">\(\mathbf{A}\)</span> for <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span> found in <a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-eigenvectors-independent" class="theorem">
+</section><section id="sec-diagonalization" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Diagonalizable matrices</h2>
+</section><section class="slide level2"><div id="thm-eigenvectors-independent" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Eigenvectors for distinct eigenvalues are linearly independent)</strong></span> If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\)</span> are eigenvectors of a <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> for eigenvalues <span class="math inline">\(\lambda_1, \ldots, \lambda_k\)</span> that are all different, then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\)</span> are linearly independent (<a href="./linear-algebra-subspaces.html#def-linearly-independent">Definition&nbsp;1 in Subspaces and Rank</a>).</p>
 </div>
 <div class="proof">
@@ -822,10 +834,7 @@ v_2 &amp;= 2 v_1 \\
 \]</span></span></p>
 <p>By the induction hypothesis <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{k-1}\)</span> are linearly independent, so every <span class="math inline">\(c_i\,(\lambda_i - \lambda_k) = 0\)</span> for <span class="math inline">\(i &lt; k\)</span>, and since <span class="math inline">\(\lambda_i \ne \lambda_k\)</span>, every <span class="math inline">\(c_i = 0\)</span> for <span class="math inline">\(i &lt; k\)</span>. The supposed equation then reads <span class="math inline">\(c_k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, so <span class="math inline">\(c_k = 0\)</span> too.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-eigenvectors-independent" class="theorem example">
+</section><section class="slide level2"><div id="exm-eigenvectors-independent" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Independent eigenvectors)</strong></span> The eigenvectors <span class="math inline">\((1, 1)\)</span> for <span class="math inline">\(3\)</span> and <span class="math inline">\((1, -1)\)</span> for <span class="math inline">\(1\)</span> of <a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a> are linearly independent, as <a href="#/thm-eigenvectors-independent" class="quarto-xref">Theorem&nbsp;7</a> says they must be: <span class="math inline">\(c_1 (1, 1) + c_2 (1, -1) = (c_1 + c_2, c_1 - c_2)\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only if</p>
 <p><span id="eqn-1f48fac8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -835,35 +844,28 @@ c_1 &amp;= c_2 \\
 \]</span></span></p>
 <p>Two eigenvectors for the same eigenvalue need not be independent: <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((2, 2)\)</span> are both eigenvectors for <span class="math inline">\(3\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-diagonalizable" class="theorem definition">
+</section><section class="slide level2"><div id="def-diagonalizable" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Diagonalizable matrix)</strong></span> &nbsp;</p>
 <!-- def-equiv-ok: an existing defining display, untouched here; this PR only links square matrix in the opening line -->
 <p>A <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is <strong>diagonalizable</strong> <span class="citation" data-cites="wikipedia_diagonalizable_matrix"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> if <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span> for some invertible <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{X}\)</span> and diagonal <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{\Lambda}\)</span> (<a href="./linear-algebra-special-matrices.html#def-diagonal-matrix">Definition&nbsp;4 in Special Matrices</a>); by <a href="#/rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a>, that is the same as <span class="math inline">\(\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{A} \mathbf{X}\)</span>, so a diagonalizable matrix is one similar to a diagonal matrix (<a href="#/def-similar" class="quarto-xref">Definition&nbsp;3</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-diagonalizable" class="theorem example">
+</section><section class="slide level2"><div id="exm-diagonalizable" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Diagonalizable and not)</strong></span> &nbsp;</p>
 <ul>
 <li><p><span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> is diagonalizable: with <span class="math inline">\(\mathbf{P}\)</span> as in <a href="#/exm-similar" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\(\operatorname{diag}(3, 1) = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span>.</p></li>
-<li><p><span class="math inline">\(\mathbf{J} = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span> is not. Suppose <span class="math inline">\(\mathbf{J} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span>, so <span class="math inline">\(\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{J} \mathbf{X}\)</span> (<a href="#/rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a>). The eigenvalues of <span class="math inline">\(\mathbf{\Lambda}\)</span> are its diagonal entries (<a href="#/thm-eigen-triangular" class="quarto-xref">Theorem&nbsp;4</a>, since a diagonal matrix is upper triangular) and are the eigenvalues of <span class="math inline">\(\mathbf{J}\)</span> (<a href="#/thm-similar-eigenvalues" class="quarto-xref">Theorem&nbsp;6</a>), of which <span class="math inline">\(0\)</span> is the only one (<a href="#/exm-eigenspace" class="quarto-xref">Example&nbsp;2</a>). So <span class="math inline">\(\mathbf{\Lambda} = \mathbf{0}_{2 \times 2}\)</span>, and then</p>
+<li>
+<p><span class="math inline">\(\mathbf{J} = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span> is not. Suppose <span class="math inline">\(\mathbf{J} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span>, so <span class="math inline">\(\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{J} \mathbf{X}\)</span> (<a href="#/rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a>). The eigenvalues of <span class="math inline">\(\mathbf{\Lambda}\)</span> are its diagonal entries (<a href="#/thm-eigen-triangular" class="quarto-xref">Theorem&nbsp;4</a>, since a diagonal matrix is upper triangular) and are the eigenvalues of <span class="math inline">\(\mathbf{J}\)</span> (<a href="#/thm-similar-eigenvalues" class="quarto-xref">Theorem&nbsp;6</a>), of which <span class="math inline">\(0\)</span> is the only one (<a href="#/exm-eigenspace" class="quarto-xref">Example&nbsp;2</a>). So <span class="math inline">\(\mathbf{\Lambda} = \mathbf{0}_{2 \times 2}\)</span>, and then</p>
 <p><span id="eqn-02bcb8a6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{J} &amp;= \mathbf{X}\,\mathbf{0}_{2 \times 2}\,\mathbf{X}^{-1} \\
 &amp;= \mathbf{0}_{2 \times 2}
 \end{aligned}
 \]</span></span></p>
-<p>(1), which it is not.</p></li>
+<p>(1), which it is not.</p>
+</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-diagonalizable" class="theorem">
+</section><section class="slide level2"><div id="thm-diagonalizable" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Diagonalizable means a basis of eigenvectors)</strong></span> A <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is diagonalizable (<a href="#/def-diagonalizable" class="quarto-xref">Definition&nbsp;4</a>) exactly when it has <span class="math inline">\(p\)</span> linearly independent eigenvectors. Then <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span> with the eigenvectors as the columns of <span class="math inline">\(\mathbf{X}\)</span> and their eigenvalues, in the same order, on the diagonal of <span class="math inline">\(\mathbf{\Lambda}\)</span>.</p>
 </div>
 <div class="proof">
@@ -916,31 +918,21 @@ c_1 &amp;= c_2 \\
 \]</span></span></p>
 <p>so each column satisfies <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j = \lambda_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span> (<a href="#/eq-ax-xlambda" class="quarto-xref">Equation&nbsp;1</a>). <span class="math inline">\(\mathbf{X}\)</span> is invertible, so its columns are linearly independent, and in particular nonzero; they are <span class="math inline">\(p\)</span> linearly independent eigenvectors.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-thm-diagonalizable" class="theorem example">
+</section><section class="slide level2"><div id="exm-thm-diagonalizable" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Building the diagonalization from eigenvectors)</strong></span> The eigenvectors <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> of <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> are linearly independent (<a href="#/exm-eigenvectors-independent" class="quarto-xref">Example&nbsp;10</a>), so with <span class="math inline">\(\mathbf{X} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{\Lambda} = \operatorname{diag}(3, 1)\)</span>, <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span>; by <a href="#/rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a> this is the similarity of <a href="#/exm-similar" class="quarto-xref">Example&nbsp;8</a>, with <span class="math inline">\(\mathbf{X} = \mathbf{P}\)</span>. Because <span class="math inline">\(\mathbf{A}\)</span> is symmetric, <a href="./linear-algebra-decompositions.html#thm-spectral">Theorem&nbsp;1 in Eigenvalues and Matrix Decompositions</a> even gives such a factorization with orthonormal eigenvectors (<a href="./linear-algebra-decompositions.html#def-eigendecomposition">Definition&nbsp;3 in Eigenvalues and Matrix Decompositions</a>): dividing each column of <span class="math inline">\(\mathbf{X}\)</span> by its length <span class="math inline">\(\sqrt{2}\)</span> gives one. By contrast, every eigenvector of <span class="math inline">\(\mathbf{J}\)</span> in <a href="#/exm-eigenspace" class="quarto-xref">Example&nbsp;2</a> has the form <span class="math inline">\((t, 0)\)</span>, so any two of them are multiples of each other, and <span class="math inline">\(\mathbf{J}\)</span> has no two linearly independent eigenvectors: another way to see that it is not diagonalizable.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="cor-distinct-diagonalizable" class="theorem corollary">
+</section><section class="slide level2"><div id="cor-distinct-diagonalizable" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Distinct eigenvalues make a matrix diagonalizable)</strong></span> A <span class="math inline">\(p \times p\)</span> matrix with <span class="math inline">\(p\)</span> different eigenvalues is diagonalizable.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Choose one eigenvector for each eigenvalue. These <span class="math inline">\(p\)</span> eigenvectors are linearly independent (<a href="#/thm-eigenvectors-independent" class="quarto-xref">Theorem&nbsp;7</a>), so the matrix is diagonalizable (<a href="#/thm-diagonalizable" class="quarto-xref">Theorem&nbsp;8</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-distinct-diagonalizable" class="theorem example">
+</section><section class="slide level2"><div id="exm-distinct-diagonalizable" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (A triangular matrix with distinct diagonal entries)</strong></span> <span class="math inline">\(\mathbf{U}\)</span> of <a href="#/exm-eigen-triangular" class="quarto-xref">Example&nbsp;6</a> has the three different eigenvalues <span class="math inline">\(2\)</span>, <span class="math inline">\(\tfrac{1}{2}\)</span> and <span class="math inline">\(-1\)</span> (<a href="#/thm-eigen-triangular" class="quarto-xref">Theorem&nbsp;4</a>), so it is diagonalizable, even though it is not symmetric, so <a href="./linear-algebra-decompositions.html#thm-spectral">Theorem&nbsp;1 in Eigenvalues and Matrix Decompositions</a> does not apply to it. The converse fails: <span class="math inline">\(\mathbf{I}_2\)</span> is diagonal, hence diagonalizable (<span class="math inline">\(\mathbf{I}_2 = \mathbf{I}_2\,\mathbf{I}_2\,\mathbf{I}_2^{-1}\)</span>), but has only the eigenvalue <span class="math inline">\(1\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-diagonalizable-powers" class="theorem">
+</section><section id="powers-of-a-diagonalizable-matrix" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Powers of a diagonalizable matrix</h2>
+</section><section class="slide level2"><div id="thm-diagonalizable-powers" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (Powers of a diagonalizable matrix)</strong></span> If <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span> (<a href="#/def-diagonalizable" class="quarto-xref">Definition&nbsp;4</a>) with <span class="math inline">\(\mathbf{\Lambda} = \operatorname{diag}(\lambda_1, \ldots, \lambda_p)\)</span>, then for every positive integer <span class="math inline">\(k\)</span>, <span class="math inline">\(\mathbf{A}^k = \mathbf{X} \mathbf{\Lambda}^k \mathbf{X}^{-1}\)</span> and <span class="math inline">\(\mathbf{\Lambda}^k = \operatorname{diag}(\lambda_1^k, \ldots, \lambda_p^k)\)</span>.</p>
 </div>
 <div class="proof">
@@ -972,10 +964,7 @@ c_1 &amp;= c_2 \\
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="exm-diagonalizable-powers" class="theorem example">
+</section><section class="slide level2"><div id="exm-diagonalizable-powers" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (A closed form for the powers)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span>, with <span class="math inline">\(\mathbf{X}\)</span> as in <a href="#/exm-thm-diagonalizable" class="quarto-xref">Example&nbsp;12</a> and <span class="math inline">\(\mathbf{X}^{-1} = \tfrac{1}{2}\,\mathbf{X}\)</span> (<a href="#/exm-similar" class="quarto-xref">Example&nbsp;8</a>),</p>
 <p><span id="eqn-6eb58574" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -997,6 +986,167 @@ c_1 &amp;= c_2 \\
 \end{aligned}
 \]</span></span></p>
 <p>For <span class="math inline">\(k = 2\)</span> this gives <span class="math inline">\(\tfrac{1}{2} \begin{bmatrix} 10 &amp; 8 \\ 8 &amp; 10 \end{bmatrix} = \begin{bmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{bmatrix}\)</span>, which matches <span class="math inline">\(\mathbf{A}^2\)</span> in <a href="#/exm-eigen-shift-power" class="quarto-xref">Example&nbsp;5</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the page's theorems on powers use A for the matrix and k for the power --><div id="exr-two-age-population" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Follow a population of young and adult animals)</strong></span> &nbsp;</p>
+<!-- no-figure: the exercise asks for a formula, and a figure would give away the answer -->
+<p>Each year, the adults in a population have <span class="math inline">\(1.6\)</span> young apiece. By the next year, <span class="math inline">\(30\%\)</span> of the young survive and become adults, and <span class="math inline">\(80\%\)</span> of the adults survive. Let <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}}\)</span> hold the numbers of young and of adults after <span class="math inline">\(k\)</span> years, so that</p>
+<p><span id="eq-two-age-step"><span class="math display">\[
+{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k + 1)}} = \mathbf{A}\,{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}},
+\qquad
+\mathbf{A} = \begin{bmatrix} 0 &amp; 1.6 \\ 0.3 &amp; 0.8 \end{bmatrix}.
+\tag{2}\]</span></span></p>
+<p>The <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> has <a href="./linear-algebra-decompositions.html#def-eigenvector">eigenvectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(4, 3\right)\mathclose{}}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {\mathopen{}\left(4, -1\right)\mathclose{}}^{\top}\)</span>.</p>
+<p>If the population starts with <span class="math inline">\(40\)</span> adults and no young, how many of each does it have after <span class="math inline">\(k\)</span> years?</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the page's theorems on powers use A for the matrix and k for the power --><div id="sol-two-age-population" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em> (Follow a population of young and adult animals). </span><a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">Multiplying</a> gives the <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a>:</p>
+<ul>
+<li>
+<span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(4.8,\; 3.6\right)\mathclose{}}^{\top} = 1.2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\)</span>, and</li>
+<li>
+<span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {\mathopen{}\left(-1.6,\; 0.4\right)\mathclose{}}^{\top} = -0.4\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\)</span>.</li>
+</ul>
+<p>The starting <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> is <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(0, 40\right)\mathclose{}}^{\top} = 10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\)</span>. Each year multiplies it by <span class="math inline">\(\mathbf{A}\)</span> once more. By <a href="./linear-algebra-matrix-multiplication.html#thm-matmul-distrib">Theorem&nbsp;2 in Matrix Multiplication</a> and <a href="./linear-algebra-generalized-inverses.html#thm-scalar-matmul">Theorem&nbsp;1 in Generalized Inverses and Linear Systems</a>, after <span class="math inline">\(k\)</span> years it is</p>
+<p><span id="eq-two-age-solution"><span class="math display">\[
+\begin{aligned}
+{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}}
+&amp;= \mathbf{A}^k\,{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}
+&amp;&amp; \text{(apply }\href{#eq-two-age-step}{\text{Equation~2}}\text{ } k \text{ times)}
+\\
+&amp;= \mathbf{A}^k \mathopen{}\left(10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\right)\mathclose{}
+&amp;&amp; \text{(the starting vector)}
+\\
+&amp;= \mathbf{A}^k \mathopen{}\left(10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\right)\mathclose{} - \mathbf{A}^k \mathopen{}\left(10\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\right)\mathclose{}
+&amp;&amp; \text{(distribute)}
+\\
+&amp;= 10\,\mathbf{A}^k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 10\,\mathbf{A}^k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2
+&amp;&amp; \text{(move the scalars out)}
+\\
+&amp;= 10 \cdot 1.2^k\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 10\,\mathopen{}\left(-0.4\right)\mathclose{}^k\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2.
+&amp;&amp; \text{(}\href{#thm-eigen-shift-power}{\text{Theorem~3}}\text{)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>So after <span class="math inline">\(k\)</span> years the population has <span class="math inline">\(40 \mathopen{}\left\{1.2^k - \mathopen{}\left(-0.4\right)\mathclose{}^k\right\}\mathclose{}\)</span> young <!-- inline-ok --> and <span class="math inline">\(30 \cdot 1.2^k + 10\,\mathopen{}\left(-0.4\right)\mathclose{}^k\)</span> adults. <!-- inline-ok --></p>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: the page's theorems on powers use A for the matrix and k for the power --><div id="exm-two-age-population" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (One eigenvalue sets this population’s long-run growth)</strong></span> In <a href="#/eq-two-age-solution" class="quarto-xref">Equation&nbsp;3</a>, <span class="math inline">\(1.2^k\)</span> grows and <span class="math inline">\(\mathopen{}\left(-0.4\right)\mathclose{}^k\)</span> goes to <span class="math inline">\(0\)</span> as <span class="math inline">\(k\)</span> grows. So after a few years the first term is nearly the whole population:</p>
+<p><span id="eq-two-age-long-run"><span class="math display">\[
+{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}} \approx 10 \cdot 1.2^k\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1.
+\tag{4}\]</span></span></p>
+<p>The <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a> <span class="math inline">\(1.2\)</span> gives the growth <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a>, <span class="math inline">\(20\%\)</span> a year. Its <a href="./linear-algebra-decompositions.html#def-eigenvector">eigenvector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(4, 3\right)\mathclose{}}^{\top}\)</span> gives the mix, <span class="math inline">\(4\)</span> young for every <span class="math inline">\(3\)</span> adults. <a href="#/fig-two-age-population" class="quarto-xref">Figure&nbsp;1</a> shows both.</p>
+<!-- check-literal-math-letters: ignore-file: the page's theorems on powers use A for the matrix and k for the power -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>ta_years_la <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb1-2"><a aria-label="2"></a>ta_young_la <span class="ot">&lt;-</span> <span class="dv">40</span> <span class="sc">*</span> (<span class="fl">1.2</span><span class="sc">^</span>ta_years_la <span class="sc">-</span> (<span class="sc">-</span><span class="fl">0.4</span>)<span class="sc">^</span>ta_years_la)</span>
+<span id="cb1-3"><a aria-label="3"></a>ta_adult_la <span class="ot">&lt;-</span> <span class="dv">30</span> <span class="sc">*</span> <span class="fl">1.2</span><span class="sc">^</span>ta_years_la <span class="sc">+</span> <span class="dv">10</span> <span class="sc">*</span> (<span class="sc">-</span><span class="fl">0.4</span>)<span class="sc">^</span>ta_years_la</span>
+<span id="cb1-4"><a aria-label="4"></a>ta_young_rows_la <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="at">year =</span> ta_years_la,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="at">value =</span> ta_young_la,</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="at">series =</span> <span class="st">"Young"</span>,</span>
+<span id="cb1-8"><a aria-label="8"></a>  <span class="at">panel =</span> <span class="st">"Number of animals"</span></span>
+<span id="cb1-9"><a aria-label="9"></a>)</span>
+<span id="cb1-10"><a aria-label="10"></a>ta_adult_rows_la <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="at">year =</span> ta_years_la,</span>
+<span id="cb1-12"><a aria-label="12"></a>  <span class="at">value =</span> ta_adult_la,</span>
+<span id="cb1-13"><a aria-label="13"></a>  <span class="at">series =</span> <span class="st">"Adults"</span>,</span>
+<span id="cb1-14"><a aria-label="14"></a>  <span class="at">panel =</span> <span class="st">"Number of animals"</span></span>
+<span id="cb1-15"><a aria-label="15"></a>)</span>
+<span id="cb1-16"><a aria-label="16"></a>ta_ratio_rows_la <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-17"><a aria-label="17"></a>  <span class="at">year =</span> ta_years_la,</span>
+<span id="cb1-18"><a aria-label="18"></a>  <span class="at">value =</span> ta_young_la <span class="sc">/</span> ta_adult_la,</span>
+<span id="cb1-19"><a aria-label="19"></a>  <span class="at">series =</span> <span class="st">"Young per adult"</span>,</span>
+<span id="cb1-20"><a aria-label="20"></a>  <span class="at">panel =</span> <span class="st">"Young per adult"</span></span>
+<span id="cb1-21"><a aria-label="21"></a>)</span>
+<span id="cb1-22"><a aria-label="22"></a>ta_data_la <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb1-23"><a aria-label="23"></a>  ta_young_rows_la,</span>
+<span id="cb1-24"><a aria-label="24"></a>  ta_adult_rows_la,</span>
+<span id="cb1-25"><a aria-label="25"></a>  ta_ratio_rows_la</span>
+<span id="cb1-26"><a aria-label="26"></a>)</span>
+<span id="cb1-27"><a aria-label="27"></a>ta_data_la <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb1-28"><a aria-label="28"></a>  ta_data_la,</span>
+<span id="cb1-29"><a aria-label="29"></a>  <span class="at">year =</span> <span class="st">"Year"</span>,</span>
+<span id="cb1-30"><a aria-label="30"></a>  <span class="at">value =</span> <span class="st">"Animals (left), young per adult (right)"</span>,</span>
+<span id="cb1-31"><a aria-label="31"></a>  <span class="at">series =</span> <span class="st">"Series"</span></span>
+<span id="cb1-32"><a aria-label="32"></a>)</span>
+<span id="cb1-33"><a aria-label="33"></a>ta_limit_la <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">panel =</span> <span class="st">"Young per adult"</span>, <span class="at">limit =</span> <span class="dv">4</span> <span class="sc">/</span> <span class="dv">3</span>)</span>
+<span id="cb1-34"><a aria-label="34"></a>ta_colours_la <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-35"><a aria-label="35"></a>  <span class="st">"Young"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb1-36"><a aria-label="36"></a>  <span class="st">"Adults"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb1-37"><a aria-label="37"></a>  <span class="st">"Young per adult"</span> <span class="ot">=</span> <span class="st">"black"</span></span>
+<span id="cb1-38"><a aria-label="38"></a>)</span>
+<span id="cb1-39"><a aria-label="39"></a>ta_limit_aes_la <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">yintercept =</span> limit)</span>
+<span id="cb1-40"><a aria-label="40"></a>ta_data_la <span class="sc">|&gt;</span></span>
+<span id="cb1-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> value, <span class="at">colour =</span> series, <span class="at">shape =</span> series) <span class="sc">+</span></span>
+<span id="cb1-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb1-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb1-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb1-46"><a aria-label="46"></a>    <span class="at">data =</span> ta_limit_la,</span>
+<span id="cb1-47"><a aria-label="47"></a>    <span class="at">mapping =</span> ta_limit_aes_la,</span>
+<span id="cb1-48"><a aria-label="48"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"panel"</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb1-51"><a aria-label="51"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> ta_colours_la) <span class="sc">+</span></span>
+<span id="cb1-52"><a aria-label="52"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">n.breaks =</span> <span class="dv">6</span>) <span class="sc">+</span> <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb1-53"><a aria-label="53"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a>ta_steps_la <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="fl">1.6</span>], [<span class="fl">0.3</span>, <span class="fl">0.8</span>]])</span>
+<span id="cb2-5"><a aria-label="5"></a>ta_years_la <span class="op">=</span> <span class="bu">range</span>(<span class="dv">11</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a>ta_counts_la <span class="op">=</span> np.zeros((<span class="dv">11</span>, <span class="dv">2</span>))</span>
+<span id="cb2-7"><a aria-label="7"></a>ta_counts_la[<span class="dv">0</span>] <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">40</span>]</span>
+<span id="cb2-8"><a aria-label="8"></a><span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
+<span id="cb2-9"><a aria-label="9"></a>    ta_counts_la[year <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> ta_steps_la <span class="op">@</span> ta_counts_la[year]</span>
+<span id="cb2-10"><a aria-label="10"></a>young, adults <span class="op">=</span> ta_counts_la.T</span>
+<span id="cb2-11"><a aria-label="11"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a>axes[<span class="dv">0</span>].plot(ta_years_la, young, <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"Young"</span>)</span>
+<span id="cb2-13"><a aria-label="13"></a>axes[<span class="dv">0</span>].plot(ta_years_la, adults, <span class="st">"^-"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"Adults"</span>)</span>
+<span id="cb2-14"><a aria-label="14"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"Number of animals"</span>)</span>
+<span id="cb2-15"><a aria-label="15"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Animals"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a>axes[<span class="dv">0</span>].legend()</span>
+<span id="cb2-17"><a aria-label="17"></a>axes[<span class="dv">1</span>].plot(ta_years_la, young <span class="op">/</span> adults, <span class="st">"s-"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb2-18"><a aria-label="18"></a>axes[<span class="dv">1</span>].axhline(<span class="dv">4</span> <span class="op">/</span> <span class="dv">3</span>, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Young per adult"</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">"Young per adult"</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb2-22"><a aria-label="22"></a>    ax.set_xlabel(<span class="st">"Year"</span>)</span>
+<span id="cb2-23"><a aria-label="23"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-two-age-population" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-two-age-population-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The population of <a href="#/exr-two-age-population" class="quarto-xref">Exercise&nbsp;1</a> over ten years. The numbers settle into growth of <span class="math inline">\(20\%\)</span> a year, and the number of young per adult settles at <span class="math inline">\(4/3\)</span> (dashed line).
+</figcaption><div aria-describedby="fig-two-age-population-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-algebra-diagonalization_files/figure-revealjs/two-age-population-plot-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The population of Exercise&nbsp;1 over ten years. The numbers settle into growth of 20\% a year, and the number of young per adult settles at 4/3 (dashed line)."><img data-src="linear-algebra-diagonalization_files/figure-revealjs/two-age-population-plot-r-1.png" alt="Two panels over years 0 to 10. In the left panel, the number of young jumps from 0 to 64, dips in year 2, and then climbs. The number of adults dips from 40 to 32 in year 1 and then climbs, and is below the number of young from year 1 on. In the right panel, the number of young per adult starts at 0, jumps to 2, and zigzags with shrinking swings toward a dashed line at 4/3." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-algebra-diagonalization_files/figure-revealjs/two-age-population-plot-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The population of Exercise&nbsp;1 over ten years. The numbers settle into growth of 20\% a year, and the number of young per adult settles at 4/3 (dashed line)."><img data-src="linear-algebra-diagonalization_files/figure-revealjs/two-age-population-plot-python-1.png" alt="Two panels over years 0 to 10. In the left panel, the number of young jumps from 0 to 64, dips in year 2, and then climbs. The number of adults dips from 40 to 32 in year 1 and then climbs, and is below the number of young from year 1 on. In the right panel, the number of young per adult starts at 0, jumps to 2, and zigzags with shrinking swings toward a dashed line at 4/3." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 
 
@@ -1273,9 +1423,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1389,47 +1537,37 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-zhou2024eig" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Zhou, <span>“Eigen-decomposition.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/10-eig/10-eig.html">https://ucla-biostat-216.github.io/2024fall/slides/10-eig/10-eig.html</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">H. Zhou, <span>“Eigen-decomposition.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/10-eig/10-eig.html">https://ucla-biostat-216.github.io/2024fall/slides/10-eig/10-eig.html</a>
+</div>
 </div>
 <div id="ref-wikipedia_eigenvalues_and_eigenvectors" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Eigenvalues and eigenvectors — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors">https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors</a></div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Eigenvalues and eigenvectors — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors">https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors</a>
+</div>
 </div>
 <div id="ref-wikipedia_matrix_similarity" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Matrix similarity — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_similarity">https://en.wikipedia.org/wiki/Matrix_similarity</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Matrix similarity — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_similarity">https://en.wikipedia.org/wiki/Matrix_similarity</a>
+</div>
 </div>
 <div id="ref-wikipedia_diagonalizable_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Diagonalizable matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Diagonalizable_matrix">https://en.wikipedia.org/wiki/Diagonalizable_matrix</a></div>
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Diagonalizable matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Diagonalizable_matrix">https://en.wikipedia.org/wiki/Diagonalizable_matrix</a>
+</div>
 </div>
 </div>
 </section>
-    </div>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1620,8 +1758,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1665,8 +1802,42 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1896,7 +2067,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>
