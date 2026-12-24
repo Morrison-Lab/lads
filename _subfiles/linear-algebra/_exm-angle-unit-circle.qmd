@@ -1,0 +1,34 @@
+<!-- check-literal-math-letters: ignore-file: x and y are two vectors in the plane, not a predictor and an outcome; u, v and s are defined in the theorem -->
+::: {#exm-angle-unit-circle}
+#### The same angle found two ways
+
+@fig-angle-unit-circle shows the [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vecf{x} = (1, 1)$ and $\vecf{y} = (-3, 0)$.
+
+*From the [cosine similarity](#def-cosine-similarity).*
+
+$$
+\ba
+\cossim(\vecf{x}, \vecf{y})
+&= \frac{1 \cd (-3) + 1 \cd 0}{\sqrt{2} \cd 3}
+\\
+&= -\frac{1}{\sqrt{2}},
+\ea
+$$ {#eq-angle-unit-circle-exm-cossim}
+
+so the [angle between the vectors](#def-angle) is $\arccos\paren{-1/\sqrt{2}} = 3\circconst/4$.
+
+*From the [unit circle](@mds:def-unit-circle).*
+The [points](linear-algebra-vectors.qmd#def-real-coordinate-space) are
+
+$$
+\frac{\vecf{x}}{\norm{\vecf{x}}} = \paren{\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}},
+\qquad
+\frac{\vecf{y}}{\norm{\vecf{y}}} = (-1, 0).
+$$ {#eq-angle-unit-circle-exm-points}
+
+They are at counterclockwise distances $\circconst/4$ and $\circconst$ from $(1, 0)$,
+so $s = \circconst - \circconst/4 = 3\circconst/4$.
+The other way round is longer, $2\circconst - s = 5\circconst/4$,
+so the [angle on the unit circle](@mds:def-angle-unit-circle) is $3\circconst/4$,
+as @thm-angle-unit-circle says.
+:::
