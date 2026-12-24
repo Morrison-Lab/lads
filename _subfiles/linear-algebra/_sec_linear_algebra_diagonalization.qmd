@@ -1,5 +1,3 @@
-[]{#sec-diagonalization}
-
 # Eigenspaces
 
 {{< include /lads/_subfiles/linear-algebra/_prose-diagonalization-attribution.qmd >}}
@@ -64,7 +62,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_thm-similar-eigenvalues.qmd >}}
 
-# Diagonalizable matrices
+# Diagonalizable matrices {#sec-diagonalization}
 
 {{< include /lads/_subfiles/linear-algebra/_thm-eigenvectors-independent.qmd >}}
 
