@@ -1,0 +1,74 @@
+<!-- check-literal-math-letters: ignore-file: x and y are two vectors in the plane, not a predictor and an outcome; u, v and s are defined in the theorem -->
+::: {#fig-angle-unit-circle}
+
+```{r}
+#| label: angle-unit-circle-plot
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 4.5
+#| fig-alt: >-
+#|   The unit circle with two arrows from the origin. The arrow x ends at
+#|   (1, 1), outside the circle, and crosses it at (0.71, 0.71). The arrow y
+#|   ends at (-3, 0) and crosses the circle at (-1, 0). A thick orange arc
+#|   along the top of the circle joins the two crossing points and is
+#|   labeled 3 pi / 4.
+turn_angles <- seq(0, 2 * pi, length.out = 200)
+circle <- tibble::tibble(
+  t = turn_angles,
+  x_1 = cos(t),
+  x_2 = sin(t)
+) |>
+  labelled::set_variable_labels(
+    x_1 = "First coordinate",
+    x_2 = "Second coordinate"
+  )
+short_arc <- circle |>
+  dplyr::filter(t >= pi / 4, t <= pi)
+arrows <- tibble::tribble(
+  ~name, ~x_1, ~x_2,
+  "x", 1, 1,
+  "y", -3, 0
+)
+points <- arrows |>
+  dplyr::mutate(
+    length = sqrt(x_1^2 + x_2^2),
+    x_1 = x_1 / length,
+    x_2 = x_2 / length
+  )
+head_length <- grid::unit(0.1, "inches")
+arrow_head <- grid::arrow(length = head_length)
+circle |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x_1, y = x_2) +
+  ggplot2::geom_path(color = "gray50") +
+  ggplot2::geom_segment(
+    data = arrows,
+    mapping = ggplot2::aes(xend = x_1, yend = x_2),
+    x = 0,
+    y = 0,
+    arrow = arrow_head,
+    color = "#0072B2"
+  ) +
+  ggplot2::geom_path(data = short_arc, color = "#D55E00", linewidth = 1.5) +
+  ggplot2::geom_point(data = points, size = 2.5) +
+  ggplot2::geom_text(
+    data = arrows,
+    mapping = ggplot2::aes(label = name),
+    nudge_y = 0.18
+  ) +
+  ggplot2::annotate(
+    "text",
+    x = -0.6,
+    y = 1.15,
+    label = "3 * pi / 4",
+    parse = TRUE
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_bw()
+```
+
+The [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vecf{x} = (1, 1)$ and $\vecf{y} = (-3, 0)$ (arrows),
+the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) where they cross the [unit circle](@mds:def-unit-circle) (dots),
+and the shorter arc between those points (thick),
+which is $3\circconst/4$ long
+:::

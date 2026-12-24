@@ -16,6 +16,10 @@ format:
 
 {{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_angles.qmd >}}
 
+# Angles between vectors and angles on the unit circle {#sec-angle-unit-circle}
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_angle_unit_circle.qmd >}}
+
 # The sign of an inner product {#sec-inner-product-sign}
 
 {{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_inner_product_sign.qmd >}}

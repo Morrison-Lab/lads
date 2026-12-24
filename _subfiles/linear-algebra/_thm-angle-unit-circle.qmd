@@ -1,0 +1,122 @@
+<!-- check-literal-math-letters: ignore-file: x and y are two vectors in the plane, not a predictor and an outcome; u, v and s are defined in the theorem and its proof -->
+::: {#thm-angle-unit-circle}
+#### The angle between two vectors equals the angle between their directions on the unit circle
+
+For nonzero [vectors](linear-algebra-vectors.qmd#def-column-vector) in the plane, $\vecf{x}, \vecf{y} \in \reals^2$,
+the [angle between the vectors](#def-angle)
+equals the [angle on the unit circle](@mds:def-angle-unit-circle)
+between the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vecf{x} / \norm{\vecf{x}}$, $\vecf{y} / \norm{\vecf{y}}$:
+
+$$
+\arccos\paren{\cossim(\vecf{x}, \vecf{y})} = \min\cb{s, 2\circconst - s},
+$$ {#eq-angle-unit-circle}
+
+where $s \in [0, 2\circconst)$ is the distance from $\vecf{x} / \norm{\vecf{x}}$ to $\vecf{y} / \norm{\vecf{y}}$
+counterclockwise along the [circle](linear-algebra-orthogonality.qmd#def-circle).
+@fig-angle-unit-circle shows one such pair.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-angle-unit-circle.qmd >}}
+:::
+
+::: proof
+Let $\vecf{u} = \vecf{x} / \norm{\vecf{x}}$ and $\vecf{v} = \vecf{y} / \norm{\vecf{y}}$.
+[Dividing a vector by its norm gives a vector of norm $1$](linear-algebra-inner-products.qmd#thm-norm-properties),
+so both are [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of the [unit circle](@mds:def-unit-circle).
+
+**The [dot product](linear-algebra-vectors.qmd#def-dot-product) of the points.**
+Rotate the plane
+so that $\vecf{u}$ moves to $(1, 0)$.
+[A rotation keeps every distance](https://en.wikipedia.org/wiki/Rotation_%28mathematics%29),
+in the plane and along the [circle](linear-algebra-orthogonality.qmd#def-circle),
+and counterclockwise stays counterclockwise,
+so $\vecf{v}$ moves to the point at counterclockwise distance $s$ from $(1, 0)$.
+That point is $(\cos s, \sin s)$,
+by the definitions of [cosine](@mds:def-cosine-sine) and [sine](@mds:def-sine).
+The straight-line distance between the two points did not change, so
+
+$$
+\norm{\vecf{u} - \vecf{v}}^2 = \norm{(1, 0) - (\cos s, \sin s)}^2.
+$$ {#eq-angle-unit-circle-chord}
+
+The left side [expands like the square of a sum](linear-algebra-inner-products.qmd#thm-norm-sum-square):
+
+$$
+\ba
+\norm{\vecf{u} - \vecf{v}}^2
+&= \norm{\vecf{u}}^2 + 2\,\paren{\vecf{u} \cdot (-\vecf{v})} + \norm{-\vecf{v}}^2
+&& \text{(expand the square)}
+\\
+&= \norm{\vecf{u}}^2 - 2\,(\vecf{u} \cdot \vecf{v}) + \norm{-\vecf{v}}^2
+&& \text{(move } {-1} \text{ out of the dot product)}
+\\
+&= \norm{\vecf{u}}^2 - 2\,(\vecf{u} \cdot \vecf{v}) + \norm{\vecf{v}}^2
+&& \text{(} \norm{-\vecf{v}} = \norm{\vecf{v}} \text{)}
+\\
+&= 2 - 2\,(\vecf{u} \cdot \vecf{v}).
+&& \text{(both norms are } 1 \text{)}
+\ea
+$$ {#eq-angle-unit-circle-left}
+
+The right side is
+
+$$
+\ba
+\norm{(1, 0) - (\cos s, \sin s)}^2
+&= (1 - \cos s)^2 + \sin^2 s
+&& \text{(definition of the norm)}
+\\
+&= 1 - 2\cos s + \cos^2 s + \sin^2 s
+&& \text{(expand the square)}
+\\
+&= 2 - 2\cos s.
+&& \text{(} \cos^2 s + \sin^2 s = 1 \text{)}
+\ea
+$$ {#eq-angle-unit-circle-right}
+
+The first step is the definition of the [norm](linear-algebra-orthogonality.qmd#def-euclidean-norm).
+The last step uses [the identity for the squares of the cosine and the sine](@mds:thm-cosine-sine-identity).
+The two sides are equal, so
+
+$$
+\vecf{u} \cdot \vecf{v} = \cos s.
+$$ {#eq-angle-unit-circle-dot}
+
+**The [cosine similarity](#def-cosine-similarity).**
+Let $\angpar = \min\cb{s, 2\circconst - s}$, the [angle on the unit circle](@mds:def-angle-unit-circle).
+<!-- no-figure: a reflection across the horizontal axis swaps the two ways round and moves nothing else -->
+Moving $2\circconst - s$ counterclockwise from $(1, 0)$ ends at the same point as moving $s$ clockwise.
+The two ways round are reflections of each other across the horizontal axis,
+so they end at points with the same first coordinate:
+
+$$
+\cos(2\circconst - s) = \cos s.
+$$ {#eq-angle-unit-circle-reflect}
+
+So $s$ and $\angpar$ have the same cosine, which gives
+
+$$
+\ba
+\cossim(\vecf{x}, \vecf{y})
+&= \frac{\vecf{x} \cdot \vecf{y}}{\norm{\vecf{x}}\,\norm{\vecf{y}}}
+&& \text{(@def-cosine-similarity)}
+\\
+&= \vecf{u} \cdot \vecf{v}
+&& \text{(definitions of } \vecf{u} \text{ and } \vecf{v} \text{)}
+\\
+&= \cos s
+&& \text{(@eq-angle-unit-circle-dot)}
+\\
+&= \cos\angpar.
+&& \text{(@eq-angle-unit-circle-reflect)}
+\ea
+$$ {#eq-angle-unit-circle-cossim}
+
+**The [angle](#def-angle).**
+An angle on the unit circle [is at least $0$ and at most $\circconst$](@mds:prp-angle-unit-circle-range).
+The [arccosine](@mds:def-arccosine) of $\cos\angpar$ is the one number in $[0, \circconst]$ with that cosine,
+so it is $\angpar$ itself:
+
+$$
+\arccos\paren{\cossim(\vecf{x}, \vecf{y})} = \angpar.
+$$ {#eq-angle-unit-circle-end}
+:::
