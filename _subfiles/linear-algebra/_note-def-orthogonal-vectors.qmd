@@ -3,7 +3,7 @@
 :::{#rem-orthogonal-perpendicular}
 #### Orthogonal means perpendicular
 
-Orthogonality extends the geometric idea of perpendicular lines
+Orthogonality extends the geometric idea of [perpendicular lines](https://en.wikipedia.org/wiki/Perpendicular)
 to vectors with any number of entries.
 In the plane, $(1, 2)$ and $(-2, 1)$ are perpendicular,
 and their dot product is $1 \cd (-2) + 2 \cd 1 = 0$.
