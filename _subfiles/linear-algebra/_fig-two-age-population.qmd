@@ -12,7 +12,7 @@
 #|   In the left panel, the number of young jumps from 0 to 64,
 #|   dips in year 2, and then climbs.
 #|   The number of adults dips from 40 to 32 in year 1 and then climbs,
-#|   always below the number of young.
+#|   and is below the number of young from year 1 on.
 #|   In the right panel, the number of young per adult starts at 0,
 #|   jumps to 2, and zigzags with shrinking swings toward a dashed line at 4/3.
 #| fig-height: 4
@@ -55,6 +55,7 @@ ta_colours_la <- c(
   "Adults" = "#D55E00",
   "Young per adult" = "black"
 )
+ta_limit_aes_la <- ggplot2::aes(yintercept = limit)
 ta_data_la |>
   ggplot2::ggplot() +
   ggplot2::aes(x = year, y = value, colour = series, shape = series) +
@@ -62,10 +63,10 @@ ta_data_la |>
   ggplot2::geom_point() +
   ggplot2::geom_hline(
     data = ta_limit_la,
-    mapping = ggplot2::aes(yintercept = limit),
+    mapping = ta_limit_aes_la,
     linetype = "dashed"
   ) +
-  ggplot2::facet_wrap(ggplot2::vars(panel), scales = "free_y") +
+  ggplot2::facet_wrap("panel", scales = "free_y") +
   ggplot2::scale_colour_manual(values = ta_colours_la) +
   ggplot2::scale_x_continuous(n.breaks = 6) + # check-unexplained-choices: allow
   ggplot2::theme(legend.position = "bottom")
@@ -80,7 +81,7 @@ ta_data_la |>
 #|   In the left panel, the number of young jumps from 0 to 64,
 #|   dips in year 2, and then climbs.
 #|   The number of adults dips from 40 to 32 in year 1 and then climbs,
-#|   always below the number of young.
+#|   and is below the number of young from year 1 on.
 #|   In the right panel, the number of young per adult starts at 0,
 #|   jumps to 2, and zigzags with shrinking swings toward a dashed line at 4/3.
 #| fig-height: 4
