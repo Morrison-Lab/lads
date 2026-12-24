@@ -69,5 +69,6 @@ circle |>
 
 The [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vecf{x} = (1, 1)$ and $\vecf{y} = (-3, 0)$ (arrows),
 the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) where they cross the [unit circle](@mds:def-unit-circle) (dots),
-and the shorter arc between those points (thick), which is $3\circconst/4$ long
+and the shorter arc between those points (thick),
+which is $3\circconst/4$ long
 :::

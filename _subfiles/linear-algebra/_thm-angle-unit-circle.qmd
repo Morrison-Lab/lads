@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: x and y are two vectors in the plane, not a predictor and an outcome; u, v and s are defined in the theorem -->
+<!-- check-literal-math-letters: ignore-file: x and y are two vectors in the plane, not a predictor and an outcome; u, v and s are defined in the theorem and its proof -->
 ::: {#thm-angle-unit-circle}
 #### The angle between two vectors equals the angle between their directions on the unit circle
 
@@ -24,7 +24,8 @@ Let $\vecf{u} = \vecf{x} / \norm{\vecf{x}}$ and $\vecf{v} = \vecf{y} / \norm{\ve
 so both are [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of the [unit circle](@mds:def-unit-circle).
 
 **The [dot product](linear-algebra-vectors.qmd#def-dot-product) of the points.**
-Rotate the plane so that $\vecf{u}$ moves to $(1, 0)$.
+Rotate the plane
+so that $\vecf{u}$ moves to $(1, 0)$.
 [A rotation keeps every distance](https://en.wikipedia.org/wiki/Rotation_%28mathematics%29),
 in the plane and along the [circle](linear-algebra-orthogonality.qmd#def-circle),
 and counterclockwise stays counterclockwise,
