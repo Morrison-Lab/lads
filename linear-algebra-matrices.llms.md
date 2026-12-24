@@ -4,7 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:40:08 (PST)
+Last modified: 2026-12-23 19:18:30 (PST)
+
+# 1 Definition and equality of matrices
 
 > **NOTE:**
 >
@@ -70,6 +72,8 @@ Last modified: 2026-12-23 16:40:08 (PST)
 > x &= 3.
 > && \text{(subtract } 1 \text{ from both sides)}
 > \end{aligned}$$
+
+# 2 Rows and columns
 
 > **NOTE:**
 >
@@ -228,6 +232,8 @@ Last modified: 2026-12-23 16:40:08 (PST)
 >
 > $$\mathbf{N}_{2,:} = \begin{bmatrix} -1 & 3 & 1 \end{bmatrix}.$$
 
+# 3 Tensors
+
 > **NOTE:**
 >
 > **Definition 5 (Tensor)** A **tensor** [\[2\]](#ref-wikipedia_tensor) of order $k \ge 1$ is an array of numbers with $k$ indices, $$\mathcal{A} = \mathopen{}\left(a_{i_1 i_2 \cdots i_k}\right)\mathclose{},
@@ -260,7 +266,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 > && \text{(multiply)}
 > \end{aligned}$$
 
-# 1 Matrix transpose
+# 4 Matrix transpose
 
 > **NOTE:**
 >
@@ -297,7 +303,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 >
 > For instance, entry $(2, 3)$ of ${\mathbf{B}}^{\top}$ is $b_{32} = 5$.
 
-# 2 Matrix addition
+# 5 Matrix addition
 
 > **NOTE:**
 >
@@ -527,7 +533,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 >
 > So $\mathbf{A} + (-\mathbf{A}) = \mathbf{0}_{m \times n}$.
 
-# 3 Scalar multiplication
+# 6 Scalar multiplication
 
 > **NOTE:**
 >
@@ -569,7 +575,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 > && \text{(multiply)}
 > \end{aligned}$$
 
-# 4 Square matrices and diagonal entries
+# 7 Square matrices and diagonal entries
 
 > **NOTE:**
 >

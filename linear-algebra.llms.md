@@ -4,7 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:40:08 (PST)
+Last modified: 2026-12-23 19:18:30 (PST)
+
+# 1 Topics by page
 
 The linear algebra notes are split across these pages:
 
@@ -41,6 +43,8 @@ The linear algebra notes are split across these pages:
 
 A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
 
+# 2 Matrix analysis
+
 > **NOTE:**
 >
 > **Definition 1 (Matrix analysis)** **Matrix analysis** is the study of [matrices](linear-algebra-matrices.llms.md#def-matrix) and their algebraic properties, with operations on matrices, [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of matrices and the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) of matrices as example topics [\[1\]](#ref-wikipedia_matrix_analysis).
@@ -53,7 +57,7 @@ A link to a section, theorem or definition on this page from before the split go
 >
 > *Remark 1* (Linear algebra and matrix analysis). [Matrix analysis](#def-matrix-analysis) is usually placed within [linear algebra](linear-algebra.llms.md) and its applications [\[1\]](#ref-wikipedia_matrix_analysis), and these notes do not treat it as a separate subject: they use the name *linear algebra* for the material in the pages above. Banerjee and Roy [\[2\]](#ref-banerjee2014linear) pairs the two names in its title. Its preface says that its last two chapters cover [convergence](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) of [matrices](linear-algebra-matrices.llms.md#def-matrix) and [Hilbert spaces](linear-algebra-orthonormal-bases.llms.md#def-hilbert-space) [\[2, p. xvi\]](#ref-banerjee2014linear).
 
-# 1 Further reading
+# 3 Further reading
 
 - Strang [\[3\]](#ref-strang2023linear) is a widely used first course in linear algebra. It covers vectors, elimination, vector spaces, orthogonality, determinants, eigenvalues, and the singular value decomposition.
 - Nield [\[4\]](#ref-nield2022essential) is a short, code-driven introduction to the linear algebra used in data science (Chapter 4).

@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:40:08 (PST)
+Last modified: 2026-12-23 19:18:30 (PST)
 
-# 1 Matrix multiplication
+# 1 Entries of a matrix product
 
 > **NOTE:**
 >
@@ -124,6 +124,38 @@ Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
+> **Exercise 1 (Computing the product of a** $2 \times 3$ and a $3 \times 2$ matrix) The [product](#def-matrix-mult) of two [matrices](linear-algebra-matrices.llms.md#def-matrix) is defined only when the first has as many [column](linear-algebra-matrices.llms.md#def-matrix-column)s as the second has [row](linear-algebra-matrices.llms.md#def-matrix-row)s. Each entry of the product combines one [row of the first factor](linear-algebra-matrices.llms.md#def-matrix-row) with one [column of the second](linear-algebra-matrices.llms.md#def-matrix-column). Let
+>
+> $$\mathbf{A} = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix},
+> \qquad
+> \mathbf{B} = \begin{bmatrix} 2 & 1 \\ 0 & -1 \\ 1 & 4 \end{bmatrix}.$$
+>
+> Find $\mathbf{A}\mathbf{B}$.
+>
+> > **TIP:**
+> >
+> > $\mathbf{A}$ is $2 \times 3$, and $\mathbf{B}$ is $3 \times 2$. By [Definition 1](#def-matrix-mult), $\mathbf{A}\mathbf{B}$ is therefore $2 \times 2$. Its entry $c_{ij}$ is $a_{i1} b_{1j} + a_{i2} b_{2j} + a_{i3} b_{3j}$.
+
+> **NOTE:**
+>
+> *Solution 1*. $\mathbf{A}$ has three [column](linear-algebra-matrices.llms.md#def-matrix-column)s, and $\mathbf{B}$ has three [row](linear-algebra-matrices.llms.md#def-matrix-row)s. So the [product](#def-matrix-mult) is defined and is $2 \times 2$. Its entries are
+>
+> $$\begin{aligned}
+> \mathbf{A}\mathbf{B}
+> &= \begin{bmatrix}
+> 1 \cdot 2 + 0 \cdot 0 + 2 \cdot 1 & 1 \cdot 1 + 0 \cdot(-1) + 2 \cdot 4 \\
+> (-1) \cdot 2 + 3 \cdot 0 + 1 \cdot 1 & (-1) \cdot 1 + 3 \cdot(-1) + 1 \cdot 4
+> \end{bmatrix}
+> && \text{(}\href{#def-matrix-mult}{\text{Definition~1}}\text{)}
+> \\
+> &= \begin{bmatrix} 4 & 9 \\ -1 & 0 \end{bmatrix}.
+> && \text{(multiply and add)}
+> \end{aligned}$$
+
+# 2 Shapes of matrix products
+
+> **NOTE:**
+>
 > **Definition 2 (Shape rule)** The **shape rule** of [matrix multiplication](#def-matrix-mult) says that an $m \times k$ [matrix](linear-algebra-matrices.llms.md#def-matrix) times a $k \times n$ matrix is an $m \times n$ matrix, and that the multiplication is defined only when the inner pair of sizes matches:
 >
 > $$(m \times k)(k \times n) \;\longrightarrow\; m \times n \tag{3}$$
@@ -163,33 +195,41 @@ Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Computing the product of a** $2 \times 3$ and a $3 \times 2$ matrix) The [product](#def-matrix-mult) of two [matrices](linear-algebra-matrices.llms.md#def-matrix) is defined only when the first has as many [column](linear-algebra-matrices.llms.md#def-matrix-column)s as the second has [row](linear-algebra-matrices.llms.md#def-matrix-row)s. Each entry of the product combines one [row of the first factor](linear-algebra-matrices.llms.md#def-matrix-row) with one [column of the second](linear-algebra-matrices.llms.md#def-matrix-column). Let
+> **Exercise 2 (Which of these products are defined?)** Let $\mathbf{A}$ be $4 \times 3$, let $\mathbf{B}$ be $3 \times 2$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^3$. For each expression, say whether it is defined, and if so give the shape of the result:
 >
-> $$\mathbf{A} = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix},
-> \qquad
-> \mathbf{B} = \begin{bmatrix} 2 & 1 \\ 0 & -1 \\ 1 & 4 \end{bmatrix}.$$
->
-> Find $\mathbf{A}\mathbf{B}$.
->
-> > **TIP:**
-> >
-> > $\mathbf{A}$ is $2 \times 3$, and $\mathbf{B}$ is $3 \times 2$. By [Definition 1](#def-matrix-mult), $\mathbf{A}\mathbf{B}$ is therefore $2 \times 2$. Its entry $c_{ij}$ is $a_{i1} b_{1j} + a_{i2} b_{2j} + a_{i3} b_{3j}$.
+> 1.  $\mathbf{A}\mathbf{B}$
+> 2.  $\mathbf{B}\mathbf{A}$
+> 3.  $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$
+> 4.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$
+> 5.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top}$
 
 > **NOTE:**
 >
-> *Solution 1*. $\mathbf{A}$ has three [column](linear-algebra-matrices.llms.md#def-matrix-column)s, and $\mathbf{B}$ has three [row](linear-algebra-matrices.llms.md#def-matrix-row)s. So the [product](#def-matrix-mult) is defined and is $2 \times 2$. Its entries are
+> *Solution 2*. A vector in $\mathbb{R}^3$ is a $3 \times 1$ matrix, so the same rule settles every case.
 >
-> $$\begin{aligned}
-> \mathbf{A}\mathbf{B}
-> &= \begin{bmatrix}
-> 1 \cdot 2 + 0 \cdot 0 + 2 \cdot 1 & 1 \cdot 1 + 0 \cdot(-1) + 2 \cdot 4 \\
-> (-1) \cdot 2 + 3 \cdot 0 + 1 \cdot 1 & (-1) \cdot 1 + 3 \cdot(-1) + 1 \cdot 4
-> \end{bmatrix}
-> && \text{(}\href{#def-matrix-mult}{\text{Definition~1}}\text{)}
-> \\
-> &= \begin{bmatrix} 4 & 9 \\ -1 & 0 \end{bmatrix}.
-> && \text{(multiply and add)}
-> \end{aligned}$$
+> 1.  $\mathbf{A}\mathbf{B}$: $(4 \times 3)(3 \times 2)$. The inner pair is $3$ and $3$, so it is defined, and the result is $4 \times 2$.
+> 2.  $\mathbf{B}\mathbf{A}$: $(3 \times 2)(4 \times 3)$. The inner pair is $2$ and $4$, which do not match, so it is **not defined**. Matrix multiplication is not commutative, and this is the blunt form of that: swapping the order can leave an expression that means nothing.
+> 3.  $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$: $(4 \times 3)(3 \times 1)$, defined, result $4 \times 1$ — a vector in $\mathbb{R}^4$.
+> 4.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$: $(1 \times 3)(3 \times 1)$, defined, result $1 \times 1$ — a single number. The product is the inner product of [Equation 1 in Vectors](linear-algebra-vectors.llms.md#eq-inner-product).
+> 5.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top}$: $(3 \times 1)(1 \times 3)$, defined, result $3 \times 3$ — a matrix.
+>
+> The last two use the same two vectors and differ only in order, and they return objects of different kinds. Reading a transpose as decoration rather than as a shape change is the commonest way to lose track of an expression.
+
+> **NOTE:**
+>
+> **Exercise 3 (Whether a data matrix times its transpose is square)** Many statistical methods start from an $n \times p$ data [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{X}$, with one [row](linear-algebra-matrices.llms.md#def-matrix-row) per observation, and form the [product](#def-matrix-mult) ${\mathbf{X}}^{\top}\mathbf{X}$ of its [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) with itself. Whether that product is [square](linear-algebra-matrices.llms.md#def-square-matrix) matters, because some operations, such as taking the [inverse of a matrix](linear-algebra-special-matrices.llms.md#def-matrix-inverse), apply only to [square matrices](linear-algebra-matrices.llms.md#def-square-matrix).
+>
+> Is ${\mathbf{X}}^{\top}\mathbf{X}$ square?
+>
+> > **TIP:**
+> >
+> > Find the shape of ${\mathbf{X}}^{\top}$ from [Definition 6 in Matrices](linear-algebra-matrices.llms.md#def-matrix-transpose), then the shape of the [product](#def-matrix-mult) from [Definition 1](#def-matrix-mult).
+
+> **NOTE:**
+>
+> *Solution 3*. Yes. The [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) ${\mathbf{X}}^{\top}$ is $p \times n$, so ${\mathbf{X}}^{\top}$ has $n$ [column](linear-algebra-matrices.llms.md#def-matrix-column)s. $\mathbf{X}$ has $n$ [row](linear-algebra-matrices.llms.md#def-matrix-row)s, so the [product](#def-matrix-mult) ${\mathbf{X}}^{\top}\mathbf{X}$ is defined and is $p \times p$. It has $p$ rows and $p$ columns, so it is [square](linear-algebra-matrices.llms.md#def-square-matrix) for every $n$ and $p$.
+
+# 3 Properties of matrix multiplication
 
 > **NOTE:**
 >
@@ -222,7 +262,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Grouping a product of three matrices)** By [Theorem 1](#thm-matmul-assoc), a [product](#def-matrix-mult) of three [matrices](linear-algebra-matrices.llms.md#def-matrix) can be grouped either way, so $\mathbf{A}\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ can be computed as $\mathbf{A}(\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, without ever forming $\mathbf{A}\mathbf{B}$. Let
+> **Exercise 4 (Grouping a product of three matrices)** By [Theorem 1](#thm-matmul-assoc), a [product](#def-matrix-mult) of three [matrices](linear-algebra-matrices.llms.md#def-matrix) can be grouped either way, so $\mathbf{A}\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ can be computed as $\mathbf{A}(\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, without ever forming $\mathbf{A}\mathbf{B}$. Let
 >
 > $$\mathbf{A} = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix},
 > \qquad
@@ -240,7 +280,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. First,
+> *Solution 4*. First,
 >
 > $$\begin{aligned}
 > \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
@@ -279,7 +319,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Proving that matrix multiplication distributes from the left)** [Theorem 2](#thm-matmul-distrib) lets a [product](#def-matrix-mult) with a [matrix sum](linear-algebra-matrices.llms.md#def-matrix-addition) be expanded term by term, just as multiplication of numbers [distributes over](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributes-over) addition. Let $\mathbf{A}$ be an $m \times k$ [matrix](linear-algebra-matrices.llms.md#def-matrix), and let $\mathbf{B}$ and $\mathbf{C}$ be $k \times n$ matrices.
+> **Exercise 5 (Proving that matrix multiplication distributes from the left)** [Theorem 2](#thm-matmul-distrib) lets a [product](#def-matrix-mult) with a [matrix sum](linear-algebra-matrices.llms.md#def-matrix-addition) be expanded term by term, just as multiplication of numbers [distributes over](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributes-over) addition. Let $\mathbf{A}$ be an $m \times k$ [matrix](linear-algebra-matrices.llms.md#def-matrix), and let $\mathbf{B}$ and $\mathbf{C}$ be $k \times n$ matrices.
 >
 > Prove that $\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$.
 >
@@ -289,7 +329,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
-> *Solution 3*. Both sides are $m \times n$ [matrices](linear-algebra-matrices.llms.md#def-matrix), so they are [equal](linear-algebra-matrices.llms.md#def-matrix-equality) when their $(i, j)$ entries agree for every $i$ and $j$. For each $i$ and $j$,
+> *Solution 5*. Both sides are $m \times n$ [matrices](linear-algebra-matrices.llms.md#def-matrix), so they are [equal](linear-algebra-matrices.llms.md#def-matrix-equality) when their $(i, j)$ entries agree for every $i$ and $j$. For each $i$ and $j$,
 >
 > $$\begin{aligned}
 > \mathopen{}\left[\mathbf{A}(\mathbf{B} + \mathbf{C})\right]\mathclose{}_{ij}
@@ -353,7 +393,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (Comparing** $(\mathbf{A} + \mathbf{B})(\mathbf{A} + \mathbf{B})$ with the rule for numbers) For numbers, $(a + b)^2 = a^2 + 2ab + b^2$. [Theorem 3](#thm-matmul-product-of-sums) expands a [product](#def-matrix-mult) of two [matrix sums](linear-algebra-matrices.llms.md#def-matrix-addition) into four terms instead, because $\mathbf{A}\mathbf{B}$ and $\mathbf{B}\mathbf{A}$ can differ. Let
+> **Exercise 6 (Comparing** $(\mathbf{A} + \mathbf{B})(\mathbf{A} + \mathbf{B})$ with the rule for numbers) For numbers, $(a + b)^2 = a^2 + 2ab + b^2$. [Theorem 3](#thm-matmul-product-of-sums) expands a [product](#def-matrix-mult) of two [matrix sums](linear-algebra-matrices.llms.md#def-matrix-addition) into four terms instead, because $\mathbf{A}\mathbf{B}$ and $\mathbf{B}\mathbf{A}$ can differ. Let
 >
 > $$\mathbf{A} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix},
 > \qquad
@@ -367,7 +407,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 
 > **NOTE:**
 >
-> *Solution 4*. No. On the left, $\mathbf{A} + \mathbf{B} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$, so
+> *Solution 6*. No. On the left, $\mathbf{A} + \mathbf{B} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$, so
 >
 > $$\begin{aligned}
 > (\mathbf{A} + \mathbf{B})(\mathbf{A} + \mathbf{B})
@@ -385,43 +425,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 >
 > The entries in position $(1, 2)$ differ, $1 \ne 2$, so the two [matrices](linear-algebra-matrices.llms.md#def-matrix) are not [equal](linear-algebra-matrices.llms.md#def-matrix-equality). The rule for numbers fails because $\mathbf{B}\mathbf{A} = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$ differs from $\mathbf{A}\mathbf{B}$: [Theorem 3](#thm-matmul-product-of-sums) gives $\mathbf{A}\mathbf{A} + \mathbf{A}\mathbf{B} + \mathbf{B}\mathbf{A} + \mathbf{B}\mathbf{B} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$, which does match the left side.
 
-> **NOTE:**
->
-> **Exercise 5 (Which of these products are defined?)** Let $\mathbf{A}$ be $4 \times 3$, let $\mathbf{B}$ be $3 \times 2$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^3$. For each expression, say whether it is defined, and if so give the shape of the result:
->
-> 1.  $\mathbf{A}\mathbf{B}$
-> 2.  $\mathbf{B}\mathbf{A}$
-> 3.  $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$
-> 4.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$
-> 5.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top}$
-
-> **NOTE:**
->
-> *Solution 5*. A vector in $\mathbb{R}^3$ is a $3 \times 1$ matrix, so the same rule settles every case.
->
-> 1.  $\mathbf{A}\mathbf{B}$: $(4 \times 3)(3 \times 2)$. The inner pair is $3$ and $3$, so it is defined, and the result is $4 \times 2$.
-> 2.  $\mathbf{B}\mathbf{A}$: $(3 \times 2)(4 \times 3)$. The inner pair is $2$ and $4$, which do not match, so it is **not defined**. Matrix multiplication is not commutative, and this is the blunt form of that: swapping the order can leave an expression that means nothing.
-> 3.  $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$: $(4 \times 3)(3 \times 1)$, defined, result $4 \times 1$ — a vector in $\mathbb{R}^4$.
-> 4.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$: $(1 \times 3)(3 \times 1)$, defined, result $1 \times 1$ — a single number. The product is the inner product of [Equation 1 in Vectors](linear-algebra-vectors.llms.md#eq-inner-product).
-> 5.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top}$: $(3 \times 1)(1 \times 3)$, defined, result $3 \times 3$ — a matrix.
->
-> The last two use the same two vectors and differ only in order, and they return objects of different kinds. Reading a transpose as decoration rather than as a shape change is the commonest way to lose track of an expression.
-
-> **NOTE:**
->
-> **Exercise 6 (Whether a data matrix times its transpose is square)** Many statistical methods start from an $n \times p$ data [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{X}$, with one [row](linear-algebra-matrices.llms.md#def-matrix-row) per observation, and form the [product](#def-matrix-mult) ${\mathbf{X}}^{\top}\mathbf{X}$ of its [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) with itself. Whether that product is [square](linear-algebra-matrices.llms.md#def-square-matrix) matters, because some operations, such as taking the [inverse of a matrix](linear-algebra-special-matrices.llms.md#def-matrix-inverse), apply only to [square matrices](linear-algebra-matrices.llms.md#def-square-matrix).
->
-> Is ${\mathbf{X}}^{\top}\mathbf{X}$ square?
->
-> > **TIP:**
-> >
-> > Find the shape of ${\mathbf{X}}^{\top}$ from [Definition 6 in Matrices](linear-algebra-matrices.llms.md#def-matrix-transpose), then the shape of the [product](#def-matrix-mult) from [Definition 1](#def-matrix-mult).
-
-> **NOTE:**
->
-> *Solution 6*. Yes. The [transpose](linear-algebra-matrices.llms.md#def-matrix-transpose) ${\mathbf{X}}^{\top}$ is $p \times n$, so ${\mathbf{X}}^{\top}$ has $n$ [column](linear-algebra-matrices.llms.md#def-matrix-column)s. $\mathbf{X}$ has $n$ [row](linear-algebra-matrices.llms.md#def-matrix-row)s, so the [product](#def-matrix-mult) ${\mathbf{X}}^{\top}\mathbf{X}$ is defined and is $p \times p$. It has $p$ rows and $p$ columns, so it is [square](linear-algebra-matrices.llms.md#def-square-matrix) for every $n$ and $p$.
-
-# 2 Identity matrices
+# 4 Identity matrices
 
 > **NOTE:**
 >
@@ -507,7 +511,7 @@ Last modified: 2026-12-23 16:40:08 (PST)
 >
 > Each row of $\mathbf{I}_2$ has a single $1$, so entry $(i, j)$ of the product picks out entry $(i, j)$ of $\mathbf{A}$, as [Theorem 4](#thm-identity) says.
 
-# 3 Matrix-vector multiplication
+# 5 Matrix-vector multiplication
 
 > **NOTE:**
 >

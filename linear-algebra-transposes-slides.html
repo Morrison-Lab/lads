@@ -331,9 +331,10 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 16:40:08 (PST)</p>
-</section><section class="slide level2"><p><span id="transposes-of-sums-and-products"></span></p>
-<div id="thm-transpose-sum" class="theorem">
+  <p class="date">Last modified: 2026-12-23 19:18:30 (PST)</p>
+</section><section class="slide level2"></section><section id="transposes-of-sums-and-products" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Transpose of a sum</h2>
+</section><section class="slide level2"><div id="thm-transpose-sum" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Transpose of a sum)</strong></span> For <span class="math inline">\(m \times n\)</span> matrices <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span>:</p>
 <p><span id="eqn-7fbc9f78" class="equation-anchor-auto"><span class="math display">\[{(\mathbf{A} + \mathbf{B})}^{\top} = {\mathbf{A}}^{\top} + {\mathbf{B}}^{\top}\]</span></span></p>
 <p>In particular, for column vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> of the same length:</p>
@@ -391,6 +392,8 @@
 \]</span></span></p>
 <p>By <a href="#/thm-transpose-sum" class="quarto-xref">Theorem&nbsp;1</a>, adding <span class="math inline">\({\mathbf{A}}^{\top} = \begin{bmatrix}1 &amp; 3 \\ 2 &amp; -1 \\ 0 &amp; 4\end{bmatrix}\)</span> and <span class="math inline">\({\mathbf{B}}^{\top} = \begin{bmatrix}0 &amp; 2 \\ 1 &amp; 2 \\ 1 &amp; -3\end{bmatrix}\)</span> gives the same <a href="./linear-algebra-matrices.html#def-matrix">matrix</a>.</p>
 </div>
+</section><section id="transpose-of-a-product" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Transpose of a product</h2>
 </section><section class="slide level2"><div id="thm-transpose-product" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Transpose of a product)</strong></span> For an <span class="math inline">\(m \times k\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> and a <span class="math inline">\(k \times n\)</span> matrix <span class="math inline">\(\mathbf{B}\)</span>:</p>
 <p><span id="eqn-7dfe2fb7" class="equation-anchor-auto"><span class="math display">\[
@@ -600,6 +603,8 @@ Figure&nbsp;1: The shaded <a href="./linear-algebra-matrices.html#def-matrix-row
 = \begin{bmatrix} 1 \cdot 1 + 1 \cdot 2 &amp; 1 \cdot 0 + 1 \cdot 1 \\ 0 \cdot 1 + 1 \cdot 2 &amp; 0 \cdot 0 + 1 \cdot 1 \end{bmatrix}
 = \begin{bmatrix} 3 &amp; 1 \\ 2 &amp; 1 \end{bmatrix}\)</span>, which matches <span class="math inline">\({(\mathbf{A}\mathbf{B})}^{\top}\)</span>.</p>
 </div>
+</section><section id="transpose-of-a-product-that-is-a-number" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Transpose of a product that is a number</h2>
 </section><section class="slide level2"><div id="thm-scalar-transpose" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (A <span class="math inline">\(1 \times 1\)</span> product equals its own transpose)</strong></span> If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> are vectors of length <span class="math inline">\(p\)</span> and <span class="math inline">\(\mathbf{M}\)</span> is a <span class="math inline">\(p \times p\)</span> matrix, then <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is a number, and</p>
 <p><span id="eqn-5d9f8400" class="equation-anchor-auto"><span class="math display">\[

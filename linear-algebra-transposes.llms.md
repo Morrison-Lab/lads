@@ -4,7 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:40:08 (PST)
+Last modified: 2026-12-23 19:18:30 (PST)
+
+# 1 Transpose of a sum
 
 > **NOTE:**
 >
@@ -60,6 +62,8 @@ Last modified: 2026-12-23 16:40:08 (PST)
 > $${(\mathbf{A} + \mathbf{B})}^{\top} = \begin{bmatrix}1 & 5 \\ 3 & 1 \\ 1 & 1\end{bmatrix}.$$
 >
 > By [Theorem 1](#thm-transpose-sum), adding ${\mathbf{A}}^{\top} = \begin{bmatrix}1 & 3 \\ 2 & -1 \\ 0 & 4\end{bmatrix}$ and ${\mathbf{B}}^{\top} = \begin{bmatrix}0 & 2 \\ 1 & 2 \\ 1 & -3\end{bmatrix}$ gives the same [matrix](linear-algebra-matrices.llms.md#def-matrix).
+
+# 2 Transpose of a product
 
 > **NOTE:**
 >
@@ -266,6 +270,8 @@ Last modified: 2026-12-23 16:40:08 (PST)
 > Entry $(1, 1)$ is $3$ in ${(\mathbf{A}\mathbf{B})}^{\top}$ and $1$ in ${\mathbf{A}}^{\top}{\mathbf{B}}^{\top}$. In the reversed order, as [Theorem 2](#thm-transpose-product) says, ${\mathbf{B}}^{\top}{\mathbf{A}}^{\top}
 > = \begin{bmatrix} 1 \cdot 1 + 1 \cdot 2 & 1 \cdot 0 + 1 \cdot 1 \\ 0 \cdot 1 + 1 \cdot 2 & 0 \cdot 0 + 1 \cdot 1 \end{bmatrix}
 > = \begin{bmatrix} 3 & 1 \\ 2 & 1 \end{bmatrix}$, which matches ${(\mathbf{A}\mathbf{B})}^{\top}$.
+
+# 3 Transpose of a product that is a number
 
 > **NOTE:**
 >

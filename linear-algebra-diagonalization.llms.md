@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:40:08 (PST)
+Last modified: 2026-12-23 19:18:30 (PST)
 
 # 1 Similarity and diagonalization
 

@@ -351,9 +351,11 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 16:40:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 19:18:30 (PST)</p>
 </section><section class="slide level2"><p><span id="matrices"></span></p>
-</section><section class="slide level2"><div id="def-matrix" class="theorem definition">
+</section><section id="definition-and-equality-of-matrices" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Definition and equality of matrices</h2>
+<div id="def-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Matrix)</strong></span> A <strong>matrix</strong> <span class="citation" data-cites="wikipedia_matrix_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> of dimensions <span class="math inline">\(m \times n\)</span> is a rectangular array of <span class="math inline">\(m \cdot n\)</span> numbers, arranged in <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns:</p>
 <p><span id="eqn-8b602840" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} =
@@ -424,7 +426,9 @@ x &amp;= 3.
 \end{aligned}
 \]</span></span></p>
 </div>
-</section><section class="slide level2"><div id="def-matrix-row" class="theorem definition">
+</section><section id="rows-and-columns" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Rows and columns</h2>
+<div id="def-matrix-row" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Row of a matrix)</strong></span> The <span class="math inline">\(i\)</span>th <strong>row</strong> of an <span class="math inline">\(m \times n\)</span> <a href="#/def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the <span class="math inline">\(1 \times n\)</span> row vector of the entries in row <span class="math inline">\(i\)</span>:</p>
 <p><span id="eqn-a20d448e" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A}_{i,:} = \begin{bmatrix} a_{i1} &amp; a_{i2} &amp; \cdots &amp; a_{in} \end{bmatrix}.
@@ -620,14 +624,17 @@ x &amp;= 3.
 \mathbf{N}_{2,:} = \begin{bmatrix} -1 &amp; 3 &amp; 1 \end{bmatrix}.
 \]</span></span></p>
 </div>
-</section><section class="slide level2"><!--
+</section><section id="tensors" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Tensors</h2>
+<!--
 Source: Goodfellow, Bengio and Courville (2016), Deep Learning,
 section 2.1, p. 33 ("an array of numbers arranged on a regular grid
 with a variable number of axes is known as a tensor").
 The term "order" for the number of indices, the notation $\mathcal{A}$,
 and the image examples in @exm-tensor are this repository's own illustration,
 not taken from that page.
---><div id="def-tensor" class="theorem definition">
+-->
+<div id="def-tensor" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Tensor)</strong></span> A <strong>tensor</strong> <span class="citation" data-cites="wikipedia_tensor"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> of order <span class="math inline">\(k \ge 1\)</span> is an array of numbers with <span class="math inline">\(k\)</span> indices, <span id="eqn-afc756be" class="equation-anchor-auto"><span class="math display">\[
 \mathcal{A} = \mathopen{}\left(a_{i_1 i_2 \cdots i_k}\right)\mathclose{},
 \quad i_1 = 1, \ldots, n_1, \ \ldots, \ i_k = 1, \ldots, n_k,
@@ -666,8 +673,8 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \end{aligned}
 \]</span></span></p>
 </div>
-</section><section id="sec-matrix-transpose" class="slide level2" data-number="1"><h2>
-<span class="header-section-number">1</span> Matrix transpose</h2>
+</section><section id="sec-matrix-transpose" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Matrix transpose</h2>
 <div id="def-matrix-transpose" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Matrix transpose)</strong></span> The <strong>transpose</strong> <span class="citation" data-cites="wikipedia_transpose"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> of an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is the <span class="math inline">\(n \times m\)</span> matrix <span class="math inline">\({\mathbf{A}}^{\top}\)</span> obtained by swapping the rows and columns of <span class="math inline">\(\mathbf{A}\)</span>:</p>
 <p><span id="eqn-102fcd14" class="equation-anchor-auto"><span class="math display">\[({\mathbf{A}}^{\top})_{ij} = a_{ji}\]</span></span></p>
@@ -707,8 +714,8 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>For instance, entry <span class="math inline">\((2, 3)\)</span> of <span class="math inline">\({\mathbf{B}}^{\top}\)</span> is <span class="math inline">\(b_{32} = 5\)</span>.</p>
 </div>
-</section><section id="matrix-addition" class="slide level2" data-number="2"><h2>
-<span class="header-section-number">2</span> Matrix addition</h2>
+</section><section id="matrix-addition" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Matrix addition</h2>
 <div id="def-zero-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Zero matrix)</strong></span> The <span class="math inline">\(m \times n\)</span> <strong>zero matrix</strong> <span class="citation" data-cites="wikipedia_zero_matrix"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> <span class="math inline">\(\mathbf{0}_{m \times n}\)</span> (or <span class="math inline">\(\mathbf{0}\)</span> when dimensions are clear from context) has all entries equal to zero:</p>
 <p><span id="eqn-c9d38ac7" class="equation-anchor-auto"><span class="math display">\[
@@ -966,8 +973,8 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \]</span></span></p>
 <p>So <span class="math inline">\(\mathbf{A} + (-\mathbf{A}) = \mathbf{0}_{m \times n}\)</span>.</p>
 </div>
-</section><section id="scalar-multiplication" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> Scalar multiplication</h2>
+</section><section id="scalar-multiplication" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Scalar multiplication</h2>
 <div id="def-scalar-mult" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Scalar multiplication)</strong></span> The <strong>scalar multiple</strong> <span class="citation" data-cites="wikipedia_scalar_multiplication"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> of a matrix <span class="math inline">\(\mathbf{A}\)</span> by a scalar <span class="math inline">\(c\)</span> is:</p>
 <p><span id="eqn-83e5620b" class="equation-anchor-auto"><span class="math display">\[(c\mathbf{A})_{ij} = c \cdot a_{ij}\]</span></span></p>
@@ -1016,8 +1023,8 @@ n_1 \cdot n_2 \cdot n_3 \cdot n_4
 \end{aligned}
 \]</span></span></p>
 </div>
-</section><section id="square-matrices-and-diagonal-entries" class="slide level2" data-number="4"><h2>
-<span class="header-section-number">4</span> Square matrices and diagonal entries</h2>
+</section><section id="square-matrices-and-diagonal-entries" class="slide level2" data-number="7"><h2>
+<span class="header-section-number">7</span> Square matrices and diagonal entries</h2>
 <div id="def-square-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Square matrix)</strong></span> A <a href="#/def-matrix">matrix</a> is <strong>square</strong> <span class="citation" data-cites="wikipedia_square_matrix"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> if it has the same number of rows as columns.</p>
 </div>
