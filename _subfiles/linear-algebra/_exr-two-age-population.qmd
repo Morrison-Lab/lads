@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: the page's theorems on powers use A for the matrix and k for the power -->
+::: {#exr-two-age-population}
+
+#### Follow a population of young and adult animals
+
+<!-- no-figure: the exercise asks for a formula, and a figure would give away the answer -->
+
+Each year, the adults in a population have $1.6$ young apiece.
+By the next year, $30\%$ of the young survive and become adults,
+and $80\%$ of the adults survive.
+Let $\iterpoint{\vx}{k}$ hold the numbers of young and of adults after $k$ years,
+so that
+
+$$
+\iterpoint{\vx}{k + 1} = \matr{A}\,\iterpoint{\vx}{k},
+\qquad
+\matr{A} = \begin{bmatrix} 0 & 1.6 \\ 0.3 & 0.8 \end{bmatrix}.
+$$ {#eq-two-age-step}
+
+The [matrix](#def-matrix) $\matr{A}$ has [eigenvectors](#def-eigenvector) $\vv_1 = \tp{\paren{4, 3}}$ and $\vv_2 = \tp{\paren{4, -1}}$.
+
+If the population starts with $40$ adults and no young,
+how many of each does it have after $k$ years?
+
+:::

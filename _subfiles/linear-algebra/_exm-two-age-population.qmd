@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: the page's theorems on powers use A for the matrix and k for the power -->
+::: {#exm-two-age-population}
+
+#### One eigenvalue sets this population's long-run growth
+
+In @eq-two-age-solution, $1.2^k$ grows
+and $\paren{-0.4}^k$ goes to $0$ as $k$ grows.
+So after a few years the first term is nearly the whole population:
+
+$$
+\iterpoint{\vx}{k} \approx 10 \cd 1.2^k\,\vv_1.
+$$ {#eq-two-age-long-run}
+
+The [eigenvalue](#def-eigenvalue) $1.2$ gives the growth [rate](@mds:def-rate), $20\%$ a year.
+Its [eigenvector](#def-eigenvector) $\vv_1 = \tp{\paren{4, 3}}$ gives the mix,
+$4$ young for every $3$ adults.
+@fig-two-age-population shows both.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-two-age-population.qmd >}}
+
+:::

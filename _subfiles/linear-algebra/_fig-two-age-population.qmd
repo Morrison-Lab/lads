@@ -1,0 +1,120 @@
+<!-- check-literal-math-letters: ignore-file: the page's theorems on powers use A for the matrix and k for the power -->
+::: {#fig-two-age-population}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: two-age-population-plot-r
+#| fig-alt: >-
+#|   Two panels over years 0 to 10.
+#|   In the left panel, the number of young jumps from 0 to 64,
+#|   dips in year 2, and then climbs.
+#|   The number of adults dips from 40 to 32 in year 1 and then climbs,
+#|   and is below the number of young from year 1 on.
+#|   In the right panel, the number of young per adult starts at 0,
+#|   jumps to 2, and zigzags with shrinking swings toward a dashed line at 4/3.
+#| fig-height: 4
+#| fig-width: 7
+ta_years_la <- 0:10
+ta_young_la <- 40 * (1.2^ta_years_la - (-0.4)^ta_years_la)
+ta_adult_la <- 30 * 1.2^ta_years_la + 10 * (-0.4)^ta_years_la
+ta_young_rows_la <- tibble::tibble(
+  year = ta_years_la,
+  value = ta_young_la,
+  series = "Young",
+  panel = "Number of animals"
+)
+ta_adult_rows_la <- tibble::tibble(
+  year = ta_years_la,
+  value = ta_adult_la,
+  series = "Adults",
+  panel = "Number of animals"
+)
+ta_ratio_rows_la <- tibble::tibble(
+  year = ta_years_la,
+  value = ta_young_la / ta_adult_la,
+  series = "Young per adult",
+  panel = "Young per adult"
+)
+ta_data_la <- dplyr::bind_rows(
+  ta_young_rows_la,
+  ta_adult_rows_la,
+  ta_ratio_rows_la
+)
+ta_data_la <- labelled::set_variable_labels(
+  ta_data_la,
+  year = "Year",
+  value = "Animals (left), young per adult (right)",
+  series = "Series"
+)
+ta_limit_la <- tibble::tibble(panel = "Young per adult", limit = 4 / 3)
+ta_colours_la <- c(
+  "Young" = "#0072B2",
+  "Adults" = "#D55E00",
+  "Young per adult" = "black"
+)
+ta_limit_aes_la <- ggplot2::aes(yintercept = limit)
+ta_data_la |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = year, y = value, colour = series, shape = series) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point() +
+  ggplot2::geom_hline(
+    data = ta_limit_la,
+    mapping = ta_limit_aes_la,
+    linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap("panel", scales = "free_y") +
+  ggplot2::scale_colour_manual(values = ta_colours_la) +
+  ggplot2::scale_x_continuous(n.breaks = 6) + # check-unexplained-choices: allow
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: two-age-population-plot-python
+#| fig-alt: >-
+#|   Two panels over years 0 to 10.
+#|   In the left panel, the number of young jumps from 0 to 64,
+#|   dips in year 2, and then climbs.
+#|   The number of adults dips from 40 to 32 in year 1 and then climbs,
+#|   and is below the number of young from year 1 on.
+#|   In the right panel, the number of young per adult starts at 0,
+#|   jumps to 2, and zigzags with shrinking swings toward a dashed line at 4/3.
+#| fig-height: 4
+#| fig-width: 7
+import matplotlib.pyplot as plt
+import numpy as np
+
+ta_steps_la = np.array([[0, 1.6], [0.3, 0.8]])
+ta_years_la = range(11)
+ta_counts_la = np.zeros((11, 2))
+ta_counts_la[0] = [0, 40]
+for year in range(10):
+    ta_counts_la[year + 1] = ta_steps_la @ ta_counts_la[year]
+young, adults = ta_counts_la.T
+fig, axes = plt.subplots(1, 2, figsize=(7, 4), layout="constrained")
+axes[0].plot(ta_years_la, young, "o-", color="#0072B2", label="Young")
+axes[0].plot(ta_years_la, adults, "^-", color="#D55E00", label="Adults")
+axes[0].set_title("Number of animals")
+axes[0].set_ylabel("Animals")
+axes[0].legend()
+axes[1].plot(ta_years_la, young / adults, "s-", color="black")
+axes[1].axhline(4 / 3, color="black", linestyle="--")
+axes[1].set_title("Young per adult")
+axes[1].set_ylabel("Young per adult")
+for ax in axes:
+    ax.set_xlabel("Year")
+plt.show()
+```
+
+:::
+
+The population of @exr-two-age-population over ten years.
+The numbers settle into growth of $20\%$ a year,
+and the number of young per adult settles at $4/3$ (dashed line).
+
+:::

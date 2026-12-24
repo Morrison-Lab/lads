@@ -1,4 +1,4 @@
-# Similarity and diagonalization {#sec-diagonalization}
+# Eigenspaces
 
 {{< include /lads/_subfiles/linear-algebra/_prose-diagonalization-attribution.qmd >}}
 
@@ -26,7 +26,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_thm-eigenvalue-singular.qmd >}}
 
-{{< slidebreak >}}
+# Eigenvalues of shifts, powers, and special matrices
 
 {{< include /lads/_subfiles/linear-algebra/_thm-eigen-shift-power.qmd >}}
 
@@ -46,7 +46,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-eigen-idempotent-orthogonal.qmd >}}
 
-{{< slidebreak >}}
+# Similar matrices
 
 {{< include /lads/_subfiles/linear-algebra/_def-similar.qmd >}}
 
@@ -62,7 +62,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_thm-similar-eigenvalues.qmd >}}
 
-{{< slidebreak >}}
+# Diagonalizable matrices {#sec-diagonalization}
 
 {{< include /lads/_subfiles/linear-algebra/_thm-eigenvectors-independent.qmd >}}
 
@@ -94,10 +94,22 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-distinct-diagonalizable.qmd >}}
 
-{{< slidebreak >}}
+# Powers of a diagonalizable matrix
 
 {{< include /lads/_subfiles/linear-algebra/_thm-diagonalizable-powers.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include /lads/_subfiles/linear-algebra/_exm-diagonalizable-powers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exr-two-age-population.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-two-age-population.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-two-age-population.qmd >}}
