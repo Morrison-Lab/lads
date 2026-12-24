@@ -7,6 +7,8 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+# Topics by page
+
 The linear algebra notes are split across these pages:
 
 - The [Vectors](linear-algebra-vectors.qmd) page:
@@ -100,6 +102,8 @@ The linear algebra notes are split across these pages:
 
 A link to a section, theorem or definition on this page from before the split
 goes on to the page that now holds it.
+
+# Matrix analysis
 
 {{< include lads/_subfiles/linear-algebra/_def-matrix-analysis.qmd >}}
 

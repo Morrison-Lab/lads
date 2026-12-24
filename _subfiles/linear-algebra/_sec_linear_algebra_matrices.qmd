@@ -1,5 +1,9 @@
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_intro.qmd >}}
 
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_rows_columns.qmd >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_tensors.qmd >}}
+
 ## Matrix transpose {#sec-matrix-transpose}
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose.qmd >}}
@@ -18,7 +22,17 @@
 
 ## Matrix multiplication
 
+### Entries of a matrix product
+
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult.qmd >}}
+
+### Shapes of matrix products
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult_shapes.qmd >}}
+
+### Properties of matrix multiplication
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult_properties.qmd >}}
 
 ## Identity matrices
 
@@ -30,6 +44,14 @@
 
 ## Transposes of sums and products
 
-<!-- heading shares the slide; do not re-flag -->
+### Transpose of a sum
 
-{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transposes_sums_products.qmd >}}
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose_sum.qmd >}}
+
+### Transpose of a product
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose_product.qmd >}}
+
+### Transpose of a product that is a number
+
+{{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose_scalar.qmd >}}

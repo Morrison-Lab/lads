@@ -1,0 +1,9 @@
+{{< include /lads/_subfiles/linear-algebra/_def-tensor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exr-tensor-entries-practice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-tensor-entries-practice.qmd >}}
