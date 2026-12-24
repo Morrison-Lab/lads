@@ -72,6 +72,7 @@ $$
 \ea
 $$ {#eq-angle-unit-circle-right}
 
+The first step is the definition of the [norm](linear-algebra-orthogonality.qmd#def-euclidean-norm).
 The last step uses [the identity for the squares of the cosine and the sine](@mds:thm-cosine-sine-identity).
 The two sides are equal, so
 
