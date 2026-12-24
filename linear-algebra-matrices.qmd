@@ -16,7 +16,17 @@ filters:
 
 # Matrices
 
+## Definition and equality of matrices
+
 {{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_intro.qmd >}}
+
+## Rows and columns
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_rows_columns.qmd >}}
+
+## Tensors
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_tensors.qmd >}}
 
 ## Matrix transpose {#sec-matrix-transpose}
 

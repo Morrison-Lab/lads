@@ -12,9 +12,17 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-# Matrix multiplication
+# Entries of a matrix product {#matrix-multiplication}
 
 {{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult.qmd >}}
+
+# Shapes of matrix products
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult_shapes.qmd >}}
+
+# Properties of matrix multiplication
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult_properties.qmd >}}
 
 []{#square-and-identity-matrices}
 

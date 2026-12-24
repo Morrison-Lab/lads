@@ -12,6 +12,14 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-[]{#transposes-of-sums-and-products}
+# Transpose of a sum {#transposes-of-sums-and-products}
 
-{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transposes_sums_products.qmd >}}
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose_sum.qmd >}}
+
+# Transpose of a product
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose_product.qmd >}}
+
+# Transpose of a product that is a number
+
+{{< include lads/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose_scalar.qmd >}}
