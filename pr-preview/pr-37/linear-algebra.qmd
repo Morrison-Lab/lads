@@ -201,8 +201,9 @@ goes on to the page that now holds it.
   computing [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) and [singular values](linear-algebra-decompositions.qmd#def-singular-values), <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
   and solving [least squares](linear-algebra-least-squares.qmd#def-least-squares) problems, <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
   when the matrices are very large.
-  [Its syllabus](https://www.math.ucdavis.edu/courses/syllabus_detail?cm_id=143) lists three reference books: *Matrix Computations*, @saad2003iterative, and @davis2006direct.
-  It lists the third edition of *Matrix Computations*, and the current one is the fourth [-@golub2013matrix].
+  [Its syllabus](https://www.math.ucdavis.edu/courses/syllabus_detail?cm_id=143) lists three reference books:
+  *Matrix Computations* (third edition, 1996), @saad2003iterative, and @davis2006direct.
+  The current edition of *Matrix Computations* is the fourth [-@golub2013matrix].
 - [ECS 231, Large-Scale Scientific Computation](https://catalog.ucdavis.edu/search/?q=ECS+231)
   at UC Davis
   covers high performance computing, [iterative methods](@vcods:def-iterative-method), the fast Fourier transform, and spectral [graph](@dsc:def-simple-graph) partitioning.
