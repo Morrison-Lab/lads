@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: A and B are generic matrices and m and n their dimensions, as in the definition of the matrix product -->
+
+:::{#def-elementwise-product}
+#### Elementwise product, Hadamard product, entrywise product
+
+The **elementwise product**
+of two $m \times n$ [matrices](linear-algebra-matrices.qmd#def-matrix) $\matr{A}$ and $\matr{B}$,
+also called the **Hadamard product** or the **entrywise product**,
+is the $m \times n$ matrix $\matr{A} \hadamard \matr{B}$ whose entries are the products of the matching entries [@wikipedia_hadamard_product]: <!-- wiktionary-link: allow: the cited article covers all three names -->
+
+$$\paren{\matr{A} \hadamard \matr{B}}_{ij} = a_{ij}\, b_{ij}$$ {#eq-elementwise-product}
+
+:::

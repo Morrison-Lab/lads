@@ -20,6 +20,14 @@
 
 {{< include /lads/_subfiles/linear-algebra/_note-def-diagonal-matrix.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-elementwise-diagonal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-elementwise-diagonal.qmd >}}
+
 # Inverse matrices
 
 {{< include /lads/_subfiles/linear-algebra/_def-matrix-inverse.qmd >}}
