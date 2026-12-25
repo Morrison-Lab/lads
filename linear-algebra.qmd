@@ -195,6 +195,27 @@ goes on to the page that now holds it.
   rounding error, <!-- check-term-links: allow: floating-point rounding error, not the prediction or iterate errors these notes define -->
   conditioning and stability,
   and computing eigenvalues with the QR method.
+- [MAT 226B, Numerical Methods: Large-Scale Matrix Computations](https://catalog.ucdavis.edu/search/?q=MAT+226B)
+  at UC Davis
+  covers solving [linear systems](linear-algebra-matrix-multiplication.qmd#def-linear-system) directly or iteratively, <!-- check-serial-comma: allow --> <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  computing [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) and [singular values](linear-algebra-decompositions.qmd#def-singular-values), <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  and solving [least squares](linear-algebra-least-squares.qmd#def-least-squares) problems, <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  when the matrices are very large.
+  [Its syllabus](https://www.math.ucdavis.edu/courses/syllabus_detail?cm_id=143) lists three reference books: *Matrix Computations*, @saad2003iterative, and @davis2006direct.
+  It lists the third edition of *Matrix Computations*, and the current one is the fourth [-@golub2013matrix].
+- [ECS 231, Large-Scale Scientific Computation](https://catalog.ucdavis.edu/search/?q=ECS+231)
+  at UC Davis
+  covers high performance computing, [iterative methods](@vcods:def-iterative-method), the fast Fourier transform, and spectral [graph](@dsc:def-simple-graph) partitioning.
+- [Biostat 216, Mathematical Methods for Biostatistics](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html) <!-- check-serial-comma: allow -->
+  at UCLA, by Hua Zhou, posts its materials.
+  It covers linear algebra and multivariate calculus.
+- [Biostat M257, Statistical Computing](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html) <!-- check-serial-comma: allow -->
+  at UCLA, also by Hua Zhou, posts its materials.
+  It covers numerical linear algebra and optimization in Julia.
+- [*Numerical Methods for Data Science*](https://www.cs.cornell.edu/~bindel/nmds/) [-@bindel2024numerical]
+  is a free online book, still a draft, that grew out of Cornell's [CS 6241](https://www.cs.cornell.edu/courses/cs6241/2025sp/).
+  It teaches numerical linear algebra and optimization with code in Julia,
+  and applies them to data science.
 - [MATH 504, Abstract Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164382)
   at Western Washington University
   covers abstract vector spaces,
