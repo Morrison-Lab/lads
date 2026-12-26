@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 09:26:20 (PST)
+Last modified: 2026-12-25 16:08:17 (PST)
 
 # 1 Topics by page
 
@@ -75,6 +75,11 @@ A link to a section, theorem or definition on this page from before the split go
 - [MATH 204, Elementary Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164342) at Western Washington University covers systems of linear equations, [matrices](linear-algebra-matrices.llms.md#def-matrix), linear independence, bases and [dimension](linear-algebra-bases.llms.md#def-dimension) in $\mathbb{R}^n$, [determinants](linear-algebra-determinants.llms.md#def-determinant), and [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue). Branko Curgus’s [Fall 2024 page for the course](https://faculty.curgus.wwu.edu/Courses/204_202440/204.html) has its course materials.
 - [MATH 304, Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164350) at Western Washington University covers [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) bases, [linear maps](linear-algebra-linear-maps.llms.md#def-linear-map), [least squares](linear-algebra-least-squares.llms.md#def-least-squares), eigenvalues and eigenvectors, and abstract [vector spaces](linear-algebra-subspaces.llms.md#def-vector-space). Branko Curgus’s [Fall 2024 page for the course](https://faculty.curgus.wwu.edu/Courses/304_202440/304.html) has its course materials.
 - [MATH 473, Numerical Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165294) at Western Washington University covers [norms](linear-algebra-inner-products.llms.md#def-norm), matrix factorizations, linear least squares, rounding error, conditioning and stability, and computing eigenvalues with the QR method.
+- [MAT 226B, Numerical Methods: Large-Scale Matrix Computations](https://catalog.ucdavis.edu/search/?q=MAT+226B) at UC Davis covers solving [linear systems](linear-algebra-matrix-multiplication.llms.md#def-linear-system) directly or iteratively, computing [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) and [singular values](linear-algebra-decompositions.llms.md#def-singular-values), and solving [least squares](linear-algebra-least-squares.llms.md#def-least-squares) problems, when the matrices are very large. [Its syllabus](https://www.math.ucdavis.edu/courses/syllabus_detail?cm_id=143) lists three reference books: *Matrix Computations* (third edition, 1996), Saad [\[11\]](#ref-saad2003iterative), and Davis [\[12\]](#ref-davis2006direct). The current edition of *Matrix Computations* is the fourth [\[13\]](#ref-golub2013matrix).
+- [ECS 231, Large-Scale Scientific Computation](https://catalog.ucdavis.edu/search/?q=ECS+231) at UC Davis covers high performance computing, [iterative methods](https://morrison-lab.github.io/vcods/optimization-newton.html#def-iterative-method), the fast Fourier transform, and spectral [graph](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-simple-graph) partitioning.
+- [Biostat 216, Mathematical Methods for Biostatistics](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html) at UCLA, by Hua Zhou, posts its materials. It covers linear algebra and multivariate calculus.
+- [Biostat M257, Statistical Computing](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html) at UCLA, also by Hua Zhou, posts its materials. It covers numerical linear algebra and optimization in Julia.
+- [*Numerical Methods for Data Science*](https://www.cs.cornell.edu/~bindel/nmds/) [\[14\]](#ref-bindel2024numerical) is a free online book, still a draft, that grew out of Cornell’s [CS 6241](https://www.cs.cornell.edu/courses/cs6241/2025sp/). It teaches numerical linear algebra and optimization with code in Julia, and applies them to data science.
 - [MATH 504, Abstract Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164382) at Western Washington University covers abstract vector spaces, linear maps, and spectral theory. Branko Curgus’s [Winter 2026 page for the course](https://faculty.curgus.wwu.edu/Courses/504_202610/504.html) has its course materials.
 - [MATH 421, Metric Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164367) at Western Washington University studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric), such as the distance from one vector to another, and covers [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on metric spaces, compactness, and [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), with an emphasis on writing proofs.
 
@@ -123,5 +128,21 @@ K. B. Petersen and M. S. Pedersen, “The matrix cookbook,” Technical Universi
 \[10\]
 
 Stanford University, “EE 278, probability and statistical inference: Fall 2024 lecture notes.” Handwritten lecture notes, 2024. Available: <https://web.stanford.edu/class/ee278/lectures.html>
+
+\[11\]
+
+Y. Saad, *Iterative methods for sparse linear systems*, 2nd ed. Philadelphia, PA: SIAM, 2003. doi: [10.1137/1.9780898718003](https://doi.org/10.1137/1.9780898718003).
+
+\[12\]
+
+T. A. Davis, *Direct methods for sparse linear systems*. Philadelphia, PA: SIAM, 2006. doi: [10.1137/1.9780898718881](https://doi.org/10.1137/1.9780898718881).
+
+\[13\]
+
+G. H. Golub and C. F. Van Loan, *Matrix computations*, 4th ed. Baltimore, MD: Johns Hopkins University Press, 2013. doi: [10.56021/9781421407944](https://doi.org/10.56021/9781421407944).
+
+\[14\]
+
+D. Bindel, “Numerical methods for data science.” 2024. Available: <https://www.cs.cornell.edu/~bindel/nmds/>
 
 Back to top
