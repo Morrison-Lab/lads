@@ -6,7 +6,8 @@
 A **norm**
 on a [real vector space](linear-algebra-subspaces.qmd#def-vector-space) $V$
 is a function $\norm{\cdot} : V \to \reals$
-that has the following four properties [@wikipedia_norm_mathematics; @wiktionary_norm]:
+that has the following four properties
+[@wikipedia_norm_mathematics; @wiktionary_norm]:
 
 - [positivity](#def-norm-positivity);
 - [definiteness](#def-norm-definiteness);
