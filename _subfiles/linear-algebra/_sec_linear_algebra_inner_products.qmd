@@ -124,6 +124,22 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_thm-cauchy-schwarz-inner-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-cauchy-schwarz-inner-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-induced-norm-is-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-induced-norm-is-norm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-vector-p-norm.qmd >}}
 
 {{< slidebreak >}}

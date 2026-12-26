@@ -1,0 +1,42 @@
+:::{#fig-weighted-unit-circle}
+
+```{r}
+#| label: weighted-unit-circle
+#| code-fold: true
+#| fig-alt: >-
+#|   Two closed curves around the origin. The vectors with Euclidean norm 1
+#|   form a circle of radius 1. The vectors with weighted norm 1 form an
+#|   ellipse inside it, which touches the circle at the top and bottom and
+#|   reaches only 0.71 to the left and right.
+#| fig-height: 4.5
+#| fig-width: 5.5
+angle <- seq(0, 2 * pi, length.out = 201)
+unit_vectors <- tibble::tribble(
+  ~norm, ~weight,
+  "Euclidean", 1,
+  "Weighted", 2
+) |>
+  dplyr::reframe(
+    x1 = cos(angle) / sqrt(weight),
+    x2 = sin(angle),
+    .by = c(norm, weight)
+  ) |>
+  labelled::set_variable_labels(
+    norm = "Norm",
+    x1 = "First entry",
+    x2 = "Second entry"
+  )
+
+norm_colors <- c(Euclidean = "#0072B2", Weighted = "#D55E00")
+unit_vectors |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2, color = norm, linetype = norm) +
+  ggplot2::geom_path() +
+  ggplot2::scale_color_manual(values = norm_colors) +
+  ggplot2::coord_fixed() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [vectors](linear-algebra-vectors.qmd#def-column-vector) of [norm](#def-norm) 1 in $\reals^2$, for the [Euclidean norm](#def-euclidean-norm) and for the norm in @eq-weighted-induced-norm.
+
+:::

@@ -1,0 +1,71 @@
+<!-- check-literal-math-letters: ignore-file: V is the space, and c and t are scalars -->
+
+:::{#thm-cauchy-schwarz-inner-product}
+#### Cauchy-Schwarz inequality: an inner product is at most the product of the induced norms
+
+Let $(V, \iprod{\cdot}{\cdot})$ be an [inner product space](#def-inner-product-space) with [induced norm](#def-induced-norm) $\norm{\cdot}$.
+The [absolute value](@mds:def-absolute-value) of the [inner product](#def-inner-product) of two elements of $V$ is at most the product of their induced norms:
+
+$$\abs{\iprod{\vx}{\vy}} \le \norm{\vx}\, \norm{\vy},
+\quad \all \vx, \vy \in V$$ {#eq-cauchy-schwarz-inner-product}
+
+:::
+
+::: proof
+
+By [symmetry](#def-inner-product-symmetry), an [inner product](#def-inner-product) has [linearity](#def-inner-product-linearity) in its second slot too.
+
+**If $\vy = \vzero$.**
+Then $\iprod{\vx}{\vy} = 0$ by linearity and $\norm{\vy} = 0$ by [definiteness](#def-inner-product-definiteness),
+so both sides of @eq-cauchy-schwarz-inner-product are $0$.
+
+**If $\vy \ne \vzero$.**
+Then $\iprod{\vy}{\vy} > 0$ by [positivity](#def-inner-product-positivity) and definiteness.
+Let $t \eqdef \iprod{\vx}{\vy} / \iprod{\vy}{\vy}$,
+so that $t\,\iprod{\vy}{\vy} = \iprod{\vx}{\vy}$.
+Then
+
+$$
+\ba
+0
+&\le \iprod{\vx - t\,\vy}{\vx - t\,\vy}
+&& \text{(positivity)}
+\\
+&= \iprod{\vx}{\vx} - t\,\iprod{\vx}{\vy} - t\,\iprod{\vy}{\vx} + t^2\,\iprod{\vy}{\vy}
+&& \text{(linearity in both slots)}
+\\
+&= \iprod{\vx}{\vx} - 2t\,\iprod{\vx}{\vy} + t^2\,\iprod{\vy}{\vy}
+&& \text{(symmetry)}
+\\
+&= \iprod{\vx}{\vx} - 2t\,\iprod{\vx}{\vy} + t\,\iprod{\vx}{\vy}
+&& \text{(substitute } t\,\iprod{\vy}{\vy} = \iprod{\vx}{\vy} \text{)}
+\\
+&= \iprod{\vx}{\vx} - t\,\iprod{\vx}{\vy}
+&& \text{(combine the last two terms)}
+\\
+&= \iprod{\vx}{\vx} - \frac{\iprod{\vx}{\vy}^2}{\iprod{\vy}{\vy}}
+&& \text{(definition of } t \text{)}
+\ea
+$$ {#eq-cauchy-schwarz-inner-product-chain}
+
+Adding $\iprod{\vx}{\vy}^2 / \iprod{\vy}{\vy}$ to both sides gives
+
+$$\frac{\iprod{\vx}{\vy}^2}{\iprod{\vy}{\vy}} \le \iprod{\vx}{\vx}$$ {#eq-cauchy-schwarz-inner-product-fraction}
+
+so
+
+$$
+\ba
+\iprod{\vx}{\vy}^2
+&\le \iprod{\vx}{\vx}\, \iprod{\vy}{\vy}
+&& \text{(multiply by } \iprod{\vy}{\vy} > 0 \text{)}
+\\
+&= \norm{\vx}^2\, \norm{\vy}^2
+&& \text{(@eq-induced-norm, squared)}
+\ea
+$$ {#eq-cauchy-schwarz-inner-product-squared}
+
+Both sides are nonnegative,
+so taking [square roots](@mds:def-square-root) keeps the [inequality](@mcs:def-inequality) and gives @eq-cauchy-schwarz-inner-product.
+
+:::
