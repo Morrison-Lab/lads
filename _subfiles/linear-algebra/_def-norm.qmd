@@ -1,5 +1,6 @@
 :::{#def-norm}
 #### Norm
+
 <!-- def-prose-ok: each of the four properties has its own displayed definition -->
 
 A **norm**

@@ -1,12 +1,13 @@
 <!-- check-literal-math-letters: ignore-file: V is the space, as in the definition of a vector space -->
 :::{#def-normed-vector-space}
 #### Normed vector space, normed space
+
 <!-- def-prose-ok: a pair of defined objects, with no formula of its own -->
 
 A **normed vector space**
 (or **normed space**)
 is a [real vector space](#def-vector-space) $V$
 together with a [norm](#def-norm) on $V$
-[@wikipedia_normed_vector_space].
+[@wikipedia_normed_vector_space; @wiktionary_normed_vector_space].
 
 :::
