@@ -1721,7 +1721,7 @@
    "kind": "cor",
    "title": "Euclidean distance is a metric",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "lads/linear-algebra-inner-products#def-induced-norm",
@@ -1741,7 +1741,7 @@
    "kind": "def",
    "title": "Infinity norm ($\\ell_\\infty$ norm, maximum norm, Chebyshev norm)",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "lads/linear-algebra-inner-products#def-inner-product",
@@ -1871,7 +1871,7 @@
    "kind": "def",
    "title": "Vector $p$-norm ($\\ell_p$ norm, $\\ell_1$ norm, taxicab norm, Manhattan norm, $\\ell_2$ norm, infinity norm)",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
@@ -1884,6 +1884,26 @@
    "position": 9
   },
   {
+   "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-cauchy-schwarz-inner-product",
+   "kind": "thm",
+   "title": "Cauchy-Schwarz inequality: an inner product is at most the product of the induced norms",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-induced-norm-is-norm",
+   "kind": "thm",
+   "title": "An induced norm is a norm",
+   "external": false,
+   "position": 18
+  },
+  {
    "id": "lads/linear-algebra-inner-products#thm-norm-metric",
    "site": "lads",
    "page": "linear-algebra-inner-products",
@@ -1891,7 +1911,7 @@
    "kind": "thm",
    "title": "The distance induced by a norm is a metric",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "lads/linear-algebra-inner-products#thm-norm-properties",
@@ -1931,7 +1951,7 @@
    "kind": "thm",
    "title": "The $\\ell_1$, $\\ell_2$ and infinity norms, and the norm axioms",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "lads/linear-algebra-least-squares#def-least-squares",
@@ -7262,6 +7282,78 @@
   [
    "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
    "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "lads/linear-algebra-inner-products#def-induced-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "lads/linear-algebra-inner-products#def-inner-product"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "lads/linear-algebra-inner-products#def-inner-product-definiteness"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "lads/linear-algebra-inner-products#def-inner-product-linearity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "lads/linear-algebra-inner-products#def-inner-product-positivity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "lads/linear-algebra-inner-products#def-inner-product-space"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "lads/linear-algebra-inner-products#def-inner-product-symmetry"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-induced-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-inner-product-definiteness"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-inner-product-positivity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-inner-product-space"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm-absolute-homogeneity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm-definiteness"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm-positivity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm-subadditivity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "lads/linear-algebra-vectors#def-scalar"
   ],
   [
    "lads/linear-algebra-inner-products#thm-norm-metric",

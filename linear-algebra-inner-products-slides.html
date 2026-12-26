@@ -351,7 +351,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 17:50:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 20:05:45 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-inner-products" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Inner products</h2>
 </section><section class="slide level2"><div id="def-inner-product-positivity" class="theorem definition">
@@ -1022,8 +1022,217 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \end{aligned}
 \]</span></span></p>
 <p>which is the <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">length</a> that <a href="./linear-algebra-orthogonality.html#exm-euclidean-norm">Example&nbsp;2 in Orthogonality, Length, and Distance</a> found.</p>
-<p>Every <a href="#/def-inner-product-space">inner product space</a> <span class="math inline">\((V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})\)</span> has an induced norm, which has all four properties of a <a href="#/def-norm">norm</a>.</p>
 <!-- no-figure: the example computes one number, for the vector that @exm-euclidean-norm already uses -->
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: V is the space, and c and t are scalars --><div id="thm-cauchy-schwarz-inner-product" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Cauchy-Schwarz inequality: an inner product is at most the product of the induced norms)</strong></span> Let <span class="math inline">\((V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})\)</span> be an <a href="#/def-inner-product-space">inner product space</a> with <a href="#/def-induced-norm">induced norm</a> <span class="math inline">\(\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of the <a href="#/def-inner-product">inner product</a> of two elements of <span class="math inline">\(V\)</span> is at most the product of their induced norms:</p>
+<p><span id="eq-cauchy-schwarz-inner-product"><span class="math display">\[\mathopen{}\left|{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}\right|\mathclose{} \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{},
+\quad \forall\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V \tag{7}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-inner-product-symmetry">symmetry</a>, an <a href="#/def-inner-product">inner product</a> has <a href="#/def-inner-product-linearity">linearity</a> in its second slot too.</p>
+<p><strong>If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</strong> Then <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} = 0\)</span> by linearity and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = 0\)</span> by <a href="#/def-inner-product-definiteness">definiteness</a>, so both sides of <a href="#/eq-cauchy-schwarz-inner-product" class="quarto-xref">Equation&nbsp;7</a> are <span class="math inline">\(0\)</span>.</p>
+<p><strong>If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</strong> Then <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} &gt; 0\)</span> by <a href="#/def-inner-product-positivity">positivity</a> and definiteness. Let <span class="math inline">\(t \stackrel{\text{def}}{=}{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} / {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}\)</span>, so that <span class="math inline">\(t\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} = {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}\)</span>. Then</p>
+<p><span id="eq-cauchy-schwarz-inner-product-chain"><span class="math display">\[
+\begin{aligned}
+0
+&amp;\le {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- t\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- t\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(positivity)}
+\\
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} - t\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} - t\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} + t^2\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(linearity in both slots)}
+\\
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} - 2t\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} + t^2\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(symmetry)}
+\\
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} - 2t\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} + t\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(substitute } t\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} = {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} \text{)}
+\\
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} - t\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(combine the last two terms)}
+\\
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} - \frac{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}^2}{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}}
+&amp;&amp; \text{(definition of } t \text{)}
+\end{aligned}
+\tag{8}\]</span></span></p>
+<p>Adding <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}^2 / {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}\)</span> to both sides gives</p>
+<p><span id="eq-cauchy-schwarz-inner-product-fraction"><span class="math display">\[\frac{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}^2}{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}} \le {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} \tag{9}\]</span></span></p>
+<p>so</p>
+<p><span id="eq-cauchy-schwarz-inner-product-squared"><span class="math display">\[
+\begin{aligned}
+{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}^2
+&amp;\le {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}\, {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(multiply by } {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} &gt; 0 \text{)}
+\\
+&amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2
+&amp;&amp; \text{(}\href{#eq-induced-norm}{\text{Equation~6}}\text{, squared)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<p>Both sides are nonnegative, so taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square roots</a> keeps the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> and gives <a href="#/eq-cauchy-schwarz-inner-product" class="quarto-xref">Equation&nbsp;7</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: x and y are generic vectors and c is the vector of weights, as in the weighted inner product example --><div id="exm-cauchy-schwarz-inner-product" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (The Cauchy-Schwarz inequality for a weighted inner product)</strong></span> Take the <a href="#/def-inner-product">inner product</a> <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} = 2 x_1 y_1 + x_2 y_2\)</span> of <a href="#/exm-weighted-inner-product" class="quarto-xref">Example&nbsp;3</a>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 3)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (4, -1)\)</span>. That example found <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} = 5\)</span>. Let <span class="math inline">\(\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="#/def-induced-norm">norm that this inner product induces</a>. Then</p>
+<p><span id="eq-weighted-squared-norm-x"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}^2
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}
+&amp;&amp; \text{(}\href{#eq-induced-norm}{\text{Equation~6}}\text{, squared)}
+\\
+&amp;= 2 \cdot 1^2 + 3^2
+&amp;&amp; \text{(definition of } {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} \text{)}
+\\
+&amp;= 11
+&amp;&amp; \text{(square, multiply and add)}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p>and</p>
+<p><span id="eq-weighted-squared-norm-y"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}^2
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}
+&amp;&amp; \text{(}\href{#eq-induced-norm}{\text{Equation~6}}\text{, squared)}
+\\
+&amp;= 2 \cdot 4^2 + (-1)^2
+&amp;&amp; \text{(definition of } {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} \text{)}
+\\
+&amp;= 33
+&amp;&amp; \text{(square, multiply and add)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p>so <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} = \sqrt{11}\, \sqrt{33} \approx 19.05\)</span>, and <span class="math inline">\(5 \le 19.05\)</span>, as <a href="#/thm-cauchy-schwarz-inner-product" class="quarto-xref">Theorem&nbsp;5</a> promises.</p>
+<!-- no-figure: the example checks one inequality between two numbers -->
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: V is the space, and c and t are scalars --><div id="thm-induced-norm-is-norm" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (An induced norm is a norm)</strong></span> If <span class="math inline">\((V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})\)</span> is an <a href="#/def-inner-product-space">inner product space</a>, then its <a href="#/def-induced-norm">induced norm</a></p>
+<p><span id="eq-induced-norm-is-norm"><span class="math display">\[\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \sqrt{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}} \tag{13}\]</span></span></p>
+<p>is a <a href="#/def-norm">norm</a> on <span class="math inline">\(V\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We check the four properties of a <a href="#/def-norm">norm</a>, for any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V\)</span> and any <a href="./linear-algebra-vectors.html#def-scalar">scalar</a> <span class="math inline">\(c\)</span>.</p>
+<p><strong><a href="#/def-norm-positivity">Positivity</a>.</strong> The number <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}\)</span> is at least <span class="math inline">\(0\)</span> by <a href="#/def-inner-product-positivity">positivity of the inner product</a>, and a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> is never negative.</p>
+<p><strong><a href="#/def-norm-definiteness">Definiteness</a>.</strong> The square root of <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}\)</span> is <span class="math inline">\(0\)</span> exactly when <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} = 0\)</span>, which holds exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> by <a href="#/def-inner-product-definiteness">definiteness of the inner product</a>.</p>
+<p><strong><a href="#/def-norm-absolute-homogeneity">Absolute homogeneity</a>.</strong></p>
+<p><span id="eq-induced-norm-homogeneity"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
+&amp;= \sqrt{{\mathopen{}\left\langle c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}}
+&amp;&amp; \text{(}\href{#eq-induced-norm}{\text{Equation~6}}\text{)}
+\\
+&amp;= \sqrt{c\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}}
+&amp;&amp; \text{(linearity in the first slot)}
+\\
+&amp;= \sqrt{c\,{\mathopen{}\left\langle c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}}
+&amp;&amp; \text{(symmetry)}
+\\
+&amp;= \sqrt{c^2\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}}
+&amp;&amp; \text{(linearity in the first slot)}
+\\
+&amp;= \sqrt{c^2}\,\sqrt{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}}
+&amp;&amp; \text{(square root of a product)}
+\\
+&amp;= \mathopen{}\left|c\right|\mathclose{}\,\sqrt{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}}
+&amp;&amp; \text{(} \sqrt{c^2} = \mathopen{}\left|c\right|\mathclose{} \text{)}
+\\
+&amp;= \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
+&amp;&amp; \text{(}\href{#eq-induced-norm}{\text{Equation~6}}\text{)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p><strong><a href="#/def-norm-subadditivity">Subadditivity</a>.</strong></p>
+<p><span id="eq-induced-norm-subadditivity"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-induced-norm}{\text{Equation~6}}\text{, squared)}
+\\
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} + {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} + {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} + {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(linearity in both slots)}
+\\
+&amp;= {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}} + 2\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} + {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}
+&amp;&amp; \text{(symmetry)}
+\\
+&amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2 + 2\,{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2
+&amp;&amp; \text{(}\href{#eq-induced-norm}{\text{Equation~6}}\text{, squared)}
+\\
+&amp;\le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2 + 2\,\mathopen{}\left|{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}\right|\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2
+&amp;&amp; \text{(a number is at most its absolute value)}
+\\
+&amp;\le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2 + 2\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2
+&amp;&amp; \text{(}\href{#thm-cauchy-schwarz-inner-product}{\text{Theorem~5}}\text{)}
+\\
+&amp;= \mathopen{}\left(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}\right)\mathclose{}^2
+&amp;&amp; \text{(factor the square)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>Both <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}\)</span> are nonnegative, so taking square roots keeps the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a>:</p>
+<p><span id="eq-induced-norm-subadditivity-result"><span class="math display">\[\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} \tag{16}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: x and y are generic vectors and c is the vector of weights, as in the weighted inner product example --><div id="exm-induced-norm-is-norm" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (The norm that a weighted inner product induces)</strong></span> The <a href="#/def-inner-product">inner product</a> <span class="math inline">\({\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} = 2 x_1 y_1 + x_2 y_2\)</span> of <a href="#/exm-weighted-inner-product" class="quarto-xref">Example&nbsp;3</a> <a href="#/def-induced-norm">induces</a></p>
+<p><span id="eq-weighted-induced-norm"><span class="math display">\[\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} = \sqrt{2 x_1^2 + x_2^2} \tag{17}\]</span></span></p>
+<p>which is a <a href="#/def-norm">norm</a> by <a href="#/thm-induced-norm-is-norm" class="quarto-xref">Theorem&nbsp;6</a>. For example, <a href="#/def-norm-subadditivity">subadditivity</a> holds for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 3)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (4, -1)\)</span>, whose <a href="./linear-algebra-vectors.html#def-vector-addition">sum</a> is <span class="math inline">\((5, 2)\)</span>. The norm of the sum is</p>
+<p><span id="eq-weighted-norm-of-sum"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}
+&amp;= \sqrt{2 \cdot 5^2 + 2^2}
+&amp;&amp; \text{(}\href{#eq-weighted-induced-norm}{\text{Equation~17}}\text{)}
+\\
+&amp;\approx 7.35
+&amp;&amp; \text{(square, multiply and add, then take the root)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p>and the sum of the norms is</p>
+<p><span id="eq-weighted-sum-of-norms"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}
+&amp;= \sqrt{11} + \sqrt{33}
+&amp;&amp; \text{(}\href{#eq-weighted-squared-norm-x}{\text{Equation~11}}\text{ and }\href{#eq-weighted-squared-norm-y}{\text{Equation~12}}\text{)}
+\\
+&amp;\approx 9.06
+&amp;&amp; \text{(take the roots and add)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>so the property reads <span class="math inline">\(7.35 \le 9.06\)</span>.</p>
+<p><a href="#/fig-weighted-unit-circle" class="quarto-xref">Figure&nbsp;1</a> draws the <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a> with norm 1. The factor 2 makes a step along the first axis count for more, so those vectors reach only <span class="math inline">\(1 / \sqrt{2} \approx 0.71\)</span> along that axis.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>angle <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>unit_vectors <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="sc">~</span>norm, <span class="sc">~</span>weight,</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="st">"Euclidean"</span>, <span class="dv">1</span>,</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="st">"Weighted"</span>, <span class="dv">2</span></span>
+<span id="cb1-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb1-8"><a aria-label="8"></a>    <span class="at">x1 =</span> <span class="fu">cos</span>(angle) <span class="sc">/</span> <span class="fu">sqrt</span>(weight),</span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="at">x2 =</span> <span class="fu">sin</span>(angle),</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="at">.by =</span> <span class="fu">c</span>(norm, weight)</span>
+<span id="cb1-11"><a aria-label="11"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a aria-label="12"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="at">norm =</span> <span class="st">"Norm"</span>,</span>
+<span id="cb1-14"><a aria-label="14"></a>    <span class="at">x1 =</span> <span class="st">"First entry"</span>,</span>
+<span id="cb1-15"><a aria-label="15"></a>    <span class="at">x2 =</span> <span class="st">"Second entry"</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  )</span>
+<span id="cb1-17"><a aria-label="17"></a></span>
+<span id="cb1-18"><a aria-label="18"></a>norm_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Euclidean =</span> <span class="st">"#0072B2"</span>, <span class="at">Weighted =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb1-19"><a aria-label="19"></a>unit_vectors <span class="sc">|&gt;</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2, <span class="at">color =</span> norm, <span class="at">linetype =</span> norm) <span class="sc">+</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>() <span class="sc">+</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">values =</span> norm_colors) <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-weighted-unit-circle" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weighted-unit-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a> of <a href="#/def-norm">norm</a> 1 in <span class="math inline">\(\mathbb{R}^2\)</span>, for the <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">Euclidean norm</a> and for the norm in <a href="#/eq-weighted-induced-norm" class="quarto-xref">Equation&nbsp;17</a>.
+</figcaption><div aria-describedby="fig-weighted-unit-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-algebra-inner-products_files/figure-revealjs/weighted-unit-circle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The vectors of norm 1 in \mathbb{R}^2, for the Euclidean norm and for the norm in Equation&nbsp;17."><img data-src="linear-algebra-inner-products_files/figure-revealjs/weighted-unit-circle-1.png" alt="Two closed curves around the origin. The vectors with Euclidean norm 1 form a circle of radius 1. The vectors with weighted norm 1 form an ellipse inside it, which touches the circle at the top and bottom and reaches only 0.71 to the left and right." width="528"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="def-vector-p-norm" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Vector <span class="math inline">\(p\)</span>-norm (<span class="math inline">\(\ell_p\)</span> norm, <span class="math inline">\(\ell_1\)</span> norm, taxicab norm, Manhattan norm, <span class="math inline">\(\ell_2\)</span> norm, infinity norm))</strong></span> For a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p\)</span> and any real number <span class="math inline">\(k \ge 1\)</span>, the <strong>vector <span class="math inline">\(p\)</span>-norm</strong> <span class="citation" data-cites="wikipedia_lp_space"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> (or <strong><span class="math inline">\(\ell_p\)</span> norm</strong>, traditionally named with parameter <span class="math inline">\(p\)</span> but denoted here with exponent <span class="math inline">\(k\)</span> to avoid clashing with the ambient vector dimension <span class="math inline">\(p\)</span>) is:</p>
@@ -1033,7 +1242,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 <p>The cases <span class="math inline">\(k = 1\)</span> and <span class="math inline">\(k = 2\)</span> are named the <strong><span class="math inline">\(\ell_1\)</span> norm</strong> (also the <strong>taxicab norm</strong> or <strong>Manhattan norm</strong>) and the <strong><span class="math inline">\(\ell_2\)</span> norm</strong>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-vector-p-norm" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Calculating <span class="math inline">\(\ell_1\)</span>, <span class="math inline">\(\ell_2\)</span>, and <span class="math inline">\(\ell_\infty\)</span> norms)</strong></span> For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4) \in \mathbb{R}^2\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 18 (Calculating <span class="math inline">\(\ell_1\)</span>, <span class="math inline">\(\ell_2\)</span>, and <span class="math inline">\(\ell_\infty\)</span> norms)</strong></span> For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4) \in \mathbb{R}^2\)</span>:</p>
 <ul>
 <li>
 <p><span class="math inline">\(\ell_1\)</span> norm:</p>
@@ -1087,7 +1296,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \]</span></span></p>
 </div>
 </section><section class="slide level2 scrollable"><div id="thm-vector-p-norm" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (The <span class="math inline">\(\ell_1\)</span>, <span class="math inline">\(\ell_2\)</span> and infinity norms, and the norm axioms)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 7 (The <span class="math inline">\(\ell_1\)</span>, <span class="math inline">\(\ell_2\)</span> and infinity norms, and the norm axioms)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p\)</span>.</p>
 <ol type="1">
 <li>
 <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}\)</span>, and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_2 = \sqrt{\sum_{i=1}^px_i^2}\)</span>, which is the Euclidean norm (<a href="./linear-algebra-orthogonality.html#def-euclidean-norm">Definition&nbsp;2 in Orthogonality, Length, and Distance</a>).</li>
@@ -1163,21 +1372,21 @@ M \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scrip
 <p>and taking the maximum over <span class="math inline">\(i\)</span> on the left gives <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-vector-p-norm-limit" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (The <span class="math inline">\(\ell_k\)</span> norm approaches the maximum norm as <span class="math inline">\(k\)</span> grows)</strong></span> Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (-1, 5)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span>. The code computes <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k\)</span> for several values of <span class="math inline">\(k\)</span>, including <span class="math inline">\(k = \infty\)</span> as the maximum, and checks the triangle inequality for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> at each of them.</p>
+<p><span class="theorem-title"><strong>Example 19 (The <span class="math inline">\(\ell_k\)</span> norm approaches the maximum norm as <span class="math inline">\(k\)</span> grows)</strong></span> Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (-1, 5)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span>. The code computes <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k\)</span> for several values of <span class="math inline">\(k\)</span>, including <span class="math inline">\(k = \infty\)</span> as the maximum, and checks the triangle inequality for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> at each of them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>lk_norm <span class="ot">&lt;-</span> <span class="cf">function</span>(x, k) {</span>
-<span id="cb1-2"><a aria-label="2"></a>  <span class="cf">if</span> (<span class="fu">is.infinite</span>(k)) <span class="fu">max</span>(<span class="fu">abs</span>(x)) <span class="cf">else</span> <span class="fu">sum</span>(<span class="fu">abs</span>(x)<span class="sc">^</span>k)<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">/</span> k)</span>
-<span id="cb1-3"><a aria-label="3"></a>}</span>
-<span id="cb1-4"><a aria-label="4"></a></span>
-<span id="cb1-5"><a aria-label="5"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="sc">-</span><span class="dv">4</span>)</span>
-<span id="cb1-6"><a aria-label="6"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">5</span>)</span>
-<span id="cb1-7"><a aria-label="7"></a>ks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>, <span class="cn">Inf</span>)</span>
-<span id="cb1-8"><a aria-label="8"></a>norms <span class="ot">&lt;-</span> <span class="fu">sapply</span>(ks, <span class="cf">function</span>(k) <span class="fu">lk_norm</span>(x, k))</span>
-<span id="cb1-9"><a aria-label="9"></a>triangle <span class="ot">&lt;-</span> <span class="fu">sapply</span>(</span>
-<span id="cb1-10"><a aria-label="10"></a>  ks,</span>
-<span id="cb1-11"><a aria-label="11"></a>  <span class="cf">function</span>(k) <span class="fu">lk_norm</span>(x <span class="sc">+</span> y, k) <span class="sc">&lt;=</span> <span class="fu">lk_norm</span>(x, k) <span class="sc">+</span> <span class="fu">lk_norm</span>(y, k)</span>
-<span id="cb1-12"><a aria-label="12"></a>)</span>
-<span id="cb1-13"><a aria-label="13"></a><span class="fu">data.frame</span>(<span class="at">k =</span> ks, <span class="at">norm =</span> norms, <span class="at">triangle_holds =</span> triangle)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>lk_norm <span class="ot">&lt;-</span> <span class="cf">function</span>(x, k) {</span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="cf">if</span> (<span class="fu">is.infinite</span>(k)) <span class="fu">max</span>(<span class="fu">abs</span>(x)) <span class="cf">else</span> <span class="fu">sum</span>(<span class="fu">abs</span>(x)<span class="sc">^</span>k)<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">/</span> k)</span>
+<span id="cb2-3"><a aria-label="3"></a>}</span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="sc">-</span><span class="dv">4</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">5</span>)</span>
+<span id="cb2-7"><a aria-label="7"></a>ks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-8"><a aria-label="8"></a>norms <span class="ot">&lt;-</span> <span class="fu">sapply</span>(ks, <span class="cf">function</span>(k) <span class="fu">lk_norm</span>(x, k))</span>
+<span id="cb2-9"><a aria-label="9"></a>triangle <span class="ot">&lt;-</span> <span class="fu">sapply</span>(</span>
+<span id="cb2-10"><a aria-label="10"></a>  ks,</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="cf">function</span>(k) <span class="fu">lk_norm</span>(x <span class="sc">+</span> y, k) <span class="sc">&lt;=</span> <span class="fu">lk_norm</span>(x, k) <span class="sc">+</span> <span class="fu">lk_norm</span>(y, k)</span>
+<span id="cb2-12"><a aria-label="12"></a>)</span>
+<span id="cb2-13"><a aria-label="13"></a><span class="fu">data.frame</span>(<span class="at">k =</span> ks, <span class="at">norm =</span> norms, <span class="at">triangle_holds =</span> triangle)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1186,13 +1395,13 @@ M \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scrip
 </div>
 </div>
 </div>
-<p>By part 1 of <a href="#/thm-vector-p-norm" class="quarto-xref">Theorem&nbsp;5</a>, the <span class="math inline">\(\ell_1\)</span> norm 7 equals <span class="math inline">\(\mathopen{}\left|3\right|\mathclose{} + \mathopen{}\left|-4\right|\mathclose{} = 7\)</span>, and the <span class="math inline">\(\ell_2\)</span> norm 5 equals <span class="math inline">\(\sqrt{3^2 + (-4)^2} = 5\)</span>. By part 2, the norms approach the maximum norm 4: at <span class="math inline">\(k = 64\)</span> the <span class="math inline">\(\ell_k\)</span> norm is within 0.00000000063 of it. By part 3, the triangle inequality holds at all 8 of the 8 values of <span class="math inline">\(k\)</span>.</p>
+<p>By part 1 of <a href="#/thm-vector-p-norm" class="quarto-xref">Theorem&nbsp;7</a>, the <span class="math inline">\(\ell_1\)</span> norm 7 equals <span class="math inline">\(\mathopen{}\left|3\right|\mathclose{} + \mathopen{}\left|-4\right|\mathclose{} = 7\)</span>, and the <span class="math inline">\(\ell_2\)</span> norm 5 equals <span class="math inline">\(\sqrt{3^2 + (-4)^2} = 5\)</span>. By part 2, the norms approach the maximum norm 4: at <span class="math inline">\(k = 64\)</span> the <span class="math inline">\(\ell_k\)</span> norm is within 0.00000000063 of it. By part 3, the triangle inequality holds at all 8 of the 8 values of <span class="math inline">\(k\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-norm-metric" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (The distance induced by a norm is a metric)</strong></span> Let <span class="math inline">\(\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}\)</span> be a <a href="#/def-norm">norm</a> on a <a href="./linear-algebra-subspaces.html#def-vector-space">real vector space</a> <span class="math inline">\(V\)</span>. The function <span class="math inline">\(d : V \times V \to \mathbb{R}\)</span> given by</p>
+<p><span class="theorem-title"><strong>Theorem 8 (The distance induced by a norm is a metric)</strong></span> Let <span class="math inline">\(\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}\)</span> be a <a href="#/def-norm">norm</a> on a <a href="./linear-algebra-subspaces.html#def-vector-space">real vector space</a> <span class="math inline">\(V\)</span>. The function <span class="math inline">\(d : V \times V \to \mathbb{R}\)</span> given by</p>
 <p><span id="eq-norm-metric"><span class="math display">\[
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}
-\tag{7}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p>is a <a href="./linear-algebra-orthogonality.html#def-distance-metric">metric</a> on <span class="math inline">\(V\)</span>.</p>
 </div>
 <div class="proof">
@@ -1203,7 +1412,7 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \begin{aligned}
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
-&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
+&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~20}}\text{)}
 \\
 &amp;= \mathopen{}\left\lVert(-1)(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\right\rVert\mathclose{}
 &amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (-1)(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \text{)}
@@ -1212,15 +1421,15 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom
 &amp;&amp; \text{(absolute homogeneity)}
 \\
 &amp;= d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
-&amp;&amp; \text{(} \mathopen{}\left|-1\right|\mathclose{} = 1 \text{, and }\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
+&amp;&amp; \text{(} \mathopen{}\left|-1\right|\mathclose{} = 1 \text{, and }\href{#eq-norm-metric}{\text{Equation~20}}\text{)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p><a href="#/def-norm-subadditivity">Subadditivity</a> gives <a href="./linear-algebra-orthogonality.html#eq-metric-triangle">Equation&nbsp;5 in Orthogonality, Length, and Distance</a>:</p>
 <p><span id="eq-norm-metric-triangle"><span class="math display">\[
 \begin{aligned}
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
 &amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}
-&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
+&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~20}}\text{)}
 \\
 &amp;= \mathopen{}\left\lVert(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\right\rVert\mathclose{}
 &amp;&amp; \text{(add and subtract } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{)}
@@ -1229,76 +1438,76 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 &amp;&amp; \text{(subadditivity)}
 \\
 &amp;= d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}).
-&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
+&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~20}}\text{)}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{22}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-norm-metric-l1" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (The distance induced by the <span class="math inline">\(\ell_{1}\)</span> norm)</strong></span> The <a href="#/def-vector-p-norm"><span class="math inline">\(\ell_{1}\)</span> norm</a> <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}\)</span> is a <a href="#/def-norm">norm</a> on <span class="math inline">\(\mathbb{R}^p\)</span>, by part 3 of <a href="#/thm-vector-p-norm" class="quarto-xref">Theorem&nbsp;5</a>. So by <a href="#/thm-norm-metric" class="quarto-xref">Theorem&nbsp;6</a>, <span class="math inline">\(d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_1\)</span> is a <a href="./linear-algebra-orthogonality.html#def-distance-metric">metric</a> on <span class="math inline">\(\mathbb{R}^p\)</span>. It adds the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute differences</a> of the <a href="./linear-algebra-bases.html#def-coordinates">coordinates</a>, as a taxi does when it can drive only along a street grid.</p>
+<p><span class="theorem-title"><strong>Example 20 (The distance induced by the <span class="math inline">\(\ell_{1}\)</span> norm)</strong></span> The <a href="#/def-vector-p-norm"><span class="math inline">\(\ell_{1}\)</span> norm</a> <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}\)</span> is a <a href="#/def-norm">norm</a> on <span class="math inline">\(\mathbb{R}^p\)</span>, by part 3 of <a href="#/thm-vector-p-norm" class="quarto-xref">Theorem&nbsp;7</a>. So by <a href="#/thm-norm-metric" class="quarto-xref">Theorem&nbsp;8</a>, <span class="math inline">\(d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_1\)</span> is a <a href="./linear-algebra-orthogonality.html#def-distance-metric">metric</a> on <span class="math inline">\(\mathbb{R}^p\)</span>. It adds the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute differences</a> of the <a href="./linear-algebra-bases.html#def-coordinates">coordinates</a>, as a taxi does when it can drive only along a street grid.</p>
 <p>Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span>. Then</p>
 <p><span id="eq-norm-metric-l1-example"><span class="math display">\[
 \begin{aligned}
 d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &amp;= \mathopen{}\left|0 - 1\right|\mathclose{} + \mathopen{}\left|0 - 0\right|\mathclose{} = 1,
-&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
+&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~20}}\text{)}
 \\
 d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &amp;= \mathopen{}\left|1 - 1\right|\mathclose{} + \mathopen{}\left|0 - 1\right|\mathclose{} = 1,
-&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
+&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~20}}\text{)}
 \\
 d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &amp;= \mathopen{}\left|0 - 1\right|\mathclose{} + \mathopen{}\left|0 - 1\right|\mathclose{} = 2.
-&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
+&amp;&amp; \text{(}\href{#eq-norm-metric}{\text{Equation~20}}\text{)}
 \end{aligned}
-\tag{10}\]</span></span></p>
-<p>Here <span class="math inline">\(d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\)</span>, so <a href="./linear-algebra-orthogonality.html#eq-metric-triangle">Equation&nbsp;5 in Orthogonality, Length, and Distance</a> holds with equality: going from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> through <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is no longer than going straight. The <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distance</a> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> is <span class="math inline">\(\sqrt{2}\)</span> instead. <a href="#/fig-norm-metric-l1" class="quarto-xref">Figure&nbsp;1</a> draws the three <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> and the two distances from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>l1_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb2-2"><a aria-label="2"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label,</span>
-<span id="cb2-3"><a aria-label="3"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="st">"x = (0, 0)"</span>,</span>
-<span id="cb2-4"><a aria-label="4"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="st">"y = (1, 0)"</span>,</span>
-<span id="cb2-5"><a aria-label="5"></a>  <span class="dv">1</span>, <span class="dv">1</span>, <span class="st">"z = (1, 1)"</span></span>
-<span id="cb2-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a aria-label="7"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb2-8"><a aria-label="8"></a>    <span class="at">x1 =</span> <span class="st">"first coordinate"</span>,</span>
-<span id="cb2-9"><a aria-label="9"></a>    <span class="at">x2 =</span> <span class="st">"second coordinate"</span></span>
-<span id="cb2-10"><a aria-label="10"></a>  )</span>
-<span id="cb2-11"><a aria-label="11"></a>l1_legs <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb2-12"><a aria-label="12"></a>  <span class="sc">~</span>start1, <span class="sc">~</span>start2, <span class="sc">~</span>end1, <span class="sc">~</span>end2, <span class="sc">~</span>mid1, <span class="sc">~</span>mid2, <span class="sc">~</span>length, <span class="sc">~</span>distance,</span>
-<span id="cb2-13"><a aria-label="13"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.1</span>, <span class="st">"1"</span>, <span class="st">"l1"</span>,</span>
-<span id="cb2-14"><a aria-label="14"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">1.12</span>, <span class="fl">0.5</span>, <span class="st">"1"</span>, <span class="st">"l1"</span>,</span>
-<span id="cb2-15"><a aria-label="15"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.38</span>, <span class="fl">0.58</span>, <span class="st">"sqrt(2) = 1.41"</span>, <span class="st">"Euclidean"</span></span>
-<span id="cb2-16"><a aria-label="16"></a>)</span>
-<span id="cb2-17"><a aria-label="17"></a></span>
-<span id="cb2-18"><a aria-label="18"></a>l1_points <span class="sc">|&gt;</span></span>
-<span id="cb2-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb2-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
-<span id="cb2-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb2-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb2-23"><a aria-label="23"></a>    <span class="at">data =</span> l1_legs,</span>
-<span id="cb2-24"><a aria-label="24"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb2-25"><a aria-label="25"></a>      <span class="at">x =</span> start1,</span>
-<span id="cb2-26"><a aria-label="26"></a>      <span class="at">y =</span> start2,</span>
-<span id="cb2-27"><a aria-label="27"></a>      <span class="at">xend =</span> end1,</span>
-<span id="cb2-28"><a aria-label="28"></a>      <span class="at">yend =</span> end2,</span>
-<span id="cb2-29"><a aria-label="29"></a>      <span class="at">linetype =</span> distance</span>
-<span id="cb2-30"><a aria-label="30"></a>    )</span>
-<span id="cb2-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
-<span id="cb2-33"><a aria-label="33"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> label),</span>
-<span id="cb2-34"><a aria-label="34"></a>    <span class="at">nudge_y =</span> <span class="fl">0.14</span></span>
-<span id="cb2-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
-<span id="cb2-37"><a aria-label="37"></a>    <span class="at">data =</span> l1_legs,</span>
-<span id="cb2-38"><a aria-label="38"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mid1, <span class="at">y =</span> mid2, <span class="at">label =</span> length)</span>
-<span id="cb2-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span></span>
-<span id="cb2-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb2-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+\tag{23}\]</span></span></p>
+<p>Here <span class="math inline">\(d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\)</span>, so <a href="./linear-algebra-orthogonality.html#eq-metric-triangle">Equation&nbsp;5 in Orthogonality, Length, and Distance</a> holds with equality: going from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> through <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is no longer than going straight. The <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distance</a> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> is <span class="math inline">\(\sqrt{2}\)</span> instead. <a href="#/fig-norm-metric-l1" class="quarto-xref">Figure&nbsp;2</a> draws the three <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> and the two distances from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>l1_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-2"><a aria-label="2"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label,</span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="st">"x = (0, 0)"</span>,</span>
+<span id="cb3-4"><a aria-label="4"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="st">"y = (1, 0)"</span>,</span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="dv">1</span>, <span class="dv">1</span>, <span class="st">"z = (1, 1)"</span></span>
+<span id="cb3-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">x1 =</span> <span class="st">"first coordinate"</span>,</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">x2 =</span> <span class="st">"second coordinate"</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  )</span>
+<span id="cb3-11"><a aria-label="11"></a>l1_legs <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="sc">~</span>start1, <span class="sc">~</span>start2, <span class="sc">~</span>end1, <span class="sc">~</span>end2, <span class="sc">~</span>mid1, <span class="sc">~</span>mid2, <span class="sc">~</span>length, <span class="sc">~</span>distance,</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.1</span>, <span class="st">"1"</span>, <span class="st">"l1"</span>,</span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">1.12</span>, <span class="fl">0.5</span>, <span class="st">"1"</span>, <span class="st">"l1"</span>,</span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.38</span>, <span class="fl">0.58</span>, <span class="st">"sqrt(2) = 1.41"</span>, <span class="st">"Euclidean"</span></span>
+<span id="cb3-16"><a aria-label="16"></a>)</span>
+<span id="cb3-17"><a aria-label="17"></a></span>
+<span id="cb3-18"><a aria-label="18"></a>l1_points <span class="sc">|&gt;</span></span>
+<span id="cb3-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb3-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb3-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">data =</span> l1_legs,</span>
+<span id="cb3-24"><a aria-label="24"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-25"><a aria-label="25"></a>      <span class="at">x =</span> start1,</span>
+<span id="cb3-26"><a aria-label="26"></a>      <span class="at">y =</span> start2,</span>
+<span id="cb3-27"><a aria-label="27"></a>      <span class="at">xend =</span> end1,</span>
+<span id="cb3-28"><a aria-label="28"></a>      <span class="at">yend =</span> end2,</span>
+<span id="cb3-29"><a aria-label="29"></a>      <span class="at">linetype =</span> distance</span>
+<span id="cb3-30"><a aria-label="30"></a>    )</span>
+<span id="cb3-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
+<span id="cb3-33"><a aria-label="33"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> label),</span>
+<span id="cb3-34"><a aria-label="34"></a>    <span class="at">nudge_y =</span> <span class="fl">0.14</span></span>
+<span id="cb3-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
+<span id="cb3-37"><a aria-label="37"></a>    <span class="at">data =</span> l1_legs,</span>
+<span id="cb3-38"><a aria-label="38"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mid1, <span class="at">y =</span> mid2, <span class="at">label =</span> length)</span>
+<span id="cb3-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span></span>
+<span id="cb3-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb3-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-norm-metric-l1" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-norm-metric-l1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The <span class="math inline">\(\ell_{1}\)</span> distance from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> (dashed path, total <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">length</a> <span class="math inline">\(2\)</span>) and the <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distance</a> (solid diagonal, length <span class="math inline">\(\sqrt{2}\)</span>), for the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> of <a href="#/exm-norm-metric-l1" class="quarto-xref">Example&nbsp;18</a>.
+Figure&nbsp;2: The <span class="math inline">\(\ell_{1}\)</span> distance from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> (dashed path, total <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">length</a> <span class="math inline">\(2\)</span>) and the <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distance</a> (solid diagonal, length <span class="math inline">\(\sqrt{2}\)</span>), for the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> of <a href="#/exm-norm-metric-l1" class="quarto-xref">Example&nbsp;20</a>.
 </figcaption><div aria-describedby="fig-norm-metric-l1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-algebra-inner-products_files/figure-revealjs/norm-metric-l1-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The \ell_{1} distance from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} (dashed path, total length 2) and the Euclidean distance (solid diagonal, length \sqrt{2}), for the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example&nbsp;18."><img data-src="linear-algebra-inner-products_files/figure-revealjs/norm-metric-l1-plot-1.png" alt="Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1). A dashed path runs from x right to y and then up to z, each leg labeled 1; its total length 2 is the l1 distance from x to z. A solid diagonal from x straight to z is labeled square root of 2, about 1.41, the Euclidean distance." width="384"></a></p>
+<figure><p><a href="linear-algebra-inner-products_files/figure-revealjs/norm-metric-l1-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The \ell_{1} distance from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} (dashed path, total length 2) and the Euclidean distance (solid diagonal, length \sqrt{2}), for the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example&nbsp;20."><img data-src="linear-algebra-inner-products_files/figure-revealjs/norm-metric-l1-plot-1.png" alt="Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1). A dashed path runs from x right to y and then up to z, each leg labeled 1; its total length 2 is the l1 distance from x to z. A solid diagonal from x straight to z is labeled square root of 2, about 1.41, the Euclidean distance." width="384"></a></p>
 </figure>
 </div>
 </div>
@@ -1317,13 +1526,13 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \\
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) \le d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}).
 \end{gathered}
-\tag{11}\]</span></span></p>
+\tag{24}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">Euclidean norm</a> is a <a href="#/def-norm">norm</a> on <span class="math inline">\(\mathbb{R}^p\)</span>, by <a href="#/exm-norm-euclidean" class="quarto-xref">Example&nbsp;14</a>. The <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distance</a> is the distance that this norm induces, by <a href="./linear-algebra-orthogonality.html#eq-euclidean-distance">Equation&nbsp;7 in Orthogonality, Length, and Distance</a>. So <a href="#/thm-norm-metric" class="quarto-xref">Theorem&nbsp;6</a> applies.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">Euclidean norm</a> is a <a href="#/def-norm">norm</a> on <span class="math inline">\(\mathbb{R}^p\)</span>, by <a href="#/exm-norm-euclidean" class="quarto-xref">Example&nbsp;14</a>. The <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distance</a> is the distance that this norm induces, by <a href="./linear-algebra-orthogonality.html#eq-euclidean-distance">Equation&nbsp;7 in Orthogonality, Length, and Distance</a>. So <a href="#/thm-norm-metric" class="quarto-xref">Theorem&nbsp;8</a> applies.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-euclidean-distance-metric" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (Checking the metric conditions at three points)</strong></span> Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span>. The <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distances</a> between them are</p>
+<p><span class="theorem-title"><strong>Example 21 (Checking the metric conditions at three points)</strong></span> Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span>. The <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distances</a> between them are</p>
 <p><span id="eq-euclidean-distance-metric-example"><span class="math display">\[
 \begin{aligned}
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &amp;= \mathopen{}\left\lVert(-1, 0)\right\rVert\mathclose{} = 1,
@@ -1335,50 +1544,50 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &amp;= \mathopen{}\left\lVert(-1, -1)\right\rVert\mathclose{} = \sqrt{2}.
 &amp;&amp; \text{(}\href{linear-algebra-orthogonality.html#eq-euclidean-distance}{\text{Equation~7 in Orthogonality, Length, and Distance}}\text{)}
 \end{aligned}
-\tag{12}\]</span></span></p>
-<p>Swapping the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> changes the sign of each difference and not its <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">norm</a>, so <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1\)</span>, as <a href="#/cor-euclidean-distance-metric" class="quarto-xref">Corollary&nbsp;1</a> says. The <a href="#/thm-triangle-inequality">triangle inequality</a> holds strictly: <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = \sqrt{2} \approx 1.41\)</span>, which is less than <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = 2\)</span>. Going from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> through <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is longer than going straight. <a href="#/fig-euclidean-distance-metric" class="quarto-xref">Figure&nbsp;2</a> draws the three points and the <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">lengths</a> of the three sides between them.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>corners <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb3-2"><a aria-label="2"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label,</span>
-<span id="cb3-3"><a aria-label="3"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="st">"x = (0, 0)"</span>,</span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="st">"y = (1, 0)"</span>,</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="dv">1</span>, <span class="dv">1</span>, <span class="st">"z = (1, 1)"</span></span>
-<span id="cb3-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb3-7"><a aria-label="7"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb3-8"><a aria-label="8"></a>    <span class="at">x1 =</span> <span class="st">"first coordinate"</span>,</span>
-<span id="cb3-9"><a aria-label="9"></a>    <span class="at">x2 =</span> <span class="st">"second coordinate"</span></span>
-<span id="cb3-10"><a aria-label="10"></a>  )</span>
-<span id="cb3-11"><a aria-label="11"></a>sides <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="sc">~</span>start1, <span class="sc">~</span>start2, <span class="sc">~</span>end1, <span class="sc">~</span>end2, <span class="sc">~</span>mid1, <span class="sc">~</span>mid2, <span class="sc">~</span>length,</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.08</span>, <span class="st">"1"</span>,</span>
-<span id="cb3-14"><a aria-label="14"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">1.1</span>, <span class="fl">0.5</span>, <span class="st">"1"</span>,</span>
-<span id="cb3-15"><a aria-label="15"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.4</span>, <span class="fl">0.55</span>, <span class="st">"sqrt(2) = 1.41"</span></span>
-<span id="cb3-16"><a aria-label="16"></a>)</span>
-<span id="cb3-17"><a aria-label="17"></a></span>
-<span id="cb3-18"><a aria-label="18"></a>corners <span class="sc">|&gt;</span></span>
-<span id="cb3-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb3-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
-<span id="cb3-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb3-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb3-23"><a aria-label="23"></a>    <span class="at">data =</span> sides,</span>
-<span id="cb3-24"><a aria-label="24"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> start1, <span class="at">y =</span> start2, <span class="at">xend =</span> end1, <span class="at">yend =</span> end2)</span>
-<span id="cb3-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
-<span id="cb3-27"><a aria-label="27"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> label),</span>
-<span id="cb3-28"><a aria-label="28"></a>    <span class="at">nudge_y =</span> <span class="fl">0.14</span></span>
-<span id="cb3-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
-<span id="cb3-31"><a aria-label="31"></a>    <span class="at">data =</span> sides,</span>
-<span id="cb3-32"><a aria-label="32"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mid1, <span class="at">y =</span> mid2, <span class="at">label =</span> length)</span>
-<span id="cb3-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">clip =</span> <span class="st">"off"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+\tag{25}\]</span></span></p>
+<p>Swapping the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> changes the sign of each difference and not its <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">norm</a>, so <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1\)</span>, as <a href="#/cor-euclidean-distance-metric" class="quarto-xref">Corollary&nbsp;1</a> says. The <a href="#/thm-triangle-inequality">triangle inequality</a> holds strictly: <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = \sqrt{2} \approx 1.41\)</span>, which is less than <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = 2\)</span>. Going from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> through <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is longer than going straight. <a href="#/fig-euclidean-distance-metric" class="quarto-xref">Figure&nbsp;3</a> draws the three points and the <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">lengths</a> of the three sides between them.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>corners <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label,</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="st">"x = (0, 0)"</span>,</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="st">"y = (1, 0)"</span>,</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="dv">1</span>, <span class="dv">1</span>, <span class="st">"z = (1, 1)"</span></span>
+<span id="cb4-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a aria-label="7"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb4-8"><a aria-label="8"></a>    <span class="at">x1 =</span> <span class="st">"first coordinate"</span>,</span>
+<span id="cb4-9"><a aria-label="9"></a>    <span class="at">x2 =</span> <span class="st">"second coordinate"</span></span>
+<span id="cb4-10"><a aria-label="10"></a>  )</span>
+<span id="cb4-11"><a aria-label="11"></a>sides <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="sc">~</span>start1, <span class="sc">~</span>start2, <span class="sc">~</span>end1, <span class="sc">~</span>end2, <span class="sc">~</span>mid1, <span class="sc">~</span>mid2, <span class="sc">~</span>length,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.08</span>, <span class="st">"1"</span>,</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">1.1</span>, <span class="fl">0.5</span>, <span class="st">"1"</span>,</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.4</span>, <span class="fl">0.55</span>, <span class="st">"sqrt(2) = 1.41"</span></span>
+<span id="cb4-16"><a aria-label="16"></a>)</span>
+<span id="cb4-17"><a aria-label="17"></a></span>
+<span id="cb4-18"><a aria-label="18"></a>corners <span class="sc">|&gt;</span></span>
+<span id="cb4-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb4-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb4-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb4-23"><a aria-label="23"></a>    <span class="at">data =</span> sides,</span>
+<span id="cb4-24"><a aria-label="24"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> start1, <span class="at">y =</span> start2, <span class="at">xend =</span> end1, <span class="at">yend =</span> end2)</span>
+<span id="cb4-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
+<span id="cb4-27"><a aria-label="27"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> label),</span>
+<span id="cb4-28"><a aria-label="28"></a>    <span class="at">nudge_y =</span> <span class="fl">0.14</span></span>
+<span id="cb4-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
+<span id="cb4-31"><a aria-label="31"></a>    <span class="at">data =</span> sides,</span>
+<span id="cb4-32"><a aria-label="32"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mid1, <span class="at">y =</span> mid2, <span class="at">label =</span> length)</span>
+<span id="cb4-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">clip =</span> <span class="st">"off"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-euclidean-distance-metric" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-euclidean-distance-metric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distances</a> between the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> of <a href="#/exm-euclidean-distance-metric" class="quarto-xref">Example&nbsp;19</a>. The straight side from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> is shorter than the side from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and the side from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> together.
+Figure&nbsp;3: The <a href="./linear-algebra-orthogonality.html#def-euclidean-distance">Euclidean distances</a> between the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> of <a href="#/exm-euclidean-distance-metric" class="quarto-xref">Example&nbsp;21</a>. The straight side from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> is shorter than the side from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and the side from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> together.
 </figcaption><div aria-describedby="fig-euclidean-distance-metric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-algebra-inner-products_files/figure-revealjs/euclidean-distance-metric-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The Euclidean distances between the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example&nbsp;19. The straight side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} is shorter than the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} together."><img data-src="linear-algebra-inner-products_files/figure-revealjs/euclidean-distance-metric-plot-1.png" alt="A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and z at (1, 1). The side from x to y and the side from y to z are labeled 1. The diagonal side from x to z is labeled square root of 2, about 1.41, which is shorter than the two other sides together." width="384"></a></p>
+<figure><p><a href="linear-algebra-inner-products_files/figure-revealjs/euclidean-distance-metric-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The Euclidean distances between the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example&nbsp;21. The straight side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} is shorter than the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} together."><img data-src="linear-algebra-inner-products_files/figure-revealjs/euclidean-distance-metric-plot-1.png" alt="A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and z at (1, 1). The side from x to y and the side from y to z are labeled 1. The diagonal side from x to z is labeled square root of 2, about 1.41, which is shorter than the two other sides together." width="384"></a></p>
 </figure>
 </div>
 </div>
