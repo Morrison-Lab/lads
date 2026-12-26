@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Affine subspaces and half-spaces
 
@@ -33,7 +33,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > $$\begin{aligned}
 > (0, 1) + c\,(1, 0)
 > &= (0 + c,\; 1 + 0)
-> && \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~11 in Vectors}}\text{)}
 > \\
 > &= (c, 1),
 > && \text{(add)}
@@ -343,7 +343,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >   $$\begin{aligned}
 >   \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot (1 - t, t) + \beta_{0}
 >   &= (1 - t) + t- 1
->   && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+>   && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 >   \\
 >   &= 0,
 >   && \text{(arithmetic)}
@@ -456,7 +456,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > && \text{(as in the proof of }\href{#thm-parametric-hyperplane}{\text{Theorem~4}}\text{)}
 > \\
 > &= -(1 \cdot 0 + 1 \cdot 1)
-> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 > \\
 > &= -1.
 > && \text{(arithmetic)}

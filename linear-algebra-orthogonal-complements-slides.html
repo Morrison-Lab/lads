@@ -287,7 +287,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 20:05:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 06:46:22 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -316,10 +316,10 @@
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot (a\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})
 &amp;= \sum_{i=1}^px_i\,(a\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})_i
-&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 \\
 &amp;= \sum_{i=1}^px_i\,(a u_i + b w_i)
-&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~11 in Vectors}}\text{)}
 \\
 &amp;= \sum_{i=1}^p\mathopen{}\left(x_i a u_i + x_i b w_i\right)\mathclose{}
 &amp;&amp; \text{(distribute each } x_i \text{)}
@@ -334,7 +334,7 @@
 &amp;&amp; \text{(factor } a \text{ and } b \text{ out of the sums)}
 \\
 &amp;= a\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}) + b\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}).
-&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 \end{aligned}
 \]</span></span></p>
 <p><strong>First slot.</strong></p>
@@ -613,7 +613,7 @@ u_1 &amp;= u_2 \\
 &amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
-&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 \end{aligned}
 \]</span></span></p>
 <p>So <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathcal{N}({\mathbf{A}}^{\top})\)</span> (<a href="./linear-algebra-column-null-space.html#def-null-space">Definition&nbsp;3 in Column Space and Null Space</a>) exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 0\)</span> for every column <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j\)</span>.</p>
@@ -623,7 +623,7 @@ u_1 &amp;= u_2 \\
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 &amp;= \sum_{i=1}^{m} (\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})_i\, x_i
-&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 \\
 &amp;= \sum_{i=1}^{m} \mathopen{}\left(\sum_{j=1}^na_{ij} z_j\right)\mathclose{}\, x_i
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
@@ -638,7 +638,7 @@ u_1 &amp;= u_2 \\
 &amp;&amp; \text{(commute, then factor } z_j \text{ out of the inner sum)}
 \\
 &amp;= \sum_{j=1}^nz_j\, (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 \\
 &amp;= \sum_{j=1}^nz_j \cdot 0
 &amp;&amp; \text{(each } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 0 \text{)}
@@ -661,7 +661,7 @@ u_1 &amp;= u_2 \\
 &amp;&amp; \text{(}\href{#thm-dot-linear}{\text{Theorem~1}}\text{, special case } b = 0 \text{, first slot)}
 \\
 &amp;= c\,(-3 + 3)
-&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 \\
 &amp;= 0.
 &amp;&amp; \text{(arithmetic)}
@@ -1001,7 +1001,7 @@ a &amp;= c \\
 &amp;&amp; \text{(}\href{#thm-dot-linear}{\text{Theorem~1}}\text{)}
 \\
 &amp;= 1 \cdot 1 + (-t) \cdot 9
-&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 \\
 &amp;= 1 - 9t,
 &amp;&amp; \text{(arithmetic)}

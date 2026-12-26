@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Maps that preserve an operation
 
@@ -194,7 +194,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > $$\begin{aligned}
 > f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 > &= 3 (x_1 + y_1) - (x_2 + y_2)
-> && \text{(}\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~11 in Vectors}}\text{)}
 > \\&= (3 x_1 - x_2) + (3 y_1 - y_2)
 > && \text{(rearranging the terms)}
 > \\&= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
@@ -294,7 +294,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > &= \sum_{j=1}^pa_{ij} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})_j
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\&= \sum_{j=1}^pa_{ij} (x_j + y_j)
-> && \text{(}\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~11 in Vectors}}\text{)}
 > \\&= \sum_{j=1}^p(a_{ij} x_j + a_{ij} y_j)
 > && \text{(multiplication distributes over addition)}
 > \\&= \sum_{j=1}^pa_{ij} x_j + \sum_{j=1}^pa_{ij} y_j
@@ -302,7 +302,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > \\&= (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_i + (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})_i
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\&= (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})_i
-> && \text{(}\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~11 in Vectors}}\text{)}
 > \end{aligned}$$
 >
 > and homogeneity:
@@ -413,7 +413,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$$
 >
-> Column $j$ of $\mathbf{A}$ is $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)$, the value of $f$ at the $j$th indicator vector ([Definition 21 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)); that is, $a_{ij} = \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i$.
+> Column $j$ of $\mathbf{A}$ is $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)$, the value of $f$ at the $j$th indicator vector ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)); that is, $a_{ij} = \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i$.
 
 > **NOTE:**
 >
@@ -432,7 +432,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > $$\begin{aligned}
 > \mathopen{}\left(\sum_{j=1}^px_j f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i
 > &= \sum_{j=1}^px_j \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i
-> && \text{(}\href{linear-algebra-vectors.html#def-linear-combination}{\text{Definition~11 in Vectors}}\text{, entry by entry)}
+> && \text{(}\href{linear-algebra-vectors.html#def-linear-combination}{\text{Definition~13 in Vectors}}\text{, entry by entry)}
 > \\&= \sum_{j=1}^px_j a_{ij}
 > && \text{(definition of } \mathbf{A} \text{)}
 > \\&= \sum_{j=1}^pa_{ij} x_j
@@ -450,7 +450,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > \\&= \sum_{k=1}^{p} b_{ik} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)_k
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 > \\&= b_{ij} \cdot 1 + \sum_{k \neq j} b_{ik} \cdot 0
-> && \text{(}\href{linear-algebra-vectors.html#def-indicator-vector}{\text{Definition~21 in Vectors}}\text{, splitting off the } k = j \text{ term)}
+> && \text{(}\href{linear-algebra-vectors.html#def-indicator-vector}{\text{Definition~23 in Vectors}}\text{, splitting off the } k = j \text{ term)}
 > \\&= b_{ij} + 0
 > && \text{(times } 1 \text{ changes nothing; times } 0 \text{ gives } 0 \text{)}
 > \\&= b_{ij}

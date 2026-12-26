@@ -3714,6 +3714,26 @@
    "position": 0
   },
   {
+   "id": "lads/linear-algebra-vectors#def-array",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-array",
+   "kind": "def",
+   "title": "Array",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-array-index",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-array-index",
+   "kind": "def",
+   "title": "Index of an entry",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "lads/linear-algebra-vectors#def-column-vector",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -3721,7 +3741,7 @@
    "kind": "def",
    "title": "Column vector",
    "external": false,
-   "position": 0
+   "position": 2
   },
   {
    "id": "lads/linear-algebra-vectors#def-dot-product",
@@ -3731,7 +3751,7 @@
    "kind": "def",
    "title": "Dot product",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "lads/linear-algebra-vectors#def-harmonic-mean",
@@ -3741,7 +3761,7 @@
    "kind": "def",
    "title": "Harmonic mean",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "lads/linear-algebra-vectors#def-indicator-vector",
@@ -3751,7 +3771,7 @@
    "kind": "def",
    "title": "Indicator vector, standard basis vector",
    "external": false,
-   "position": 22
+   "position": 24
   },
   {
    "id": "lads/linear-algebra-vectors#def-lincom-coefficient",
@@ -3761,7 +3781,7 @@
    "kind": "def",
    "title": "Coefficients of a linear combination",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "lads/linear-algebra-vectors#def-linear-combination",
@@ -3771,7 +3791,7 @@
    "kind": "def",
    "title": "Linear combination",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "lads/linear-algebra-vectors#def-mean",
@@ -3781,7 +3801,7 @@
    "kind": "def",
    "title": "Mean, average",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "lads/linear-algebra-vectors#def-ones-vector",
@@ -3791,7 +3811,7 @@
    "kind": "def",
    "title": "Ones vector",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "lads/linear-algebra-vectors#def-real-coordinate-space",
@@ -3801,7 +3821,7 @@
    "kind": "def",
    "title": "The set $\\reals^p$",
    "external": false,
-   "position": 1
+   "position": 3
   },
   {
    "id": "lads/linear-algebra-vectors#def-real-vector-valued",
@@ -3811,7 +3831,7 @@
    "kind": "def",
    "title": "Real-valued function, scalar-valued function",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "lads/linear-algebra-vectors#def-scalar",
@@ -3821,7 +3841,7 @@
    "kind": "def",
    "title": "Scalar",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "lads/linear-algebra-vectors#def-sparse-vector",
@@ -3831,7 +3851,7 @@
    "kind": "def",
    "title": "$k$-sparse vector",
    "external": false,
-   "position": 2
+   "position": 4
   },
   {
    "id": "lads/linear-algebra-vectors#def-sparsity",
@@ -3841,7 +3861,7 @@
    "kind": "def",
    "title": "Sparsity",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "lads/linear-algebra-vectors#def-sum-of-elements",
@@ -3851,7 +3871,7 @@
    "kind": "def",
    "title": "Sum of the elements of a vector",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "lads/linear-algebra-vectors#def-transpose",
@@ -3861,7 +3881,7 @@
    "kind": "def",
    "title": "Transpose",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "lads/linear-algebra-vectors#def-vector-addition",
@@ -3871,7 +3891,7 @@
    "kind": "def",
    "title": "Vector addition",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "lads/linear-algebra-vectors#def-vector-valued",
@@ -3881,7 +3901,7 @@
    "kind": "def",
    "title": "Vector-valued function",
    "external": false,
-   "position": 6
+   "position": 8
   },
   {
    "id": "lads/linear-algebra-vectors#def-weight",
@@ -3891,7 +3911,7 @@
    "kind": "def",
    "title": "Weight",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "lads/linear-algebra-vectors#def-weighted-average",
@@ -3901,7 +3921,7 @@
    "kind": "def",
    "title": "Weighted average, weighted mean",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "lads/linear-algebra-vectors#def-weighted-sum",
@@ -3911,7 +3931,7 @@
    "kind": "def",
    "title": "Weighted sum",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "lads/linear-algebra-vectors#def-zero-vector",
@@ -3921,7 +3941,7 @@
    "kind": "def",
    "title": "Zero vector",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "lads/linear-algebra-vectors#thm-indicator-selection",
@@ -3931,7 +3951,7 @@
    "kind": "thm",
    "title": "Indicator vectors select entries",
    "external": false,
-   "position": 23
+   "position": 25
   },
   {
    "id": "lads/linear-algebra-vectors#thm-lincom-symmetric",
@@ -3941,7 +3961,7 @@
    "kind": "thm",
    "title": "Dot product is symmetric",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "lads/linear-algebra-vectors#thm-standard-basis-expansion",
@@ -3951,7 +3971,7 @@
    "kind": "thm",
    "title": "A vector is a linear combination of indicator vectors",
    "external": false,
-   "position": 24
+   "position": 26
   },
   {
    "id": "lads/linear-algebra-vectors#thm-sum-dot-ones",
@@ -3961,7 +3981,7 @@
    "kind": "thm",
    "title": "The ones vector sums the entries",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "mcs/expressions-algorithms#def-closed-form-expression",
@@ -8024,6 +8044,10 @@
    "lads/linear-algebra-matrices#def-main-diagonal"
   ],
   [
+   "lads/linear-algebra-matrices#def-matrix",
+   "lads/linear-algebra-vectors#def-array"
+  ],
+  [
    "lads/linear-algebra-matrices#def-matrix-column",
    "lads/linear-algebra-matrices#def-matrix"
   ],
@@ -8046,6 +8070,14 @@
   [
    "lads/linear-algebra-matrices#def-square-matrix",
    "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-matrices#def-tensor",
+   "lads/linear-algebra-vectors#def-array"
+  ],
+  [
+   "lads/linear-algebra-matrices#def-tensor",
+   "lads/linear-algebra-vectors#def-array-index"
   ],
   [
    "lads/linear-algebra-matrices#thm-matadd-assoc",
@@ -9422,6 +9454,14 @@
   [
    "lads/linear-algebra-transposes#thm-scalar-transpose",
    "lads/linear-algebra-transposes#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-vectors#def-array-index",
+   "lads/linear-algebra-vectors#def-array"
+  ],
+  [
+   "lads/linear-algebra-vectors#def-column-vector",
+   "lads/linear-algebra-vectors#def-array"
   ],
   [
    "lads/linear-algebra-vectors#def-column-vector",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Projection onto a column space
 
@@ -238,7 +238,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > && \text{(}\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_j,
-> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 > \end{aligned}$$
 >
 > which is $1$ if $i = j$ and $0$ otherwise ([Definition 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthonormal-vectors)), so ${\mathbf{Q}}^{\top} \mathbf{Q} = \mathbf{I}_r$ ([Definition 3 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix)).
@@ -366,7 +366,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >
 > ([Theorem 3 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#thm-complement-null-space)). By the uniqueness in [Theorem 4 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#thm-orthogonal-direct-sum), $\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{P})$.
 >
-> **Part 2.** The orthogonal projection of a vector onto $\mathcal{S}$ is unique ([Definition 2](#def-orthogonal-projection)), so $\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j = \mathbf{P}_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ for each indicator vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ ([Definition 21 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)). $\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ is column $j$ of $\mathbf{P}_1$: by [Theorem 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-matvec-columns) it is the combination of the columns of $\mathbf{P}_1$ with coefficients the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$, which are $1$ in place $j$ and $0$ elsewhere ([Definition 21 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)). Likewise for $\mathbf{P}_2$, so the two matrices have the same columns.
+> **Part 2.** The orthogonal projection of a vector onto $\mathcal{S}$ is unique ([Definition 2](#def-orthogonal-projection)), so $\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j = \mathbf{P}_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ for each indicator vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)). $\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ is column $j$ of $\mathbf{P}_1$: by [Theorem 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-matvec-columns) it is the combination of the columns of $\mathbf{P}_1$ with coefficients the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$, which are $1$ in place $j$ and $0$ elsewhere ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)). Likewise for $\mathbf{P}_2$, so the two matrices have the same columns.
 
 > **NOTE:**
 >

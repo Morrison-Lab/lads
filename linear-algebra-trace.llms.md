@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 The trace of a square matrix
 
@@ -386,7 +386,7 @@ Banerjee and Roy [\[2, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 
 > **NOTE:**
 >
-> *Remark 2* (The matrix inner product as a dot product). [Theorem 3](#thm-matrix-inner-product-entries) says that the matrix inner product is the dot product ([Definition 10 in Vectors](linear-algebra-vectors.llms.md#def-dot-product)) of the two matrices’ entries, each listed as one vector of length $np$, with both matrices’ entries listed in the same order.
+> *Remark 2* (The matrix inner product as a dot product). [Theorem 3](#thm-matrix-inner-product-entries) says that the matrix inner product is the dot product ([Definition 12 in Vectors](linear-algebra-vectors.llms.md#def-dot-product)) of the two matrices’ entries, each listed as one vector of length $np$, with both matrices’ entries listed in the same order.
 >
 > For example, listing the entries of $\mathbf{A}$ and $\mathbf{B}$ in [Example 6](#exm-matrix-inner-product) row by row gives $(1, 2, 3, 4)$ and $(0, 1, -1, 2)$, and
 >

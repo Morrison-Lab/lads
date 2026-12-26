@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Inner products
 
@@ -82,7 +82,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Inner product space)** A **real inner product space** [\[1\]](#ref-wikipedia_inner_product_space) is a pair $(V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})$ of a real vector space $V$ and an inner product ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$ on it, a function with the four properties of [Definition 5](#def-inner-product). We say that $V$ is **equipped with** that inner product: the inner product is part of the data of the space, so the same set of vectors with a different inner product is a different inner product space. [Definition 5](#def-inner-product) states the properties for $V = \mathbb{R}^p$ ([Definition 2 in Vectors](linear-algebra-vectors.llms.md#def-real-coordinate-space)), and the same four properties define an inner product on other real vector spaces, such as spaces of matrices or functions.
+> **Definition 6 (Inner product space)** A **real inner product space** [\[1\]](#ref-wikipedia_inner_product_space) is a pair $(V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})$ of a real vector space $V$ and an inner product ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$ on it, a function with the four properties of [Definition 5](#def-inner-product). We say that $V$ is **equipped with** that inner product: the inner product is part of the data of the space, so the same set of vectors with a different inner product is a different inner product space. [Definition 5](#def-inner-product) states the properties for $V = \mathbb{R}^p$ ([Definition 4 in Vectors](linear-algebra-vectors.llms.md#def-real-coordinate-space)), and the same four properties define an inner product on other real vector spaces, such as spaces of matrices or functions.
 
 > **NOTE:**
 >
@@ -116,7 +116,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > && \text{(definition of } {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} \text{)}
 > \\
 > &= \sum_{i=1}^pc_i\,(a x_i + b y_i)\,z_i
-> && \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~11 in Vectors}}\text{)}
 > \\
 > &= \sum_{i=1}^p\mathopen{}\left(a\,c_i x_i z_i + b\,c_i y_i z_i\right)\mathclose{}
 > && \text{(distribute, and commute the factors in each product)}

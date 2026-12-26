@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Bases and dimension
 
@@ -127,7 +127,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > $$\begin{aligned}
 > 3\,(1, 0) + 1\,(1, 1)
 > &= (3 + 1,\; 0 + 1)
-> && \text{(}\href{linear-algebra-vectors.html#def-linear-combination}{\text{Definition~11 in Vectors}}\text{, entry by entry)}
+> && \text{(}\href{linear-algebra-vectors.html#def-linear-combination}{\text{Definition~13 in Vectors}}\text{, entry by entry)}
 > \\
 > &= (4, 1).
 > && \text{(add)}
@@ -212,7 +212,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > **Example 6 (The dimensions of some subspaces)**  
 >
 > - $\dim(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}) = 0$, by the convention in [Definition 4](#def-dimension).
-> - $\dim(\mathbb{R}^2) = 2$, by [Example 1](#exm-basis). More generally, $\dim(\mathbb{R}^p) = p$: the indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 21 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)) are linearly independent, since $c_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + \cdots + c_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p = (c_1, \ldots, c_p)$, which is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_p$ only if every $c_i = 0$; and they span $\mathbb{R}^p$, since any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + \cdots + x_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$.
+> - $\dim(\mathbb{R}^2) = 2$, by [Example 1](#exm-basis). More generally, $\dim(\mathbb{R}^p) = p$: the indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)) are linearly independent, since $c_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + \cdots + c_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p = (c_1, \ldots, c_p)$, which is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_p$ only if every $c_i = 0$; and they span $\mathbb{R}^p$, since any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + \cdots + x_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$.
 > - The line in [Example 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-subspace) has dimension $1$: the single vector $(1, 2)$ is linearly independent and spans the line.
 > - The plane $z = 0$ in [Example 8 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-span) has dimension $2$, with basis $(1, 0, 0), (0, 1, 0)$.
 

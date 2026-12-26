@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Entries of a matrix product
 
@@ -531,7 +531,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Each entry is a dot product). Matrix-vector multiplication extends the dot product ([Definition 10 in Vectors](linear-algebra-vectors.llms.md#def-dot-product)): entry $i$ of $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the dot product of row $i$ of $\mathbf{A}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. For example,
+> *Remark 3* (Each entry is a dot product). Matrix-vector multiplication extends the dot product ([Definition 12 in Vectors](linear-algebra-vectors.llms.md#def-dot-product)): entry $i$ of $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the dot product of row $i$ of $\mathbf{A}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. For example,
 >
 > $$\begin{aligned}
 > \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}

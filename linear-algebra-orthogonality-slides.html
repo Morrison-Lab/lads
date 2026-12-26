@@ -351,11 +351,11 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 20:05:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 06:46:22 (PST)</p>
 </section><section class="slide level2"></section><section id="orthogonal-vectors" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Orthogonal vectors</h2>
 </section><section class="slide level2"><div id="def-orthogonal-vectors" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Orthogonal vectors)</strong></span> Two vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> of the same length are <strong>orthogonal</strong> <span class="citation" data-cites="wikipedia_orthogonality"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> (written <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>) if their dot product (<a href="./linear-algebra-vectors.html#def-dot-product">Definition&nbsp;10 in Vectors</a>) is zero:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Orthogonal vectors)</strong></span> Two vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> of the same length are <strong>orthogonal</strong> <span class="citation" data-cites="wikipedia_orthogonality"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> (written <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>) if their dot product (<a href="./linear-algebra-vectors.html#def-dot-product">Definition&nbsp;12 in Vectors</a>) is zero:</p>
 <p><span id="eqn-80e26644" class="equation-anchor-auto"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\iff \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 0\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-orthogonal-perpendicular" class="proof remark">
@@ -395,7 +395,7 @@
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>By <a href="#/def-orthogonal-vectors" class="quarto-xref">Definition&nbsp;1</a>, solve <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 0\)</span> for <span class="math inline">\(c\)</span>, using <a href="./linear-algebra-vectors.html#def-dot-product">Definition&nbsp;10 in Vectors</a>.</p>
+<p>By <a href="#/def-orthogonal-vectors" class="quarto-xref">Definition&nbsp;1</a>, solve <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 0\)</span> for <span class="math inline">\(c\)</span>, using <a href="./linear-algebra-vectors.html#def-dot-product">Definition&nbsp;12 in Vectors</a>.</p>
 </div>
 </div>
 </div>
@@ -409,7 +409,7 @@
 &amp;&amp; \text{(}\href{#def-orthogonal-vectors}{\text{Definition~1}}\text{)}
 \\
 &amp;= 2 \cdot 1 + c \cdot 3 + 1 \cdot(-5)
-&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 \\
 &amp;= 3c - 3,
 &amp;&amp; \text{(multiply and collect terms)}
@@ -898,7 +898,7 @@ Figure&nbsp;3: The <a href="#/def-ellipse">ellipse</a> with foci <span class="ma
 \end{cases}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-indicator-orthonormal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Indicator vectors are orthonormal)</strong></span> The indicator vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p\)</span> (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;21 in Vectors</a>) form an orthonormal set. By <a href="./linear-algebra-vectors.html#thm-indicator-selection">Theorem&nbsp;3 in Vectors</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> is entry <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, which is <span class="math inline">\(1\)</span> if <span class="math inline">\(i = j\)</span> and <span class="math inline">\(0\)</span> if <span class="math inline">\(i \neq j\)</span>. For <span class="math inline">\(p = 2\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 8 (Indicator vectors are orthonormal)</strong></span> The indicator vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p\)</span> (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;23 in Vectors</a>) form an orthonormal set. By <a href="./linear-algebra-vectors.html#thm-indicator-selection">Theorem&nbsp;3 in Vectors</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> is entry <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, which is <span class="math inline">\(1\)</span> if <span class="math inline">\(i = j\)</span> and <span class="math inline">\(0\)</span> if <span class="math inline">\(i \neq j\)</span>. For <span class="math inline">\(p = 2\)</span>:</p>
 <p><span id="eqn-7c03f4c7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 &amp;= 1 \cdot 1 + 0 \cdot 0 \\

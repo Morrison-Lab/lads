@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Orthonormal bases and Gram-Schmidt
 
@@ -26,7 +26,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathopen{}\left(\sum_{j=1}^{k} c_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
 > &= \sum_{i=1}^px_i \sum_{j=1}^{k} c_j u_{ji}
-> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{, }\href{linear-algebra-vectors.html#def-linear-combination}{\text{Definition~11 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{, }\href{linear-algebra-vectors.html#def-linear-combination}{\text{Definition~13 in Vectors}}\text{)}
 > \\
 > &= \sum_{i=1}^p\sum_{j=1}^{k} x_i c_j u_{ji}
 > && \text{(distribute each } x_i \text{ over the inner sum)}
@@ -41,7 +41,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > && \text{(factor } c_j \text{ out of the inner sum)}
 > \\
 > &= \sum_{j=1}^{k} c_j\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j).
-> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~12 in Vectors}}\text{)}
 > \end{aligned}$$
 
 > **NOTE:**

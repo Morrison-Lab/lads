@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Column vectors
 
@@ -34,7 +44,67 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Column vector)** A **column vector** [\[1\]](#ref-wikipedia_row_and_column_vectors) of length $p$ is an ordered list of $p$ [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), written vertically as a $p \times 1$ array:
+> **Definition 1 (Array)**  
+>
+> An **array** is an arrangement of [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) entries, with each entry’s position given by the same number of [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) [\[1\]](#ref-wikipedia_array), [\[2\]](#ref-wiktionary_array).
+
+> **NOTE:**
+>
+> **Definition 2 (Index of an entry)**  
+>
+> The **indices** (singular: **index**) of an entry of an [array](#def-array) are the [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) that give its position [\[1\]](#ref-wikipedia_array).
+
+> **NOTE:**
+>
+> **Example 1 (An array with one index and an array with two)** The three sale prices \$4, \$7, and \$1, in that order, are an [array](#def-array) with one [index](#def-array-index): the entry with index $2$ is $7$.
+>
+> The array in [Figure 1](#fig-array) has two [indices](#def-array-index). The first counts down from the top, and the second counts across from the left. The entry with indices $2$ and $3$ is $9$, and the entry with indices $1$ and $2$ is $5$.
+>
+> Show code
+>
+> ``` downlit
+> array_cells <- tibble::tribble(
+>   ~from_top, ~from_left, ~entry, ~indices,
+>   1, 1, 8, "(1, 1)",
+>   1, 2, 5, "(1, 2)",
+>   1, 3, 2, "(1, 3)",
+>   2, 1, 3, "(2, 1)",
+>   2, 2, 6, "(2, 2)",
+>   2, 3, 9, "(2, 3)"
+> ) |>
+>   labelled::set_variable_labels(
+>     from_top = "First index",
+>     from_left = "Second index"
+>   )
+> array_entry_aes <- ggplot2::aes(label = entry)
+> array_index_aes <- ggplot2::aes(label = indices)
+> array_rows <- c(1, 2)
+>
+> array_cells |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = from_left, y = from_top) +
+>   ggplot2::geom_tile(fill = "white", colour = "black") +
+>   ggplot2::geom_text(array_entry_aes, size = 8, nudge_y = -0.1) +
+>   ggplot2::geom_text(
+>     array_index_aes,
+>     size = 4,
+>     nudge_y = 0.3,
+>     colour = "grey30"
+>   ) +
+>   ggplot2::scale_y_reverse(
+>     breaks = array_rows # check-unexplained-choices: allow
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A grid of cells, two high and three wide. The top cells hold 8, 5, and 2, and the bottom cells hold 3, 6, and 9. Each cell also shows its indices, from (1, 1) at the top left to (2, 3) at the bottom right.](linear-algebra-vectors_files/figure-html/fig-array-1.png)](linear-algebra-vectors_files/figure-html/fig-array-1.png "Figure 1: An array of six numbers. The small text in each cell gives the two indices of the entry: its position from the top, and then its position from the left.")
+> >
+> > Figure 1: An array of six numbers. The small text in each cell gives the two indices of the entry: its position from the top, and then its position from the left.
+
+> **NOTE:**
+>
+> **Definition 3 (Column vector)** A **column vector** [\[3\]](#ref-wikipedia_row_and_column_vectors) of length $p$ is an ordered list of $p$ [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), written vertically as a $p \times 1$ [array](#def-array):
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}=
 > \begin{bmatrix}
@@ -69,7 +139,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >
 > > **TIP:**
 > >
-> > In [Definition 1](#def-column-vector), $x_i$ is the entry in position $i$, counting from the top.
+> > In [Definition 3](#def-column-vector), $x_i$ is the entry in position $i$, counting from the top.
 
 > **NOTE:**
 >
@@ -77,7 +147,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (The set** $\mathbb{R}^p$) For a [positive integer](https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer) $p$, $\mathbb{R}^p$ is the set of all [column vectors](#def-column-vector) of length $p$ whose entries are [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+> **Definition 4 (The set** $\mathbb{R}^p$) For a [positive integer](https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer) $p$, $\mathbb{R}^p$ is the set of all [column vectors](#def-column-vector) of length $p$ whose entries are [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
 
 > **NOTE:**
 >
@@ -93,19 +163,19 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >
 > > **TIP:**
 > >
-> > [Definition 2](#def-real-coordinate-space) has two conditions: the number of entries of the [column vector](#def-column-vector), and the kind of number in each entry.
+> > [Definition 4](#def-real-coordinate-space) has two conditions: the number of entries of the [column vector](#def-column-vector), and the kind of number in each entry.
 
 > **NOTE:**
 >
-> *Solution 3*. Yes. $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is a [column vector](#def-column-vector) with $3$ entries, and each of $\sqrt{2}$, $\pi$ and $-1$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathbb{R}^3$ by [Definition 2](#def-real-coordinate-space).
+> *Solution 3*. Yes. $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is a [column vector](#def-column-vector) with $3$ entries, and each of $\sqrt{2}$, $\pi$ and $-1$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathbb{R}^3$ by [Definition 4](#def-real-coordinate-space).
 
 > **NOTE:**
 >
-> **Definition 3 (**$k$-sparse vector) For a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in $\mathbb{R}^p$ and a whole number $k \le p$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $k$-sparse if at most $k$ of its $p$ entries are nonzero.
+> **Definition 5 (**$k$-sparse vector) For a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in $\mathbb{R}^p$ and a whole number $k \le p$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $k$-sparse if at most $k$ of its $p$ entries are nonzero.
 
 > **NOTE:**
 >
-> **Example 1 (A** $2$-sparse vector) Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 3, 0, 0, -1)}^{\top} \in \mathbb{R}^5$. It has two nonzero entries, $x_2 = 3$ and $x_5 = -1$, so it is $2$-sparse. It is also $3$-sparse, $4$-sparse and $5$-sparse, since “at most $k$” allows fewer. It is not $1$-sparse, because two of its entries are nonzero. [Figure 1](#fig-sparse-vector) draws each entry as a stem from zero.
+> **Example 2 (A** $2$-sparse vector) Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 3, 0, 0, -1)}^{\top} \in \mathbb{R}^5$. It has two nonzero entries, $x_2 = 3$ and $x_5 = -1$, so it is $2$-sparse. It is also $3$-sparse, $4$-sparse and $5$-sparse, since “at most $k$” allows fewer. It is not $1$-sparse, because two of its entries are nonzero. [Figure 2](#fig-sparse-vector) draws each entry as a stem from zero.
 >
 > > **NOTE:**
 > >
@@ -126,27 +196,27 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > >   ggplot2::labs(x = "entry position", y = "entry value")
 > > ```
 > >
-> > [![Stem plot of the five entries of the vector (0, 3, 0, 0, -1) against their positions 1 to 5. Only position 2, with a stem up to 3, and position 5, with a stem down to -1, leave the horizontal zero line; the other three entries sit on it.](linear-algebra-vectors_files/figure-html/sparse-vector-plot-1.png)](linear-algebra-vectors_files/figure-html/sparse-vector-plot-1.png "Figure 1: The entries of {(0, 3, 0, 0, -1)}^{\top}. Only two stems leave zero, so the vector is 2-sparse.")
+> > [![Stem plot of the five entries of the vector (0, 3, 0, 0, -1) against their positions 1 to 5. Only position 2, with a stem up to 3, and position 5, with a stem down to -1, leave the horizontal zero line; the other three entries sit on it.](linear-algebra-vectors_files/figure-html/sparse-vector-plot-1.png)](linear-algebra-vectors_files/figure-html/sparse-vector-plot-1.png "Figure 2: The entries of {(0, 3, 0, 0, -1)}^{\top}. Only two stems leave zero, so the vector is 2-sparse.")
 > >
-> > Figure 1: The entries of ${(0, 3, 0, 0, -1)}^{\top}$. Only two stems leave zero, so the vector is $2$-sparse.
+> > Figure 2: The entries of ${(0, 3, 0, 0, -1)}^{\top}$. Only two stems leave zero, so the vector is $2$-sparse.
 
 > **NOTE:**
 >
-> **Definition 4 (Sparsity)** The **sparsity** of a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in $\mathbb{R}^p$ [\[2\]](#ref-wikipedia_sparse_matrix) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of its $p$ entries that are zero.
+> **Definition 6 (Sparsity)** The **sparsity** of a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in $\mathbb{R}^p$ [\[4\]](#ref-wikipedia_sparse_matrix) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of its $p$ entries that are zero.
 
 > **NOTE:**
 >
-> **Example 2 (The sparsity of a** $2$-sparse vector) The vector ${(0, 3, 0, 0, -1)}^{\top}$ of [Example 1](#exm-sparse-vector) has three zero entries out of five, so its [sparsity](#def-sparsity) is $3/5$. In [Figure 1](#fig-sparse-vector), the three zero entries are the ones whose stems do not leave zero.
+> **Example 3 (The sparsity of a** $2$-sparse vector) The vector ${(0, 3, 0, 0, -1)}^{\top}$ of [Example 2](#exm-sparse-vector) has three zero entries out of five, so its [sparsity](#def-sparsity) is $3/5$. In [Figure 2](#fig-sparse-vector), the three zero entries are the ones whose stems do not leave zero.
 
 # 2 Scalars and vector-valued functions
 
 > **NOTE:**
 >
-> **Definition 5 (Scalar)** In linear algebra, a **scalar** [\[3\]](#ref-wikipedia_scalar_mathematics) is a single [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), as opposed to a vector or a matrix, which holds several numbers.
+> **Definition 7 (Scalar)** In linear algebra, a **scalar** [\[5\]](#ref-wikipedia_scalar_mathematics) is a single [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), as opposed to a vector or a matrix, which holds several numbers.
 
 > **NOTE:**
 >
-> **Example 3 (Scalars and a vector)** The numbers $5$ and $-0.2$ are scalars. The column vector $(5, -0.2)$ is not a scalar: it has $2$ entries, so it is in $\mathbb{R}^2$ ([Definition 2](#def-real-coordinate-space)), and each of its $2$ entries is a scalar.
+> **Example 4 (Scalars and a vector)** The numbers $5$ and $-0.2$ are scalars. The column vector $(5, -0.2)$ is not a scalar: it has $2$ entries, so it is in $\mathbb{R}^2$ ([Definition 4](#def-real-coordinate-space)), and each of its $2$ entries is a scalar.
 
 > **NOTE:**
 >
@@ -160,7 +230,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >
 > > **TIP:**
 > >
-> > By [Definition 5](#def-scalar), a [scalar](#def-scalar) is one [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). Count the numbers in each quantity.
+> > By [Definition 7](#def-scalar), a [scalar](#def-scalar) is one [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). Count the numbers in each quantity.
 
 > **NOTE:**
 >
@@ -168,15 +238,15 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Real-valued function, scalar-valued function)** A [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : A \to \mathbb{R}$, whose values are numbers, is **real-valued** (also called **scalar-valued**, since its values are [scalars](#def-scalar)).
+> **Definition 8 (Real-valued function, scalar-valued function)** A [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : A \to \mathbb{R}$, whose values are numbers, is **real-valued** (also called **scalar-valued**, since its values are [scalars](#def-scalar)).
 
 > **NOTE:**
 >
-> **Definition 7 (Vector-valued function)** A function $f : A \to \mathbb{R}^m$, whose values are vectors ([Definition 2](#def-real-coordinate-space)), is **vector-valued**.
+> **Definition 9 (Vector-valued function)** A function $f : A \to \mathbb{R}^m$, whose values are vectors ([Definition 4](#def-real-coordinate-space)), is **vector-valued**.
 
 > **NOTE:**
 >
-> **Example 4 (A real-valued and a vector-valued function)** On $\mathbb{R}^2$, $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1 + x_2$ is real-valued and $g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix}x_1 + x_2 \\ x_1 - x_2\end{bmatrix}$ is vector-valued:
+> **Example 5 (A real-valued and a vector-valued function)** On $\mathbb{R}^2$, $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1 + x_2$ is real-valued and $g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix}x_1 + x_2 \\ x_1 - x_2\end{bmatrix}$ is vector-valued:
 >
 > $$f\mathopen{}\left(\begin{bmatrix}3 \\ 4\end{bmatrix}\right)\mathclose{} = 3 + 4 = 7,
 > \qquad
@@ -208,7 +278,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >
 > > **TIP:**
 > >
-> > Substitute $x_1 = 2$ and $x_2 = 3$ into each entry, as in [Example 4](#exm-real-vector-valued).
+> > Substitute $x_1 = 2$ and $x_2 = 3$ into each entry, as in [Example 5](#exm-real-vector-valued).
 
 > **NOTE:**
 >
@@ -222,13 +292,13 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Transpose)** The **transpose** of a column vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the row vector with the same [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of entries, written horizontally:
+> **Definition 10 (Transpose)** The **transpose** of a column vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the row vector with the same [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of entries, written horizontally:
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \equiv \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}' \equiv [x_1,\; x_2,\; \ldots,\; x_p]$$
 
 > **NOTE:**
 >
-> **Example 5 (Transposing a column vector)** The transpose of the column vector with entries $2$, $-1$, $5$ is the row vector with the same entries:
+> **Example 6 (Transposing a column vector)** The transpose of the column vector with entries $2$, $-1$, $5$ is the row vector with the same entries:
 >
 > $${\begin{bmatrix} 2 \\ -1 \\ 5 \end{bmatrix}}^{\top}
 > = [2,\; -1,\; 5].$$
@@ -243,23 +313,23 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >
 > > **TIP:**
 > >
-> > By [Definition 8](#def-transpose), keep the entries in the same order and write them horizontally.
+> > By [Definition 10](#def-transpose), keep the entries in the same order and write them horizontally.
 
 > **NOTE:**
 >
-> *Solution 7*. By [Definition 8](#def-transpose),
+> *Solution 7*. By [Definition 10](#def-transpose),
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} = [4,\; -1,\; 0].$$
 
 > **NOTE:**
 >
-> **Definition 9 (Vector addition)** The **sum** of two column vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of the same length $p$ is the column vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of length $p$ obtained by adding entry by entry:
+> **Definition 11 (Vector addition)** The **sum** of two column vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of the same length $p$ is the column vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of length $p$ obtained by adding entry by entry:
 >
 > $$(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})_i \stackrel{\text{def}}{=}x_i + y_i, \quad i = 1, \ldots, p$$
 
 > **NOTE:**
 >
-> **Example 6 (Adding two vectors)** $$\begin{aligned}
+> **Example 7 (Adding two vectors)** $$\begin{aligned}
 > \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
 > +
 > \begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix}
@@ -283,25 +353,25 @@ Last modified: 2026-12-25 20:05:46 (PST)
 >
 > > **TIP:**
 > >
-> > Use [Definition 9](#def-vector-addition), as in [Example 6](#exm-vector-addition).
+> > Use [Definition 11](#def-vector-addition), as in [Example 7](#exm-vector-addition).
 
 > **NOTE:**
 >
-> *Solution 8*. By [Definition 9](#def-vector-addition),
+> *Solution 8*. By [Definition 11](#def-vector-addition),
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \begin{bmatrix}12 + 10 \\ 5 + 7 \\ 8 + 3\end{bmatrix} = \begin{bmatrix}22 \\ 12 \\ 11\end{bmatrix}.$$
 
 > **NOTE:**
 >
-> **Definition 10 (Dot product)** For any two real-valued vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, \ldots, y_p)$ of the same length $p$, the **dot product** of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is:
+> **Definition 12 (Dot product)** For any two real-valued vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, \ldots, y_p)$ of the same length $p$, the **dot product** of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\stackrel{\text{def}}{=}\sum_{i=1}^px_i y_i \tag{1}$$
 
 See also the definitions in:
 
-- Dobson and Barnett [\[4\]](#ref-dobson4e), Section 1.3 (equation 1.1, page 7)
+- Dobson and Barnett [\[6\]](#ref-dobson4e), Section 1.3 (equation 1.1, page 7)
 
-- Kaplan [\[5\]](#ref-mosaiccalc), chapter on vectors
+- Kaplan [\[7\]](#ref-mosaiccalc), chapter on vectors
 
 - [wikipedia](https://en.wikipedia.org/wiki/Linear_combination)
 
@@ -309,7 +379,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Example 7 (A dot product)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2, 3)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (4, 5, 6)$:
+> **Example 8 (A dot product)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2, 3)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (4, 5, 6)$:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
@@ -325,7 +395,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 11 (Linear combination)** A **linear combination** of the numbers $a_1, \ldots, a_k$ with coefficients $c_1, \ldots, c_k$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
+> **Definition 13 (Linear combination)** A **linear combination** of the numbers $a_1, \ldots, a_k$ with coefficients $c_1, \ldots, c_k$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
 >
 > $$c_1 a_1 + \cdots + c_k a_k = \sum_{i=1}^{k} c_i a_i$$
 >
@@ -333,15 +403,15 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 12 (Coefficients of a linear combination)** The numbers $c_1, \ldots, c_k$ in a linear combination ([Definition 11](#def-linear-combination)) $\sum_{i=1}^{k} c_i a_i$ are its **coefficients**.
+> **Definition 14 (Coefficients of a linear combination)** The numbers $c_1, \ldots, c_k$ in a linear combination ([Definition 13](#def-linear-combination)) $\sum_{i=1}^{k} c_i a_i$ are its **coefficients**.
 
 > **NOTE:**
 >
-> **Example 8 (Coefficients of a linear combination of numbers)** The linear combination of the numbers $4$ and $5$ with coefficients $2$ and $3$ is $2 \cdot 4 + 3 \cdot 5 = 8 + 15 = 23$.
+> **Example 9 (Coefficients of a linear combination of numbers)** The linear combination of the numbers $4$ and $5$ with coefficients $2$ and $3$ is $2 \cdot 4 + 3 \cdot 5 = 8 + 15 = 23$.
 
 > **NOTE:**
 >
-> **Definition 13 (Weighted sum)** A **weighted sum** of the [numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $a_1, \ldots, a_k$ is a [linear combination](#def-linear-combination) of them, with [coefficients](#def-lincom-coefficient) $w_1, \ldots, w_k$:
+> **Definition 15 (Weighted sum)** A **weighted sum** of the [numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $a_1, \ldots, a_k$ is a [linear combination](#def-linear-combination) of them, with [coefficients](#def-lincom-coefficient) $w_1, \ldots, w_k$:
 >
 > $$w_1 a_1 + \cdots + w_k a_k = \sum_{i=1}^{k} w_i a_i$$
 >
@@ -349,11 +419,11 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 14 (Weight)** The [coefficients](#def-lincom-coefficient) $w_1, \ldots, w_k$ of a [weighted sum](#def-weighted-sum) $\sum_{i=1}^{k} w_i a_i$ are called its **weights**. The weight $w_i$ says how much $a_i$ counts.
+> **Definition 16 (Weight)** The [coefficients](#def-lincom-coefficient) $w_1, \ldots, w_k$ of a [weighted sum](#def-weighted-sum) $\sum_{i=1}^{k} w_i a_i$ are called its **weights**. The weight $w_i$ says how much $a_i$ counts.
 
 > **NOTE:**
 >
-> **Example 9 (The total price of a shopping basket)** A basket holds $3$ items that cost $\$2$ each and $2$ items that cost $\$5$ each. The total price is the [weighted sum](#def-weighted-sum) of the prices $2$ and $5$ with [weights](#def-weight) $3$ and $2$, the count of items at each price:
+> **Example 10 (The total price of a shopping basket)** A basket holds $3$ items that cost $\$2$ each and $2$ items that cost $\$5$ each. The total price is the [weighted sum](#def-weighted-sum) of the prices $2$ and $5$ with [weights](#def-weight) $3$ and $2$, the count of items at each price:
 >
 > $$\begin{aligned}
 > 3 \cdot 2 + 2 \cdot 5
@@ -366,7 +436,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 15 (Weighted average, weighted mean)** A **weighted average** (or **weighted mean**) of the [numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $a_1, \ldots, a_k$ is a [weighted sum](#def-weighted-sum) of them whose [weights](#def-weight) $w_1, \ldots, w_k$ are non-negative and add to $1$:
+> **Definition 17 (Weighted average, weighted mean)** A **weighted average** (or **weighted mean**) of the [numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $a_1, \ldots, a_k$ is a [weighted sum](#def-weighted-sum) of them whose [weights](#def-weight) $w_1, \ldots, w_k$ are non-negative and add to $1$:
 >
 > $$\sum_{i=1}^{k} w_i a_i
 > \quad\text{with}\quad
@@ -378,7 +448,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Example 10 (A course grade)** A course grade counts the midterm for $1/4$ and the final for $3/4$. A student scores $70$ on the midterm and $90$ on the final. The [weights](#def-weight) $1/4$ and $3/4$ are non-negative and add to $1$, so the grade is a [weighted average](#def-weighted-average) of $70$ and $90$:
+> **Example 11 (A course grade)** A course grade counts the midterm for $1/4$ and the final for $3/4$. A student scores $70$ on the midterm and $90$ on the final. The [weights](#def-weight) $1/4$ and $3/4$ are non-negative and add to $1$, so the grade is a [weighted average](#def-weighted-average) of $70$ and $90$:
 >
 > $$\begin{aligned}
 > \frac{1}{4} \cdot 70 + \frac{3}{4} \cdot 90
@@ -393,11 +463,11 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Example 11 (A linear combination of two vectors)** The linear combination of ${(1, 0)}^{\top}$ and ${(0, 1)}^{\top}$ with coefficients $2$ and $3$ is ${(2 \cdot 1 + 3 \cdot 0,\ 2 \cdot 0 + 3 \cdot 1)}^{\top} = {(2, 3)}^{\top}$.
+> **Example 12 (A linear combination of two vectors)** The linear combination of ${(1, 0)}^{\top}$ and ${(0, 1)}^{\top}$ with coefficients $2$ and $3$ is ${(2 \cdot 1 + 3 \cdot 0,\ 2 \cdot 0 + 3 \cdot 1)}^{\top} = {(2, 3)}^{\top}$.
 
 > **NOTE:**
 >
-> *Remark 4* (The dot product is a linear combination). The dot product $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is a linear combination ([Definition 11](#def-linear-combination)) of the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, with coefficients $x_1, \ldots, x_p$. In [Example 7](#exm-dot-product), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 1 \cdot 4 + 2 \cdot 5 + 3 \cdot 6$ is the linear combination of $4$, $5$, and $6$ with coefficients $1$, $2$, and $3$.
+> *Remark 4* (The dot product is a linear combination). The dot product $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is a linear combination ([Definition 13](#def-linear-combination)) of the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, with coefficients $x_1, \ldots, x_p$. In [Example 8](#exm-dot-product), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 1 \cdot 4 + 2 \cdot 5 + 3 \cdot 6$ is the linear combination of $4$, $5$, and $6$ with coefficients $1$, $2$, and $3$.
 >
 > The dot product is also the standard *inner product* on $\mathbb{R}^p$; “inner product” is the general notion ([Definition 5 in Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md#def-inner-product), later in these notes), of which the dot product is one example.
 
@@ -425,7 +495,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 16 (Zero vector)** The **zero vector** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of length $p$ has all entries equal to zero:
+> **Definition 18 (Zero vector)** The **zero vector** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of length $p$ has all entries equal to zero:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}=
 > \begin{bmatrix}
@@ -437,7 +507,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> *Remark 5* (The zero vector is the additive identity). Adding the zero vector to a vector leaves it unchanged ([Definition 9](#def-vector-addition)): $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ for any vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of the same length, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is the [identity element](https://morrison-lab.github.io/mds/algebra-sums.html#def-identity-element) for [vector addition](#def-vector-addition). For example,
+> *Remark 5* (The zero vector is the additive identity). Adding the zero vector to a vector leaves it unchanged ([Definition 11](#def-vector-addition)): $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ for any vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of the same length, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is the [identity element](https://morrison-lab.github.io/mds/algebra-sums.html#def-identity-element) for [vector addition](#def-vector-addition). For example,
 >
 > $$\begin{aligned}
 > (2, -1) + (0, 0) &= (2 + 0, -1 + 0) \\
@@ -458,7 +528,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 >
 > > **TIP:**
 > >
-> > [Definition 16](#def-zero-vector) has two conditions: $3$ entries, and $0$ in every entry.
+> > [Definition 18](#def-zero-vector) has two conditions: $3$ entries, and $0$ in every entry.
 
 > **NOTE:**
 >
@@ -466,13 +536,13 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 17 (Mean, average)** The **mean** [\[6\]](#ref-wikipedia_arithmetic_mean) (or **average**) of $n$ numbers $y_1, \ldots, y_n$ is their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) divided by how many there are:
+> **Definition 19 (Mean, average)** The **mean** [\[8\]](#ref-wikipedia_arithmetic_mean) (or **average**) of $n$ numbers $y_1, \ldots, y_n$ is their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) divided by how many there are:
 >
 > $$\bar{y} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^ny_i$$
 
 > **NOTE:**
 >
-> **Example 12 (The mean of three numbers)** For $y_1 = 2$, $y_2 = -1$ and $y_3 = 5$:
+> **Example 13 (The mean of three numbers)** For $y_1 = 2$, $y_2 = -1$ and $y_3 = 5$:
 >
 > $$\begin{aligned}
 > \bar{y}
@@ -498,11 +568,11 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 >
 > > **TIP:**
 > >
-> > Use [Definition 17](#def-mean) with $n = 4$, as in [Example 12](#exm-mean).
+> > Use [Definition 19](#def-mean) with $n = 4$, as in [Example 13](#exm-mean).
 
 > **NOTE:**
 >
-> *Solution 10*. By [Definition 17](#def-mean) with $n = 4$,
+> *Solution 10*. By [Definition 19](#def-mean) with $n = 4$,
 >
 > $$\bar{y} = \frac{1}{4}\,\mathopen{}\left(3 + 7 + 10 + 12\right)\mathclose{} = \frac{32}{4} = 8,$$
 >
@@ -510,15 +580,15 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 18 (Harmonic mean)** The **harmonic mean** of two positive numbers $x$ and $y$ is the [reciprocal](https://morrison-lab.github.io/mcs/number-systems.html#def-reciprocal) of the [average](#def-mean) of their reciprocals:
+> **Definition 20 (Harmonic mean)** The **harmonic mean** of two positive numbers $x$ and $y$ is the [reciprocal](https://morrison-lab.github.io/mcs/number-systems.html#def-reciprocal) of the [average](#def-mean) of their reciprocals:
 >
 > $$H(x, y) \stackrel{\text{def}}{=}\frac{2}{\frac{1}{x} + \frac{1}{y}} \tag{2}$$
 >
-> Source: Wikipedia contributors [\[7\]](#ref-wikipedia_harmonic_mean).
+> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_harmonic_mean).
 
 > **NOTE:**
 >
-> **Example 13 (Harmonic mean of 0.5 and 1)** By [Definition 18](#def-harmonic-mean):
+> **Example 14 (Harmonic mean of 0.5 and 1)** By [Definition 20](#def-harmonic-mean):
 >
 > $$\begin{aligned}
 > H(0.5, 1)
@@ -537,7 +607,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 19 (Ones vector)** The **ones vector** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ of length $p$ has all entries equal to one:
+> **Definition 21 (Ones vector)** The **ones vector** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ of length $p$ has all entries equal to one:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} =
 > \begin{bmatrix}
@@ -557,17 +627,17 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 >
 > > **TIP:**
 > >
-> > Write out $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ with [Definition 19](#def-ones-vector), then use [Definition 9](#def-vector-addition).
+> > Write out $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ with [Definition 21](#def-ones-vector), then use [Definition 11](#def-vector-addition).
 
 > **NOTE:**
 >
-> *Solution 11*. By [Definition 19](#def-ones-vector), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} = {(1, 1, 1)}^{\top}$, so by [Definition 9](#def-vector-addition)
+> *Solution 11*. By [Definition 21](#def-ones-vector), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} = {(1, 1, 1)}^{\top}$, so by [Definition 11](#def-vector-addition)
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} = \begin{bmatrix}2 + 1 \\ 0 + 1 \\ -1 + 1\end{bmatrix} = \begin{bmatrix}3 \\ 1 \\ 0\end{bmatrix}.$$
 
 > **NOTE:**
 >
-> **Definition 20 (Sum of the elements of a vector)** The **sum of the elements** of a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its entries:
+> **Definition 22 (Sum of the elements of a vector)** The **sum of the elements** of a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its entries:
 >
 > $${s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}} \stackrel{\text{def}}{=}\sum_{i=1}^px_i.$$
 >
@@ -575,7 +645,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Example 14 (The sum of the elements of a vector with three entries)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (2, -1, 5)$,
+> **Example 15 (The sum of the elements of a vector with three entries)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (2, -1, 5)$,
 >
 > $$\begin{aligned}
 > {s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}
@@ -596,11 +666,11 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 >
 > > **TIP:**
 > >
-> > Use [Definition 20](#def-sum-of-elements) with $p = 3$, as in [Example 14](#exm-sum-of-elements).
+> > Use [Definition 22](#def-sum-of-elements) with $p = 3$, as in [Example 15](#exm-sum-of-elements).
 
 > **NOTE:**
 >
-> *Solution 12*. By [Definition 20](#def-sum-of-elements),
+> *Solution 12*. By [Definition 22](#def-sum-of-elements),
 >
 > $${s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}} = 22 + 12 + 11 = 45,$$
 >
@@ -617,29 +687,29 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 > *Proof*. $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > &= \sum_{i=1}^p1 \cdot x_i
-> && \text{(}\href{#def-dot-product}{\text{Definition~10}}\text{, with every entry of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} \text{ equal to } 1 \text{)}
+> && \text{(}\href{#def-dot-product}{\text{Definition~12}}\text{, with every entry of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} \text{ equal to } 1 \text{)}
 > \\
 > &= \sum_{i=1}^px_i
 > && \text{(multiply each entry by } 1 \text{)}
 > \\
 > &= {s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}.
-> && \text{(}\href{#def-sum-of-elements}{\text{Definition~20}}\text{)}
+> && \text{(}\href{#def-sum-of-elements}{\text{Definition~22}}\text{)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Example 15 (The ones vector applied to a vector with three entries)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (2, -1, 5)$ and the [ones vector](#def-ones-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ with three entries,
+> **Example 16 (The ones vector applied to a vector with three entries)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (2, -1, 5)$ and the [ones vector](#def-ones-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ with three entries,
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > &= 1 \cdot 2 + 1 \cdot(-1) + 1 \cdot 5
-> && \text{(}\href{#def-dot-product}{\text{Definition~10}}\text{)}
+> && \text{(}\href{#def-dot-product}{\text{Definition~12}}\text{)}
 > \\
 > &= 6,
 > && \text{(multiply and add)}
 > \end{aligned}$$
 >
-> which is ${s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}$, as in [Example 14](#exm-sum-of-elements). Dividing by $p = 3$ gives the [mean](#def-mean) of the entries, $6 / 3 = 2$.
+> which is ${s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}$, as in [Example 15](#exm-sum-of-elements). Dividing by $p = 3$ gives the [mean](#def-mean) of the entries, $6 / 3 = 2$.
 
 > **NOTE:**
 >
@@ -663,7 +733,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 21 (Indicator vector, standard basis vector)** The $j$-th **indicator vector** (or **standard basis vector** [\[8\]](#ref-wikipedia_standard_basis) ) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ of length $p$ has a $1$ in position $j$ and $0$s elsewhere:
+> **Definition 23 (Indicator vector, standard basis vector)** The $j$-th **indicator vector** (or **standard basis vector** [\[10\]](#ref-wikipedia_standard_basis) ) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ of length $p$ has a $1$ in position $j$ and $0$s elsewhere:
 >
 > $$(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)_i =
 > \begin{cases}
@@ -695,11 +765,11 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 >
 > > **TIP:**
 > >
-> > By [Definition 21](#def-indicator-vector), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2$ has a $1$ in position $2$ and $0$s elsewhere.
+> > By [Definition 23](#def-indicator-vector), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2$ has a $1$ in position $2$ and $0$s elsewhere.
 
 > **NOTE:**
 >
-> *Solution 14*. By [Definition 21](#def-indicator-vector) with $j = 2$ and $p = 4$,
+> *Solution 14*. By [Definition 23](#def-indicator-vector) with $j = 2$ and $p = 4$,
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 = \begin{bmatrix}0 \\ 1 \\ 0 \\ 0\end{bmatrix}.$$
 
@@ -747,7 +817,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Theorem 4 (A vector is a linear combination of indicator vectors)** Every vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ is the linear combination ([Definition 11](#def-linear-combination)) of the indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 21](#def-indicator-vector)) with coefficients $x_1, \ldots, x_p$:
+> **Theorem 4 (A vector is a linear combination of indicator vectors)** Every vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ is the linear combination ([Definition 13](#def-linear-combination)) of the indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 23](#def-indicator-vector)) with coefficients $x_1, \ldots, x_p$:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \sum_{j=1}^px_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$$
 
@@ -758,13 +828,13 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 > $$\begin{aligned}
 > \mathopen{}\left(\sum_{j=1}^px_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\right)\mathclose{}_i
 > &= \sum_{j=1}^px_j (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)_i
-> && \text{(}\href{#def-linear-combination}{\text{Definition~11}}\text{, entry by entry)}
+> && \text{(}\href{#def-linear-combination}{\text{Definition~13}}\text{, entry by entry)}
 > \\&= \sum_{j=1}^p
 >    \begin{cases}
 >    x_j \cdot 1 & \text{if } j = i \\
 >    x_j \cdot 0 & \text{if } j \neq i
 >    \end{cases}
-> && \text{(}\href{#def-indicator-vector}{\text{Definition~21}}\text{)}
+> && \text{(}\href{#def-indicator-vector}{\text{Definition~23}}\text{)}
 > \\&= x_i \cdot 1 + \sum_{j \neq i} x_j \cdot 0
 > && \text{(split off the } j = i \text{ term)}
 > \\&= x_i + 0
@@ -775,7 +845,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Example 16 (Expanding a vector in indicator vectors)** $$\begin{aligned}
+> **Example 17 (Expanding a vector in indicator vectors)** $$\begin{aligned}
 > \begin{bmatrix}4 \\ -1 \\ 2\end{bmatrix}
 > &= 4 \begin{bmatrix}1 \\ 0 \\ 0\end{bmatrix} + (-1) \begin{bmatrix}0 \\ 1 \\ 0\end{bmatrix} + 2 \begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix} \\
 > &= 4 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 + 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_3
@@ -791,7 +861,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 >
 > > **TIP:**
 > >
-> > Use [Theorem 4](#thm-standard-basis-expansion), as in [Example 16](#exm-standard-basis-expansion).
+> > Use [Theorem 4](#thm-standard-basis-expansion), as in [Example 17](#exm-standard-basis-expansion).
 
 > **NOTE:**
 >
@@ -801,27 +871,29 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 # Definitions on this page
 
-- [Definition 1 (Column vector)](#def-column-vector)
-- [Definition 2 (The set](#def-real-coordinate-space) $\mathbb{R}^p$)
-- [Definition 3 (](#def-sparse-vector)$k$-sparse vector)
-- [Definition 4 (Sparsity)](#def-sparsity)
-- [Definition 5 (Scalar)](#def-scalar)
-- [Definition 6 (Real-valued function, scalar-valued function)](#def-real-vector-valued)
-- [Definition 7 (Vector-valued function)](#def-vector-valued)
-- [Definition 8 (Transpose)](#def-transpose)
-- [Definition 9 (Vector addition)](#def-vector-addition)
-- [Definition 10 (Dot product)](#def-dot-product)
-- [Definition 11 (Linear combination)](#def-linear-combination)
-- [Definition 12 (Coefficients of a linear combination)](#def-lincom-coefficient)
-- [Definition 13 (Weighted sum)](#def-weighted-sum)
-- [Definition 14 (Weight)](#def-weight)
-- [Definition 15 (Weighted average, weighted mean)](#def-weighted-average)
-- [Definition 16 (Zero vector)](#def-zero-vector)
-- [Definition 17 (Mean, average)](#def-mean)
-- [Definition 18 (Harmonic mean)](#def-harmonic-mean)
-- [Definition 19 (Ones vector)](#def-ones-vector)
-- [Definition 20 (Sum of the elements of a vector)](#def-sum-of-elements)
-- [Definition 21 (Indicator vector, standard basis vector)](#def-indicator-vector)
+- [Definition 1 (Array)](#def-array)
+- [Definition 2 (Index of an entry)](#def-array-index)
+- [Definition 3 (Column vector)](#def-column-vector)
+- [Definition 4 (The set](#def-real-coordinate-space) $\mathbb{R}^p$)
+- [Definition 5 (](#def-sparse-vector)$k$-sparse vector)
+- [Definition 6 (Sparsity)](#def-sparsity)
+- [Definition 7 (Scalar)](#def-scalar)
+- [Definition 8 (Real-valued function, scalar-valued function)](#def-real-vector-valued)
+- [Definition 9 (Vector-valued function)](#def-vector-valued)
+- [Definition 10 (Transpose)](#def-transpose)
+- [Definition 11 (Vector addition)](#def-vector-addition)
+- [Definition 12 (Dot product)](#def-dot-product)
+- [Definition 13 (Linear combination)](#def-linear-combination)
+- [Definition 14 (Coefficients of a linear combination)](#def-lincom-coefficient)
+- [Definition 15 (Weighted sum)](#def-weighted-sum)
+- [Definition 16 (Weight)](#def-weight)
+- [Definition 17 (Weighted average, weighted mean)](#def-weighted-average)
+- [Definition 18 (Zero vector)](#def-zero-vector)
+- [Definition 19 (Mean, average)](#def-mean)
+- [Definition 20 (Harmonic mean)](#def-harmonic-mean)
+- [Definition 21 (Ones vector)](#def-ones-vector)
+- [Definition 22 (Sum of the elements of a vector)](#def-sum-of-elements)
+- [Definition 23 (Indicator vector, standard basis vector)](#def-indicator-vector)
 
 Back to top
 
@@ -829,32 +901,40 @@ Back to top
 
 \[1\]
 
-Wikipedia contributors, “Row and column vectors — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Row_and_column_vectors>
+Wikipedia contributors, “Array (data structure) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Array_(data_structure)>
 
 \[2\]
 
-Wikipedia contributors, “Sparse matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sparse_matrix>
+Wiktionary contributors, “Array — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/array>
 
 \[3\]
 
-Wikipedia contributors, “Scalar (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scalar_(mathematics)>
+Wikipedia contributors, “Row and column vectors — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Row_and_column_vectors>
 
 \[4\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+Wikipedia contributors, “Sparse matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sparse_matrix>
 
 \[5\]
 
-D. Kaplan, *MOSAIC calculus*. www.mosaic-web.org, 2022. Available: [www.mosaic-web.org](https://www.mosaic-web.org)
+Wikipedia contributors, “Scalar (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scalar_(mathematics)>
 
 \[6\]
 
-Wikipedia contributors, “Arithmetic mean — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Arithmetic_mean>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[7\]
 
-Wikipedia contributors, “Harmonic mean — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Harmonic_mean>
+D. Kaplan, *MOSAIC calculus*. www.mosaic-web.org, 2022. Available: [www.mosaic-web.org](https://www.mosaic-web.org)
 
 \[8\]
+
+Wikipedia contributors, “Arithmetic mean — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Arithmetic_mean>
+
+\[9\]
+
+Wikipedia contributors, “Harmonic mean — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Harmonic_mean>
+
+\[10\]
 
 Wikipedia contributors, “Standard basis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_basis>

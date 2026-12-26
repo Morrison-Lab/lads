@@ -2,15 +2,25 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-25 20:05:46 (PST)
+Last modified: 2026-12-26 06:46:21 (PST)
 
 # 1 Definition and equality of matrices
 
 > **NOTE:**
 >
-> **Definition 1 (Matrix)** A **matrix** [\[1\]](#ref-wikipedia_matrix_mathematics) of dimensions $m \times n$ is a rectangular array of $m \cdot n$ numbers, arranged in $m$ rows and $n$ columns:
+> **Definition 1 (Matrix)** A **matrix** [\[1\]](#ref-wikipedia_matrix_mathematics) of dimensions $m \times n$ is a rectangular [array](linear-algebra-vectors.llms.md#def-array) of $m \cdot n$ numbers, arranged in $m$ rows and $n$ columns:
 >
 > $$\mathbf{A} =
 > \begin{bmatrix}
@@ -236,12 +246,81 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Tensor)** A **tensor** [\[2\]](#ref-wikipedia_tensor) of order $k \ge 1$ is an array of numbers with $k$ indices, $$\mathcal{A} = \mathopen{}\left(a_{i_1 i_2 \cdots i_k}\right)\mathclose{},
-> \quad i_1 = 1, \ldots, n_1, \ \ldots, \ i_k = 1, \ldots, n_k,$$ and its dimensions are $n_1 \times n_2 \times \cdots \times n_k$.
+> **Definition 5 (Tensor)**  
+>
+> A **tensor** of order $k \ge 1$ is an [array](linear-algebra-vectors.llms.md#def-array) of numbers with $k$ [indices](linear-algebra-vectors.llms.md#def-array-index) $i_1, i_2, \ldots, i_k$ [\[2\]](#ref-wiktionary_tensor), [\[3\]](#ref-wikipedia_tensor):
+>
+> $$\mathcal{A} = \mathopen{}\left(a_{i_1 i_2 \cdots i_k}\right)\mathclose{},
+> \quad i_1 \in {\mathopen{}\left\{1, \ldots, n_1\right\}\mathclose{}}, \ \ldots, \ i_k \in {\mathopen{}\left\{1, \ldots, n_k\right\}\mathclose{}}
+> \tag{1}$$
+>
+> Such a tensor is called an $n_1 \times n_2 \times \cdots \times n_k$ tensor.
 
 > **NOTE:**
 >
-> **Example 3 (Vectors, matrices and images as tensors)** A vector of length $p$ is a tensor of order $1$, and an $m \times n$ [matrix](#def-matrix) is a tensor of order $2$. A $28 \times 28$ grayscale image is a matrix: the entry $a_{ij}$ is the brightness of the pixel in row $i$ and column $j$. A $28 \times 28$ color image stores three numbers per pixel (red, green, blue), so it is an order-3 tensor with dimensions $28 \times 28 \times 3$, and $a_{ijc}$ is the value of color channel $c$ at the pixel in row $i$ and column $j$. It has $28 \cdot 28 \cdot 3 = 2352$ entries.
+> **Example 3 (Vectors, matrices and images as tensors)**  
+>
+> A $p \times 1$ [column vector](linear-algebra-vectors.llms.md#def-column-vector) is an [array](linear-algebra-vectors.llms.md#def-array) whose second [index](linear-algebra-vectors.llms.md#def-array-index) is always $1$. Without that index, it is a [tensor](#def-tensor) of order $1$, and an $m \times n$ [matrix](#def-matrix) is a tensor of order $2$. A $28 \times 28$ grayscale image is a matrix: the entry $a_{ij}$ is the brightness of the pixel in row $i$ and column $j$. A $28 \times 28$ color image stores three numbers per pixel (red, green, blue), so it is a $28 \times 28 \times 3$ tensor, of order $3$, and $a_{ijc}$ is the value of color channel $c$ at the pixel in row $i$ and column $j$. It has $28 \cdot 28 \cdot 3 = 2352$ entries.
+>
+> [Figure 1](#fig-tensor) shows a $2 \times 3$ color image. It is a $2 \times 3 \times 3$ tensor with $18$ entries, one matrix per color channel. The pixel in row $1$ and column $2$ is orange: its red, green, and blue entries are $255$, $165$, and $0$, so $a_{122} = 165$.
+>
+> Show code
+>
+> ``` downlit
+> tensor_pixels <- tibble::tribble(
+>   ~Row, ~Column, ~red, ~green, ~blue,
+>   1, 1, 255, 0, 0,
+>   1, 2, 255, 165, 0,
+>   1, 3, 255, 255, 0,
+>   2, 1, 0, 128, 0,
+>   2, 2, 0, 0, 255,
+>   2, 3, 255, 255, 255
+> )
+> tensor_image <- tensor_pixels |>
+>   dplyr::mutate(
+>     panel = "Image",
+>     entry = NA_real_,
+>     pixel_color = rgb(red, green, blue, maxColorValue = 255)
+>   )
+> tensor_channels <- tensor_pixels |>
+>   tidyr::pivot_longer(
+>     c(red, green, blue),
+>     names_to = "channel",
+>     values_to = "entry"
+>   ) |>
+>   dplyr::mutate(
+>     channel_number = match(channel, c("red", "green", "blue")),
+>     panel = paste0("Channel ", channel_number, ": ", channel),
+>     pixel_color = "white"
+>   )
+> tensor_panels <- c(
+>   "Image", "Channel 1: red", "Channel 2: green", "Channel 3: blue"
+> )
+> tensor_cells <- tensor_image |>
+>   dplyr::bind_rows(tensor_channels) |>
+>   dplyr::mutate(panel = factor(panel, levels = tensor_panels))
+> tensor_tile_aes <- ggplot2::aes(fill = pixel_color)
+> tensor_text_aes <- ggplot2::aes(label = entry)
+> tensor_facets <- ggplot2::vars(panel)
+> tensor_rows <- c(1, 2)
+>
+> tensor_cells |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = Column, y = Row) +
+>   ggplot2::geom_tile(tensor_tile_aes, colour = "black") +
+>   ggplot2::geom_text(tensor_text_aes, na.rm = TRUE) +
+>   ggplot2::scale_fill_identity() +
+>   ggplot2::scale_y_reverse(
+>     breaks = tensor_rows # check-unexplained-choices: allow
+>   ) +
+>   ggplot2::facet_wrap(tensor_facets)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Four grids of cells, each two high and three wide. The first is the image: red, orange, and yellow pixels in the top row, and green, blue, and white pixels in the bottom row. The other three give the amounts of red, green, and blue in each pixel. Red is 255, 255, 255 in the top row and 0, 0, 255 in the bottom row. Green is 0, 165, 255 and then 128, 0, 255. Blue is 0, 0, 0 and then 0, 255, 255.](linear-algebra-matrices_files/figure-html/fig-tensor-1.png)](linear-algebra-matrices_files/figure-html/fig-tensor-1.png "Figure 1: A small color image, and the three matrices of numbers that store it. Each number is the brightness of one color in one pixel, from 0 to 255.")
+> >
+> > Figure 1: A small color image, and the three matrices of numbers that store it. Each number is the brightness of one color in one pixel, from 0 to 255.
 
 > **NOTE:**
 >
@@ -270,7 +349,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Matrix transpose)** The **transpose** [\[3\]](#ref-wikipedia_transpose) of an $m \times n$ matrix $\mathbf{A}$ is the $n \times m$ matrix ${\mathbf{A}}^{\top}$ obtained by swapping the rows and columns of $\mathbf{A}$:
+> **Definition 6 (Matrix transpose)** The **transpose** [\[4\]](#ref-wikipedia_transpose) of an $m \times n$ matrix $\mathbf{A}$ is the $n \times m$ matrix ${\mathbf{A}}^{\top}$ obtained by swapping the rows and columns of $\mathbf{A}$:
 >
 > $$({\mathbf{A}}^{\top})_{ij} = a_{ji}$$
 
@@ -307,7 +386,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Zero matrix)** The $m \times n$ **zero matrix** [\[4\]](#ref-wikipedia_zero_matrix) $\mathbf{0}_{m \times n}$ (or $\mathbf{0}$ when dimensions are clear from context) has all entries equal to zero:
+> **Definition 7 (Zero matrix)** The $m \times n$ **zero matrix** [\[5\]](#ref-wikipedia_zero_matrix) $\mathbf{0}_{m \times n}$ (or $\mathbf{0}$ when dimensions are clear from context) has all entries equal to zero:
 >
 > $$\mathbf{0}_{m \times n} =
 > \begin{bmatrix}
@@ -343,7 +422,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Matrix addition)** Two matrices $\mathbf{A}$ and $\mathbf{B}$ of the same dimensions $m \times n$ can be added element-wise; their **matrix sum** [\[5\]](#ref-wikipedia_matrix_addition) is:
+> **Definition 8 (Matrix addition)** Two matrices $\mathbf{A}$ and $\mathbf{B}$ of the same dimensions $m \times n$ can be added element-wise; their **matrix sum** [\[6\]](#ref-wikipedia_matrix_addition) is:
 >
 > $$(\mathbf{A} + \mathbf{B})_{ij} = a_{ij} + b_{ij}$$
 
@@ -537,7 +616,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Scalar multiplication)** The **scalar multiple** [\[6\]](#ref-wikipedia_scalar_multiplication) of a matrix $\mathbf{A}$ by a scalar $c$ is:
+> **Definition 9 (Scalar multiplication)** The **scalar multiple** [\[7\]](#ref-wikipedia_scalar_multiplication) of a matrix $\mathbf{A}$ by a scalar $c$ is:
 >
 > $$(c\mathbf{A})_{ij} = c \cdot a_{ij}$$
 
@@ -579,7 +658,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Square matrix)** A [matrix](#def-matrix) is **square** [\[7\]](#ref-wikipedia_square_matrix) if it has the same number of rows as columns.
+> **Definition 10 (Square matrix)** A [matrix](#def-matrix) is **square** [\[8\]](#ref-wikipedia_square_matrix) if it has the same number of rows as columns.
 
 > **NOTE:**
 >
@@ -587,7 +666,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Main diagonal)** The **main diagonal** [\[8\]](#ref-wikipedia_main_diagonal) of an $m \times n$ matrix $\mathbf{A}$ is the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of its entries $a_{11}, a_{22}, \ldots, a_{kk}$, where $k$ is the smaller of $m$ and $n$.
+> **Definition 11 (Main diagonal)** The **main diagonal** [\[9\]](#ref-wikipedia_main_diagonal) of an $m \times n$ matrix $\mathbf{A}$ is the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of its entries $a_{11}, a_{22}, \ldots, a_{kk}$, where $k$ is the smaller of $m$ and $n$.
 
 > **NOTE:**
 >
@@ -604,7 +683,7 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > - For $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, the [diagonal entries](#def-diagonal-entry) are $a_{11} = 1$ and $a_{22} = 4$, and the [off-diagonal entries](#def-off-diagonal-entry) are $a_{12} = 2$ and $a_{21} = 3$.
 > - For $\mathbf{B} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}$, which has two [rows](#def-matrix-row) and three [columns](#def-matrix-column), the [main diagonal](#def-main-diagonal) stops at the second column. The diagonal entries are $b_{11} = 1$ and $b_{22} = 5$. The other four entries, $2$, $3$, $4$, and $6$, are off-diagonal.
 >
-> [Figure 1](#fig-main-diagonal) shades the diagonal entries of both [matrices](#def-matrix).
+> [Figure 2](#fig-main-diagonal) shades the diagonal entries of both [matrices](#def-matrix).
 >
 > > **NOTE:**
 > >
@@ -657,9 +736,9 @@ Last modified: 2026-12-25 20:05:46 (PST)
 > >   )
 > > ```
 > >
-> > [![Two number grids. A has rows 1, 2 and 3, 4, and its shaded entries, 1 and 4, run from corner to corner. B has rows 1, 2, 3 and 4, 5, 6, and its shaded entries, 1 and 5, stop at the second column.](linear-algebra-matrices_files/figure-html/main-diagonal-plot-1.png)](linear-algebra-matrices_files/figure-html/main-diagonal-plot-1.png "Figure 1: The diagonal entries, shaded, are the ones whose row number equals their column number.")
+> > [![Two number grids. A has rows 1, 2 and 3, 4, and its shaded entries, 1 and 4, run from corner to corner. B has rows 1, 2, 3 and 4, 5, 6, and its shaded entries, 1 and 5, stop at the second column.](linear-algebra-matrices_files/figure-html/main-diagonal-plot-1.png)](linear-algebra-matrices_files/figure-html/main-diagonal-plot-1.png "Figure 2: The diagonal entries, shaded, are the ones whose row number equals their column number.")
 > >
-> > Figure 1: The [diagonal entries](#def-diagonal-entry), shaded, are the ones whose [row](#def-matrix-row) number equals their [column](#def-matrix-column) number.
+> > Figure 2: The [diagonal entries](#def-diagonal-entry), shaded, are the ones whose [row](#def-matrix-row) number equals their [column](#def-matrix-column) number.
 
 > **NOTE:**
 >
@@ -735,28 +814,32 @@ Wikipedia contributors, “Matrix (mathematics) — Wikipedia, the free encyclop
 
 \[2\]
 
-Wikipedia contributors, “Tensor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Tensor>
+Wiktionary contributors, “Tensor — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/tensor>
 
 \[3\]
 
-Wikipedia contributors, “Transpose — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Transpose>
+Wikipedia contributors, “Tensor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Tensor>
 
 \[4\]
 
-Wikipedia contributors, “Zero matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Zero_matrix>
+Wikipedia contributors, “Transpose — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Transpose>
 
 \[5\]
 
-Wikipedia contributors, “Matrix addition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Matrix_addition>
+Wikipedia contributors, “Zero matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Zero_matrix>
 
 \[6\]
 
-Wikipedia contributors, “Scalar multiplication — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scalar_multiplication>
+Wikipedia contributors, “Matrix addition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Matrix_addition>
 
 \[7\]
 
-Wikipedia contributors, “Square matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Square_matrix>
+Wikipedia contributors, “Scalar multiplication — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scalar_multiplication>
 
 \[8\]
+
+Wikipedia contributors, “Square matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Square_matrix>
+
+\[9\]
 
 Wikipedia contributors, “Main diagonal — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Main_diagonal>
