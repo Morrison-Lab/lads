@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file: i and j are indices -->
+
+:::{#thm-elementwise-diagonal}
+#### Multiplying by a diagonal matrix is an elementwise product
+
+For any two [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vx$ and $\vy$ in $\reals^p$,
+[multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) $\vy$ by the [diagonal matrix](#def-diagonal-matrix) that holds $\vx$ gives the [elementwise product](linear-algebra-matrix-multiplication.qmd#def-elementwise-product) of $\vx$ and $\vy$:
+
+$$\diagf{\vx}\, \vy = \vx \hadamard \vy$$ {#eq-elementwise-diagonal}
+
+where $\diagf{\vx}$ is the $p \times p$ diagonal matrix whose [diagonal entries](linear-algebra-matrices.qmd#def-diagonal-entry) are the entries of $\vx$.
+
+:::
+
+::: proof
+
+For each [row](linear-algebra-matrices.qmd#def-matrix-row) $i$,
+
+$$
+\ba
+\paren{\diagf{\vx}\, \vy}_i
+&= \sumjp \paren{\diagf{\vx}}_{ij}\, y_j
+&& \text{(definition of the matrix-vector product)}
+\\
+&= \paren{\diagf{\vx}}_{ii}\, y_i
+&& \text{(definition of a diagonal matrix)}
+\\
+&= x_i\, y_i
+&& \text{(diagonal entry } i \text{ is } x_i \text{)}
+\\
+&= \paren{\vx \hadamard \vy}_i
+&& \text{(definition of the elementwise product)}
+\ea
+$$ {#eq-elementwise-diagonal-entries}
+
+The two sides of @eq-elementwise-diagonal agree in every entry.
+
+:::

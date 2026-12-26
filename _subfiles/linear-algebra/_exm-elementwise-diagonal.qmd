@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: x and y are generic vectors, as in the theorem -->
+
+:::{#exm-elementwise-diagonal}
+#### Converting three heights to one unit
+
+Three people report their heights in different units, as 70 inches, 165 centimeters, and 1.8 meters.
+Let $\vy = (70, 165, 1.8)$ hold the reported numbers,
+and let $\vx = (2.54, 1, 100)$ hold the number of centimeters in each person's unit.
+The heights in centimeters are the [elementwise product](linear-algebra-matrix-multiplication.qmd#def-elementwise-product) $\vx \hadamard \vy$.
+By @thm-elementwise-diagonal, a [diagonal matrix](#def-diagonal-matrix) gives the same numbers:
+
+$$
+\ba
+\diagf{\vx}\, \vy
+&= \begin{bmatrix} 2.54 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 100 \end{bmatrix}
+\begin{bmatrix} 70 \\ 165 \\ 1.8 \end{bmatrix}
+&& \text{(diagonal matrix of } \vx \text{)}
+\\
+&= \vx \hadamard \vy
+&& \text{(@eq-elementwise-diagonal)}
+\\
+&= \begin{bmatrix} 2.54 \cd 70 \\ 1 \cd 165 \\ 100 \cd 1.8 \end{bmatrix}
+&& \text{(definition of the elementwise product)}
+\\
+&= \begin{bmatrix} 177.8 \\ 165 \\ 180 \end{bmatrix}
+&& \text{(multiply)}
+\ea
+$$ {#eq-heights-in-centimeters}
+
+<!-- no-figure: the example is three unit conversions, which the display shows in full -->
+
+:::

@@ -1,0 +1,5 @@
+{{< include /lads/_subfiles/linear-algebra/_def-elementwise-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-elementwise-product.qmd >}}

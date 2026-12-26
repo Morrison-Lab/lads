@@ -26,7 +26,8 @@ The linear algebra notes are split across these pages:
 - The [Matrix Multiplication](linear-algebra-matrix-multiplication.qmd) page:
   [matrix products](linear-algebra-matrix-multiplication.qmd#def-matrix-mult), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
   [identity matrices](linear-algebra-matrix-multiplication.qmd#def-identity-matrix), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
-  and [matrix-vector products](linear-algebra-matrix-multiplication.qmd#def-matvec-mult). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  [matrix-vector products](linear-algebra-matrix-multiplication.qmd#def-matvec-mult), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  and [elementwise products](linear-algebra-matrix-multiplication.qmd#def-elementwise-product). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Transposes of Sums and Products](linear-algebra-transposes.qmd) page:
   the transpose [of a sum](linear-algebra-transposes.qmd#thm-transpose-sum) <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
   and [of a product](linear-algebra-transposes.qmd#thm-transpose-product). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
