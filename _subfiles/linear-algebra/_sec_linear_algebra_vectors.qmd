@@ -13,6 +13,18 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_def-array.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-array-index.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-array.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-column-vector.qmd >}}
 
 {{< include /lads/_subfiles/linear-algebra/_note-def-column-vector.qmd >}}

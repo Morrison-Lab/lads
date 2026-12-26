@@ -1,0 +1,10 @@
+:::{#def-array-index}
+#### Index of an entry
+
+<!-- def-prose-ok: an index is named in words; def-tensor displays an entry with its indices -->
+
+The **indices** (singular: **index**) of an entry of an [array](#def-array)
+are the [positive integers](@mcs:def-positive-integer) that give its position
+[@wikipedia_array].
+
+:::
