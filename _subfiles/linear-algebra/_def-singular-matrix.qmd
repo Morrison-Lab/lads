@@ -1,7 +1,8 @@
 :::{#def-singular-matrix}
 #### Singular matrix
+<!-- def-prose-ok: the negation of invertibility, whose definition has the display -->
 
-A [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) is **singular**
+A [square matrix](#def-square-matrix) is **singular**
 if it is not [invertible](#def-invertible-matrix)
 [@wikipedia_invertible_matrix].
 

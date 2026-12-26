@@ -1,8 +1,9 @@
+<!-- check-literal-math-letters: ignore-file: f is a generic function, x and y are generic vectors and c is a scalar -->
 :::{#sol-norm-doubled}
 
 <!-- no-figure: the solution checks four properties and computes nothing to plot -->
 
-The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ has all four properties of a [norm](#def-norm):
+The [function](@mcs:def-function) $f$ has all four properties of a [norm](#def-norm):
 
 - [Positivity](#def-norm-positivity):
   $\norm{\vx} \ge 0$ by part 1 of @thm-norm-properties, so $2\,\norm{\vx} \ge 0$.
@@ -10,28 +11,46 @@ The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $
   $2\,\norm{\vx} = 0$ exactly when $\norm{\vx} = 0$,
   which by part 1 of @thm-norm-properties is exactly when $\vx = \vzero$.
 - [Absolute homogeneity](#def-norm-absolute-homogeneity):
-  for any number $c$, by part 2 of @thm-norm-properties,
+  for any number $c$,
 
   $$
   \ba
-  f(c\,\vx) &= 2\,\norm{c\,\vx} \\
-  &= 2\,\abs{c}\,\norm{\vx} \\
+  f(c\,\vx)
+  &= 2\,\norm{c\,\vx}
+  && \text{(definition of } f \text{)}
+  \\
+  &= 2\,\abs{c}\,\norm{\vx}
+  && \text{(part 2 of @thm-norm-properties)}
+  \\
+  &= \abs{c}\,\paren{2\,\norm{\vx}}
+  && \text{(reorder the factors)}
+  \\
   &= \abs{c}\,f(\vx).
+  && \text{(definition of } f \text{)}
   \ea
   $$ {#eq-norm-doubled-homogeneity}
 
 - [Subadditivity](#def-norm-subadditivity):
-  by @thm-triangle-inequality,
+  for any vectors $\vx$ and $\vy$ in $\reals^p$,
 
   $$
   \ba
-  f(\vx + \vy) &= 2\,\norm{\vx + \vy} \\
-  &\le 2\,\norm{\vx} + 2\,\norm{\vy} \\
+  f(\vx + \vy)
+  &= 2\,\norm{\vx + \vy}
+  && \text{(definition of } f \text{)}
+  \\
+  &\le 2\,\paren{\norm{\vx} + \norm{\vy}}
+  && \text{(@thm-triangle-inequality)}
+  \\
+  &= 2\,\norm{\vx} + 2\,\norm{\vy}
+  && \text{(distribute the 2)}
+  \\
   &= f(\vx) + f(\vy).
+  && \text{(definition of } f \text{)}
   \ea
   $$ {#eq-norm-doubled-subadditivity}
 
 So $\reals^p$ has more than one [norm](#def-norm),
-and naming the [vector space](linear-algebra-subspaces.qmd#def-vector-space) alone does not say how its [vectors](linear-algebra-vectors.qmd#def-column-vector) are measured.
+and naming the [vector space](#def-vector-space) alone does not say how its [vectors](#def-column-vector) are measured.
 
 :::

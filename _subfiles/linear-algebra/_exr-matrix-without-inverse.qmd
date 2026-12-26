@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: M is a generic matrix -->
 :::{#exr-matrix-without-inverse}
 #### A matrix that sends two vectors to the same place
 
@@ -8,7 +9,7 @@ Decide whether $\matr{M}$ is [invertible](#def-invertible-matrix).
 ::: {.callout-tip}
 #### Hint
 
-Compare the [products](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) of $\matr{M}$ with the [vectors](linear-algebra-vectors.qmd#def-column-vector) $(1, 0)$ and $(0, 1)$.
+Compare the [products](#def-matvec-mult) of $\matr{M}$ with the [vectors](#def-column-vector) $(1, 0)$ and $(0, 1)$.
 
 :::
 

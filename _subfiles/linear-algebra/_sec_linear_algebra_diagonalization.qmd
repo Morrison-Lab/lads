@@ -8,6 +8,10 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_exm-invertible-rank.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-eigenspace.qmd >}}
 
 {{< slidebreak >}}

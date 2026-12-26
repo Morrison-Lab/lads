@@ -1,14 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: A and M are generic matrices and x_1 and x_2 are coordinates -->
 :::{#exm-singular-matrix}
 #### A singular matrix flattens the unit square
 
-The [matrix](linear-algebra-matrices.qmd#def-matrix) $\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ is [singular](#def-singular-matrix),
+The [matrix](#def-matrix) $\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ is [singular](#def-singular-matrix),
 by @exr-matrix-without-inverse.
-The [matrix](linear-algebra-matrices.qmd#def-matrix) $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ from @exm-invertible-matrix is not.
-@fig-singular-matrix multiplies every [point](linear-algebra-vectors.qmd#def-real-coordinate-space) of the unit square by each of them. <!-- check-term-links: allow: a square here is the shape -->
+The [matrix](#def-matrix) $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ from @exm-invertible-matrix is not.
+@fig-singular-matrix multiplies every [point](#def-real-coordinate-space) of the unit square by each of them.
 $\matr{A}$ sends different points to different points,
 so its [inverse](#def-matrix-inverse) can send each one back.
 $\matr{M}$ sends $(x_1, x_2)$ to $(x_1 + x_2, x_1 + x_2)$,
-so all the points with the same [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) land together on a line,
+so all the points with the same [sum](@mds:def-summation) land together on a line,
 and nothing can tell them apart afterwards.
 
 ::: {#fig-singular-matrix}
@@ -27,22 +28,34 @@ and nothing can tell them apart afterwards.
 #|   image is a line segment from (0, 0) to (2, 2), with no area.
 #| fig-height: 3.5
 #| fig-width: 7
-square_sm <- rbind(x1 = c(0, 1, 1, 0), x2 = c(0, 0, 1, 1))
-matrices_sm <- list(
-  "Invertible matrix A" = matrix(c(2, 0, 1, 1), nrow = 2),
-  "Singular matrix M" = matrix(1, nrow = 2, ncol = 2)
+square_sm <- tibble::tribble(
+  ~x1, ~x2,
+  0, 0,
+  1, 0,
+  1, 1,
+  0, 1
 )
-images_sm <- matrices_sm |>
-  purrr::map(\(m) m %*% square_sm) |>
-  purrr::map(\(m) tibble::tibble(x1 = m[1, ], x2 = m[2, ])) |>
-  purrr::list_rbind(names_to = "matrix") |>
+image_a <- square_sm |>
+  dplyr::mutate(
+    matrix = "Invertible matrix A",
+    image_x1 = 2 * x1 + x2,
+    image_x2 = x2
+  )
+image_m <- square_sm |>
+  dplyr::mutate(
+    matrix = "Singular matrix M",
+    image_x1 = x1 + x2,
+    image_x2 = x1 + x2
+  )
+images_sm <- image_a |>
+  dplyr::bind_rows(image_m) |>
   labelled::set_variable_labels(
-    x1 = "First coordinate",
-    x2 = "Second coordinate"
+    image_x1 = "First coordinate",
+    image_x2 = "Second coordinate"
   )
 images_sm |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::aes(x = image_x1, y = image_x2) +
   ggplot2::geom_polygon(
     fill = "#0072B2",
     alpha = 0.3,
@@ -50,12 +63,12 @@ images_sm |>
     linewidth = 1
   ) +
   ggplot2::geom_polygon(
-    data = tibble::as_tibble(t(square_sm)),
+    ggplot2::aes(x = x1, y = x2),
     fill = NA,
     colour = "#D55E00",
     linetype = "dashed"
   ) +
-  ggplot2::facet_wrap(ggplot2::vars(matrix)) +
+  ggplot2::facet_wrap("matrix") +
   ggplot2::coord_fixed()
 ```
 
@@ -97,10 +110,10 @@ plt.show();
 
 :::
 
-The unit square (dashed, vermilion) and its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) (solid, blue) under $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$, <!-- check-term-links: allow: a square here is the shape -->
+The unit square (dashed, vermilion) and its [image](@mcs:def-image) (solid, blue) under $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$,
 which is a parallelogram,
 and under $\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$,
-which is a [line segment](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment).
+which is a [line segment](@mds:def-line-segment).
 
 :::
 
