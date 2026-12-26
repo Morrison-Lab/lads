@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: c_1 and c_2 are the scalars of a linear combination -->
 :::{#exm-invertible-rank}
 #### Rank decides invertibility
 

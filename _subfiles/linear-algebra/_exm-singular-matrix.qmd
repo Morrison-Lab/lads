@@ -93,13 +93,14 @@ matrices = {
     "Invertible matrix A": np.array([[2, 1], [0, 1]]),
     "Singular matrix M": np.ones((2, 2)),
 }
+pale_blue = to_rgba("#0072B2", 0.3)
 fig, axes = plt.subplots(
     1, 2, figsize=(7, 3.5), sharex=True, sharey=True, layout="constrained"
 )
 for ax, name in zip(axes, matrices):
     image = matrices[name] @ square
     ax.fill(
-        *image, facecolor=to_rgba("#0072B2", 0.3), edgecolor="#0072B2", linewidth=2
+        *image, facecolor=pale_blue, edgecolor="#0072B2", linewidth=2
     )
     ax.fill(*square, fill=False, edgecolor="#D55E00", linestyle="dashed")
     ax.set_title(name)
