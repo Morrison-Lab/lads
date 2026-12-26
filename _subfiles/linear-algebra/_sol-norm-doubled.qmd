@@ -31,7 +31,7 @@ The [function](@mcs:def-function) $f$ has all four properties of a [norm](#def-n
   $$ {#eq-norm-doubled-homogeneity}
 
 - [Subadditivity](#def-norm-subadditivity):
-  for any vectors $\vx$ and $\vy$ in $\reals^p$,
+  for any [vectors](#def-column-vector) $\vx$ and $\vy$ in $\reals^p$,
 
   $$
   \ba
