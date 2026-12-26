@@ -80,6 +80,10 @@
 
 {{< include /lads/_subfiles/linear-algebra/_rem-matrix-vs-scalar-arithmetic.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_rem-matrix-vs-scalar-multiplication.qmd >}}
+
 # Idempotent and projection matrices
 
 {{< include /lads/_subfiles/linear-algebra/_def-idempotent-matrix.qmd >}}
