@@ -4,10 +4,9 @@
 <!-- def-prose-ok: each of the four properties has its own displayed definition -->
 
 A **norm**
-[@wikipedia_norm_mathematics; @wiktionary_norm]
 on a [real vector space](linear-algebra-subspaces.qmd#def-vector-space) $V$
 is a function $\norm{\cdot} : V \to \reals$
-that has the following four properties:
+that has the following four properties [@wikipedia_norm_mathematics; @wiktionary_norm]:
 
 - [positivity](#def-norm-positivity);
 - [definiteness](#def-norm-definiteness);
