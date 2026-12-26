@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: x and y are generic vectors and c is the vector of weights, as in the weighted inner product example -->
+
+:::{#exm-induced-norm-is-norm}
+#### The norm that a weighted inner product induces
+
+The [inner product](#def-inner-product) $\iprod{\vx}{\vy}_{\vecf{c}} = 2 x_1 y_1 + x_2 y_2$ of @exm-weighted-inner-product [induces](#def-induced-norm)
+
+$$\norm{\vx}_{\vecf{c}} = \sqrt{2 x_1^2 + x_2^2}$$ {#eq-weighted-induced-norm}
+
+which is a [norm](#def-norm) by @thm-induced-norm-is-norm.
+For example, [subadditivity](#def-norm-subadditivity) holds for $\vx = (1, 3)$ and $\vy = (4, -1)$, whose [sum](linear-algebra-vectors.qmd#def-vector-addition) is $(5, 2)$.
+The norm of the sum is
+
+$$
+\ba
+\norm{\vx + \vy}_{\vecf{c}}
+&= \sqrt{2 \cd 5^2 + 2^2}
+&& \text{(@eq-weighted-induced-norm)}
+\\
+&\approx 7.35
+&& \text{(square, multiply and add, then take the root)}
+\ea
+$$ {#eq-weighted-norm-of-sum}
+
+and the sum of the norms is
+
+$$
+\ba
+\norm{\vx}_{\vecf{c}} + \norm{\vy}_{\vecf{c}}
+&= \sqrt{11} + \sqrt{33}
+&& \text{(@exm-cauchy-schwarz-inner-product)}
+\\
+&\approx 9.06
+&& \text{(take the roots and add)}
+\ea
+$$ {#eq-weighted-sum-of-norms}
+
+so the property reads $7.35 \le 9.06$.
+
+@fig-weighted-unit-circle draws the [vectors](linear-algebra-vectors.qmd#def-column-vector) with norm 1.
+The factor 2 makes a step along the first axis count for more,
+so those vectors reach only $1 / \sqrt{2} \approx 0.71$ along that axis.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-weighted-unit-circle.qmd >}}
+
+:::

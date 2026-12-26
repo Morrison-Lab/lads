@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: x and y are generic vectors and c is the vector of weights, as in the weighted inner product example -->
+
+:::{#exm-cauchy-schwarz-inner-product}
+#### The Cauchy-Schwarz inequality for a weighted inner product
+
+Take the [inner product](#def-inner-product) $\iprod{\vx}{\vy}_{\vecf{c}} = 2 x_1 y_1 + x_2 y_2$ of @exm-weighted-inner-product, with $\vx = (1, 3)$ and $\vy = (4, -1)$.
+That example found $\iprod{\vx}{\vy}_{\vecf{c}} = 5$.
+Let $\norm{\cdot}_{\vecf{c}}$ [denote](@mcs:def-denotes) the [norm that this inner product induces](#def-induced-norm).
+Then
+
+$$
+\ba
+\norm{\vx}_{\vecf{c}}^2
+&= \iprod{\vx}{\vx}_{\vecf{c}}
+&& \text{(@eq-induced-norm, squared)}
+\\
+&= 2 \cd 1^2 + 3^2
+&& \text{(definition of } \iprod{\cdot}{\cdot}_{\vecf{c}} \text{)}
+\\
+&= 11
+&& \text{(square, multiply and add)}
+\ea
+$$ {#eq-weighted-squared-norm-x}
+
+and
+
+$$
+\ba
+\norm{\vy}_{\vecf{c}}^2
+&= \iprod{\vy}{\vy}_{\vecf{c}}
+&& \text{(@eq-induced-norm, squared)}
+\\
+&= 2 \cd 4^2 + (-1)^2
+&& \text{(definition of } \iprod{\cdot}{\cdot}_{\vecf{c}} \text{)}
+\\
+&= 33
+&& \text{(square, multiply and add)}
+\ea
+$$ {#eq-weighted-squared-norm-y}
+
+so $\norm{\vx}_{\vecf{c}}\, \norm{\vy}_{\vecf{c}} = \sqrt{11}\, \sqrt{33} \approx 19.05$,
+and $5 \le 19.05$, as @thm-cauchy-schwarz-inner-product promises.
+
+<!-- no-figure: the example checks one inequality between two numbers -->
+
+:::

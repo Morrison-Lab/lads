@@ -1,0 +1,86 @@
+<!-- check-literal-math-letters: ignore-file: V is the space, and c and t are scalars -->
+
+:::{#thm-induced-norm-is-norm}
+#### An induced norm is a norm
+
+If $(V, \iprod{\cdot}{\cdot})$ is an [inner product space](#def-inner-product-space),
+then its [induced norm](#def-induced-norm)
+
+$$\norm{\vx} = \sqrt{\iprod{\vx}{\vx}}$$ {#eq-induced-norm-is-norm}
+
+is a [norm](#def-norm) on $V$.
+
+:::
+
+::: proof
+
+We check the four properties of a [norm](#def-norm), for any $\vx, \vy \in V$ and any [scalar](linear-algebra-vectors.qmd#def-scalar) $c$.
+
+**[Positivity](#def-norm-positivity).**
+The number $\iprod{\vx}{\vx}$ is at least $0$ by [positivity of the inner product](#def-inner-product-positivity),
+and a [square root](@mds:def-square-root) is never negative.
+
+**[Definiteness](#def-norm-definiteness).**
+The square root of $\iprod{\vx}{\vx}$ is $0$ exactly when $\iprod{\vx}{\vx} = 0$,
+which holds exactly when $\vx = \vzero$ by [definiteness of the inner product](#def-inner-product-definiteness).
+
+**[Absolute homogeneity](#def-norm-absolute-homogeneity).**
+
+$$
+\ba
+\norm{c\,\vx}
+&= \sqrt{\iprod{c\,\vx}{c\,\vx}}
+&& \text{(@eq-induced-norm)}
+\\
+&= \sqrt{c\,\iprod{\vx}{c\,\vx}}
+&& \text{(linearity in the first slot)}
+\\
+&= \sqrt{c\,\iprod{c\,\vx}{\vx}}
+&& \text{(symmetry)}
+\\
+&= \sqrt{c^2\,\iprod{\vx}{\vx}}
+&& \text{(linearity in the first slot)}
+\\
+&= \sqrt{c^2}\,\sqrt{\iprod{\vx}{\vx}}
+&& \text{(square root of a product)}
+\\
+&= \abs{c}\,\sqrt{\iprod{\vx}{\vx}}
+&& \text{(} \sqrt{c^2} = \abs{c} \text{)}
+\\
+&= \abs{c}\,\norm{\vx}
+&& \text{(@eq-induced-norm)}
+\ea
+$$ {#eq-induced-norm-homogeneity}
+
+**[Subadditivity](#def-norm-subadditivity).**
+
+$$
+\ba
+\norm{\vx + \vy}^2
+&= \iprod{\vx + \vy}{\vx + \vy}
+&& \text{(@eq-induced-norm, squared)}
+\\
+&= \iprod{\vx}{\vx} + \iprod{\vx}{\vy} + \iprod{\vy}{\vx} + \iprod{\vy}{\vy}
+&& \text{(linearity in both slots)}
+\\
+&= \iprod{\vx}{\vx} + 2\,\iprod{\vx}{\vy} + \iprod{\vy}{\vy}
+&& \text{(symmetry)}
+\\
+&= \norm{\vx}^2 + 2\,\iprod{\vx}{\vy} + \norm{\vy}^2
+&& \text{(@eq-induced-norm, squared)}
+\\
+&\le \norm{\vx}^2 + 2\,\abs{\iprod{\vx}{\vy}} + \norm{\vy}^2
+&& \text{(a number is at most its absolute value)}
+\\
+&\le \norm{\vx}^2 + 2\,\norm{\vx}\,\norm{\vy} + \norm{\vy}^2
+&& \text{(@thm-cauchy-schwarz-inner-product)}
+\\
+&= \paren{\norm{\vx} + \norm{\vy}}^2
+&& \text{(factor the square)}
+\ea
+$$ {#eq-induced-norm-subadditivity}
+
+Both $\norm{\vx + \vy}$ and $\norm{\vx} + \norm{\vy}$ are nonnegative,
+so taking square roots keeps the [inequality](@mcs:def-inequality).
+
+:::
