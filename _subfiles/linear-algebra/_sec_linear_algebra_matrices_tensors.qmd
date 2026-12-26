@@ -2,6 +2,10 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_exm-tensor.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_exr-tensor-entries-practice.qmd >}}
 
 {{< slidebreak >}}

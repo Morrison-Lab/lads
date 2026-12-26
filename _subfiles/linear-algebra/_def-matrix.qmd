@@ -4,7 +4,7 @@
 A **matrix**
 [@wikipedia_matrix_mathematics]
 of dimensions $m \times n$
-is a rectangular array of $m \cdot n$ numbers,
+is a rectangular [array](#def-array) of $m \cdot n$ numbers,
 arranged in $m$ rows and $n$ columns:
 
 $$

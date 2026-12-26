@@ -1,0 +1,10 @@
+:::{#def-array}
+#### Array
+
+<!-- def-prose-ok: an array has no symbol of its own; the displays are in def-column-vector, def-matrix and def-tensor -->
+
+An **array** is an arrangement of [finitely many](@mcs:def-finite-set) entries
+in which the same number of [positive integers](@mcs:def-positive-integer) gives the position of each entry
+[@wikipedia_array; @wiktionary_array].
+
+:::
