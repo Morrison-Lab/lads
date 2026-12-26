@@ -1,6 +1,6 @@
 <!-- check-literal-math-letters: ignore-file: M is a generic matrix -->
 :::{#exr-matrix-without-inverse}
-#### A matrix that sends two vectors to the same place
+#### Invertibility of the matrix of ones
 
 Let $\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$.
 

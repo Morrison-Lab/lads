@@ -5,7 +5,7 @@
 The [matrix](#def-matrix) $\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ is [singular](#def-singular-matrix),
 by @exr-matrix-without-inverse.
 The [matrix](#def-matrix) $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ from @exm-invertible-matrix is not.
-@fig-singular-matrix multiplies every [point](#def-real-coordinate-space) of the unit square by each of them.
+@fig-singular-matrix shows where each of them sends every [point](#def-real-coordinate-space) of the unit square.
 $\matr{A}$ sends different points to different points,
 so its [inverse](#def-matrix-inverse) can send each one back.
 $\matr{M}$ sends $(x_1, x_2)$ to $(x_1 + x_2, x_1 + x_2)$,
@@ -86,6 +86,7 @@ images_sm |>
 #| fig-width: 7
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import to_rgba
 
 square = np.array([[0, 1, 1, 0], [0, 0, 1, 1]])
 matrices = {
@@ -98,7 +99,7 @@ fig, axes = plt.subplots(
 for ax, name in zip(axes, matrices):
     image = matrices[name] @ square
     ax.fill(
-        *image, facecolor=("#0072B2", 0.3), edgecolor="#0072B2", linewidth=2
+        *image, facecolor=to_rgba("#0072B2", 0.3), edgecolor="#0072B2", linewidth=2
     )
     ax.fill(*square, fill=False, edgecolor="#D55E00", linestyle="dashed")
     ax.set_title(name)
