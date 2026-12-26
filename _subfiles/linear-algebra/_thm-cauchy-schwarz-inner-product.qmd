@@ -4,7 +4,7 @@
 #### Cauchy-Schwarz inequality: an inner product is at most the product of the induced norms
 
 Let $(V, \iprod{\cdot}{\cdot})$ be an [inner product space](#def-inner-product-space) with [induced norm](#def-induced-norm) $\norm{\cdot}$.
-The size of the [inner product](#def-inner-product) of two elements of $V$ is at most the product of their induced norms:
+The [absolute value](@mds:def-absolute-value) of the [inner product](#def-inner-product) of two elements of $V$ is at most the product of their induced norms:
 
 $$\abs{\iprod{\vx}{\vy}} \le \norm{\vx}\, \norm{\vy},
 \quad \all \vx, \vy \in V$$ {#eq-cauchy-schwarz-inner-product}

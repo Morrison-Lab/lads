@@ -81,6 +81,8 @@ $$
 $$ {#eq-induced-norm-subadditivity}
 
 Both $\norm{\vx + \vy}$ and $\norm{\vx} + \norm{\vy}$ are nonnegative,
-so taking square roots keeps the [inequality](@mcs:def-inequality).
+so taking square roots keeps the [inequality](@mcs:def-inequality):
+
+$$\norm{\vx + \vy} \le \norm{\vx} + \norm{\vy}$$ {#eq-induced-norm-subadditivity-result}
 
 :::

@@ -28,7 +28,7 @@ $$
 \ba
 \norm{\vx}_{\vecf{c}} + \norm{\vy}_{\vecf{c}}
 &= \sqrt{11} + \sqrt{33}
-&& \text{(@exm-cauchy-schwarz-inner-product)}
+&& \text{(@eq-weighted-squared-norm-x and @eq-weighted-squared-norm-y)}
 \\
 &\approx 9.06
 && \text{(take the roots and add)}
