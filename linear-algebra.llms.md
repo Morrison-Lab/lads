@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:08:17 (PST)
+Last modified: 2026-12-25 17:50:58 (PST)
 
 # 1 Topics by page
 
@@ -13,7 +13,7 @@ The linear algebra notes are split across these pages:
 - The [Vectors](linear-algebra-vectors.llms.md) page: [column vectors](linear-algebra-vectors.llms.md#def-column-vector), [transposes](linear-algebra-vectors.llms.md#def-transpose), [linear combinations](linear-algebra-vectors.llms.md#def-linear-combination), and special vectors.
 - The [Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md) page: [orthogonal vectors](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors), the [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm), [distance metrics](linear-algebra-orthogonality.llms.md#def-distance-metric), [circles](linear-algebra-orthogonality.llms.md#def-circle), and [ellipses](linear-algebra-orthogonality.llms.md#def-ellipse).
 - The [Matrices](linear-algebra-matrices.llms.md) page: matrices, matrix [rows](linear-algebra-matrices.llms.md#def-matrix-row), matrix [columns](linear-algebra-matrices.llms.md#def-matrix-column), transposes, addition, [scalar multiplication](linear-algebra-matrices.llms.md#def-scalar-mult), [square matrices](linear-algebra-matrices.llms.md#def-square-matrix), and [diagonal entries](linear-algebra-matrices.llms.md#def-diagonal-entry).
-- The [Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md) page: [matrix products](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult), [identity matrices](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix), and [matrix-vector products](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult).
+- The [Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md) page: [matrix products](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult), [identity matrices](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix), [matrix-vector products](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult), and [elementwise products](linear-algebra-matrix-multiplication.llms.md#def-elementwise-product).
 - The [Transposes of Sums and Products](linear-algebra-transposes.llms.md) page: the transpose [of a sum](linear-algebra-transposes.llms.md#thm-transpose-sum) and [of a product](linear-algebra-transposes.llms.md#thm-transpose-product).
 - The [Linear Maps](linear-algebra-linear-maps.llms.md) page: [linear maps](linear-algebra-linear-maps.llms.md#def-linear-map) and the [matrix of a linear map](linear-algebra-linear-maps.llms.md#def-matrix-of-linear-map).
 - The [Affine Maps](linear-algebra-affine-maps.llms.md) page: [affine maps](linear-algebra-affine-maps.llms.md#def-affine-map), and [hyperplanes](linear-algebra-affine-maps.llms.md#def-hyperplane).

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:08:17 (PST)
+Last modified: 2026-12-25 17:50:58 (PST)
 
 # 1 Generalized inverses and linear systems
 
@@ -164,7 +164,7 @@ Last modified: 2026-12-25 16:08:17 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (The generalized inverse of an invertible matrix)** For $\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ of [Example 5 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-invertible-matrix), the only generalized inverse is $\mathbf{A}^{-1} = \begin{bmatrix} 0.5 & -0.5 \\ 0 & 1 \end{bmatrix}$. The matrix of [Example 2](#exm-generalized-inverse), by contrast, has infinitely many, so by [Theorem 2](#thm-generalized-inverse-invertible) it is singular.
+> **Example 3 (The generalized inverse of an invertible matrix)** For $\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ of [Example 6 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-invertible-matrix), the only generalized inverse is $\mathbf{A}^{-1} = \begin{bmatrix} 0.5 & -0.5 \\ 0 & 1 \end{bmatrix}$. The matrix of [Example 2](#exm-generalized-inverse), by contrast, has infinitely many, so by [Theorem 2](#thm-generalized-inverse-invertible) it is singular.
 
 > **NOTE:**
 >
@@ -575,7 +575,7 @@ Last modified: 2026-12-25 16:08:17 (PST)
 >   = \mathbf{A}\,{\mathopen{}\left({\mathopen{}\left(({\mathbf{A}}^{\top} \mathbf{A})\right)\mathclose{}}^{-1}\right)\mathclose{}}^{\top}\,{\mathbf{A}}^{\top}
 >   = \mathbf{A}\,{\mathopen{}\left({({\mathbf{A}}^{\top} \mathbf{A})}^{\top}\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top}
 >   = \mathbf{A}\,{\mathopen{}\left(({\mathbf{A}}^{\top} \mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top}
->   = \mathbf{A} \mathbf{G}$, by [Theorem 2 in Transposes of Sums and Products](linear-algebra-transposes.llms.md#thm-transpose-product), [Theorem 2 in Special Matrices](linear-algebra-special-matrices.llms.md#thm-inverse-transpose), and because ${\mathbf{A}}^{\top} \mathbf{A}$ is [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix).
+>   = \mathbf{A} \mathbf{G}$, by [Theorem 2 in Transposes of Sums and Products](linear-algebra-transposes.llms.md#thm-transpose-product), [Theorem 3 in Special Matrices](linear-algebra-special-matrices.llms.md#thm-inverse-transpose), and because ${\mathbf{A}}^{\top} \mathbf{A}$ is [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix).
 >
 > **Part 2.** $\operatorname{rank}(\mathbf{A} {\mathbf{A}}^{\top}) = \operatorname{rank}(\mathbf{A}) = m$ ([Theorem 4 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-transpose)), and $\mathbf{A} {\mathbf{A}}^{\top}$ is $m \times m$, so it is invertible ([Theorem 1 in Similarity and Diagonalization](linear-algebra-diagonalization.llms.md#thm-invertible-rank)). Let $\mathbf{G} = {\mathbf{A}}^{\top}\,{\mathopen{}\left((\mathbf{A} {\mathbf{A}}^{\top})\right)\mathclose{}}^{-1}$. Then $\mathbf{A} \mathbf{G} = \mathbf{A} {\mathbf{A}}^{\top}\,{\mathopen{}\left((\mathbf{A} {\mathbf{A}}^{\top})\right)\mathclose{}}^{-1} = \mathbf{I}_m$ ([Definition 5 in Special Matrices](linear-algebra-special-matrices.llms.md#def-matrix-inverse)).
 >
@@ -585,7 +585,7 @@ Last modified: 2026-12-25 16:08:17 (PST)
 > - Condition 4: ${(\mathbf{G} \mathbf{A})}^{\top}
 >   = {\mathbf{A}}^{\top}\,{\mathopen{}\left({\mathopen{}\left((\mathbf{A} {\mathbf{A}}^{\top})\right)\mathclose{}}^{-1}\right)\mathclose{}}^{\top}\,\mathbf{A}
 >   = {\mathbf{A}}^{\top}\,{\mathopen{}\left((\mathbf{A} {\mathbf{A}}^{\top})\right)\mathclose{}}^{-1}\,\mathbf{A}
->   = \mathbf{G} \mathbf{A}$, by [Theorem 2 in Transposes of Sums and Products](linear-algebra-transposes.llms.md#thm-transpose-product), [Theorem 2 in Special Matrices](linear-algebra-special-matrices.llms.md#thm-inverse-transpose), and because $\mathbf{A} {\mathbf{A}}^{\top}$ is symmetric.
+>   = \mathbf{G} \mathbf{A}$, by [Theorem 2 in Transposes of Sums and Products](linear-algebra-transposes.llms.md#thm-transpose-product), [Theorem 3 in Special Matrices](linear-algebra-special-matrices.llms.md#thm-inverse-transpose), and because $\mathbf{A} {\mathbf{A}}^{\top}$ is symmetric.
 
 > **NOTE:**
 >

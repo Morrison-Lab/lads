@@ -351,7 +351,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 16:08:17 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 17:50:56 (PST)</p>
 </section><section class="slide level2"></section><section id="matrix-multiplication" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Entries of a matrix product</h2>
 </section><section class="slide level2"><div id="def-matrix-mult" class="theorem definition">
@@ -1004,7 +1004,7 @@ x_1\beta_{1} + x_2\beta_{2} + \cdots + x_p \beta_{p}
 </div>
 </div>
 </div>
-</section><section class="slide level2 smaller scrollable" id="references"><div id="sol-linear-system-check" class="proof solution">
+</section><section class="slide level2"><div id="sol-linear-system-check" class="proof solution">
 <p><span class="proof-title"><em>Solution 10</em>. </span>Yes. The <a href="#/def-matvec-mult">matrix-vector product</a> is</p>
 <p><span id="eqn-3e3ce61a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1017,6 +1017,60 @@ x_1\beta_{1} + x_2\beta_{2} + \cdots + x_p \beta_{p}
 \end{aligned}
 \]</span></span></p>
 <p>which matches <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> entry by entry, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a <a href="#/def-linear-system">solution of the system</a>.</p>
+</div>
+</section><section id="elementwise-multiplication" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Elementwise multiplication</h2>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: A and B are generic matrices and m and n their dimensions, as in the definition of the matrix product --><div id="def-elementwise-product" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Elementwise product, Hadamard product, entrywise product)</strong></span> The <strong>elementwise product</strong> of two <span class="math inline">\(m \times n\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrices</a> <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span>, also called the <strong>Hadamard product</strong> or the <strong>entrywise product</strong>, is the <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A} \odot\mathbf{B}\)</span> whose entries are the products of the matching entries <span class="citation" data-cites="wikipedia_hadamard_product"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>: <!-- wiktionary-link: allow: the cited article covers all three names --></p>
+<p><span id="eq-elementwise-product"><span class="math display">\[\mathopen{}\left(\mathbf{A} \odot\mathbf{B}\right)\mathclose{}_{ij} = a_{ij}\, b_{ij} \tag{4}\]</span></span></p>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: A and B are generic matrices, as in the definition of the product --><div id="exm-elementwise-product" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The elementwise product is not the matrix product)</strong></span> Take</p>
+<p><span id="eq-elementwise-factors"><span class="math display">\[
+\mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{bmatrix},
+\qquad
+\mathbf{B} = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 4 \end{bmatrix}.
+\tag{5}\]</span></span></p>
+<p>Their <a href="#/def-elementwise-product">elementwise product</a> multiplies matching entries:</p>
+<p><span id="eq-elementwise-value"><span class="math display">\[
+\begin{aligned}
+\mathbf{A} \odot\mathbf{B}
+&amp;= \begin{bmatrix} 1 \cdot 2 &amp; 2 \cdot 1 \\ 3 \cdot 0 &amp; 0 \cdot 4 \end{bmatrix}
+&amp;&amp; \text{(}\href{#eq-elementwise-product}{\text{Equation~4}}\text{)}
+\\
+&amp;= \begin{bmatrix} 2 &amp; 2 \\ 0 &amp; 0 \end{bmatrix}
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>Their <a href="#/def-matrix-mult">matrix product</a> combines <a href="./linear-algebra-matrices.html#def-matrix-row">rows of</a> <span class="math inline">\(\mathbf{A}\)</span> with <a href="./linear-algebra-matrices.html#def-matrix-column">columns of</a> <span class="math inline">\(\mathbf{B}\)</span>. It differs from the elementwise product in three of the four entries:</p>
+<p><span id="eq-elementwise-matrix-product"><span class="math display">\[
+\begin{aligned}
+\mathbf{A} \mathbf{B}
+&amp;= \begin{bmatrix}
+1 \cdot 2 + 2 \cdot 0 &amp; 1 \cdot 1 + 2 \cdot 4 \\
+3 \cdot 2 + 0 \cdot 0 &amp; 3 \cdot 1 + 0 \cdot 4
+\end{bmatrix}
+&amp;&amp; \text{(definition of matrix multiplication)}
+\\
+&amp;= \begin{bmatrix} 2 &amp; 9 \\ 6 &amp; 3 \end{bmatrix}
+&amp;&amp; \text{(multiply and add)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p>R writes the two products as <code>*</code> and <code>%*%</code>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>mat_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">0</span>) <span class="sc">|&gt;</span> <span class="fu">matrix</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>mat_b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">4</span>) <span class="sc">|&gt;</span> <span class="fu">matrix</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>mat_a <span class="sc">*</span> mat_b</span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co">#&gt;      [,1] [,2]</span></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="co">#&gt; [1,]    2    2</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co">#&gt; [2,]    0    0</span></span>
+<span id="cb2-7"><a aria-label="7"></a>mat_a <span class="sc">%*%</span> mat_b</span>
+<span id="cb2-8"><a aria-label="8"></a><span class="co">#&gt;      [,1] [,2]</span></span>
+<span id="cb2-9"><a aria-label="9"></a><span class="co">#&gt; [1,]    2    9</span></span>
+<span id="cb2-10"><a aria-label="10"></a><span class="co">#&gt; [2,]    6    3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<!-- no-figure: the example is arithmetic on two 2 by 2 matrices, with no data to plot -->
 </div>
 
 
@@ -1421,6 +1475,11 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div id="ref-wikipedia_system_of_linear_equations" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“System of linear equations — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/System_of_linear_equations">https://en.wikipedia.org/wiki/System_of_linear_equations</a>
+</div>
+</div>
+<div id="ref-wikipedia_hadamard_product" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Hadamard product (matrices) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Hadamard_product_(matrices)">https://en.wikipedia.org/wiki/Hadamard_product_(matrices)</a>
 </div>
 </div>
 </div>

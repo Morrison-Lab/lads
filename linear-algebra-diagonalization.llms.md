@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:08:17 (PST)
+Last modified: 2026-12-25 17:50:58 (PST)
 
 # 1 Eigenspaces
 
@@ -67,8 +67,8 @@ Last modified: 2026-12-25 16:08:17 (PST)
 >
 > **Example 1 (Rank decides invertibility)**  
 >
-> - $\begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ of [Example 5 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-invertible-matrix) has rank $2$: $c_1 (2, 0) + c_2 (1, 1) = (2c_1 + c_2, c_2)$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ only if $c_2 = 0$ and then $c_1 = 0$. So it is invertible, as that example found by exhibiting the inverse.
-> - $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ has rank less than $2$: $(1, -1)$ is a nonzero vector in its null space. So it is singular, as [Example 5 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-invertible-matrix) found.
+> - $\begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ of [Example 6 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-invertible-matrix) has rank $2$: $c_1 (2, 0) + c_2 (1, 1) = (2c_1 + c_2, c_2)$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ only if $c_2 = 0$ and then $c_1 = 0$. So it is invertible, as that example found by exhibiting the inverse.
+> - $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ has rank less than $2$: $(1, -1)$ is a nonzero vector in its null space. So it is singular, as [Example 6 in Special Matrices](linear-algebra-special-matrices.llms.md#exm-invertible-matrix) found.
 
 > **NOTE:**
 >
@@ -282,7 +282,7 @@ Last modified: 2026-12-25 16:08:17 (PST)
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 > &= \mathopen{}\left\lVert\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
-> && \text{(}\href{linear-algebra-special-matrices.html#thm-orthogonal-norm}{\text{Theorem~7 in Special Matrices}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#thm-orthogonal-norm}{\text{Theorem~8 in Special Matrices}}\text{)}
 > \\
 > &= \mathopen{}\left\lVert\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 > && \text{(eigenvector)}

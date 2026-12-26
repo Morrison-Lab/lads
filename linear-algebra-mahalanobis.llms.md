@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:08:17 (PST)
+Last modified: 2026-12-25 17:50:58 (PST)
 
 # 1 Matrix-induced inner products
 
@@ -919,7 +919,7 @@ Last modified: 2026-12-25 16:08:17 (PST)
 > &= \mathbf{A}.
 > \end{aligned}$$
 >
-> $\mathbf{W}$ is invertible, because ${\mathbf{Q}}^{\top}$ has inverse $\mathbf{Q}$ and $\mathbf{\Lambda}^{1/2}$ is diagonal with positive entries, so it has the diagonal inverse with entries $1/\sqrt{\lambda_i}$, and a product of invertible matrices is invertible ([Theorem 1 in Special Matrices](linear-algebra-special-matrices.llms.md#thm-inverse-product)).
+> $\mathbf{W}$ is invertible, because ${\mathbf{Q}}^{\top}$ has inverse $\mathbf{Q}$ and $\mathbf{\Lambda}^{1/2}$ is diagonal with positive entries, so it has the diagonal inverse with entries $1/\sqrt{\lambda_i}$, and a product of invertible matrices is invertible ([Theorem 2 in Special Matrices](linear-algebra-special-matrices.llms.md#thm-inverse-product)).
 
 > **NOTE:**
 >

@@ -2504,6 +2504,16 @@
    "position": 5
   },
   {
+   "id": "lads/linear-algebra-matrix-multiplication#def-elementwise-product",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-elementwise-product",
+   "kind": "def",
+   "title": "Elementwise product, Hadamard product, entrywise product",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "lads/linear-algebra-matrix-multiplication#def-identity-matrix",
    "site": "lads",
    "page": "linear-algebra-matrix-multiplication",
@@ -3261,7 +3271,7 @@
    "kind": "cor",
    "title": "The inverse of a symmetric matrix is symmetric",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "lads/linear-algebra-special-matrices#cor-invertible-cancel-right",
@@ -3271,7 +3281,7 @@
    "kind": "cor",
    "title": "An invertible factor can be canceled on the right",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-diagonal-matrix",
@@ -3291,7 +3301,7 @@
    "kind": "def",
    "title": "Idempotent matrix (projection matrix)",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-invertible-matrix",
@@ -3301,7 +3311,7 @@
    "kind": "def",
    "title": "Invertible matrix, non-singular matrix",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
@@ -3311,7 +3321,7 @@
    "kind": "def",
    "title": "Matrix inverse",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-matrix-order",
@@ -3341,7 +3351,7 @@
    "kind": "def",
    "title": "Oblique projection",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-orthogonal-matrix",
@@ -3351,7 +3361,7 @@
    "kind": "def",
    "title": "Orthogonal matrix (orthonormal matrix)",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-projection-matrix",
@@ -3361,7 +3371,7 @@
    "kind": "def",
    "title": "Orthogonal projection matrix",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-semi-orthogonal-matrix",
@@ -3371,7 +3381,7 @@
    "kind": "def",
    "title": "Semi-orthogonal matrix (matrix with orthonormal columns)",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-symmetric-matrix",
@@ -3384,6 +3394,16 @@
    "position": 2
   },
   {
+   "id": "lads/linear-algebra-special-matrices#thm-elementwise-diagonal",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "thm-elementwise-diagonal",
+   "kind": "thm",
+   "title": "Multiplying by a diagonal matrix is an elementwise product",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "lads/linear-algebra-special-matrices#thm-inverse-product",
    "site": "lads",
    "page": "linear-algebra-special-matrices",
@@ -3391,7 +3411,7 @@
    "kind": "thm",
    "title": "Inverse of a product",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "lads/linear-algebra-special-matrices#thm-inverse-transpose",
@@ -3401,7 +3421,7 @@
    "kind": "thm",
    "title": "Inverse of a transpose",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "lads/linear-algebra-special-matrices#thm-invertible-cancel",
@@ -3411,7 +3431,7 @@
    "kind": "thm",
    "title": "An invertible factor can be canceled",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "lads/linear-algebra-special-matrices#thm-orthogonal-norm",
@@ -3421,7 +3441,7 @@
    "kind": "thm",
    "title": "Orthogonal matrices preserve length",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "lads/linear-algebra-special-matrices#thm-projection-complement",
@@ -3431,7 +3451,7 @@
    "kind": "thm",
    "title": "The complement of an orthogonal projection matrix is an orthogonal projection matrix",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "lads/linear-algebra-special-matrices#thm-projection-diagonal-bounds",
@@ -3441,7 +3461,7 @@
    "kind": "thm",
    "title": "The diagonal of an orthogonal projection matrix lies between 0 and 1",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "lads/linear-algebra-special-matrices#thm-projection-orthogonal",
@@ -3451,7 +3471,7 @@
    "kind": "thm",
    "title": "Orthogonal projection matrices produce orthogonal decompositions",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "lads/linear-algebra-subspaces#def-full-column-rank",
@@ -7972,6 +7992,10 @@
    "lads/linear-algebra-matrices#def-matrix-column"
   ],
   [
+   "lads/linear-algebra-matrix-multiplication#def-elementwise-product",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
    "lads/linear-algebra-matrix-multiplication#def-identity-matrix",
    "lads/linear-algebra-matrices#def-main-diagonal"
   ],
@@ -9106,6 +9130,30 @@
   [
    "lads/linear-algebra-special-matrices#def-semi-orthogonal-matrix",
    "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-elementwise-diagonal",
+   "lads/linear-algebra-matrices#def-diagonal-entry"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-elementwise-diagonal",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-elementwise-diagonal",
+   "lads/linear-algebra-matrix-multiplication#def-elementwise-product"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-elementwise-diagonal",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-elementwise-diagonal",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-special-matrices#thm-elementwise-diagonal",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "lads/linear-algebra-special-matrices#thm-inverse-product",

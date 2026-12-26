@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-25 16:08:17 (PST)
+Last modified: 2026-12-25 17:50:58 (PST)
 
 # 1 Entries of a matrix product
 
@@ -619,6 +629,67 @@ Last modified: 2026-12-25 16:08:17 (PST)
 >
 > which matches $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ entry by entry, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [solution of the system](#def-linear-system).
 
+# 6 Elementwise multiplication
+
+> **NOTE:**
+>
+> **Definition 6 (Elementwise product, Hadamard product, entrywise product)** The **elementwise product** of two $m \times n$ [matrices](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ and $\mathbf{B}$, also called the **Hadamard product** or the **entrywise product**, is the $m \times n$ matrix $\mathbf{A} \odot\mathbf{B}$ whose entries are the products of the matching entries [\[4\]](#ref-wikipedia_hadamard_product):
+>
+> $$\mathopen{}\left(\mathbf{A} \odot\mathbf{B}\right)\mathclose{}_{ij} = a_{ij}\, b_{ij} \tag{4}$$
+
+> **NOTE:**
+>
+> **Example 8 (The elementwise product is not the matrix product)** Take
+>
+> $$\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 0 \end{bmatrix},
+> \qquad
+> \mathbf{B} = \begin{bmatrix} 2 & 1 \\ 0 & 4 \end{bmatrix}.
+> \tag{5}$$
+>
+> Their [elementwise product](#def-elementwise-product) multiplies matching entries:
+>
+> $$\begin{aligned}
+> \mathbf{A} \odot\mathbf{B}
+> &= \begin{bmatrix} 1 \cdot 2 & 2 \cdot 1 \\ 3 \cdot 0 & 0 \cdot 4 \end{bmatrix}
+> && \text{(}\href{#eq-elementwise-product}{\text{Equation~4}}\text{)}
+> \\
+> &= \begin{bmatrix} 2 & 2 \\ 0 & 0 \end{bmatrix}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{6}$$
+>
+> Their [matrix product](#def-matrix-mult) combines [rows of](linear-algebra-matrices.llms.md#def-matrix-row) $\mathbf{A}$ with [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{B}$. It differs from the elementwise product in three of the four entries:
+>
+> $$\begin{aligned}
+> \mathbf{A} \mathbf{B}
+> &= \begin{bmatrix}
+> 1 \cdot 2 + 2 \cdot 0 & 1 \cdot 1 + 2 \cdot 4 \\
+> 3 \cdot 2 + 0 \cdot 0 & 3 \cdot 1 + 0 \cdot 4
+> \end{bmatrix}
+> && \text{(definition of matrix multiplication)}
+> \\
+> &= \begin{bmatrix} 2 & 9 \\ 6 & 3 \end{bmatrix}
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{7}$$
+>
+> R writes the two products as `*` and `%*%`:
+>
+> Show code
+>
+> ``` downlit
+> mat_a <- c(1, 3, 2, 0) |> matrix(nrow = 2)
+> mat_b <- c(2, 0, 1, 4) |> matrix(nrow = 2)
+> mat_a * mat_b
+> #>      [,1] [,2]
+> #> [1,]    2    2
+> #> [2,]    0    0
+> mat_a %*% mat_b
+> #>      [,1] [,2]
+> #> [1,]    2    9
+> #> [2,]    6    3
+> ```
+
 # Definitions on this page
 
 - [Definition 1 (Matrix multiplication)](#def-matrix-mult)
@@ -626,6 +697,7 @@ Last modified: 2026-12-25 16:08:17 (PST)
 - [Definition 3 (Identity matrix)](#def-identity-matrix)
 - [Definition 4 (Matrix-vector multiplication)](#def-matvec-mult)
 - [Definition 5 (Linear system, system of linear equations)](#def-linear-system)
+- [Definition 6 (Elementwise product, Hadamard product, entrywise product)](#def-elementwise-product)
 
 Back to top
 
@@ -642,3 +714,7 @@ Wikipedia contributors, “Identity matrix — Wikipedia, the free encyclopedia.
 \[3\]
 
 Wikipedia contributors, “System of linear equations — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/System_of_linear_equations>
+
+\[4\]
+
+Wikipedia contributors, “Hadamard product (matrices) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hadamard_product_(matrices)>
