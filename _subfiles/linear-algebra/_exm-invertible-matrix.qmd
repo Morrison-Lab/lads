@@ -1,5 +1,7 @@
 :::{#exm-invertible-matrix}
-#### An invertible matrix and a singular one
+#### An invertible matrix
+
+<!-- no-figure: the example only checks one matrix product, which has nothing to plot -->
 
 The matrix
 $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$
@@ -13,13 +15,5 @@ $$
 &= \matr{I}_2.
 \end{aligned}
 $$
-
-The matrix
-$\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$
-is singular:
-for any $2 \times 2$ matrix $\matr{C}$,
-the two rows of $\matr{M}\matr{C}$ are equal,
-so $\matr{M}\matr{C}$ can never be $\matr{I}_2$,
-whose two rows differ.
 
 :::

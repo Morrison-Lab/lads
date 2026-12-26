@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: f is a generic function and x a generic vector -->
+:::{#exr-norm-doubled}
+#### Measuring every length in half units
+
+Define the [function](@mcs:def-function) $f : \reals^p \to \reals$ by $f(\vx) \eqdef 2\,\norm{\vx}$,
+twice the [Euclidean norm](#def-euclidean-norm) of $\vx$.
+
+Show that $f$ is a [norm](#def-norm) on $\reals^p$.
+
+:::

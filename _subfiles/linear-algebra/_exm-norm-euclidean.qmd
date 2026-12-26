@@ -1,12 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: x is a generic vector and p is the dimension, as in the definition of the norm -->
 :::{#exm-norm-euclidean}
 #### Euclidean space as a normed vector space
 
 The Euclidean space $\reals^p$ equipped with the Euclidean norm (@def-euclidean-norm)
-is a normed vector space:
+is a [normed vector space](#def-normed-vector-space):
 
 - [Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness) hold by part 1 of @thm-norm-properties.
 - [Absolute homogeneity](#def-norm-absolute-homogeneity) holds by part 2 of @thm-norm-properties.
 - [Subadditivity (the triangle inequality)](#def-norm-subadditivity) holds by @thm-triangle-inequality.
+
+The same [vector space](#def-vector-space) $\reals^p$ with the [norm](#def-norm) $2\,\norm{\vx}$ of @exr-norm-doubled
+is a different [normed vector space](#def-normed-vector-space).
 
 <!-- no-figure: the example cites a result for each property and computes nothing to plot -->
 

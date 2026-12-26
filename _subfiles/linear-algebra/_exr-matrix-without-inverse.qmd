@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: M is a generic matrix -->
+:::{#exr-matrix-without-inverse}
+#### Invertibility of the matrix of ones
+
+Let $\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$.
+
+Decide whether $\matr{M}$ is [invertible](#def-invertible-matrix).
+
+::: {.callout-tip}
+#### Hint
+
+Compare the [products](#def-matvec-mult) of $\matr{M}$ with the [vectors](#def-column-vector) $(1, 0)$ and $(0, 1)$.
+
+:::
+
+:::

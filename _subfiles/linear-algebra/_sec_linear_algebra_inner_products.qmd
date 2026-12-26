@@ -112,6 +112,18 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_exr-norm-doubled.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_sol-norm-doubled.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-normed-vector-space.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_exm-norm-euclidean.qmd >}}
 
 {{< slidebreak >}}

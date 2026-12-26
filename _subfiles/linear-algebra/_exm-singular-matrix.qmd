@@ -1,0 +1,122 @@
+<!-- check-literal-math-letters: ignore-file: A and M are generic matrices and x_1 and x_2 are coordinates -->
+:::{#exm-singular-matrix}
+#### A singular matrix flattens the unit square
+
+The [matrix](#def-matrix) $\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ is [singular](#def-singular-matrix),
+by @exr-matrix-without-inverse.
+The [matrix](#def-matrix) $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$ from @exm-invertible-matrix is not.
+@fig-singular-matrix shows where each of them sends every [point](#def-real-coordinate-space) of the unit square.
+$\matr{A}$ sends different points to different points,
+so its [inverse](#def-matrix-inverse) can send each one back.
+$\matr{M}$ sends $(x_1, x_2)$ to $(x_1 + x_2, x_1 + x_2)$,
+so all the points with the same [sum](@mds:def-summation) land together on a line,
+and nothing can tell them apart afterwards.
+
+::: {#fig-singular-matrix}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: singular-matrix-fig-r
+#| fig-alt: >-
+#|   Two panels on equal axes. In both, a dashed square has corners (0, 0),
+#|   (1, 0), (1, 1) and (0, 1). In the panel for the invertible matrix A, the
+#|   solid blue image of the square is a parallelogram with corners (0, 0),
+#|   (2, 0), (3, 1) and (1, 1). In the panel for the singular matrix M, the
+#|   image is a line segment from (0, 0) to (2, 2), with no area.
+#| fig-height: 3.5
+#| fig-width: 7
+square_sm <- tibble::tribble(
+  ~x1, ~x2,
+  0, 0,
+  1, 0,
+  1, 1,
+  0, 1
+)
+image_a <- square_sm |>
+  dplyr::mutate(
+    matrix = "Invertible matrix A",
+    image_x1 = 2 * x1 + x2,
+    image_x2 = x2
+  )
+image_m <- square_sm |>
+  dplyr::mutate(
+    matrix = "Singular matrix M",
+    image_x1 = x1 + x2,
+    image_x2 = x1 + x2
+  )
+images_sm <- image_a |>
+  dplyr::bind_rows(image_m) |>
+  labelled::set_variable_labels(
+    image_x1 = "First coordinate",
+    image_x2 = "Second coordinate"
+  )
+images_sm |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = image_x1, y = image_x2) +
+  ggplot2::geom_polygon(
+    fill = "#0072B2",
+    alpha = 0.3,
+    colour = "#0072B2",
+    linewidth = 1
+  ) +
+  ggplot2::geom_polygon(
+    ggplot2::aes(x = x1, y = x2),
+    fill = NA,
+    colour = "#D55E00",
+    linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap("matrix") +
+  ggplot2::coord_fixed()
+```
+
+### Python
+
+```{python}
+#| label: singular-matrix-fig-python
+#| fig-alt: >-
+#|   Two panels on equal axes. In both, a dashed square has corners (0, 0),
+#|   (1, 0), (1, 1) and (0, 1). In the panel for the invertible matrix A, the
+#|   solid blue image of the square is a parallelogram with corners (0, 0),
+#|   (2, 0), (3, 1) and (1, 1). In the panel for the singular matrix M, the
+#|   image is a line segment from (0, 0) to (2, 2), with no area.
+#| fig-height: 3.5
+#| fig-width: 7
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import to_rgba
+
+square = np.array([[0, 1, 1, 0], [0, 0, 1, 1]])
+matrices = {
+    "Invertible matrix A": np.array([[2, 1], [0, 1]]),
+    "Singular matrix M": np.ones((2, 2)),
+}
+pale_blue = to_rgba("#0072B2", 0.3)
+fig, axes = plt.subplots(
+    1, 2, figsize=(7, 3.5), sharex=True, sharey=True, layout="constrained"
+)
+for ax, name in zip(axes, matrices):
+    image = matrices[name] @ square
+    ax.fill(
+        *image, facecolor=pale_blue, edgecolor="#0072B2", linewidth=2
+    )
+    ax.fill(*square, fill=False, edgecolor="#D55E00", linestyle="dashed")
+    ax.set_title(name)
+    ax.set_aspect("equal")
+    ax.set_xlabel("First coordinate")
+axes[0].set_ylabel("Second coordinate")
+plt.show();
+```
+
+:::
+
+The unit square (dashed, vermilion) and its [image](@mcs:def-image) (solid, blue) under $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$,
+which is a parallelogram,
+and under $\matr{M} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$,
+which is a [line segment](@mds:def-line-segment).
+
+:::
+
+:::
