@@ -3,7 +3,8 @@
 
 <!-- check-literal-math-letters: ignore-file: a is any entry of a tensor -->
 
-A vector of length $p$ is a tensor of order $1$,
+A $p \times 1$ [column vector](#def-column-vector) is an [array](#def-array) whose second [index](#def-array-index) is always $1$.
+Without that index, it is a [tensor](#def-tensor) of order $1$,
 and an $m \times n$ [matrix](#def-matrix) is a tensor of order $2$.
 A $28 \times 28$ grayscale image is a matrix:
 the entry $a_{ij}$ is the brightness of the pixel in row $i$ and column $j$.
@@ -15,8 +16,8 @@ It has $28 \cd 28 \cd 3 = 2352$ entries.
 @fig-tensor shows a $2 \times 3$ color image.
 It is a $2 \times 3 \times 3$ tensor with $18$ entries, one matrix per color channel.
 The pixel in row $1$ and column $2$ is orange:
-its entries in the three channels are $255$, $165$, and $0$,
-and the second of these is $a_{122}$.
+its red, green, and blue entries are $255$, $165$, and $0$,
+so $a_{122} = 165$.
 
 ```{r}
 #| label: fig-tensor

@@ -53,7 +53,9 @@ array_cells |>
     nudge_y = 0.3,
     colour = "grey30"
   ) +
-  ggplot2::scale_y_reverse(breaks = array_rows) # check-unexplained-choices: allow
+  ggplot2::scale_y_reverse(
+    breaks = array_rows # check-unexplained-choices: allow
+  )
 ```
 
 :::
