@@ -24,6 +24,9 @@ checks:
   check-double-inequalities: false
   check-equation-labels: false
   check-fform-paren: false
+  # The sites after this one in the course sequence (gha#2608).
+  check-forward-crossrefs:
+    later-sites: 'vcods pds sds lds rme'
   check-heading-siblings: false
   check-index-parens: false
   check-local-macros: false
