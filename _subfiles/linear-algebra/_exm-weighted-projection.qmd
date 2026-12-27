@@ -1,0 +1,34 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#exm-weighted-projection}
+#### Weighted least squares with two observations
+
+Take one predictor [column](#def-matrix-column) $\mX = \tp{(1, 1)}$, outcomes $\vy = \tp{(1, 3)}$,
+and [weights](#def-weight) $3$ and $1$,
+so $\matr{W}$ is the [diagonal matrix](#def-diagonal-matrix) with entries $3$ and $1$.
+The [matrix](#def-matrix) that gives the fitted values is
+
+$$
+\ba
+\matr{P}
+&= \mX\,\inv{\qform{\matr{W}}{\mX}}\,\tprod{\mX}{\matr{W}}
+&& \text{(@rem-oblique-projections-regression)}
+\\
+&= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cd \frac{1}{4} \cd \begin{bmatrix} 3 & 1 \end{bmatrix}
+&& \text{(substitute } \mX \text{ and } \matr{W} \text{)}
+\\
+&= \frac{1}{4} \begin{bmatrix} 3 & 1 \\ 3 & 1 \end{bmatrix}.
+&& \text{(@def-matrix-mult)}
+\ea
+$$ {#eq-weighted-projection}
+
+It sends $\vy$ to $(1.5, 1.5)$,
+which repeats the [weighted mean](#def-weighted-average) of the outcomes, $\frac{3 \cd 1 + 1 \cd 3}{4} = 1.5$.
+With equal weights,
+the fitted values are $(2, 2)$ instead.
+@fig-weighted-projection shows both [projections](#def-projection):
+the larger weight on the first outcome pulls the fitted values toward it.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-weighted-projection.qmd >}}
+
+:::

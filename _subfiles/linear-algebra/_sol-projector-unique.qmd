@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#sol-projector-unique}
+
+Let $\vecf{y} = \vecf{u} + \vecf{v}$ and $\vecf{y}' = \vecf{u}' + \vecf{v}'$ be the splits of two [vectors](#def-column-vector),
+with $\vecf{u}, \vecf{u}' \in \mathcal{S}$ and $\vecf{v}, \vecf{v}' \in \mathcal{T}$.
+For any [real numbers](@mcs:def-real-numbers) $a$ and $b$,
+
+$$
+\ba
+a \vecf{y} + b \vecf{y}'
+&= a\,(\vecf{u} + \vecf{v}) + b\,(\vecf{u}' + \vecf{v}')
+&& \text{(substitute the two splits)}
+\\
+&= (a \vecf{u} + b \vecf{u}') + (a \vecf{v} + b \vecf{v}').
+&& \text{(regroup the terms)}
+\ea
+$$ {#eq-projector-linear-split}
+
+The first group is in $\mathcal{S}$ and the second is in $\mathcal{T}$,
+because each is a [subspace](#def-subspace).
+By @thm-direct-sum-equiv,
+a vector has only one split,
+so the first group is the [projection](#def-projection):
+
+$$
+\ba
+f(a \vecf{y} + b \vecf{y}')
+&= a \vecf{u} + b \vecf{u}'
+&& \text{(@def-projection)}
+\\
+&= a f(\vecf{y}) + b f(\vecf{y}').
+&& \text{(@def-projection)}
+\ea
+$$ {#eq-projector-linear}
+
+So $f$ is a [linear map](#def-linear-map).
+
+:::

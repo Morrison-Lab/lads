@@ -1,0 +1,55 @@
+```{r}
+#| label: fig-projector-slanted
+#| fig-cap: >-
+#|   The vector y = (3, 2) and its projection (4, 4).
+#|   The gray line is the column space, and the dotted line is the null space.
+#|   The dashed line from y to its projection is parallel to the null space.
+#| fig-alt: >-
+#|   A solid gray line of slope 1 and a steeper dotted line of slope 2,
+#|   both through the origin.
+#|   An arrow from the origin ends at y = (3, 2), below the gray line.
+#|   A second arrow runs along the gray line to (4, 4).
+#|   A dashed line of slope 2 joins the two arrow tips.
+#| fig-width: 4.5
+#| fig-height: 4.5
+slanted_arrow_length <- grid::unit(0.1, "inches")
+slanted_arrow_head <- grid::arrow(
+  length = slanted_arrow_length,
+  ends = "first"
+)
+slanted_colours <- c("#0072B2", "#D55E00")
+axis_limits <- c(0, 5)
+slanted_vectors <- tibble::tribble(
+  ~vector, ~first, ~second,
+  "y", 3, 2,
+  "projection of y", 4, 4
+) |>
+  labelled::set_variable_labels(
+    first = "first coordinate",
+    second = "second coordinate"
+  )
+slanted_step <- tibble::tribble(
+  ~first, ~second, ~first_end, ~second_end,
+  3, 2, 4, 4
+)
+
+slanted_vectors |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = first, y = second) +
+  ggplot2::geom_abline(slope = 1, colour = "grey60") +
+  ggplot2::geom_abline(slope = 2, linetype = "dotted") +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = 0, yend = 0, colour = vector),
+    arrow = slanted_arrow_head,
+    linewidth = 1
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = first_end, yend = second_end),
+    data = slanted_step,
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_colour_manual(values = slanted_colours) +
+  ggplot2::coord_fixed(xlim = axis_limits, ylim = axis_limits) +
+  ggplot2::labs(colour = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```

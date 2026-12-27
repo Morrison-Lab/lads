@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#rem-oblique-projections-regression}
+#### Oblique projections in regression
+
+[Least squares](#def-least-squares) uses the [orthogonal projection matrix](#def-projection-matrix) $\matr{P}_{\mX}$ of @eq-column-space-projector.
+Other regression methods use [oblique projections](#def-oblique-projection) onto the same [column space](#def-column-space):
+
+- **Weighted least squares.**
+  With a [symmetric](#def-symmetric-matrix), [positive definite matrix](#def-positive-definite) $\matr{W}$ of [weights](#def-weight),
+  the fitted values are $\mX\,\inv{\qform{\matr{W}}{\mX}}\,\bform{\matr{W}}{\mX}{\vy}$.
+  The [matrix](#def-matrix) that multiplies $\vy$ is [idempotent](#def-idempotent-matrix),
+  but it is not symmetric in general
+  [@wikipedia_projection_matrix].
+  @exm-weighted-projection works out a small case.
+  Its [null space](#def-null-space) holds the [vectors](#def-column-vector) that are [$\matr{W}$-orthogonal](#def-a-orthogonal) to the column space.
+- **Logistic regression.**
+  Iteratively reweighted least squares solves one weighted least squares problem at each step,
+  so each step has an oblique projection of this kind.
+- **Two-stage least squares.**
+  The first stage projects the predictors orthogonally onto the column space of $\matr{Z}$,
+  the matrix whose [columns](#def-matrix-column) are the instruments.
+  The whole method multiplies $\vy$ by $\mX\,\inv{\qform{\matr{P}_{\matr{Z}}}{\mX}}\,\tprod{\mX}{\matr{P}_{\matr{Z}}}$,
+  which is idempotent but not symmetric in general
+  [@wikipedia_instrumental_variables].
+
+:::

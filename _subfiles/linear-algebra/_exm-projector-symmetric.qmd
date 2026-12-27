@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#exm-projector-symmetric}
+#### Comparing three projectors
+
+@fig-projector-angles draws the two lines of each [projector](#def-projector) in the earlier examples.
+Only the second pair meets at a right [angle](#def-angle),
+and only the second [matrix](#def-matrix) is [symmetric](#def-symmetric-matrix),
+as @thm-projector-symmetric says.
+So the second one is an [orthogonal projection matrix](#def-projection-matrix),
+and the other two are [oblique projections](#def-oblique-projection).
+
+{{< include /lads/_subfiles/linear-algebra/_fig-projector-angles.qmd >}}
+
+:::

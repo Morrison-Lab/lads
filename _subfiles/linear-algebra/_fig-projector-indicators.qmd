@@ -1,0 +1,57 @@
+```{r}
+#| label: fig-projector-indicators
+#| fig-cap: >-
+#|   The two indicator vectors projected onto the horizontal axis
+#|   along the line through (1, 1).
+#|   The first one is on the axis already, so it does not move.
+#|   The second one moves along the dashed line to (-1, 0).
+#| fig-alt: >-
+#|   Three arrows from the origin: one to (1, 0) and one to (-1, 0),
+#|   both along a gray horizontal line, and one straight up to (0, 1).
+#|   A dashed line of slope 1 joins the tips at (-1, 0) and (0, 1).
+#| fig-width: 5
+#| fig-height: 3
+indicator_arrow_length <- grid::unit(0.1, "inches")
+indicator_arrow_head <- grid::arrow(
+  length = indicator_arrow_length,
+  ends = "first"
+)
+indicator_colours <- c("#D55E00", "#009E73", "#0072B2")
+indicator_vectors <- tibble::tribble(
+  ~vector, ~first, ~second,
+  "first indicator vector, which is its own projection", 1, 0,
+  "second indicator vector", 0, 1,
+  "projection of the second", -1, 0
+) |>
+  dplyr::mutate(vector = forcats::fct_inorder(vector)) |>
+  labelled::set_variable_labels(
+    first = "first coordinate",
+    second = "second coordinate"
+  )
+indicator_step <- tibble::tribble(
+  ~first, ~second, ~first_end, ~second_end,
+  0, 1, -1, 0
+)
+
+indicator_vectors |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = first, y = second) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = 0, yend = 0, colour = vector),
+    arrow = indicator_arrow_head,
+    linewidth = 1
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = first_end, yend = second_end),
+    data = indicator_step,
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_colour_manual(values = indicator_colours) +
+  ggplot2::coord_fixed() +
+  ggplot2::labs(colour = NULL) +
+  ggplot2::theme(
+    legend.position = "bottom",
+    legend.direction = "vertical"
+  )
+```

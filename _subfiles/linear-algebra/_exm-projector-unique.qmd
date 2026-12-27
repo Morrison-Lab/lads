@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#exm-projector-unique}
+#### A projector from the projections of two vectors
+
+@exr-projection-practice projects onto the horizontal axis along the line through $(1, 1)$.
+The two [indicator vectors](#def-indicator-vector) split as
+
+$$
+\ba
+\vecf{e}_1 &= (1, 0) + 0 \cd (1, 1)
+&& \text{(already on the axis)}
+\\
+\vecf{e}_2 &= (-1, 0) + 1 \cd (1, 1),
+&& \text{(match the second entry first)}
+\ea
+$$ {#eq-projector-indicator-splits}
+
+as @fig-projector-indicators shows.
+By @thm-projector-unique,
+the [projector](#def-projector) is
+
+$$
+\matr{P} = \begin{bmatrix} 1 & -1 \\ 0 & 0 \end{bmatrix}.
+$$ {#eq-projector-unique-example}
+
+It sends $(4, 3)$ to $(1, 0)$,
+the [projection](#def-projection) that @sol-projection-practice found by splitting $(4, 3)$ itself.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-projector-indicators.qmd >}}
+
+:::
