@@ -1,0 +1,47 @@
+```{r}
+#| label: fig-least-squares-constant
+#| fig-cap: >-
+#|   The squared norm of b - Ax is a parabola in x.
+#|   Its lowest point is at x = 2, the least squares solution,
+#|   where it equals 2.
+#|   At x = 1, which solves only the first equation, it equals 4.
+#| fig-alt: >-
+#|   An upward-opening parabola over x from 0 to 4.
+#|   It falls from 10 at x = 0 to its lowest point, 2, at x = 2,
+#|   and rises back to 10 at x = 4.
+#|   Points mark the curve at x = 1, with height 4, and at x = 2.
+#| fig-width: 5
+#| fig-height: 3.4
+constant_grid <- seq(0, 4, by = 0.05)
+constant_colours <- c("#D55E00", "#0072B2")
+constant_limits <- c(0, NA)
+constant_curve <- tibble::tibble(x = constant_grid) |>
+  dplyr::mutate(height = (1 - x)^2 + (3 - x)^2) |>
+  labelled::set_variable_labels(
+    x = "x",
+    height = "squared norm of b - Ax"
+  )
+constant_points <- tibble::tribble(
+  ~x, ~point,
+  1, "x = 1, solves the first equation",
+  2, "x = 2, the least squares solution"
+) |>
+  dplyr::mutate(height = (1 - x)^2 + (3 - x)^2)
+
+constant_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = height) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_point(
+    ggplot2::aes(colour = point),
+    data = constant_points,
+    size = 3
+  ) +
+  ggplot2::scale_colour_manual(values = constant_colours) +
+  ggplot2::scale_y_continuous(limits = constant_limits) +
+  ggplot2::labs(colour = NULL) +
+  ggplot2::theme(
+    legend.position = "bottom",
+    legend.direction = "vertical"
+  )
+```

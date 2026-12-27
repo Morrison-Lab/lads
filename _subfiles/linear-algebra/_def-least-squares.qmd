@@ -1,43 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: A, b and x are the generic matrix and vectors of a linear system, and m and n are the generic dimensions, as in the definition of a consistent system -->
+
 :::{#def-least-squares}
 #### Least squares solution
 
-Let $\matr{A}$ be $m \times n$ and $\vecf{b} \in \reals^m$.
+Let $\matr{A}$ be an $m \times n$ [matrix](#def-matrix) and $\vecf{b} \in \reals^m$.
 A **least squares solution**
-[@wikipedia_least_squares]
 of $\matr{A} \vecf{x} = \vecf{b}$
-is a [vector](linear-algebra-vectors.qmd#def-column-vector) $\hat{\vecf{x}} \in \reals^n$ that [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin)
-the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
-of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square)
+is a [vector](#def-column-vector) $\hat{\vecf{x}} \in \reals^n$ that [minimizes](@mds:def-argmin)
+the [sum](@mds:def-summation)
+of the [squares](@mds:def-square)
 of the entries of $\vecf{b} - \matr{A} \vecf{x}$,
-which is the square of its [Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm):
+which is the square of its [Euclidean norm](#def-euclidean-norm)
+[@wikipedia_least_squares; @wiktionary_least_squares;
+@wiktionary_solution]:
 
 $$
 \hat{\vecf{x}}
 \in \argmin_{\vecf{x} \in \reals^n}
 \normsq{\vecf{b} - \matr{A} \vecf{x}}.
 $$ {#eq-least-squares}
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-least-squares}
-#### Fitting a constant
-
-Let $\matr{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ and $\vecf{b} = (1, 3)$.
-The system $x\,(1, 1) = (1, 3)$ is inconsistent (@def-consistent-system):
-its first entry needs $x = 1$ and its second needs $x = 3$.
-For any number $x$,
-
-$$
-\begin{aligned}
-\norm{\vecf{b} - \matr{A} x}^2 &= (1 - x)^2 + (3 - x)^2 \\
-&= 2\,(x - 2)^2 + 2,
-\end{aligned}
-$$
-
-which is smallest at $x = 2$, so $\hat{x} = 2$ is the least squares solution.
-The value $x = 1$ is not one: it gives $0 + 4 = 4 > 2$.
-The normal equations read $2x = 4$, and their solution is $x = 2$ too.
 
 :::
