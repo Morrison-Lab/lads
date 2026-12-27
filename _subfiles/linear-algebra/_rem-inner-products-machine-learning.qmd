@@ -4,43 +4,41 @@
 In machine learning and statistics, choosing or learning an inner product space
 tailors geometric notions of distance, angle, and projection to the structure of the data:
 
-1. **Mahalanobis metric and whitening**:
-   Standard Euclidean distance treats all coordinate axes identically, ignoring feature correlations and variance differences.
-   If data features have a symmetric positive definite covariance matrix $\matr{\covmat}$ (@def-positive-definite),
-   the precision matrix $\matr{A} = \matr{\covmat}^{-1}$ (@thm-pd-inverse) defines the Mahalanobis inner product
-   $\iprod{\vx}{\vy}_{\matr{\covmat}^{-1}} = \tp{\vx} \matr{\covmat}^{-1} \vy$.
-   The induced distance
-   $d_{\matr{\covmat}^{-1}}(\vx, \vy) = \sqrt{\tp{(\vx - \vy)}\matr{\covmat}^{-1}(\vx - \vy)}$
-   measures statistical distance normalized by variance along each principal direction.
-   Factoring $\matr{\covmat}^{-1} = \tp{\matr{W}}\matr{W}$ (via Cholesky or spectral decomposition, @cor-pd-transpose-product),
-   this inner product is the Euclidean dot product of the whitened vectors $\matr{W}\vx$ and $\matr{W}\vy$
-   (@thm-whitening-inner-product).
+1. **[Mahalanobis distance](#def-mahalanobis) and whitening**:
+   [Euclidean distance](#def-euclidean-distance) treats all coordinate axes alike,
+   and ignores
+   that features vary by different amounts and vary together.
+   The [concentration matrix](@pds:def-precision-matrix) $\concmat$ of the features,
+   the [inverse](#def-matrix-inverse) of their [covariance matrix](@pds:def-cov-vec-x) $\matr{\covmat}$,
+   [induces an inner product](#def-matrix-induced-inner-product) that corrects for both.
+   When $\matr{\covmat}$ is [positive definite](#def-positive-definite),
+   the distance it gives is the Mahalanobis distance, by @cor-mahalanobis-metric.
+   By @thm-whitening-inner-product,
+   this [inner product](#def-inner-product) is the [dot product](#def-dot-product) of the whitened feature [vectors](#def-real-coordinate-space).
 
-2. **The kernel trick and reproducing kernel Hilbert spaces (RKHS)**:
-   Algorithms such as support vector machines (SVMs), kernel ridge regression, and Gaussian processes depend on training vectors solely through pairwise inner products $\iprod{\vx_i}{\vx_j}$.
-   By mapping data into a higher- or infinite-dimensional inner product space via a feature map $\featmap: \reals^p \to \mathcal{H}$,
-   the kernel trick replaces the computation of $\featmap(\vx_i)$ with an evaluation of a positive definite kernel function:
-   $$
-   k(\vx_i, \vx_j) \eqdef \iprod{\featmap(\vx_i)}{\featmap(\vx_j)}_{\mathcal{H}}.
-   $$
-   Mercer's theorem guarantees that every symmetric positive definite kernel function implicitly defines a valid inner product space $\mathcal{H}$ (a reproducing kernel Hilbert space) without requiring explicit coordinate representations.
+2. **The [kernel trick](@lds:def-kernel-trick)**:
+   Support vector machines, [kernel](@lds:def-kernel-function) ridge regression, and Gaussian processes use the training vectors
+   only through their pairwise inner products.
+   So such a method can map each vector into a higher-dimensional [inner product space](#def-inner-product-space)
+   without ever computing the mapped vectors:
+   a positive definite kernel function returns their inner products directly.
+   Every positive definite kernel function gives the inner products of the vectors
+   that some map into an inner product space produces,
+   by the [Moore--Aronszajn theorem](https://en.wikipedia.org/wiki/Reproducing_kernel_Hilbert_space#Moore%E2%80%93Aronszajn_theorem).
 
 3. **Embeddings and cosine similarity**:
-   In natural language processing and recommendation systems, data items are embedded as vectors in high-dimensional representations.
-   The angle between embeddings captures semantic similarity through cosine similarity (@def-cosine-similarity-inner-product-space):
-   $$
-   \cossim(\vx, \vy) = \frac{\iprod{\vx}{\vy}}{\norm{\vx}\,\norm{\vy}}.
-   $$
-   When embedding vectors are normalized to unit Euclidean norm ($\norm{\vx} = 1$ and $\norm{\vy} = 1$),
-   cosine similarity equals the inner product $\iprod{\vx}{\vy}$ (@cor-cosine-similarity-unit-vectors).
-   Similarly, the self-attention mechanism in Transformers computes query-key alignment scores through scaled inner products $\dprod{\vecf{q}}{\vecf{k}} / \sqrt{d_k}$.
+   In natural language processing and recommendation systems,
+   words or items are represented by vectors,
+   and [cosine similarity](#def-cosine-similarity-inner-product-space) compares two of them by their angle.
+   When every vector is scaled to [length](#def-euclidean-norm) $1$,
+   cosine similarity is the inner product itself, by @cor-cosine-similarity-unit-vectors.
+   The [attention](https://morrison-lab.github.io/dds/chapters/attention-transformers.html#def-attention) step of a transformer also scores
+   how well two vectors match by their inner product.
 
-4. **Weighted and generalized least squares**:
-   In linear regression $\vy \approx \matr{X}\vcoef$, when observation errors have unequal variances or known correlations with positive definite covariance matrix $\matr{\errcov}$,
-   ordinary least squares is inefficient.
-   Generalized least squares minimizes the [matrix-induced norm](#def-matrix-induced-norm) of the residual, with $\matr{W} = \matr{\errcov}^{-1}$:
-   $$
-   \min_{\vcoef} \norm{\vy - \matr{X}\vcoef}_{\matr{W}}^2 = \min_{\vcoef} \iprod{\vy - \matr{X}\vcoef}{\vy - \matr{X}\vcoef}_{\matr{W}}.
-   $$
+4. **Generalized [least squares](#def-least-squares)**: <!-- check-forward-crossrefs: allow: this remark lists later uses of inner products -->
+   When the [errors](@sds:def-noise) of a linear regression have unequal [variances](@pds:def-variance) or are correlated,
+   generalized least squares replaces the squared Euclidean length of the [residual vector](@vcods:def-residual)
+   with its squared [matrix-induced norm](#def-matrix-induced-norm),
+   using the inverse of the covariance matrix of the errors.
 
 :::
