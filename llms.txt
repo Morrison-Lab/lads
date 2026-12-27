@@ -1,0 +1,7 @@
+# Linear Algebra for Data Science
+
+> Linear algebra prerequisites for data science courses
+
+## Pages
+
+- [Dependency Tree](https://morrison-lab.github.io/lads/dependency-tree.llms.md)
