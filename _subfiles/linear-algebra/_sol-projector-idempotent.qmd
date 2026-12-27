@@ -20,7 +20,8 @@ The two [subspaces](#def-subspace) can be read off $\matr{P}$:
   and every $\vecf{u} \in \mathcal{S}$ is $\matr{P}\vecf{u}$.
 - $\mathcal{T} = \mathcal{N}(\matr{P})$,
   because the [projection](#def-projection) of $\vecf{y} = \vecf{u} + \vecf{v}$ is $\vecf{u}$,
-  which is $\vzero$ exactly when $\vecf{y} = \vecf{v}$,
+  which is $\vzero$
+  exactly when $\vecf{y} = \vecf{v}$,
   a [vector](#def-column-vector) of $\mathcal{T}$.
 
 **Second direction.**

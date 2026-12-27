@@ -118,7 +118,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_generalized_inverses.qmd >}}
 
-## Solving linear systems and least squares {#sec-solving-linear-systems}
+# Solving linear systems and least squares {#sec-solving-linear-systems}
 
 {{< include /lads/_subfiles/linear-algebra/_sec_linear_algebra_least_squares.qmd >}}
 

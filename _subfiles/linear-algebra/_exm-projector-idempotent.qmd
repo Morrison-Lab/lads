@@ -27,7 +27,8 @@ $$ {#eq-projector-slanted-square}
 
 Both [columns](#def-matrix-column) are multiples of $(1, 1)$,
 so the [column space](#def-column-space) is the line through $(1, 1)$.
-The product $\matr{P}\vecf{x}$ is $\vzero$ when $2 x_1 = x_2$,
+The product $\matr{P}\vecf{x}$ is $\vzero$
+when $2 x_1 = x_2$,
 so the [null space](#def-null-space) is the line through $(1, 2)$.
 By @thm-projector-idempotent,
 $\matr{P}$ projects onto the first line along the second.

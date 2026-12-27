@@ -5,7 +5,7 @@
 
 Let $\matr{P}$ be a [square matrix](#def-square-matrix).
 
-Show that $\matr{P}$ is a [projector](#def-projector) onto some [subspace](#def-subspace) along some complement
+Show that $\matr{P}$ is a [projector](#def-projector) onto some [subspace](#def-subspace) $\mathcal{S}$ along some complement $\mathcal{T}$
 exactly when $\matr{P}$ is [idempotent](#def-idempotent-matrix).
 
 ::: {.callout-tip}
