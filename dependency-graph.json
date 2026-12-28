@@ -167,6 +167,10 @@
      "title": "Schur Complements and the Cholesky Factorization"
     },
     {
+     "page": "linear-algebra-kronecker",
+     "title": "Kronecker Products"
+    },
+    {
      "page": "linear-algebra-complex",
      "title": "Complex Vectors and Matrices"
     }
@@ -1962,6 +1966,66 @@
    "title": "The $\\ell_1$, $\\ell_2$ and infinity norms, and the norm axioms",
    "external": false,
    "position": 22
+  },
+  {
+   "id": "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "site": "lads",
+   "page": "linear-algebra-kronecker",
+   "div": "cor-kronecker-pd",
+   "kind": "cor",
+   "title": "The Kronecker product of two positive definite matrices is positive definite",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "site": "lads",
+   "page": "linear-algebra-kronecker",
+   "div": "thm-kronecker-det",
+   "kind": "thm",
+   "title": "The determinant of a Kronecker product raises each determinant to the size of the other matrix",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-kronecker#thm-kronecker-inverse",
+   "site": "lads",
+   "page": "linear-algebra-kronecker",
+   "div": "thm-kronecker-inverse",
+   "kind": "thm",
+   "title": "The inverse of a Kronecker product is the Kronecker product of the inverses",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "lads/linear-algebra-kronecker#thm-kronecker-mixed-product",
+   "site": "lads",
+   "page": "linear-algebra-kronecker",
+   "div": "thm-kronecker-mixed-product",
+   "kind": "thm",
+   "title": "The product of two Kronecker products is the Kronecker product of the products",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-kronecker#thm-kronecker-transpose",
+   "site": "lads",
+   "page": "linear-algebra-kronecker",
+   "div": "thm-kronecker-transpose",
+   "kind": "thm",
+   "title": "The transpose of a Kronecker product is the Kronecker product of the transposes",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "site": "lads",
+   "page": "linear-algebra-kronecker",
+   "div": "thm-vec-triple-product",
+   "kind": "thm",
+   "title": "The vectorization of a product of three matrices is a Kronecker product times the vectorization of the middle matrix",
+   "external": false,
+   "position": 3
   },
   {
    "id": "lads/linear-algebra-least-squares#def-least-squares",
@@ -7492,6 +7556,226 @@
   [
    "lads/linear-algebra-inner-products#thm-vector-p-norm",
    "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-kronecker#thm-kronecker-transpose"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-orthonormal-bases#def-kronecker-product"
+  ],
+  [
+   "lads/linear-algebra-kronecker#cor-kronecker-pd",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-decompositions#def-eigendecomposition"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-determinants#thm-det-eigenvalues"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-kronecker#thm-kronecker-mixed-product"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-kronecker#thm-kronecker-transpose"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-matrices#def-diagonal-entry"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-matrices#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-orthonormal-bases#def-kronecker-product"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-inverse",
+   "lads/linear-algebra-kronecker#thm-kronecker-mixed-product"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-inverse",
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-inverse",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-inverse",
+   "lads/linear-algebra-orthonormal-bases#def-kronecker-product"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-inverse",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-inverse",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-mixed-product",
+   "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-mixed-product",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-mixed-product",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-mixed-product",
+   "lads/linear-algebra-orthonormal-bases#def-kronecker-product"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-transpose",
+   "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-transpose",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-transpose",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-transpose",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-transpose",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-transpose",
+   "lads/linear-algebra-orthonormal-bases#def-kronecker-product"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-generalized-inverses#thm-scalar-matmul"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-orthonormal-bases#def-kronecker-product"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-orthonormal-bases#def-vectorization"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "lads/linear-algebra-vectors#def-vector-addition"
   ],
   [
    "lads/linear-algebra-least-squares#def-least-squares",
