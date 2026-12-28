@@ -34,6 +34,10 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_exm-least-squares.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_thm-normal-equations.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file: A, b and x are the generic matrix and vectors of a linear system, and m and n are the generic dimensions, as in the definition of a consistent system -->
+
+:::{#exm-least-squares}
+#### Fitting a constant
+
+This example finds the [least squares solution](#def-least-squares) of a small [system](#def-linear-system).
+Let $\matr{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ and $\vecf{b} = (1, 3)$.
+The system $x\,(1, 1) = (1, 3)$ is [inconsistent](#def-consistent-system):
+its first entry needs $x = 1$,
+and its second needs $x = 3$.
+For any number $x$,
+
+$$
+\ba
+\normsq{\vecf{b} - \matr{A} x}
+&= (1 - x)^2 + (3 - x)^2
+&& \text{(@def-euclidean-norm)}
+\\
+&= 2 x^2 - 8 x + 10
+&& \text{(expand the squares)}
+\\
+&= 2\,(x - 2)^2 + 2,
+&& \text{(complete the square)}
+\ea
+$$ {#eq-least-squares-constant}
+
+which is smallest at $x = 2$,
+as @fig-least-squares-constant shows.
+So $\hat{x} = 2$ is the least squares solution.
+The value $x = 1$ is not one,
+because it gives $4$,
+which is more than $2$.
+The [normal equations](#def-normal-equations) read $2x = 4$,
+and their solution is $x = 2$ too.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-least-squares-constant.qmd >}}
+
+:::
