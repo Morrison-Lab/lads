@@ -1,6 +1,7 @@
 :::{#sol-kronecker-mixed-product}
 
-First, form the two [Kronecker products](#def-kronecker-product), and then take their [product](#def-matrix-mult):
+First, form the two [Kronecker products](#def-kronecker-product),
+and then take their [product](#def-matrix-mult):
 
 $$
 \ba
@@ -19,7 +20,8 @@ $$
 \ea
 $$ {#eq-sol-kronecker-mixed-left}
 
-Second, form the two products, and then take their Kronecker product:
+Second, form the two products,
+and then take their Kronecker product:
 
 $$
 \ba

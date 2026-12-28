@@ -1,6 +1,7 @@
 :::{#sol-kronecker-transpose}
 
-First, form the [Kronecker product](#def-kronecker-product), and then [transpose](#def-matrix-transpose) it:
+First, form the [Kronecker product](#def-kronecker-product),
+and then [transpose](#def-matrix-transpose) it:
 
 $$
 \ba
@@ -21,7 +22,8 @@ $$
 \ea
 $$ {#eq-sol-kronecker-transpose-left}
 
-Second, transpose the two [matrices](#def-matrix), and then form the Kronecker product:
+Second, transpose the two [matrices](#def-matrix),
+and then form the Kronecker product:
 
 $$
 \ba

@@ -28,7 +28,8 @@ $$
 \ea
 $$ {#eq-exm-vec-triple-product}
 
-Each [block](#def-block-matrix) on the diagonal is $\genmat$, and its product with one [column of](#def-matrix-column) $\genmatb$ is two entries of the answer.
+Each [block](#def-block-matrix) on the diagonal is $\genmat$,
+and its product with one [column of](#def-matrix-column) $\genmatb$ is two entries of the answer.
 Multiplying first gives $\genmat\genmatb = \sbmat{5 & 11 \\ 2 & 4}$,
 whose stacked [columns](#def-matrix-column) are the same [vector](#def-column-vector).
 

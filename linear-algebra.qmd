@@ -99,10 +99,11 @@ The linear algebra notes are split across these pages:
   [Schur complements](linear-algebra-cholesky.qmd#def-schur-complement),
   and the [Cholesky factorization](linear-algebra-cholesky.qmd#thm-cholesky).
 - The [Kronecker Products](linear-algebra-kronecker.qmd) page:
-  their [products](linear-algebra-kronecker.qmd#thm-kronecker-mixed-product), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
+  [products](linear-algebra-kronecker.qmd#thm-kronecker-mixed-product), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
   [transposes](linear-algebra-kronecker.qmd#thm-kronecker-transpose), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
   [inverses](linear-algebra-kronecker.qmd#thm-kronecker-inverse), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
-  and [determinants](linear-algebra-kronecker.qmd#thm-kronecker-det), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
+  [determinants](linear-algebra-kronecker.qmd#thm-kronecker-det), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
+  [positive definiteness](linear-algebra-kronecker.qmd#cor-kronecker-pd), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
   and the [vectorization of a product of three matrices](linear-algebra-kronecker.qmd#thm-vec-triple-product). <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
 - The [Complex Vectors and Matrices](linear-algebra-complex.qmd) page:
   conjugate transposes and Hermitian matrices.

@@ -1,6 +1,7 @@
 :::{#sol-vec-triple-product}
 
-First, find the [product](#def-matrix-mult) of the three [matrices](#def-matrix), and then stack its [columns](#def-matrix-column):
+First, find the [product](#def-matrix-mult) of the three [matrices](#def-matrix),
+and then stack its [columns](#def-matrix-column):
 
 $$
 \ba
@@ -16,7 +17,8 @@ $$
 \ea
 $$ {#eq-sol-vec-triple-product}
 
-Second, form the [Kronecker product](#def-kronecker-product), and then its product with the [vectorization](#def-vectorization) of $\genmatb$.
+Second, form the [Kronecker product](#def-kronecker-product),
+and then its product with the [vectorization](#def-vectorization) of $\genmatb$.
 The [matrix](#def-matrix) $\genmatb$ has only one [column](#def-matrix-column),
 so its vectorization is $\genmatb$ itself:
 
