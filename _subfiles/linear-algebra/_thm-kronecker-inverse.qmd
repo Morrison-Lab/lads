@@ -1,0 +1,37 @@
+:::{#thm-kronecker-inverse}
+#### The inverse of a Kronecker product is the Kronecker product of the inverses
+
+Let $\genmat$ and $\genmatb$ be [invertible matrices](#def-invertible-matrix).
+Their [Kronecker product](#def-kronecker-product) is [invertible](#def-invertible-matrix),
+and its [inverse](#def-matrix-inverse) is the Kronecker [product](#def-matrix-mult) of their inverses, in the same order
+[@wikipedia_kronecker_product]:
+
+$$
+\inv{\genmat \otimes \genmatb} = \invn{\genmat} \otimes \invn{\genmatb}
+$$ {#eq-kronecker-inverse}
+
+:::
+
+::: proof
+
+@eq-sol-kronecker-inverse shows that $\genmat \otimes \genmatb$ times $\invn{\genmat} \otimes \invn{\genmatb}$ is the [identity matrix](#def-identity-matrix).
+In the other order, the same steps give
+
+$$
+\ba
+\paren{\invn{\genmat} \otimes \invn{\genmatb}}(\genmat \otimes \genmatb)
+&= \invn{\genmat}\genmat \otimes \invn{\genmatb}\genmatb
+&& \text{(@thm-kronecker-mixed-product)}
+\\
+&= \idmat \otimes \idmat
+&& \text{(definition of the inverse, twice)}
+\\
+&= \idmat.
+&& \text{(definition of the Kronecker product)}
+\ea
+$$ {#eq-kronecker-inverse-left}
+
+Both products are identity matrices,
+so $\invn{\genmat} \otimes \invn{\genmatb}$ is the [inverse](#def-matrix-inverse) of $\genmat \otimes \genmatb$.
+
+:::

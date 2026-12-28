@@ -1,0 +1,26 @@
+:::{#sol-kronecker-inverse}
+
+@thm-kronecker-mixed-product builds the [product](#def-matrix-mult) of two [Kronecker products](#def-kronecker-product)
+from the product of their first factors and the product of their second factors.
+Both of these smaller products should be [identity matrices](#def-identity-matrix),
+which $\invn{\genmat}$ and $\invn{\genmatb}$ achieve:
+
+$$
+\ba
+(\genmat \otimes \genmatb)\paren{\invn{\genmat} \otimes \invn{\genmatb}}
+&= \genmat\invn{\genmat} \otimes \genmatb\invn{\genmatb}
+&& \text{(product of Kronecker products)}
+\\
+&= \idmat \otimes \idmat
+&& \text{(definition of the inverse, twice)}
+\\
+&= \idmat
+&& \text{(definition of the Kronecker product)}
+\ea
+$$ {#eq-sol-kronecker-inverse}
+
+In the last step, the [blocks](#def-block-matrix) of $\idmat \otimes \idmat$ on the diagonal are identity [matrices](#def-matrix),
+and every other block holds only zeros.
+The whole [matrix](#def-matrix) is a larger identity matrix.
+
+:::

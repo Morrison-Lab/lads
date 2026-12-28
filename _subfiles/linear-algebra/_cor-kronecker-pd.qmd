@@ -1,0 +1,24 @@
+:::{#cor-kronecker-pd}
+#### The Kronecker product of two positive definite matrices is positive definite
+
+Let $\genmat$ and $\genmatb$ be [positive definite matrices](#def-positive-definite).
+Their [Kronecker product](#def-kronecker-product) is also [positive definite](#def-positive-definite):
+
+$$
+\qform{(\genmat \otimes \genmatb)}{\vx} > 0
+\quad \text{for every } \vx \ne \vzero
+$$ {#eq-kronecker-pd}
+
+:::
+
+::: proof
+
+Each of the two [matrices](#def-matrix) is its own [transpose](#def-matrix-transpose).
+@thm-kronecker-transpose shows that their [Kronecker product](#def-kronecker-product) is its own transpose too,
+which makes it a [symmetric matrix](#def-symmetric-matrix).
+@eq-kronecker-eigendecomposition shows that each of its [eigenvalues](#def-eigenvalue) is an eigenvalue of $\genmat$ times an eigenvalue of $\genmatb$.
+@thm-definite-eigenvalues shows that both of these eigenvalues are positive,
+so every eigenvalue of the Kronecker [product](#def-matrix-mult) is positive.
+Read in the other direction, @thm-definite-eigenvalues shows that the Kronecker product is [positive definite](#def-positive-definite).
+
+:::

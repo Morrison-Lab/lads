@@ -1,0 +1,24 @@
+:::{#exm-kronecker-pd}
+#### A Kronecker product of two correlation matrices
+
+Let $\genmat = \sbmat{1 & 0.5 \\ 0.5 & 1}$, which has [eigenvalues](#def-eigenvalue) 1.5 and 0.5,
+and let $\genmatb = \sbmat{1 & -0.6 \\ -0.6 & 1}$, which has eigenvalues 1.6 and 0.4.
+Their [Kronecker product](#def-kronecker-product) is
+
+$$
+\genmat \otimes \genmatb
+= \sbmat{
+1 & -0.6 & 0.5 & -0.3 \\
+-0.6 & 1 & -0.3 & 0.5 \\
+0.5 & -0.3 & 1 & -0.6 \\
+-0.3 & 0.5 & -0.6 & 1
+}.
+$$ {#eq-exm-kronecker-pd}
+
+Its eigenvalues are the four [products](#def-matrix-mult) 2.4, 0.6, 0.8, and 0.2.
+All four are positive,
+as @cor-kronecker-pd says they must be.
+
+<!-- no-figure: the example lists four numbers -->
+
+:::

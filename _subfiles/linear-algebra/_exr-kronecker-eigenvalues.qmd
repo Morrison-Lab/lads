@@ -1,0 +1,9 @@
+:::{#exr-kronecker-eigenvalues}
+#### The eigenvalues of a Kronecker product
+
+Let $\genmat = \sbmat{2 & 1 \\ 1 & 2}$, which has [eigenvalues](#def-eigenvalue) 3 and 1,
+and let $\genmatb = \sbmat{1 & 0 \\ 0 & 2}$, which has eigenvalues 1 and 2.
+
+Find the four eigenvalues of the [Kronecker product](#def-kronecker-product) $\genmat \otimes \genmatb$.
+
+:::

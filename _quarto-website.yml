@@ -102,6 +102,7 @@ website:
           - text: "6. Factorizations and complex matrices"
           - href: linear-algebra-diagonalization.qmd
           - href: linear-algebra-cholesky.qmd
+          - href: linear-algebra-kronecker.qmd
           - href: linear-algebra-complex.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
@@ -168,6 +169,7 @@ website:
         contents:
           - linear-algebra-diagonalization.qmd
           - linear-algebra-cholesky.qmd
+          - linear-algebra-kronecker.qmd
           - linear-algebra-complex.qmd
       - dependency-tree.qmd
 

@@ -1,0 +1,19 @@
+:::{#exr-vec-triple-product}
+#### Stacking the columns of a product
+
+Let
+
+$$
+\ba
+\genmat &= \sbmat{1 & 2 \\ 0 & 1},
+&
+\genmatb &= \sbmat{5 \\ 6},
+&
+\genmatc &= \sbmat{1 & 4}.
+\ea
+$$ {#eq-exr-vec-triple-product}
+
+Compare the [vectorization](#def-vectorization) $\vctf{\genmat\genmatb\genmatc}$
+with the [product](#def-matrix-mult) $\paren{\tp{\genmatc} \otimes \genmat} \vctf{\genmatb}$.
+
+:::

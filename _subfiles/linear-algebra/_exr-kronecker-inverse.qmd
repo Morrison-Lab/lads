@@ -1,0 +1,8 @@
+:::{#exr-kronecker-inverse}
+#### Undoing a Kronecker product
+
+Let $\genmat$ and $\genmatb$ be [invertible matrices](#def-invertible-matrix).
+
+Find a [matrix](#def-matrix) whose [product](#def-matrix-mult) with the [Kronecker product](#def-kronecker-product) $\genmat \otimes \genmatb$ is an [identity matrix](#def-identity-matrix).
+
+:::

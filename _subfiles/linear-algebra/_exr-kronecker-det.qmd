@@ -1,0 +1,8 @@
+:::{#exr-kronecker-det}
+#### The determinant of a diagonal Kronecker product
+
+Let $\genmat = \sbmat{3 & 0 \\ 0 & 1}$ and $\genmatb = \sbmat{1 & 0 \\ 0 & 2}$.
+
+Express the [determinant](#def-determinant) of the [Kronecker product](#def-kronecker-product) $\genmat \otimes \genmatb$ in terms of the determinants of $\genmat$ and $\genmatb$.
+
+:::

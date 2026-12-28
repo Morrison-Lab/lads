@@ -1,0 +1,94 @@
+:::{#thm-kronecker-det}
+#### The determinant of a Kronecker product raises each determinant to the size of the other matrix
+
+Let $\genmat$ and $\genmatb$ be [symmetric matrices](#def-symmetric-matrix) with [real](@mcs:def-real-numbers) entries.
+Let $\matorder$ [denote](@mcs:def-denotes) the number of [rows of](#def-matrix-row) $\genmat$,
+and let $\matorderb$ denote the number of [rows](#def-matrix-row) of $\genmatb$.
+The [determinant](#def-determinant) of their [Kronecker product](#def-kronecker-product) is the determinant of $\genmat$ raised to the number of rows of $\genmatb$,
+times the determinant of $\genmatb$ raised to the number of rows of $\genmat$
+[@wikipedia_kronecker_product]:
+
+$$
+\detf{\genmat \otimes \genmatb}
+= \powf{\detf{\genmat}}{\matorderb} \powf{\detf{\genmatb}}{\matorder}
+$$ {#eq-kronecker-det}
+
+:::
+
+::: proof
+
+@thm-spectral gives each of the two [matrices](#def-matrix) an [eigendecomposition](#def-eigendecomposition):
+
+$$
+\ba
+\genmat &= \eigvecmat \matr{\Eigvals} \tp{\eigvecmat},
+&
+\genmatb &= \eigvecmatb \Eigvalsb \tp{\eigvecmatb}.
+\ea
+$$ {#eq-kronecker-det-decompositions}
+
+Let $\eigval_{\rowidx}$ [denote](@mcs:def-denotes) [diagonal entry](#def-diagonal-entry) $\rowidx$ of $\matr{\Eigvals}$,
+and let $\eigvalb_{\colidx}$ denote diagonal entry $\colidx$ of $\Eigvalsb$.
+The [Kronecker product](#def-kronecker-product) of the two matrices is
+
+$$
+\ba
+\genmat \otimes \genmatb
+&= \paren{\eigvecmat \matr{\Eigvals} \tp{\eigvecmat}} \otimes \paren{\eigvecmatb \Eigvalsb \tp{\eigvecmatb}}
+&& \text{(@eq-kronecker-det-decompositions)}
+\\
+&= (\eigvecmat \otimes \eigvecmatb)(\matr{\Eigvals} \otimes \Eigvalsb)\paren{\tp{\eigvecmat} \otimes \tp{\eigvecmatb}}
+&& \text{(@thm-kronecker-mixed-product, twice)}
+\\
+&= (\eigvecmat \otimes \eigvecmatb)(\matr{\Eigvals} \otimes \Eigvalsb)\tp{(\eigvecmat \otimes \eigvecmatb)}.
+&& \text{(@thm-kronecker-transpose)}
+\ea
+$$ {#eq-kronecker-eigendecomposition}
+
+The outer factor $\eigvecmat \otimes \eigvecmatb$ is an [orthogonal matrix](#def-orthogonal-matrix):
+
+$$
+\ba
+\tp{(\eigvecmat \otimes \eigvecmatb)}(\eigvecmat \otimes \eigvecmatb)
+&= \paren{\tp{\eigvecmat} \otimes \tp{\eigvecmatb}}(\eigvecmat \otimes \eigvecmatb)
+&& \text{(@thm-kronecker-transpose)}
+\\
+&= \tprod{\eigvecmat}{\eigvecmat} \otimes \tprod{\eigvecmatb}{\eigvecmatb}
+&& \text{(@thm-kronecker-mixed-product)}
+\\
+&= \idmat \otimes \idmat
+&& \text{(@def-orthogonal-matrix, twice)}
+\\
+&= \idmat
+&& \text{(definition of the Kronecker product)}
+\ea
+$$ {#eq-kronecker-orthogonal}
+
+The middle factor $\matr{\Eigvals} \otimes \Eigvalsb$ is a [diagonal matrix](#def-diagonal-matrix),
+whose diagonal entries are the [products](#def-matrix-mult) $\eigval_{\rowidx} \eigvalb_{\colidx}$.
+@eq-kronecker-eigendecomposition is therefore an eigendecomposition of $\genmat \otimes \genmatb$,
+and these products are its [eigenvalues](#def-eigenvalue).
+The [determinant](#def-determinant) is
+
+$$
+\ba
+\detf{\genmat \otimes \genmatb}
+&= \prodto{\rowidx}{\matorder} \prodto{\colidx}{\matorderb} \eigval_{\rowidx} \eigvalb_{\colidx}
+&& \text{(@thm-det-eigenvalues)}
+\\
+&= \prodto{\rowidx}{\matorder} \paren{\powf{\eigval_{\rowidx}}{\matorderb} \prodto{\colidx}{\matorderb} \eigvalb_{\colidx}}
+&& \text{(the inner product repeats } \eigval_{\rowidx} \text{)}
+\\
+&= \powf{\prodto{\rowidx}{\matorder} \eigval_{\rowidx}}{\matorderb} \powf{\prodto{\colidx}{\matorderb} \eigvalb_{\colidx}}{\matorder}
+&& \text{(the outer product repeats the second factor)}
+\\
+&= \powf{\detf{\genmat}}{\matorderb} \powf{\detf{\genmatb}}{\matorder}.
+&& \text{(@thm-det-eigenvalues, twice)}
+\ea
+$$ {#eq-kronecker-det-proof}
+
+The formula holds for every pair of [square matrices](#def-square-matrix) [@wikipedia_kronecker_product].
+This proof assumes [symmetric matrices](#def-symmetric-matrix)
+because @thm-spectral needs them.
+
+:::

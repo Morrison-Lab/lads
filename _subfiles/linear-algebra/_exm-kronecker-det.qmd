@@ -1,0 +1,27 @@
+:::{#exm-kronecker-det}
+#### A determinant of a $4 \times 4$ matrix from two $2 \times 2$ determinants
+
+Let $\genmat = \sbmat{2 & 1 \\ 1 & 2}$ and $\genmatb = \sbmat{1 & 0 \\ 0 & 2}$.
+Their [determinants](#def-determinant) are 3 and 2,
+and both [matrices](#def-matrix) have two [rows](#def-matrix-row).
+@thm-kronecker-det gives the determinant of their [Kronecker product](#def-kronecker-product):
+
+$$
+\ba
+\detf{\sbmat{
+2 & 0 & 1 & 0 \\
+0 & 4 & 0 & 2 \\
+1 & 0 & 2 & 0 \\
+0 & 2 & 0 & 4
+}}
+&= 3^2 \cd 2^2
+&& \text{(determinant of a Kronecker product)}
+\\
+&= 36.
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-kronecker-det}
+
+<!-- no-figure: the example computes one number from two small matrices -->
+
+:::
