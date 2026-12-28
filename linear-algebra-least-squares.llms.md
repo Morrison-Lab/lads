@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:35:51 (PST)
+Last modified: 2026-12-27 18:29:44 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -181,7 +181,7 @@ Last modified: 2026-12-27 16:35:51 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Least squares solution)** Let $\mathbf{A}$ be $m \times n$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$. A **least squares solution** [\[4\]](#ref-wikipedia_least_squares) of $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is a [vector](linear-algebra-vectors.llms.md#def-column-vector) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \in \mathbb{R}^n$ that [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which is the square of its [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm):
+> **Definition 4 (Least squares solution)** Let $\mathbf{A}$ be an $m \times n$ [matrix](linear-algebra-matrices.llms.md#def-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$. A **least squares solution** of $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is a [vector](linear-algebra-vectors.llms.md#def-column-vector) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \in \mathbb{R}^n$ that [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which is the square of its [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm) [\[4\]](#ref-wikipedia_least_squares), [\[5\]](#ref-wiktionary_least_squares), [\[6\]](#ref-wiktionary_solution):
 >
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
 > \in \arg \min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^n}
@@ -190,18 +190,69 @@ Last modified: 2026-12-27 16:35:51 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Fitting a constant)** Let $\mathbf{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (1, 3)$. The system $x\,(1, 1) = (1, 3)$ is inconsistent ([Definition 3 in Generalized Inverses and Linear Systems](linear-algebra-generalized-inverses.llms.md#def-consistent-system)): its first entry needs $x = 1$ and its second needs $x = 3$. For any number $x$,
->
-> $$\begin{aligned}
-> \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} x\right\rVert\mathclose{}^2 &= (1 - x)^2 + (3 - x)^2 \\
-> &= 2\,(x - 2)^2 + 2,
-> \end{aligned}$$
->
-> which is smallest at $x = 2$, so $\hat{x} = 2$ is the least squares solution. The value $x = 1$ is not one: it gives $0 + 4 = 4 > 2$. The normal equations read $2x = 4$, and their solution is $x = 2$ too.
+> **Definition 5 (Normal equations)** For $\mathbf{A}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ as in [Definition 4](#def-least-squares), the equations ${\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ are the **normal equations** [\[7\]](#ref-wikipedia_normal_equations).
 
 > **NOTE:**
 >
-> **Definition 5 (Normal equations)** For $\mathbf{A}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ as in [Definition 4](#def-least-squares), the equations ${\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ are the **normal equations** [\[5\]](#ref-wikipedia_normal_equations).
+> **Example 4 (Fitting a constant)** This example finds the [least squares solution](#def-least-squares) of a small [system](linear-algebra-matrix-multiplication.llms.md#def-linear-system). Let $\mathbf{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (1, 3)$. The system $x\,(1, 1) = (1, 3)$ is [inconsistent](linear-algebra-generalized-inverses.llms.md#def-consistent-system): its first entry needs $x = 1$, and its second needs $x = 3$. For any number $x$,
+>
+> $$\begin{aligned}
+> {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} x\right\rVert\mathclose{}}^2
+> &= (1 - x)^2 + (3 - x)^2
+> && \text{(}\href{linear-algebra-orthogonality.html#def-euclidean-norm}{\text{Definition~2 in Orthogonality, Length, and Distance}}\text{)}
+> \\
+> &= 2 x^2 - 8 x + 10
+> && \text{(expand the squares)}
+> \\
+> &= 2\,(x - 2)^2 + 2,
+> && \text{(complete the square)}
+> \end{aligned}
+> \tag{2}$$
+>
+> which is smallest at $x = 2$, as [Figure 1](#fig-least-squares-constant) shows. So $\hat{x} = 2$ is the least squares solution. The value $x = 1$ is not one, because it gives $4$, which is more than $2$. The [normal equations](#def-normal-equations) read $2x = 4$, and their solution is $x = 2$ too.
+>
+> Show code
+>
+> ``` downlit
+> constant_grid <- seq(0, 4, by = 0.05)
+> constant_colours <- c("#D55E00", "#0072B2")
+> constant_limits <- c(0, NA)
+> constant_curve <- tibble::tibble(x = constant_grid) |>
+>   dplyr::mutate(height = (1 - x)^2 + (3 - x)^2) |>
+>   labelled::set_variable_labels(
+>     x = "x",
+>     height = "squared norm of b - Ax"
+>   )
+> constant_points <- tibble::tribble(
+>   ~x, ~point,
+>   1, "x = 1, solves the first equation",
+>   2, "x = 2, the least squares solution"
+> ) |>
+>   dplyr::mutate(height = (1 - x)^2 + (3 - x)^2)
+>
+> constant_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x, y = height) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::geom_point(
+>     ggplot2::aes(colour = point),
+>     data = constant_points,
+>     size = 3
+>   ) +
+>   ggplot2::scale_colour_manual(values = constant_colours) +
+>   ggplot2::scale_y_continuous(limits = constant_limits) +
+>   ggplot2::labs(colour = NULL) +
+>   ggplot2::theme(
+>     legend.position = "bottom",
+>     legend.direction = "vertical"
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![An upward-opening parabola over x from 0 to 4. It falls from 10 at x = 0 to its lowest point, 2, at x = 2, and rises back to 10 at x = 4. Points mark the curve at x = 1, with height 4, and at x = 2.](linear-algebra-least-squares_files/figure-html/fig-least-squares-constant-1.png)](linear-algebra-least-squares_files/figure-html/fig-least-squares-constant-1.png "Figure 1: The squared norm of b - Ax is a parabola in x. Its lowest point is at x = 2, the least squares solution, where it equals 2. At x = 1, which solves only the first equation, it equals 4.")
+> >
+> > Figure 1: The squared norm of b - Ax is a parabola in x. Its lowest point is at x = 2, the least squares solution, where it equals 2. At x = 1, which solves only the first equation, it equals 4.
 
 > **NOTE:**
 >
@@ -513,7 +564,7 @@ Last modified: 2026-12-27 16:35:51 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (LU factorization)** An **LU factorization** [\[6\]](#ref-wikipedia_lu_decomposition) of an $n \times n$ matrix $\mathbf{A}$ is a product $\mathbf{A} = \mathbf{L} \mathbf{U}$ with $\mathbf{L}$ unit lower triangular ([Definition 3](#def-unit-lower-triangular-matrix)) and $\mathbf{U}$ upper triangular ([Definition 1](#def-triangular-matrix)).
+> **Definition 6 (LU factorization)** An **LU factorization** [\[8\]](#ref-wikipedia_lu_decomposition) of an $n \times n$ matrix $\mathbf{A}$ is a product $\mathbf{A} = \mathbf{L} \mathbf{U}$ with $\mathbf{L}$ unit lower triangular ([Definition 3](#def-unit-lower-triangular-matrix)) and $\mathbf{U}$ upper triangular ([Definition 1](#def-triangular-matrix)).
 
 > **NOTE:**
 >
@@ -582,9 +633,9 @@ Last modified: 2026-12-27 16:35:51 (PST)
 >
 > *Remark 2* (Oblique projections in regression). [Least squares](#def-least-squares) uses the [orthogonal projection matrix](linear-algebra-special-matrices.llms.md#def-projection-matrix) $\mathbf{P}_{\mathbf{X}}$ of [Equation 2 in Projections](linear-algebra-projections.llms.md#eq-column-space-projector). Other regression methods use [oblique projections](linear-algebra-special-matrices.llms.md#def-oblique-projection) onto the same [column space](linear-algebra-column-null-space.llms.md#def-column-space):
 >
-> - **Weighted least squares.** With a [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix), [positive definite matrix](linear-algebra-definite-matrices.llms.md#def-positive-definite) $\mathbf{W}$ of [weights](linear-algebra-vectors.llms.md#def-weight), the fitted values are $\mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{W} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. The [matrix](linear-algebra-matrices.llms.md#def-matrix) that multiplies $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [idempotent](linear-algebra-special-matrices.llms.md#def-idempotent-matrix), but it is not symmetric in general [\[7\]](#ref-wikipedia_projection_matrix). [Example 12](#exm-weighted-projection) works out a small case. Its [null space](linear-algebra-column-null-space.llms.md#def-null-space) holds the [vectors](linear-algebra-vectors.llms.md#def-column-vector) that are $\mathbf{W}$-orthogonal to the column space.
-> - **Logistic regression.** Iteratively reweighted least squares solves one weighted least squares problem at each step [\[8\]](#ref-wikipedia_irls), so each step has an oblique projection of the kind in the first bullet.
-> - **Two-stage least squares.** The first stage projects the predictors orthogonally onto the column space of $\mathbf{Z}$, the matrix whose [columns](linear-algebra-matrices.llms.md#def-matrix-column) are the instruments. The whole method multiplies $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by $\mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{P}_{\mathbf{Z}} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{P}_{\mathbf{Z}}$, which is idempotent but not symmetric in general [\[9\]](#ref-wikipedia_instrumental_variables).
+> - **Weighted least squares.** With a [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix), [positive definite matrix](linear-algebra-definite-matrices.llms.md#def-positive-definite) $\mathbf{W}$ of [weights](linear-algebra-vectors.llms.md#def-weight), the fitted values are $\mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{W} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. The [matrix](linear-algebra-matrices.llms.md#def-matrix) that multiplies $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [idempotent](linear-algebra-special-matrices.llms.md#def-idempotent-matrix), but it is not symmetric in general [\[9\]](#ref-wikipedia_projection_matrix). [Example 12](#exm-weighted-projection) works out a small case. Its [null space](linear-algebra-column-null-space.llms.md#def-null-space) holds the [vectors](linear-algebra-vectors.llms.md#def-column-vector) that are $\mathbf{W}$-orthogonal to the column space.
+> - **Logistic regression.** Iteratively reweighted least squares solves one weighted least squares problem at each step [\[10\]](#ref-wikipedia_irls), so each step has an oblique projection of the kind in the first bullet.
+> - **Two-stage least squares.** The first stage projects the predictors orthogonally onto the column space of $\mathbf{Z}$, the matrix whose [columns](linear-algebra-matrices.llms.md#def-matrix-column) are the instruments. The whole method multiplies $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by $\mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{P}_{\mathbf{Z}} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{P}_{\mathbf{Z}}$, which is idempotent but not symmetric in general [\[11\]](#ref-wikipedia_instrumental_variables).
 
 > **NOTE:**
 >
@@ -601,9 +652,9 @@ Last modified: 2026-12-27 16:35:51 (PST)
 > &= \frac{1}{4} \begin{bmatrix} 3 & 1 \\ 3 & 1 \end{bmatrix}.
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
-> It sends $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ to $(1.5, 1.5)$, which repeats the [weighted mean](linear-algebra-vectors.llms.md#def-weighted-average) of the outcomes, $\frac{3 \cdot 1 + 1 \cdot 3}{4} = 1.5$. With equal weights, the fitted values are $(2, 2)$ instead. [Figure 1](#fig-weighted-projection) shows both [projections](linear-algebra-direct-sums.llms.md#def-projection): the larger weight on the first outcome pulls the fitted values toward it.
+> It sends $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ to $(1.5, 1.5)$, which repeats the [weighted mean](linear-algebra-vectors.llms.md#def-weighted-average) of the outcomes, $\frac{3 \cdot 1 + 1 \cdot 3}{4} = 1.5$. With equal weights, the fitted values are $(2, 2)$ instead. [Figure 2](#fig-weighted-projection) shows both [projections](linear-algebra-direct-sums.llms.md#def-projection): the larger weight on the first outcome pulls the fitted values toward it.
 >
 > Show code
 >
@@ -639,9 +690,9 @@ Last modified: 2026-12-27 16:35:51 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A gray line of slope 1 through the origin, and a point at (1, 3) above it. One dashed segment runs from the point to (2, 2) and meets the line at a right angle. A steeper dashed segment runs from the point to (1.5, 1.5).](linear-algebra-least-squares_files/figure-html/fig-weighted-projection-1.png)](linear-algebra-least-squares_files/figure-html/fig-weighted-projection-1.png "Figure 1: The outcomes (1, 3) projected onto the column space, the gray line. Equal weights give the orthogonal projection (2, 2). Weights 3 and 1 give the oblique projection (1.5, 1.5), whose first entry is closer to the first outcome.")
+> > [![A gray line of slope 1 through the origin, and a point at (1, 3) above it. One dashed segment runs from the point to (2, 2) and meets the line at a right angle. A steeper dashed segment runs from the point to (1.5, 1.5).](linear-algebra-least-squares_files/figure-html/fig-weighted-projection-1.png)](linear-algebra-least-squares_files/figure-html/fig-weighted-projection-1.png "Figure 2: The outcomes (1, 3) projected onto the column space, the gray line. Equal weights give the orthogonal projection (2, 2). Weights 3 and 1 give the oblique projection (1.5, 1.5), whose first entry is closer to the first outcome.")
 > >
-> > Figure 1: The outcomes (1, 3) projected onto the column space, the gray line. Equal weights give the orthogonal projection (2, 2). Weights 3 and 1 give the oblique projection (1.5, 1.5), whose first entry is closer to the first outcome.
+> > Figure 2: The outcomes (1, 3) projected onto the column space, the gray line. Equal weights give the orthogonal projection (2, 2). Weights 3 and 1 give the oblique projection (1.5, 1.5), whose first entry is closer to the first outcome.
 
 # Definitions on this page
 
@@ -674,20 +725,28 @@ Wikipedia contributors, “Least squares — Wikipedia, the free encyclopedia.�
 
 \[5\]
 
-Wikipedia contributors, “Normal equations — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Normal_equations>
+Wiktionary contributors, “Least squares — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/least_squares>
 
 \[6\]
 
-Wikipedia contributors, “LU decomposition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/LU_decomposition>
+Wiktionary contributors, “Solution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/solution>
 
 \[7\]
 
-Wikipedia contributors, “Projection matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Projection_matrix>
+Wikipedia contributors, “Normal equations — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Normal_equations>
 
 \[8\]
 
-Wikipedia contributors, “Iteratively reweighted least squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Iteratively_reweighted_least_squares>
+Wikipedia contributors, “LU decomposition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/LU_decomposition>
 
 \[9\]
+
+Wikipedia contributors, “Projection matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Projection_matrix>
+
+\[10\]
+
+Wikipedia contributors, “Iteratively reweighted least squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Iteratively_reweighted_least_squares>
+
+\[11\]
 
 Wikipedia contributors, “Instrumental variables estimation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Instrumental_variables_estimation>

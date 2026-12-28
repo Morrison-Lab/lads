@@ -4234,16 +4234,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value"
   },
   {
-   "id": "mds/algebra-basics#def-argmin",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-argmin",
-   "kind": "def",
-   "title": "argmin",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin"
-  },
-  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -7505,19 +7495,15 @@
   ],
   [
    "lads/linear-algebra-least-squares#def-least-squares",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-least-squares#def-least-squares",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-least-squares#def-least-squares",
    "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "lads/linear-algebra-least-squares#def-least-squares",
-   "mds/algebra-basics#def-argmin"
-  ],
-  [
-   "lads/linear-algebra-least-squares#def-least-squares",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "lads/linear-algebra-least-squares#def-least-squares",
-   "mds/algebra-sums#def-summation"
   ],
   [
    "lads/linear-algebra-least-squares#def-lu",
