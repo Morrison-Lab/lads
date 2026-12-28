@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
 <title>Projections – Linear Algebra for Data Science</title>
 <style>
 /* Default styles provided by pandoc.
@@ -83,7 +79,6 @@ div.csl-indent {
   margin-left: 2em;
 }</style>
 
-
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -113,7 +108,9 @@ div.csl-indent {
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -136,9 +133,7 @@ div.csl-indent {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-
-<script type="text/javascript" charset="UTF-8">
+}</script><script type="text/javascript" charset="UTF-8">
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
@@ -153,9 +148,7 @@ cookieconsent.run({
 "language":"en"
   });
 });
-</script> 
-  
-<script>
+</script><script>
 // Theme dropdown: Light, Off-white, Parchment, Dark. Quarto's own toggle
 // handles light/dark and remembers it; the two tinted palettes are a
 // data-palette attribute on <html>. The choice is kept under "lds-theme"
@@ -218,77 +211,17 @@ cookieconsent.run({
     apply(choice, false);
   });
 })();
-</script>
-<style>
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+</script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -300,6 +233,16 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -310,25 +253,15 @@ div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -340,12 +273,68 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 </style>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -370,11 +359,8 @@ const typesetMath = (el) => {
 window.Quarto = {
   typesetMath
 };
-</script>
-
-<link rel="stylesheet" href="styles.css">
+</script><link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -548,9 +534,7 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Linear Algebra for Data Science</span>
@@ -561,12 +545,12 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item dropdown ">
+<li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-modules" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Modules</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-modules">
+<li>
     <a class="dropdown-item" href="./linear-algebra.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -703,20 +687,20 @@ window.Quarto = {
  <span class="dropdown-text">Complex Vectors and Matrices</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item">
     <a class="nav-link active" href="./dependency-tree.html" aria-current="page"> 
 <span class="menu-text">Dependency Tree</span></a>
   </li>  
 </ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Morrison-Lab/lads"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-          </div> <!-- /navcollapse -->
+</div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -727,9 +711,7 @@ window.Quarto = {
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -737,15 +719,11 @@ window.Quarto = {
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Home</span></a>
@@ -762,8 +740,8 @@ window.Quarto = {
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-1-label">1. Vectors and matrices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-vectors.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vectors</span></a>
@@ -806,14 +784,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-2-label">2. Subspaces</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-subspaces.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Subspaces and Rank</span></a>
@@ -856,14 +834,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-3-label">3. Inner products and geometry</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-inner-products.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Inner Products and the Cauchy-Schwarz Inequality</span></a>
@@ -882,14 +860,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-4-label">4. Special matrices and eigenvalues</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-special-matrices.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Special Matrices</span></a>
@@ -932,14 +910,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-5-label">5. Projections and least squares</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-projections.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Projections</span></a>
@@ -958,14 +936,14 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-6-label">6. Factorizations and complex matrices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-diagonalization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Similarity and Diagonalization</span></a>
@@ -984,7 +962,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./dependency-tree.html" class="sidebar-item-text sidebar-link">
@@ -992,28 +970,22 @@ window.Quarto = {
   </div>
 </li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-column-space-projector" id="toc-sec-column-space-projector" class="nav-link active" data-scroll-target="#sec-column-space-projector"><span class="header-section-number">1</span> Projection onto a column space</a></li>
+<li><a href="#sec-column-space-projector" id="toc-sec-column-space-projector" class="nav-link active" data-scroll-target="#sec-column-space-projector"><span class="header-section-number">1</span> Projection onto a column space</a></li>
   <li><a href="#sec-orthogonal-projection" id="toc-sec-orthogonal-projection" class="nav-link" data-scroll-target="#sec-orthogonal-projection"><span class="header-section-number">2</span> Orthogonal projection onto a subspace</a></li>
+  <li><a href="#sec-projection-along-complement" id="toc-sec-projection-along-complement" class="nav-link" data-scroll-target="#sec-projection-along-complement"><span class="header-section-number">3</span> Projection along a complement</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/lads/edit/main/linear-algebra-projections.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/lads/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/lads/blob/main/linear-algebra-projections.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="linear-algebra-projections-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="linear-algebra-projections-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="linear-algebra-projections.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/lads/edit/main/linear-algebra-projections.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/lads/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/lads/blob/main/linear-algebra-projections.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="linear-algebra-projections-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="linear-algebra-projections-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="linear-algebra-projections.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra-projections.html">5. Projections and least squares</a></li><li class="breadcrumb-item"><a href="./linear-algebra-projections.html">Projections</a></li></ol></nav>
-<div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Projections</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra-projections.html">5. Projections and least squares</a></li><li class="breadcrumb-item"><a href="./linear-algebra-projections.html">Projections</a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Projections</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -1024,7 +996,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-26 16:37:17 (PST)</p>
+      <p class="date">Last modified: 2026-12-27 16:35:51 (PST)</p>
     </div>
   </div>
   
@@ -1033,11 +1005,8 @@ window.Quarto = {
   
 
 
-</header>
-
-
-<section id="sec-column-space-projector" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Projection onto a column space</h1>
+</header><section id="sec-column-space-projector" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Projection onto a column space</h1>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1075,8 +1044,7 @@ window.Quarto = {
     window.location.replace("https://morrison-lab.github.io/sds/correlation-regression.html#" + moved[id]);
   }
 })();
-</script>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+</script><div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1327,9 +1295,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section>
-<section id="sec-orthogonal-projection" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Orthogonal projection onto a subspace</h1>
+</section><section id="sec-orthogonal-projection" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Orthogonal projection onto a subspace</h1>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1832,6 +1799,767 @@ window.Quarto = {
 </div>
 </div>
 </div>
+</section><section id="sec-projection-along-complement" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Projection along a complement</h1>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-projector" class="quarto-xref">Definition&nbsp;3</a> (Projector onto a subspace along a complement)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-projector" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Projector onto a subspace along a complement)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span> be <a href="./linear-algebra-subspaces.html#def-subspace">subspaces</a> of <span class="math inline">\(\mathbb{R}^p\)</span> whose <a href="./linear-algebra-direct-sums.html#def-direct-sum">direct sum</a> is <span class="math inline">\(\mathbb{R}^p\)</span>. A <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{P}\)</span> is a <strong>projector</strong> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span> if <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">multiplying</a> any <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> by <span class="math inline">\(\mathbf{P}\)</span> gives the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a> of that vector onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span> <span class="citation" data-cites="banerjee2014linear wiktionary_projector"><a href="#ref-banerjee2014linear" role="doc-biblioref">[1, Definition 6.4, p.&nbsp;164]</a>, <a href="#ref-wiktionary_projector" role="doc-biblioref">[4]</a></span>:</p>
+<p><span id="eq-projector"><span class="math display">\[
+\mathbf{P}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}
+\quad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S} \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{T}.
+\tag{15}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-projector" class="quarto-xref">Example&nbsp;10</a> (Two projectors onto the same line)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-27" class="callout-27-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-projector" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Two projectors onto the same line)</strong></span> <a href="./linear-algebra-direct-sums.html#exm-projection">Example&nbsp;10 in Sums and Direct Sums</a> projects onto the horizontal axis along <span class="math inline">\(\mathcal{T}_1\)</span>, the line through <span class="math inline">\((1, -1)\)</span>, and along <span class="math inline">\(\mathcal{T}_2\)</span>, the line through <span class="math inline">\((0, 1)\)</span>. Any <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> <span class="math inline">\((y_1, y_2)\)</span> splits along each of them:</p>
+<p><span id="eq-projector-two-splits"><span class="math display">\[
+\begin{aligned}
+(y_1, y_2) &amp;= (y_1 + y_2, 0) - y_2 \cdot(1, -1)
+&amp;&amp; \text{(along } \mathcal{T}_1 \text{)}
+\\
+(y_1, y_2) &amp;= (y_1, 0) + y_2 \cdot(0, 1).
+&amp;&amp; \text{(along } \mathcal{T}_2 \text{)}
+\end{aligned}
+\tag{16}\]</span></span></p>
+<p>The first term of each split is the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a>, so the two <a href="#def-projector">projectors</a> are</p>
+<p><span id="eq-projector-two-matrices"><span class="math display">\[
+\mathbf{P}_1 = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}
+\quad \text{and} \quad
+\mathbf{P}_2 = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.
+\tag{17}\]</span></span></p>
+<p>They send <span class="math inline">\((3, 2)\)</span> to <span class="math inline">\((5, 0)\)</span> and to <span class="math inline">\((3, 0)\)</span>, as <a href="#fig-projector-complements" class="quarto-xref">Figure&nbsp;1</a> shows.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">arrow_length</span> <span class="op">&lt;-</span> <span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/unit.html">unit</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="st">"inches"</span><span class="op">)</span></span>
+<span><span class="va">arrow_head</span> <span class="op">&lt;-</span> <span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/arrow.html">arrow</a></span><span class="op">(</span>length <span class="op">=</span> <span class="va">arrow_length</span><span class="op">)</span></span>
+<span><span class="va">vector_colours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span><span class="op">)</span></span>
+<span><span class="va">projected_vectors</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">complement</span>, <span class="op">~</span><span class="va">vector</span>, <span class="op">~</span><span class="va">first</span>, <span class="op">~</span><span class="va">second</span>,</span>
+<span>  <span class="st">"along (1, -1)"</span>, <span class="st">"y"</span>, <span class="fl">3</span>, <span class="fl">2</span>,</span>
+<span>  <span class="st">"along (1, -1)"</span>, <span class="st">"projection of y"</span>, <span class="fl">5</span>, <span class="fl">0</span>,</span>
+<span>  <span class="st">"along (0, 1)"</span>, <span class="st">"y"</span>, <span class="fl">3</span>, <span class="fl">2</span>,</span>
+<span>  <span class="st">"along (0, 1)"</span>, <span class="st">"projection of y"</span>, <span class="fl">3</span>, <span class="fl">0</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>complement <span class="op">=</span> <span class="fu">forcats</span><span class="fu">::</span><span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">complement</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span></span>
+<span>    first <span class="op">=</span> <span class="st">"first coordinate"</span>,</span>
+<span>    second <span class="op">=</span> <span class="st">"second coordinate"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">complement_steps</span> <span class="op">&lt;-</span> <span class="va">projected_vectors</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">vector</span> <span class="op">==</span> <span class="st">"projection of y"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">projected_vectors</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">first</span>, y <span class="op">=</span> <span class="va">second</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="fl">3</span>, yend <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>    data <span class="op">=</span> <span class="va">complement_steps</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
+<span>      x <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>      y <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>      xend <span class="op">=</span> <span class="va">first</span>,</span>
+<span>      yend <span class="op">=</span> <span class="va">second</span>,</span>
+<span>      colour <span class="op">=</span> <span class="va">vector</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    arrow <span class="op">=</span> <span class="va">arrow_head</span>,</span>
+<span>    linewidth <span class="op">=</span> <span class="fl">1</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">complement</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">vector_colours</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="Two panels, each with an arrow from the origin to (3, 2). In the first, a dashed line slants down to the right from the arrow's tip and meets the horizontal axis at 5. In the second, a dashed line drops straight down from the tip and meets the axis at 3. An arrow along the axis ends at each meeting point.">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-projector-complements" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels, each with an arrow from the origin to (3, 2). In the first, a dashed line slants down to the right from the arrow's tip and meets the horizontal axis at 5. In the second, a dashed line drops straight down from the tip and meets the axis at 3. An arrow along the axis ends at each meeting point.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-projector-complements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: One vector projected onto the horizontal axis along two complements. Each dashed line runs from y = (3, 2) in the direction of the complement and ends at the projection of y. Only the second one meets the axis at a right angle.
+</figcaption><div aria-describedby="fig-projector-complements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-projections_files/figure-html/fig-projector-complements-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: One vector projected onto the horizontal axis along two complements. Each dashed line runs from y = (3, 2) in the direction of the complement and ends at the projection of y. Only the second one meets the axis at a right angle."><img src="linear-algebra-projections_files/figure-html/fig-projector-complements-1.png" class="img-fluid figure-img" alt="Two panels, each with an arrow from the origin to (3, 2). In the first, a dashed line slants down to the right from the arrow's tip and meets the horizontal axis at 5. In the second, a dashed line drops straight down from the tip and meets the axis at 3. An arrow along the axis ends at each meeting point." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-projector-unique" class="quarto-xref">Exercise&nbsp;1</a> (Projecting a linear combination)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-projector-unique" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Projecting a linear combination)</strong></span> Let <span class="math inline">\(\mathbb{R}^p\)</span> be the <a href="./linear-algebra-direct-sums.html#def-direct-sum">direct sum</a> of the <a href="./linear-algebra-subspaces.html#def-subspace">subspaces</a> <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span>, and let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> be the <a href="./linear-algebra-direct-sums.html#def-projection">projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span></a>.</p>
+<p>Show that <span class="math inline">\(f\)</span> is a <a href="./linear-algebra-linear-maps.html#def-linear-map">linear map</a>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Split two <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a> along <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span>, and collect the parts of their <a href="./linear-algebra-vectors.html#def-linear-combination">linear combination</a> that lie in <span class="math inline">\(\mathcal{S}\)</span> and in <span class="math inline">\(\mathcal{T}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-projector-unique" class="quarto-xref">Solution&nbsp;1</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-projector-unique" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}' = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}'\)</span> be the splits of two <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' \in \mathcal{S}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}' \in \mathcal{T}\)</span>. For any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>,</p>
+<p><span id="eq-projector-linear-split"><span class="math display">\[
+\begin{aligned}
+a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}'
+&amp;= a\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) + b\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}')
+&amp;&amp; \text{(substitute the two splits)}
+\\
+&amp;= (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}') + (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}').
+&amp;&amp; \text{(regroup the terms)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p>The first group is in <span class="math inline">\(\mathcal{S}\)</span> and the second is in <span class="math inline">\(\mathcal{T}\)</span>, because each is a <a href="./linear-algebra-subspaces.html#def-subspace">subspace</a>. By <a href="./linear-algebra-direct-sums.html#thm-direct-sum-equiv">Theorem&nbsp;4 in Sums and Direct Sums</a>, a vector has only one split, so the first group is the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a>:</p>
+<p><span id="eq-projector-linear"><span class="math display">\[
+\begin{aligned}
+f(a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}')
+&amp;= a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}'
+&amp;&amp; \text{(}\href{linear-algebra-direct-sums.html#def-projection}{\text{Definition~4 in Sums and Direct Sums}}\text{)}
+\\
+&amp;= a f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + b f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}').
+&amp;&amp; \text{(}\href{linear-algebra-direct-sums.html#def-projection}{\text{Definition~4 in Sums and Direct Sums}}\text{)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>So <span class="math inline">\(f\)</span> is a <a href="./linear-algebra-linear-maps.html#def-linear-map">linear map</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-projector-unique" class="quarto-xref">Theorem&nbsp;7</a> (Each pair of complementary subspaces has exactly one projector)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-projector-unique" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (Each pair of complementary subspaces has exactly one projector)</strong></span> Let <span class="math inline">\(\mathbb{R}^p\)</span> be the <a href="./linear-algebra-direct-sums.html#def-direct-sum">direct sum</a> of the <a href="./linear-algebra-subspaces.html#def-subspace">subspaces</a> <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span>, and let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> be the <a href="./linear-algebra-direct-sums.html#def-projection">projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span></a>. Exactly one <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{P}\)</span> is a <a href="#def-projector">projector</a> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span>. Its <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are the values of <span class="math inline">\(f\)</span> at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a>:</p>
+<p><span id="eq-projector-columns"><span class="math display">\[
+\mathbf{P} = \begin{bmatrix} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) &amp; \cdots &amp; f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p) \end{bmatrix}.
+\tag{20}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the solution to <a href="#exr-projector-unique" class="quarto-xref">Exercise&nbsp;1</a>, <span class="math inline">\(f\)</span> is a <a href="./linear-algebra-linear-maps.html#def-linear-map">linear map</a>. By <a href="./linear-algebra-linear-maps.html#thm-linear-map-matrix">Theorem&nbsp;4 in Linear Maps</a>, exactly one <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{P}\)</span> satisfies <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, and <a href="#eq-projector-columns" class="quarto-xref">Equation&nbsp;20</a> is that matrix.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-projector-unique" class="quarto-xref">Example&nbsp;11</a> (A projector from the projections of two vectors)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-projector-unique" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (A projector from the projections of two vectors)</strong></span> <a href="./linear-algebra-direct-sums.html#exr-projection-practice">Exercise&nbsp;9 in Sums and Direct Sums</a> projects onto the horizontal axis along the line through <span class="math inline">\((1, 1)\)</span>. The two <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> split as</p>
+<p><span id="eq-projector-indicator-splits"><span class="math display">\[
+\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 &amp;= (1, 0) + 0 \cdot(1, 1)
+&amp;&amp; \text{(already on the axis)}
+\\
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 &amp;= (-1, 0) + 1 \cdot(1, 1),
+&amp;&amp; \text{(match the second entry first)}
+\end{aligned}
+\tag{21}\]</span></span></p>
+<p>as <a href="#fig-projector-indicators" class="quarto-xref">Figure&nbsp;2</a> shows. By <a href="#thm-projector-unique" class="quarto-xref">Theorem&nbsp;7</a>, the <a href="#def-projector">projector</a> is</p>
+<p><span id="eq-projector-unique-example"><span class="math display">\[
+\mathbf{P} = \begin{bmatrix} 1 &amp; -1 \\ 0 &amp; 0 \end{bmatrix}.
+\tag{22}\]</span></span></p>
+<p>It sends <span class="math inline">\((4, 3)\)</span> to <span class="math inline">\((1, 0)\)</span>, the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a> that <a href="./linear-algebra-direct-sums.html#sol-projection-practice">Solution&nbsp;9 in Sums and Direct Sums</a> found by splitting <span class="math inline">\((4, 3)\)</span> itself.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">indicator_arrow_length</span> <span class="op">&lt;-</span> <span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/unit.html">unit</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="st">"inches"</span><span class="op">)</span></span>
+<span><span class="va">indicator_arrow_head</span> <span class="op">&lt;-</span> <span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/arrow.html">arrow</a></span><span class="op">(</span></span>
+<span>  length <span class="op">=</span> <span class="va">indicator_arrow_length</span>,</span>
+<span>  ends <span class="op">=</span> <span class="st">"first"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">indicator_colours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#0072B2"</span><span class="op">)</span></span>
+<span><span class="va">indicator_vectors</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">vector</span>, <span class="op">~</span><span class="va">first</span>, <span class="op">~</span><span class="va">second</span>,</span>
+<span>  <span class="st">"first indicator vector, which is its own projection"</span>, <span class="fl">1</span>, <span class="fl">0</span>,</span>
+<span>  <span class="st">"second indicator vector"</span>, <span class="fl">0</span>, <span class="fl">1</span>,</span>
+<span>  <span class="st">"projection of the second"</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">0</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>vector <span class="op">=</span> <span class="fu">forcats</span><span class="fu">::</span><span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">vector</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span></span>
+<span>    first <span class="op">=</span> <span class="st">"first coordinate"</span>,</span>
+<span>    second <span class="op">=</span> <span class="st">"second coordinate"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">indicator_step</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">first</span>, <span class="op">~</span><span class="va">second</span>, <span class="op">~</span><span class="va">first_end</span>, <span class="op">~</span><span class="va">second_end</span>,</span>
+<span>  <span class="fl">0</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">0</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">indicator_vectors</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">first</span>, y <span class="op">=</span> <span class="va">second</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="fl">0</span>, yend <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="va">vector</span><span class="op">)</span>,</span>
+<span>    arrow <span class="op">=</span> <span class="va">indicator_arrow_head</span>,</span>
+<span>    linewidth <span class="op">=</span> <span class="fl">1</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">first_end</span>, yend <span class="op">=</span> <span class="va">second_end</span><span class="op">)</span>,</span>
+<span>    data <span class="op">=</span> <span class="va">indicator_step</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">indicator_colours</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span></span>
+<span>    legend.position <span class="op">=</span> <span class="st">"bottom"</span>,</span>
+<span>    legend.direction <span class="op">=</span> <span class="st">"vertical"</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="Three arrows from the origin: one to (1, 0) and one to (-1, 0), both along a gray horizontal line, and one straight up to (0, 1). A dashed line of slope 1 joins the tips at (-1, 0) and (0, 1).">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-projector-indicators" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three arrows from the origin: one to (1, 0) and one to (-1, 0), both along a gray horizontal line, and one straight up to (0, 1). A dashed line of slope 1 joins the tips at (-1, 0) and (0, 1).">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-projector-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The two indicator vectors projected onto the horizontal axis along the line through (1, 1). The first one is on the axis already, so it does not move. The second one moves along the dashed line to (-1, 0).
+</figcaption><div aria-describedby="fig-projector-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-projections_files/figure-html/fig-projector-indicators-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The two indicator vectors projected onto the horizontal axis along the line through (1, 1). The first one is on the axis already, so it does not move. The second one moves along the dashed line to (-1, 0)."><img src="linear-algebra-projections_files/figure-html/fig-projector-indicators-1.png" class="img-fluid figure-img" alt="Three arrows from the origin: one to (1, 0) and one to (-1, 0), both along a gray horizontal line, and one straight up to (0, 1). A dashed line of slope 1 joins the tips at (-1, 0) and (0, 1)." width="480"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-projector-idempotent" class="quarto-xref">Exercise&nbsp;2</a> (Applying a projector twice)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-projector-idempotent" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Applying a projector twice)</strong></span> Let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a>.</p>
+<p>Show that <span class="math inline">\(\mathbf{P}\)</span> is a <a href="#def-projector">projector</a> onto some <a href="./linear-algebra-subspaces.html#def-subspace">subspace</a> <span class="math inline">\(\mathcal{S}\)</span> along some complement <span class="math inline">\(\mathcal{T}\)</span> exactly when <span class="math inline">\(\mathbf{P}\)</span> is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> that is already in <span class="math inline">\(\mathcal{S}\)</span> is its own <a href="./linear-algebra-direct-sums.html#def-projection">projection</a>. In the other direction, split <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> into <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-projector-idempotent" class="quarto-xref">Solution&nbsp;2</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-projector-idempotent" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span><strong>First direction.</strong> Let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="#def-projector">projector</a> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. Then <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathcal{S}\)</span>, and <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is its split along <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span>, so <span class="math inline">\(\mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. Therefore <span class="math inline">\(\mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> included, so <span class="math inline">\(\mathbf{P}^2\)</span> and <span class="math inline">\(\mathbf{P}\)</span> have the same <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a>, and <span class="math inline">\(\mathbf{P}\)</span> is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>.</p>
+<p>The two <a href="./linear-algebra-subspaces.html#def-subspace">subspaces</a> can be read off <span class="math inline">\(\mathbf{P}\)</span>:</p>
+<ul>
+<li>
+<span class="math inline">\(\mathcal{S} = \mathcal{C}(\mathbf{P})\)</span>, because every <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is in <span class="math inline">\(\mathcal{S}\)</span> and every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}\)</span> is <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>.</li>
+<li>
+<span class="math inline">\(\mathcal{T} = \mathcal{N}(\mathbf{P})\)</span>, because the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>, which is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>, a <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> of <span class="math inline">\(\mathcal{T}\)</span>.</li>
+</ul>
+<p><strong>Second direction.</strong> Let <span class="math inline">\(\mathbf{P}^2 = \mathbf{P}\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. Split it as <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span>. The first term is in the <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a> <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span>. The second is in the <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> <span class="math inline">\(\mathcal{N}(\mathbf{P})\)</span>:</p>
+<p><span id="eq-projector-remainder"><span class="math display">\[
+\begin{aligned}
+\mathbf{P}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;&amp; \text{(}\href{linear-algebra-subspaces.html#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{)}
+\\
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+\\
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-idempotent-matrix}{\text{Definition~8 in Special Matrices}}\text{)}
+\\
+&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{23}\]</span></span></p>
+<p>The two subspaces share only <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be in both, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> for some <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span>, and <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Then</p>
+<p><span id="eq-projector-intersection"><span class="math display">\[
+\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
+&amp;&amp; \text{(}\href{linear-algebra-column-null-space.html#def-column-space}{\text{Definition~1 in Column Space and Null Space}}\text{)}
+\\
+&amp;= \mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-idempotent-matrix}{\text{Definition~8 in Special Matrices}}\text{)}
+\\
+&amp;= \mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+\\
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \text{)}
+\\
+&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+&amp;&amp; \text{(}\href{linear-algebra-column-null-space.html#def-null-space}{\text{Definition~3 in Column Space and Null Space}}\text{)}
+\end{aligned}
+\tag{24}\]</span></span></p>
+<p>So <span class="math inline">\(\mathbb{R}^p\)</span> is the <a href="./linear-algebra-direct-sums.html#def-direct-sum">direct sum</a> of <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> and <span class="math inline">\(\mathcal{N}(\mathbf{P})\)</span>, and <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto the first along the second.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<!-- no-figure: @fig-projector-slanted, in the example after the proof, draws this -->
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-projector-idempotent" class="quarto-xref">Theorem&nbsp;8</a> (The projectors are the idempotent matrices)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-projector-idempotent" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (The projectors are the idempotent matrices)</strong></span> A <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{P}\)</span> is a <a href="#def-projector">projector</a> exactly when it is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>. It then projects onto its <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a> <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> along its <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> <span class="math inline">\(\mathcal{N}(\mathbf{P})\)</span>, and every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span> splits as</p>
+<p><span id="eq-projector-split"><span class="math display">\[
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+= \underbrace{\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{\in\, \mathcal{C}(\mathbf{P})}
++ \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{\in\, \mathcal{N}(\mathbf{P})}.
+\tag{25}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the solution to <a href="#exr-projector-idempotent" class="quarto-xref">Exercise&nbsp;2</a>. See also <span class="citation" data-cites="banerjee2014linear">Banerjee and Roy <a href="#ref-banerjee2014linear" role="doc-biblioref">[1, Theorem 6.4 and Corollary 6.6, pp.&nbsp;164–166]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-projector-idempotent" class="quarto-xref">Example&nbsp;12</a> (Reading the two lines off an idempotent matrix)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-39" class="callout-39-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-projector-idempotent" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Reading the two lines off an idempotent matrix)</strong></span> Let</p>
+<p><span id="eq-projector-slanted"><span class="math display">\[
+\mathbf{P} = \begin{bmatrix} 2 &amp; -1 \\ 2 &amp; -1 \end{bmatrix}.
+\tag{26}\]</span></span></p>
+<p>It is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>:</p>
+<p><span id="eq-projector-slanted-square"><span class="math display">\[
+\begin{aligned}
+\mathbf{P}^2
+&amp;= \begin{bmatrix} 2 \cdot 2 - 1 \cdot 2 &amp; 2 \cdot(-1) - 1 \cdot(-1) \\ 2 \cdot 2 - 1 \cdot 2 &amp; 2 \cdot(-1) - 1 \cdot(-1) \end{bmatrix}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+\\
+&amp;= \begin{bmatrix} 2 &amp; -1 \\ 2 &amp; -1 \end{bmatrix}
+&amp;&amp; \text{(arithmetic)}
+\\
+&amp;= \mathbf{P}.
+&amp;&amp; \text{(}\href{#eq-projector-slanted}{\text{Equation~26}}\text{)}
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>Both <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are multiples of <span class="math inline">\((1, 1)\)</span>, so the <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a> is the line through <span class="math inline">\((1, 1)\)</span>. The product <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> when <span class="math inline">\(2 x_1 = x_2\)</span>, so the <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> is the line through <span class="math inline">\((1, 2)\)</span>. By <a href="#thm-projector-idempotent" class="quarto-xref">Theorem&nbsp;8</a>, <span class="math inline">\(\mathbf{P}\)</span> projects onto the first line along the second. It sends <span class="math inline">\((3, 2)\)</span> to <span class="math inline">\((4, 4)\)</span>, and the remainder <span class="math inline">\((3, 2) - (4, 4)\)</span> is <span class="math inline">\(-1 \cdot(1, 2)\)</span>. <a href="#fig-projector-slanted" class="quarto-xref">Figure&nbsp;3</a> draws them.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">slanted_arrow_length</span> <span class="op">&lt;-</span> <span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/unit.html">unit</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="st">"inches"</span><span class="op">)</span></span>
+<span><span class="va">slanted_arrow_head</span> <span class="op">&lt;-</span> <span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/arrow.html">arrow</a></span><span class="op">(</span></span>
+<span>  length <span class="op">=</span> <span class="va">slanted_arrow_length</span>,</span>
+<span>  ends <span class="op">=</span> <span class="st">"first"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">slanted_colours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span><span class="op">)</span></span>
+<span><span class="va">axis_limits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="va">slanted_vectors</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">vector</span>, <span class="op">~</span><span class="va">first</span>, <span class="op">~</span><span class="va">second</span>,</span>
+<span>  <span class="st">"y"</span>, <span class="fl">3</span>, <span class="fl">2</span>,</span>
+<span>  <span class="st">"projection of y"</span>, <span class="fl">4</span>, <span class="fl">4</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span></span>
+<span>    first <span class="op">=</span> <span class="st">"first coordinate"</span>,</span>
+<span>    second <span class="op">=</span> <span class="st">"second coordinate"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">slanted_step</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">first</span>, <span class="op">~</span><span class="va">second</span>, <span class="op">~</span><span class="va">first_end</span>, <span class="op">~</span><span class="va">second_end</span>,</span>
+<span>  <span class="fl">3</span>, <span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">4</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">slanted_vectors</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">first</span>, y <span class="op">=</span> <span class="va">second</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>slope <span class="op">=</span> <span class="fl">1</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>slope <span class="op">=</span> <span class="fl">2</span>, linetype <span class="op">=</span> <span class="st">"dotted"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="fl">0</span>, yend <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="va">vector</span><span class="op">)</span>,</span>
+<span>    arrow <span class="op">=</span> <span class="va">slanted_arrow_head</span>,</span>
+<span>    linewidth <span class="op">=</span> <span class="fl">1</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">first_end</span>, yend <span class="op">=</span> <span class="va">second_end</span><span class="op">)</span>,</span>
+<span>    data <span class="op">=</span> <span class="va">slanted_step</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">slanted_colours</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span>xlim <span class="op">=</span> <span class="va">axis_limits</span>, ylim <span class="op">=</span> <span class="va">axis_limits</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="A solid gray line of slope 1 and a steeper dotted line of slope 2, both through the origin. An arrow from the origin ends at y = (3, 2), below the gray line. A second arrow runs along the gray line to (4, 4). A dashed line of slope 2 joins the two arrow tips.">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-projector-slanted" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A solid gray line of slope 1 and a steeper dotted line of slope 2, both through the origin. An arrow from the origin ends at y = (3, 2), below the gray line. A second arrow runs along the gray line to (4, 4). A dashed line of slope 2 joins the two arrow tips.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-projector-slanted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The vector y = (3, 2) and its projection (4, 4). The gray line is the column space, and the dotted line is the null space. The dashed line from y to its projection is parallel to the null space.
+</figcaption><div aria-describedby="fig-projector-slanted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-projections_files/figure-html/fig-projector-slanted-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The vector y = (3, 2) and its projection (4, 4). The gray line is the column space, and the dotted line is the null space. The dashed line from y to its projection is parallel to the null space."><img src="linear-algebra-projections_files/figure-html/fig-projector-slanted-1.png" class="img-fluid figure-img" alt="A solid gray line of slope 1 and a steeper dotted line of slope 2, both through the origin. An arrow from the origin ends at y = (3, 2), below the gray line. A second arrow runs along the gray line to (4, 4). A dashed line of slope 2 joins the two arrow tips." width="432"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-projector-symmetric" class="quarto-xref">Exercise&nbsp;3</a> (Symmetric projectors)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-41" class="callout-41-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-projector-symmetric" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Symmetric projectors)</strong></span> Let <span class="math inline">\(\mathbf{P}\)</span> be an <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent matrix</a>.</p>
+<p>Show that <span class="math inline">\(\mathbf{P}\)</span> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a> exactly when its <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> is the <a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">orthogonal complement</a> of its <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For the harder direction, compare <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> with <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-projector-symmetric" class="quarto-xref">Solution&nbsp;3</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-projector-symmetric" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span><strong>First direction.</strong> Let <span class="math inline">\(\mathbf{P}\)</span> be <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>. By <a href="./linear-algebra-orthogonal-complements.html#thm-complement-null-space">Theorem&nbsp;3 in Orthogonal Complements and the Fundamental Theorem</a>, the <a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">orthogonal complement</a> of <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> is <span class="math inline">\(\mathcal{N}({\mathbf{P}}^{\top})\)</span>. Then</p>
+<p><span id="eq-projector-symmetric-forward"><span class="math display">\[
+\begin{aligned}
+\mathcal{C}(\mathbf{P})^\perp
+&amp;= \mathcal{N}({\mathbf{P}}^{\top})
+&amp;&amp; \text{(the theorem)}
+\\
+&amp;= \mathcal{N}(\mathbf{P}).
+&amp;&amp; \text{(} {\mathbf{P}}^{\top} = \mathbf{P} \text{)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p><strong>Second direction.</strong> Let <span class="math inline">\(\mathcal{N}(\mathbf{P}) = \mathcal{C}(\mathbf{P})^\perp\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. By <a href="#thm-projector-idempotent" class="quarto-xref">Theorem&nbsp;8</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is in <span class="math inline">\(\mathcal{N}(\mathbf{P})\)</span>, so by <a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">Definition&nbsp;1 in Orthogonal Complements and the Fundamental Theorem</a>, its <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a> with <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is <span class="math inline">\(0\)</span>:</p>
+<p><span id="eq-projector-symmetric-backward"><span class="math display">\[
+\begin{aligned}
+\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;&amp; \text{(split } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \text{)}
+\\
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.
+&amp;&amp; \text{(the last term is } 0 \text{)}
+\end{aligned}
+\tag{29}\]</span></span></p>
+<p>Swapping <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> gives <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> too, so <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. For the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i\)</span>, the left side is <span class="math inline">\(p_{ij}\)</span> and the right side is <span class="math inline">\(p_{ji}\)</span>, so <span class="math inline">\(\mathbf{P}\)</span> is symmetric.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-projector-symmetric" class="quarto-xref">Theorem&nbsp;9</a> (A projector is symmetric exactly when it projects along the orthogonal complement)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-43" class="callout-43-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-projector-symmetric" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (A projector is symmetric exactly when it projects along the orthogonal complement)</strong></span> An <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent matrix</a> <span class="math inline">\(\mathbf{P}\)</span> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a> exactly when its <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> is the <a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">orthogonal complement</a> of its <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a>:</p>
+<p><span id="eq-projector-symmetric"><span class="math display">\[
+\mathcal{N}(\mathbf{P}) = \mathcal{C}(\mathbf{P})^\perp.
+\tag{30}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the solution to <a href="#exr-projector-symmetric" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-projector-symmetric" class="quarto-xref">Example&nbsp;13</a> (Comparing three projectors)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-45" class="callout-45-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-projector-symmetric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Comparing three projectors)</strong></span> <a href="#fig-projector-angles" class="quarto-xref">Figure&nbsp;4</a> draws the two lines of each <a href="#def-projector">projector</a> in the earlier examples. Only the second pair meets at a right <a href="./linear-algebra-angles.html#def-angle">angle</a>, and only the second <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>, as <a href="#thm-projector-symmetric" class="quarto-xref">Theorem&nbsp;9</a> says. So the second one is an <a href="./linear-algebra-special-matrices.html#def-projection-matrix">orthogonal projection matrix</a>, and the other two are <a href="./linear-algebra-special-matrices.html#def-oblique-projection">oblique projections</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">projector_lines</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">rows</span>, <span class="op">~</span><span class="va">space</span>, <span class="op">~</span><span class="va">first</span>, <span class="op">~</span><span class="va">second</span>,</span>
+<span>  <span class="st">"(1, 1), (0, 0)"</span>, <span class="st">"column space"</span>, <span class="fl">1</span>, <span class="fl">0</span>,</span>
+<span>  <span class="st">"(1, 1), (0, 0)"</span>, <span class="st">"null space"</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>,</span>
+<span>  <span class="st">"(1, 0), (0, 0)"</span>, <span class="st">"column space"</span>, <span class="fl">1</span>, <span class="fl">0</span>,</span>
+<span>  <span class="st">"(1, 0), (0, 0)"</span>, <span class="st">"null space"</span>, <span class="fl">0</span>, <span class="fl">1</span>,</span>
+<span>  <span class="st">"(2, -1), (2, -1)"</span>, <span class="st">"column space"</span>, <span class="fl">1</span>, <span class="fl">1</span>,</span>
+<span>  <span class="st">"(2, -1), (2, -1)"</span>, <span class="st">"null space"</span>, <span class="fl">1</span>, <span class="fl">2</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    rows <span class="op">=</span> <span class="fu">forcats</span><span class="fu">::</span><span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_inorder</a></span><span class="op">(</span><span class="va">rows</span><span class="op">)</span>,</span>
+<span>    len <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">first</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">second</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span>,</span>
+<span>    first <span class="op">=</span> <span class="va">first</span> <span class="op">/</span> <span class="va">len</span>,</span>
+<span>    second <span class="op">=</span> <span class="va">second</span> <span class="op">/</span> <span class="va">len</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span></span>
+<span>    first <span class="op">=</span> <span class="st">"first coordinate"</span>,</span>
+<span>    second <span class="op">=</span> <span class="st">"second coordinate"</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="va">projector_lines</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="va">first</span>,</span>
+<span>    y <span class="op">=</span> <span class="va">second</span>,</span>
+<span>    xend <span class="op">=</span> <span class="op">-</span><span class="va">first</span>,</span>
+<span>    yend <span class="op">=</span> <span class="op">-</span><span class="va">second</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="va">space</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">rows</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_fixed</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="Three panels, each with a solid and a dashed line through the origin. In the first, the solid line is horizontal and the dashed one falls at 45 degrees. In the second, the solid line is horizontal and the dashed one vertical. In the third, both rise, with slopes 1 and 2, and the angle between them is small.">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-projector-angles" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three panels, each with a solid and a dashed line through the origin. In the first, the solid line is horizontal and the dashed one falls at 45 degrees. In the second, the solid line is horizontal and the dashed one vertical. In the third, both rise, with slopes 1 and 2, and the angle between them is small.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-projector-angles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The column space and the null space of three projectors, each named by its two rows. The lines meet at a right angle only for the symmetric matrix, in the middle panel.
+</figcaption><div aria-describedby="fig-projector-angles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-projections_files/figure-html/fig-projector-angles-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The column space and the null space of three projectors, each named by its two rows. The lines meet at a right angle only for the symmetric matrix, in the middle panel."><img src="linear-algebra-projections_files/figure-html/fig-projector-angles-1.png" class="img-fluid figure-img" alt="Three panels, each with a solid and a dashed line through the origin. In the first, the solid line is horizontal and the dashed one falls at 45 degrees. In the second, the solid line is horizontal and the dashed one vertical. In the third, both rise, with slopes 1 and 2, and the angle between them is small." width="720"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
 <!-- -->
@@ -2012,9 +2740,7 @@ window.addEventListener("load", () => {
   normalizeInternalAnchorLinkIcons();
   moveTheoremDivAnchorsInlineWithRetry();
 });
-</script>
-
-<script>
+</script><script>
 function getQuartoHeadingAnchorIcon() {
   const afterBodyScript = document.getElementById("quarto-html-after-body");
   if (!afterBodyScript) {
@@ -2287,11 +3013,9 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
-  var moved = {"a-consistent-system-and-an-inconsistent-one":"linear-algebra-generalized-inverses.html","a-design-matrix-with-a-repeated-column":"linear-algebra-generalized-inverses.html","a-generalized-inverse-solves-every-solvable-system":"linear-algebra-generalized-inverses.html","a-least-squares-line":"linear-algebra-least-squares.html","a-matrix-has-at-most-one-moore-penrose-inverse":"linear-algebra-generalized-inverses.html","a-matrix-with-many-generalized-inverses":"linear-algebra-generalized-inverses.html","a-moore-penrose-inverse-is-a-generalized-inverse":"linear-algebra-generalized-inverses.html","a-qr-factorization-from-gram-schmidt":"linear-algebra-least-squares.html","a-rank-deficient-least-squares-problem":"linear-algebra-least-squares.html","a-scalar-factor-passes-through-a-matrix-product":"linear-algebra-generalized-inverses.html","all-solutions-of-a-consistent-system":"linear-algebra-generalized-inverses.html","all-solutions-of-a-linear-system":"linear-algebra-generalized-inverses.html","an-invertible-matrix-has-only-one-generalized-inverse":"linear-algebra-generalized-inverses.html","an-invertible-matrix-with-no-lu-factorization":"linear-algebra-least-squares.html","an-lu-factorization-of-a-3-times-3-matrix":"linear-algebra-least-squares.html","back-substitution-on-a-3-times-3-system":"linear-algebra-least-squares.html","checking-the-four-conditions":"linear-algebra-generalized-inverses.html","consistent-linear-system":"linear-algebra-generalized-inverses.html","cor-moore-penrose-gram":"linear-algebra-generalized-inverses.html","cor-solution-unique":"linear-algebra-generalized-inverses.html","def-consistent-system":"linear-algebra-generalized-inverses.html","def-generalized-inverse":"linear-algebra-generalized-inverses.html","def-least-squares":"linear-algebra-least-squares.html","def-lower-triangular-matrix":"linear-algebra-least-squares.html","def-lu":"linear-algebra-least-squares.html","def-moore-penrose":"linear-algebra-generalized-inverses.html","def-normal-equations":"linear-algebra-least-squares.html","def-triangular-matrix":"linear-algebra-least-squares.html","def-unit-lower-triangular-matrix":"linear-algebra-least-squares.html","eq-least-squares":"linear-algebra-least-squares.html","eq-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","eq-projector-generalized-inverse-check":"linear-algebra-generalized-inverses.html","eq-projector-generalized-inverse-product":"linear-algebra-generalized-inverses.html","every-matrix-has-a-moore-penrose-inverse":"linear-algebra-generalized-inverses.html","exm-back-substitution":"linear-algebra-least-squares.html","exm-consistency":"linear-algebra-generalized-inverses.html","exm-consistent-system":"linear-algebra-generalized-inverses.html","exm-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-generalized-inverse-invertible":"linear-algebra-generalized-inverses.html","exm-generalized-inverse-solves":"linear-algebra-generalized-inverses.html","exm-least-squares":"linear-algebra-least-squares.html","exm-lu":"linear-algebra-least-squares.html","exm-lu-solve":"linear-algebra-least-squares.html","exm-moore-penrose":"linear-algebra-generalized-inverses.html","exm-moore-penrose-eigendecomposition":"linear-algebra-generalized-inverses.html","exm-moore-penrose-exists":"linear-algebra-generalized-inverses.html","exm-moore-penrose-full-rank":"linear-algebra-generalized-inverses.html","exm-moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-moore-penrose-gram":"linear-algebra-generalized-inverses.html","exm-moore-penrose-gram-cor":"linear-algebra-generalized-inverses.html","exm-moore-penrose-minimum-norm":"linear-algebra-least-squares.html","exm-moore-penrose-unique":"linear-algebra-generalized-inverses.html","exm-normal-equations":"linear-algebra-least-squares.html","exm-normal-equations-rank-deficient":"linear-algebra-least-squares.html","exm-not-lu":"linear-algebra-least-squares.html","exm-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-qr":"linear-algebra-least-squares.html","exm-qr-least-squares":"linear-algebra-least-squares.html","exm-scalar-matmul":"linear-algebra-generalized-inverses.html","exm-solution-set":"linear-algebra-generalized-inverses.html","exm-solution-unique":"linear-algebra-generalized-inverses.html","exm-triangular-matrix":"linear-algebra-least-squares.html","fitting-a-constant":"linear-algebra-least-squares.html","generalized-inverse":"linear-algebra-generalized-inverses.html","least-squares-solution":"linear-algebra-least-squares.html","least-squares-solutions-solve-the-normal-equations":"linear-algebra-least-squares.html","lower-triangular-matrix":"linear-algebra-least-squares.html","lu-factorization":"linear-algebra-least-squares.html","many-least-squares-solutions-one-fitted-vector":"linear-algebra-least-squares.html","moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","moore-penrose-inverse":"linear-algebra-generalized-inverses.html","moore-penrose-inverses-of-a-column-and-a-row":"linear-algebra-generalized-inverses.html","normal-equations":"linear-algebra-least-squares.html","only-one-of-the-many-generalized-inverses-qualifies":"linear-algebra-generalized-inverses.html","pulling-a-scalar-out-of-a-product":"linear-algebra-generalized-inverses.html","qr-factorization":"linear-algebra-least-squares.html","recovering-the-moore-penrose-inverse-of-a-column-of-ones":"linear-algebra-generalized-inverses.html","rem-normal-equations-name":"linear-algebra-least-squares.html","sec-generalized-inverse":"linear-algebra-generalized-inverses.html","sec-solving-linear-systems":"linear-algebra-least-squares.html","solvable-for-every-right-hand-side-and-solvable-uniquely":"linear-algebra-generalized-inverses.html","solving-a-system-with-an-lu-factorization":"linear-algebra-least-squares.html","solving-a-triangular-system-by-substitution":"linear-algebra-least-squares.html","solving-least-squares-by-qr":"linear-algebra-least-squares.html","solving-with-a-generalized-inverse":"linear-algebra-generalized-inverses.html","testing-consistency-with-a-generalized-inverse":"linear-algebra-generalized-inverses.html","the-generalized-inverse-of-an-invertible-matrix":"linear-algebra-generalized-inverses.html","the-least-squares-line-by-qr":"linear-algebra-least-squares.html","the-moore-penrose-inverse-from-the-gram-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-gives-a-least-squares-solution":"linear-algebra-least-squares.html","the-moore-penrose-inverse-gives-the-least-squares-solution-of-smallest-norm":"linear-algebra-least-squares.html","the-moore-penrose-inverse-of-a-gram-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-matrix-of-full-column-rank-or-full-row-rank":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-matrix-1":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-symmetric-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-symmetric-matrix-from-its-eigendecomposition":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-the-gram-matrix-of-a-column-of-ones":"linear-algebra-generalized-inverses.html","the-projection-onto-a-column-space-with-any-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-back-substitution":"linear-algebra-least-squares.html","thm-consistency":"linear-algebra-generalized-inverses.html","thm-generalized-inverse-invertible":"linear-algebra-generalized-inverses.html","thm-generalized-inverse-solves":"linear-algebra-generalized-inverses.html","thm-lu-solve":"linear-algebra-least-squares.html","thm-moore-penrose-eigendecomposition":"linear-algebra-generalized-inverses.html","thm-moore-penrose-exists":"linear-algebra-generalized-inverses.html","thm-moore-penrose-full-rank":"linear-algebra-generalized-inverses.html","thm-moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-moore-penrose-gram":"linear-algebra-generalized-inverses.html","thm-moore-penrose-least-squares":"linear-algebra-least-squares.html","thm-moore-penrose-minimum-norm":"linear-algebra-least-squares.html","thm-moore-penrose-unique":"linear-algebra-generalized-inverses.html","thm-normal-equations":"linear-algebra-least-squares.html","thm-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-qr":"linear-algebra-least-squares.html","thm-qr-least-squares":"linear-algebra-least-squares.html","thm-scalar-matmul":"linear-algebra-generalized-inverses.html","thm-solution-set":"linear-algebra-generalized-inverses.html","three-systems":"linear-algebra-generalized-inverses.html","triangular-and-not":"linear-algebra-least-squares.html","two-triangular-solves":"linear-algebra-least-squares.html","unit-lower-triangular-matrix":"linear-algebra-least-squares.html","upper-triangular-matrix":"linear-algebra-least-squares.html","when-a-linear-system-has-a-solution":"linear-algebra-generalized-inverses.html","why-they-are-called-the-normal-equations":"linear-algebra-least-squares.html"};
+  var moved = {"a-consistent-system-and-an-inconsistent-one":"linear-algebra-generalized-inverses.html","a-design-matrix-with-a-repeated-column":"linear-algebra-generalized-inverses.html","a-generalized-inverse-solves-every-solvable-system":"linear-algebra-generalized-inverses.html","a-least-squares-line":"linear-algebra-least-squares.html","a-matrix-has-at-most-one-moore-penrose-inverse":"linear-algebra-generalized-inverses.html","a-matrix-with-many-generalized-inverses":"linear-algebra-generalized-inverses.html","a-moore-penrose-inverse-is-a-generalized-inverse":"linear-algebra-generalized-inverses.html","a-qr-factorization-from-gram-schmidt":"linear-algebra-least-squares.html","a-rank-deficient-least-squares-problem":"linear-algebra-least-squares.html","a-scalar-factor-passes-through-a-matrix-product":"linear-algebra-generalized-inverses.html","all-solutions-of-a-consistent-system":"linear-algebra-generalized-inverses.html","all-solutions-of-a-linear-system":"linear-algebra-generalized-inverses.html","an-invertible-matrix-has-only-one-generalized-inverse":"linear-algebra-generalized-inverses.html","an-invertible-matrix-with-no-lu-factorization":"linear-algebra-least-squares.html","an-lu-factorization-of-a-3-times-3-matrix":"linear-algebra-least-squares.html","back-substitution-on-a-3-times-3-system":"linear-algebra-least-squares.html","checking-the-four-conditions":"linear-algebra-generalized-inverses.html","consistent-linear-system":"linear-algebra-generalized-inverses.html","cor-moore-penrose-gram":"linear-algebra-generalized-inverses.html","cor-solution-unique":"linear-algebra-generalized-inverses.html","def-consistent-system":"linear-algebra-generalized-inverses.html","def-generalized-inverse":"linear-algebra-generalized-inverses.html","def-least-squares":"linear-algebra-least-squares.html","def-lower-triangular-matrix":"linear-algebra-least-squares.html","def-lu":"linear-algebra-least-squares.html","def-moore-penrose":"linear-algebra-generalized-inverses.html","def-normal-equations":"linear-algebra-least-squares.html","def-triangular-matrix":"linear-algebra-least-squares.html","def-unit-lower-triangular-matrix":"linear-algebra-least-squares.html","eq-least-squares":"linear-algebra-least-squares.html","eq-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","eq-projector-generalized-inverse-check":"linear-algebra-generalized-inverses.html","eq-projector-generalized-inverse-product":"linear-algebra-generalized-inverses.html","eq-weighted-projection":"linear-algebra-least-squares.html","every-matrix-has-a-moore-penrose-inverse":"linear-algebra-generalized-inverses.html","exm-back-substitution":"linear-algebra-least-squares.html","exm-consistency":"linear-algebra-generalized-inverses.html","exm-consistent-system":"linear-algebra-generalized-inverses.html","exm-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-generalized-inverse-invertible":"linear-algebra-generalized-inverses.html","exm-generalized-inverse-solves":"linear-algebra-generalized-inverses.html","exm-least-squares":"linear-algebra-least-squares.html","exm-lu":"linear-algebra-least-squares.html","exm-lu-solve":"linear-algebra-least-squares.html","exm-moore-penrose":"linear-algebra-generalized-inverses.html","exm-moore-penrose-eigendecomposition":"linear-algebra-generalized-inverses.html","exm-moore-penrose-exists":"linear-algebra-generalized-inverses.html","exm-moore-penrose-full-rank":"linear-algebra-generalized-inverses.html","exm-moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-moore-penrose-gram":"linear-algebra-generalized-inverses.html","exm-moore-penrose-gram-cor":"linear-algebra-generalized-inverses.html","exm-moore-penrose-minimum-norm":"linear-algebra-least-squares.html","exm-moore-penrose-unique":"linear-algebra-generalized-inverses.html","exm-normal-equations":"linear-algebra-least-squares.html","exm-normal-equations-rank-deficient":"linear-algebra-least-squares.html","exm-not-lu":"linear-algebra-least-squares.html","exm-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-qr":"linear-algebra-least-squares.html","exm-qr-least-squares":"linear-algebra-least-squares.html","exm-scalar-matmul":"linear-algebra-generalized-inverses.html","exm-solution-set":"linear-algebra-generalized-inverses.html","exm-solution-unique":"linear-algebra-generalized-inverses.html","exm-triangular-matrix":"linear-algebra-least-squares.html","exm-weighted-projection":"linear-algebra-least-squares.html","fig-weighted-projection":"linear-algebra-least-squares.html","fitting-a-constant":"linear-algebra-least-squares.html","generalized-inverse":"linear-algebra-generalized-inverses.html","least-squares-solution":"linear-algebra-least-squares.html","least-squares-solutions-solve-the-normal-equations":"linear-algebra-least-squares.html","lower-triangular-matrix":"linear-algebra-least-squares.html","lu-factorization":"linear-algebra-least-squares.html","many-least-squares-solutions-one-fitted-vector":"linear-algebra-least-squares.html","moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","moore-penrose-inverse":"linear-algebra-generalized-inverses.html","moore-penrose-inverses-of-a-column-and-a-row":"linear-algebra-generalized-inverses.html","normal-equations":"linear-algebra-least-squares.html","oblique-projections-in-regression":"linear-algebra-least-squares.html","only-one-of-the-many-generalized-inverses-qualifies":"linear-algebra-generalized-inverses.html","pulling-a-scalar-out-of-a-product":"linear-algebra-generalized-inverses.html","qr-factorization":"linear-algebra-least-squares.html","recovering-the-moore-penrose-inverse-of-a-column-of-ones":"linear-algebra-generalized-inverses.html","rem-normal-equations-name":"linear-algebra-least-squares.html","rem-oblique-projections-regression":"linear-algebra-least-squares.html","sec-generalized-inverse":"linear-algebra-generalized-inverses.html","sec-least-squares":"linear-algebra-least-squares.html","sec-lu-decomposition":"linear-algebra-least-squares.html","sec-oblique-projections-regression":"linear-algebra-least-squares.html","sec-solving-linear-systems":"linear-algebra-least-squares.html","sec-triangular-systems":"linear-algebra-least-squares.html","solvable-for-every-right-hand-side-and-solvable-uniquely":"linear-algebra-generalized-inverses.html","solving-a-system-with-an-lu-factorization":"linear-algebra-least-squares.html","solving-a-triangular-system-by-substitution":"linear-algebra-least-squares.html","solving-least-squares-by-qr":"linear-algebra-least-squares.html","solving-with-a-generalized-inverse":"linear-algebra-generalized-inverses.html","testing-consistency-with-a-generalized-inverse":"linear-algebra-generalized-inverses.html","the-generalized-inverse-of-an-invertible-matrix":"linear-algebra-generalized-inverses.html","the-least-squares-line-by-qr":"linear-algebra-least-squares.html","the-moore-penrose-inverse-from-the-gram-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-gives-a-least-squares-solution":"linear-algebra-least-squares.html","the-moore-penrose-inverse-gives-the-least-squares-solution-of-smallest-norm":"linear-algebra-least-squares.html","the-moore-penrose-inverse-of-a-gram-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-matrix-of-full-column-rank-or-full-row-rank":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-matrix-1":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-symmetric-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-symmetric-matrix-from-its-eigendecomposition":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-the-gram-matrix-of-a-column-of-ones":"linear-algebra-generalized-inverses.html","the-projection-onto-a-column-space-with-any-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-back-substitution":"linear-algebra-least-squares.html","thm-consistency":"linear-algebra-generalized-inverses.html","thm-generalized-inverse-invertible":"linear-algebra-generalized-inverses.html","thm-generalized-inverse-solves":"linear-algebra-generalized-inverses.html","thm-lu-solve":"linear-algebra-least-squares.html","thm-moore-penrose-eigendecomposition":"linear-algebra-generalized-inverses.html","thm-moore-penrose-exists":"linear-algebra-generalized-inverses.html","thm-moore-penrose-full-rank":"linear-algebra-generalized-inverses.html","thm-moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-moore-penrose-gram":"linear-algebra-generalized-inverses.html","thm-moore-penrose-least-squares":"linear-algebra-least-squares.html","thm-moore-penrose-minimum-norm":"linear-algebra-least-squares.html","thm-moore-penrose-unique":"linear-algebra-generalized-inverses.html","thm-normal-equations":"linear-algebra-least-squares.html","thm-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-qr":"linear-algebra-least-squares.html","thm-qr-least-squares":"linear-algebra-least-squares.html","thm-scalar-matmul":"linear-algebra-generalized-inverses.html","thm-solution-set":"linear-algebra-generalized-inverses.html","three-systems":"linear-algebra-generalized-inverses.html","triangular-and-not":"linear-algebra-least-squares.html","two-triangular-solves":"linear-algebra-least-squares.html","unit-lower-triangular-matrix":"linear-algebra-least-squares.html","upper-triangular-matrix":"linear-algebra-least-squares.html","weighted-least-squares-with-two-observations":"linear-algebra-least-squares.html","when-a-linear-system-has-a-solution":"linear-algebra-generalized-inverses.html","why-they-are-called-the-normal-equations":"linear-algebra-least-squares.html"};
   function follow() {
     var id = decodeURIComponent(location.hash.slice(1));
     if (id && !document.getElementById(id) && moved[id]) {
@@ -2301,29 +3025,35 @@ window.addEventListener("hashchange", revealEquationHashTarget);
   follow();
   window.addEventListener('hashchange', follow);
 })();
-</script>
-</section>
-<section id="def-list-section" class="level1 unnumbered">
-<h1 class="unnumbered">Definitions on this page</h1>
+</script></section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-column-space-projector"><span class="quarto-xref">Definition&nbsp;1</span> (Projection matrix onto a column space)</a></li>
 <li><a href="#def-orthogonal-projection"><span class="quarto-xref">Definition&nbsp;2</span> (Orthogonal projection onto a subspace)</a></li>
+<li><a href="#def-projector"><span class="quarto-xref">Definition&nbsp;3</span> (Projector onto a subspace along a complement)</a></li>
 </ul>
 
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-banerjee2014linear" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Banerjee and A. Roy, <em>Linear algebra and matrix analysis for statistics</em>, vol. 181. Crc Press Boca Raton, 2014. Available: <a href="https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388">https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">S. Banerjee and A. Roy, <em>Linear algebra and matrix analysis for statistics</em>, vol. 181. Crc Press Boca Raton, 2014. Available: <a href="https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388">https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388</a>
+</div>
 </div>
 <div id="ref-wikipedia_projection_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Projection matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Projection_matrix">https://en.wikipedia.org/wiki/Projection_matrix</a></div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Projection matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Projection_matrix">https://en.wikipedia.org/wiki/Projection_matrix</a>
+</div>
 </div>
 <div id="ref-zhou2024orthproj" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Zhou, <span>“Orthogonal projections.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html">https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">H. Zhou, <span>“Orthogonal projections.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html">https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html</a>
 </div>
-</div></section></div></main> <!-- /main -->
-<script>
+</div>
+<div id="ref-wiktionary_projector" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Projector — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/projector">https://en.wiktionary.org/wiki/projector</a>
+</div>
+</div>
+</div></section></div></main><!-- /main --><script>
 // Put each folded code cell inside the tab it belongs to.
 // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
 // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -2367,8 +3097,7 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
     panes[index].insertBefore(fold, panes[index].firstChild);
   });
 });
-</script>
-<!--
+</script><!--
 Page-navigation helpers for the HTML format, included after the body of every
 page by _quarto-website.yml. Vendored from Morrison-Lab/lbt (a private repo), via Morrison-Lab/qwt.
 
@@ -2391,8 +3120,7 @@ the text, the sidebar, or the table of contents:
 
 Both are hidden below Bootstrap's large breakpoint, where the sidebar
 collapses and there is no gutter to put them in.
--->
-<style>
+--><style>
 .page-nav-arrow {
   position: fixed;
   top: 50%;
@@ -2515,8 +3243,7 @@ document.addEventListener("DOMContentLoaded", function () {
   place();
   window.addEventListener("resize", place);
 });
-</script>
-<script>
+</script><script>
 // A link to an id that has moved to another page of this site: when the page
 // holds no element with the link's #id, look the id up in anchor-index.json,
 // which the site's anchor-index.py post-render step writes at the site root,
@@ -2669,8 +3396,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "complete") afterMath();
   else window.addEventListener("load", afterMath);
 })();
-</script>
-<script>
+</script><script>
 // The table-fit rule makes a page table a block box so it can scroll.
 // Some browsers then drop the table role, so give each one back.
 document.querySelectorAll("main table").forEach(function (t) {
@@ -2678,8 +3404,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     t.setAttribute("role", "table");
   }
 });
-</script>
-<script>
+</script><script>
 // Vector-notation dropdown (mds#50). Every vector macro in latex-macros
 // (\vx, \vb, \v{...}, \vec{...}) expands to \vecf, which draws a tilde under
 // the letter. Pandoc expands those macros when it reads the page, so the
@@ -2836,8 +3561,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     apply(known(choice) ? choice : "tilde", false);
   });
 })();
-</script>
-<script id="quarto-html-after-body" type="application/javascript">
+</script><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -3410,12 +4134,9 @@ document.querySelectorAll("main table").forEach(function (t) {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
+  </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="./linear-algebra-mahalanobis.html" class="pagination-link" aria-label="Matrix-Induced Inner Products and Mahalanobis Distance">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Matrix-Induced Inner Products and Mahalanobis Distance</span>
       </a>          
@@ -3426,25 +4147,24 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Projections"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-projections-slides.html</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-projections-handout.pdf</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-projections.docx</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include lads/_subfiles/linear-algebra/_sec_linear_algebra_projections.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Projections"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-projections-slides.html</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-projections-handout.pdf</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-projections.docx</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include lads/_subfiles/linear-algebra/_sec_linear_algebra_projections.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
     </div>   
@@ -3455,10 +4175,38 @@ document.querySelectorAll("main table").forEach(function (t) {
       &nbsp;
     </div>
   </div>
-</footer>
-<script src="dependency-graph.js" defer=""></script>
-
-
+</footer><script src="dependency-graph.js" defer=""></script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 </body></html>

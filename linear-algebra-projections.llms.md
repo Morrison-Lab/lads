@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-26 16:37:17 (PST)
+Last modified: 2026-12-27 16:35:51 (PST)
 
 # 1 Projection onto a column space
 
@@ -449,10 +459,466 @@ Last modified: 2026-12-26 16:37:17 (PST)
 >
 > since $2\bar{y} = y_1 + y_2$.
 
+# 3 Projection along a complement
+
+> **NOTE:**
+>
+> **Definition 3 (Projector onto a subspace along a complement)** Let $\mathcal{S}$ and $\mathcal{T}$ be [subspaces](linear-algebra-subspaces.llms.md#def-subspace) of $\mathbb{R}^p$ whose [direct sum](linear-algebra-direct-sums.llms.md#def-direct-sum) is $\mathbb{R}^p$. A [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P}$ is a **projector** onto $\mathcal{S}$ along $\mathcal{T}$ if [multiplying](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) any [vector](linear-algebra-vectors.llms.md#def-column-vector) by $\mathbf{P}$ gives the [projection](linear-algebra-direct-sums.llms.md#def-projection) of that vector onto $\mathcal{S}$ along $\mathcal{T}$ [\[1, Definition 6.4, p. 164\]](#ref-banerjee2014linear), [\[4\]](#ref-wiktionary_projector):
+>
+> $$\mathbf{P}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}
+> \quad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S} \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{T}.
+> \tag{15}$$
+
+> **NOTE:**
+>
+> **Example 10 (Two projectors onto the same line)** [Example 10 in Sums and Direct Sums](linear-algebra-direct-sums.llms.md#exm-projection) projects onto the horizontal axis along $\mathcal{T}_1$, the line through $(1, -1)$, and along $\mathcal{T}_2$, the line through $(0, 1)$. Any [vector](linear-algebra-vectors.llms.md#def-column-vector) $(y_1, y_2)$ splits along each of them:
+>
+> $$\begin{aligned}
+> (y_1, y_2) &= (y_1 + y_2, 0) - y_2 \cdot(1, -1)
+> && \text{(along } \mathcal{T}_1 \text{)}
+> \\
+> (y_1, y_2) &= (y_1, 0) + y_2 \cdot(0, 1).
+> && \text{(along } \mathcal{T}_2 \text{)}
+> \end{aligned}
+> \tag{16}$$
+>
+> The first term of each split is the [projection](linear-algebra-direct-sums.llms.md#def-projection), so the two [projectors](#def-projector) are
+>
+> $$\mathbf{P}_1 = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}
+> \quad \text{and} \quad
+> \mathbf{P}_2 = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}.
+> \tag{17}$$
+>
+> They send $(3, 2)$ to $(5, 0)$ and to $(3, 0)$, as [Figure 1](#fig-projector-complements) shows.
+>
+> Show code
+>
+> ``` downlit
+> arrow_length <- grid::unit(0.1, "inches")
+> arrow_head <- grid::arrow(length = arrow_length)
+> vector_colours <- c("#0072B2", "#D55E00")
+> projected_vectors <- tibble::tribble(
+>   ~complement, ~vector, ~first, ~second,
+>   "along (1, -1)", "y", 3, 2,
+>   "along (1, -1)", "projection of y", 5, 0,
+>   "along (0, 1)", "y", 3, 2,
+>   "along (0, 1)", "projection of y", 3, 0
+> ) |>
+>   dplyr::mutate(complement = forcats::fct_inorder(complement)) |>
+>   labelled::set_variable_labels(
+>     first = "first coordinate",
+>     second = "second coordinate"
+>   )
+> complement_steps <- projected_vectors |>
+>   dplyr::filter(vector == "projection of y")
+>
+> projected_vectors |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = first, y = second) +
+>   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(xend = 3, yend = 2),
+>     data = complement_steps,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(
+>       x = 0,
+>       y = 0,
+>       xend = first,
+>       yend = second,
+>       colour = vector
+>     ),
+>     arrow = arrow_head,
+>     linewidth = 1
+>   ) +
+>   ggplot2::facet_wrap(~complement) +
+>   ggplot2::scale_colour_manual(values = vector_colours) +
+>   ggplot2::coord_fixed() +
+>   ggplot2::labs(colour = NULL) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two panels, each with an arrow from the origin to (3, 2). In the first, a dashed line slants down to the right from the arrow's tip and meets the horizontal axis at 5. In the second, a dashed line drops straight down from the tip and meets the axis at 3. An arrow along the axis ends at each meeting point.](linear-algebra-projections_files/figure-html/fig-projector-complements-1.png)](linear-algebra-projections_files/figure-html/fig-projector-complements-1.png "Figure 1: One vector projected onto the horizontal axis along two complements. Each dashed line runs from y = (3, 2) in the direction of the complement and ends at the projection of y. Only the second one meets the axis at a right angle.")
+> >
+> > Figure 1: One vector projected onto the horizontal axis along two complements. Each dashed line runs from y = (3, 2) in the direction of the complement and ends at the projection of y. Only the second one meets the axis at a right angle.
+
+> **NOTE:**
+>
+> **Exercise 1 (Projecting a linear combination)** Let $\mathbb{R}^p$ be the [direct sum](linear-algebra-direct-sums.llms.md#def-direct-sum) of the [subspaces](linear-algebra-subspaces.llms.md#def-subspace) $\mathcal{S}$ and $\mathcal{T}$, and let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ be the [projection of](linear-algebra-direct-sums.llms.md#def-projection) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{S}$ along $\mathcal{T}$.
+>
+> Show that $f$ is a [linear map](linear-algebra-linear-maps.llms.md#def-linear-map).
+>
+> > **TIP:**
+> >
+> > Split two [vectors](linear-algebra-vectors.llms.md#def-column-vector) along $\mathcal{S}$ and $\mathcal{T}$, and collect the parts of their [linear combination](linear-algebra-vectors.llms.md#def-linear-combination) that lie in $\mathcal{S}$ and in $\mathcal{T}$.
+
+> **NOTE:**
+>
+> *Solution 1*. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}' = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}'$ be the splits of two [vectors](linear-algebra-vectors.llms.md#def-column-vector), with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' \in \mathcal{S}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}' \in \mathcal{T}$. For any [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $a$ and $b$,
+>
+> $$\begin{aligned}
+> a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}'
+> &= a\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) + b\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}')
+> && \text{(substitute the two splits)}
+> \\
+> &= (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}') + (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}').
+> && \text{(regroup the terms)}
+> \end{aligned}
+> \tag{18}$$
+>
+> The first group is in $\mathcal{S}$ and the second is in $\mathcal{T}$, because each is a [subspace](linear-algebra-subspaces.llms.md#def-subspace). By [Theorem 4 in Sums and Direct Sums](linear-algebra-direct-sums.llms.md#thm-direct-sum-equiv), a vector has only one split, so the first group is the [projection](linear-algebra-direct-sums.llms.md#def-projection):
+>
+> $$\begin{aligned}
+> f(a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}')
+> &= a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}'
+> && \text{(}\href{linear-algebra-direct-sums.html#def-projection}{\text{Definition~4 in Sums and Direct Sums}}\text{)}
+> \\
+> &= a f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + b f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}').
+> && \text{(}\href{linear-algebra-direct-sums.html#def-projection}{\text{Definition~4 in Sums and Direct Sums}}\text{)}
+> \end{aligned}
+> \tag{19}$$
+>
+> So $f$ is a [linear map](linear-algebra-linear-maps.llms.md#def-linear-map).
+
+> **NOTE:**
+>
+> **Theorem 7 (Each pair of complementary subspaces has exactly one projector)** Let $\mathbb{R}^p$ be the [direct sum](linear-algebra-direct-sums.llms.md#def-direct-sum) of the [subspaces](linear-algebra-subspaces.llms.md#def-subspace) $\mathcal{S}$ and $\mathcal{T}$, and let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ be the [projection of](linear-algebra-direct-sums.llms.md#def-projection) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{S}$ along $\mathcal{T}$. Exactly one [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P}$ is a [projector](#def-projector) onto $\mathcal{S}$ along $\mathcal{T}$. Its [columns](linear-algebra-matrices.llms.md#def-matrix-column) are the values of $f$ at the [indicator vectors](linear-algebra-vectors.llms.md#def-indicator-vector):
+>
+> $$\mathbf{P} = \begin{bmatrix} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) & \cdots & f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p) \end{bmatrix}.
+> \tag{20}$$
+
+> **NOTE:**
+>
+> *Proof*. By the solution to [Exercise 1](#exr-projector-unique), $f$ is a [linear map](linear-algebra-linear-maps.llms.md#def-linear-map). By [Theorem 4 in Linear Maps](linear-algebra-linear-maps.llms.md#thm-linear-map-matrix), exactly one [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P}$ satisfies $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, and [Equation 20](#eq-projector-columns) is that matrix.
+
+> **NOTE:**
+>
+> **Example 11 (A projector from the projections of two vectors)** [Exercise 9 in Sums and Direct Sums](linear-algebra-direct-sums.llms.md#exr-projection-practice) projects onto the horizontal axis along the line through $(1, 1)$. The two [indicator vectors](linear-algebra-vectors.llms.md#def-indicator-vector) split as
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 &= (1, 0) + 0 \cdot(1, 1)
+> && \text{(already on the axis)}
+> \\
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 &= (-1, 0) + 1 \cdot(1, 1),
+> && \text{(match the second entry first)}
+> \end{aligned}
+> \tag{21}$$
+>
+> as [Figure 2](#fig-projector-indicators) shows. By [Theorem 7](#thm-projector-unique), the [projector](#def-projector) is
+>
+> $$\mathbf{P} = \begin{bmatrix} 1 & -1 \\ 0 & 0 \end{bmatrix}.
+> \tag{22}$$
+>
+> It sends $(4, 3)$ to $(1, 0)$, the [projection](linear-algebra-direct-sums.llms.md#def-projection) that [Solution 9 in Sums and Direct Sums](linear-algebra-direct-sums.llms.md#sol-projection-practice) found by splitting $(4, 3)$ itself.
+>
+> Show code
+>
+> ``` downlit
+> indicator_arrow_length <- grid::unit(0.1, "inches")
+> indicator_arrow_head <- grid::arrow(
+>   length = indicator_arrow_length,
+>   ends = "first"
+> )
+> indicator_colours <- c("#D55E00", "#009E73", "#0072B2")
+> indicator_vectors <- tibble::tribble(
+>   ~vector, ~first, ~second,
+>   "first indicator vector, which is its own projection", 1, 0,
+>   "second indicator vector", 0, 1,
+>   "projection of the second", -1, 0
+> ) |>
+>   dplyr::mutate(vector = forcats::fct_inorder(vector)) |>
+>   labelled::set_variable_labels(
+>     first = "first coordinate",
+>     second = "second coordinate"
+>   )
+> indicator_step <- tibble::tribble(
+>   ~first, ~second, ~first_end, ~second_end,
+>   0, 1, -1, 0
+> )
+>
+> indicator_vectors |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = first, y = second) +
+>   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(xend = 0, yend = 0, colour = vector),
+>     arrow = indicator_arrow_head,
+>     linewidth = 1
+>   ) +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(xend = first_end, yend = second_end),
+>     data = indicator_step,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::scale_colour_manual(values = indicator_colours) +
+>   ggplot2::coord_fixed() +
+>   ggplot2::labs(colour = NULL) +
+>   ggplot2::theme(
+>     legend.position = "bottom",
+>     legend.direction = "vertical"
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three arrows from the origin: one to (1, 0) and one to (-1, 0), both along a gray horizontal line, and one straight up to (0, 1). A dashed line of slope 1 joins the tips at (-1, 0) and (0, 1).](linear-algebra-projections_files/figure-html/fig-projector-indicators-1.png)](linear-algebra-projections_files/figure-html/fig-projector-indicators-1.png "Figure 2: The two indicator vectors projected onto the horizontal axis along the line through (1, 1). The first one is on the axis already, so it does not move. The second one moves along the dashed line to (-1, 0).")
+> >
+> > Figure 2: The two indicator vectors projected onto the horizontal axis along the line through (1, 1). The first one is on the axis already, so it does not move. The second one moves along the dashed line to (-1, 0).
+
+> **NOTE:**
+>
+> **Exercise 2 (Applying a projector twice)** Let $\mathbf{P}$ be a [square matrix](linear-algebra-matrices.llms.md#def-square-matrix).
+>
+> Show that $\mathbf{P}$ is a [projector](#def-projector) onto some [subspace](linear-algebra-subspaces.llms.md#def-subspace) $\mathcal{S}$ along some complement $\mathcal{T}$ exactly when $\mathbf{P}$ is [idempotent](linear-algebra-special-matrices.llms.md#def-idempotent-matrix).
+>
+> > **TIP:**
+> >
+> > A [vector](linear-algebra-vectors.llms.md#def-column-vector) that is already in $\mathcal{S}$ is its own [projection](linear-algebra-direct-sums.llms.md#def-projection). In the other direction, split $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ into $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
+
+> **NOTE:**
+>
+> *Solution 2*. **First direction.** Let $\mathbf{P}$ be a [projector](#def-projector) onto $\mathcal{S}$ along $\mathcal{T}$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$. Then $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathcal{S}$, and $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is its split along $\mathcal{S}$ and $\mathcal{T}$, so $\mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. Therefore $\mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, the [indicator vectors](linear-algebra-vectors.llms.md#def-indicator-vector) included, so $\mathbf{P}^2$ and $\mathbf{P}$ have the same [columns](linear-algebra-matrices.llms.md#def-matrix-column), and $\mathbf{P}$ is [idempotent](linear-algebra-special-matrices.llms.md#def-idempotent-matrix).
+>
+> The two [subspaces](linear-algebra-subspaces.llms.md#def-subspace) can be read off $\mathbf{P}$:
+>
+> - $\mathcal{S} = \mathcal{C}(\mathbf{P})$, because every $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is in $\mathcal{S}$ and every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}$ is $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$.
+> - $\mathcal{T} = \mathcal{N}(\mathbf{P})$, because the [projection](linear-algebra-direct-sums.llms.md#def-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$, which is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$, a [vector](linear-algebra-vectors.llms.md#def-column-vector) of $\mathcal{T}$.
+>
+> **Second direction.** Let $\mathbf{P}^2 = \mathbf{P}$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$. Split it as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$. The first term is in the [column space](linear-algebra-column-null-space.llms.md#def-column-space) $\mathcal{C}(\mathbf{P})$. The second is in the [null space](linear-algebra-column-null-space.llms.md#def-null-space) $\mathcal{N}(\mathbf{P})$:
+>
+> $$\begin{aligned}
+> \mathbf{P}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+> &= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+> && \text{(}\href{linear-algebra-subspaces.html#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{)}
+> \\
+> &= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> \\
+> &= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-idempotent-matrix}{\text{Definition~8 in Special Matrices}}\text{)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{23}$$
+>
+> The two subspaces share only $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be in both, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ for some $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$, and $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Then
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> &= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
+> && \text{(}\href{linear-algebra-column-null-space.html#def-column-space}{\text{Definition~1 in Column Space and Null Space}}\text{)}
+> \\
+> &= \mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-idempotent-matrix}{\text{Definition~8 in Special Matrices}}\text{)}
+> \\
+> &= \mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> \\
+> &= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \text{)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+> && \text{(}\href{linear-algebra-column-null-space.html#def-null-space}{\text{Definition~3 in Column Space and Null Space}}\text{)}
+> \end{aligned}
+> \tag{24}$$
+>
+> So $\mathbb{R}^p$ is the [direct sum](linear-algebra-direct-sums.llms.md#def-direct-sum) of $\mathcal{C}(\mathbf{P})$ and $\mathcal{N}(\mathbf{P})$, and $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto the first along the second.
+
+> **NOTE:**
+>
+> **Theorem 8 (The projectors are the idempotent matrices)** A [square matrix](linear-algebra-matrices.llms.md#def-square-matrix) $\mathbf{P}$ is a [projector](#def-projector) exactly when it is [idempotent](linear-algebra-special-matrices.llms.md#def-idempotent-matrix). It then projects onto its [column space](linear-algebra-column-null-space.llms.md#def-column-space) $\mathcal{C}(\mathbf{P})$ along its [null space](linear-algebra-column-null-space.llms.md#def-null-space) $\mathcal{N}(\mathbf{P})$, and every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$ splits as
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> = \underbrace{\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{\in\, \mathcal{C}(\mathbf{P})}
+> + \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{\in\, \mathcal{N}(\mathbf{P})}.
+> \tag{25}$$
+
+> **NOTE:**
+>
+> *Proof*. By the solution to [Exercise 2](#exr-projector-idempotent). See also Banerjee and Roy [\[1, Theorem 6.4 and Corollary 6.6, pp. 164–166\]](#ref-banerjee2014linear).
+
+> **NOTE:**
+>
+> **Example 12 (Reading the two lines off an idempotent matrix)** Let
+>
+> $$\mathbf{P} = \begin{bmatrix} 2 & -1 \\ 2 & -1 \end{bmatrix}.
+> \tag{26}$$
+>
+> It is [idempotent](linear-algebra-special-matrices.llms.md#def-idempotent-matrix):
+>
+> $$\begin{aligned}
+> \mathbf{P}^2
+> &= \begin{bmatrix} 2 \cdot 2 - 1 \cdot 2 & 2 \cdot(-1) - 1 \cdot(-1) \\ 2 \cdot 2 - 1 \cdot 2 & 2 \cdot(-1) - 1 \cdot(-1) \end{bmatrix}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+> \\
+> &= \begin{bmatrix} 2 & -1 \\ 2 & -1 \end{bmatrix}
+> && \text{(arithmetic)}
+> \\
+> &= \mathbf{P}.
+> && \text{(}\href{#eq-projector-slanted}{\text{Equation~26}}\text{)}
+> \end{aligned}
+> \tag{27}$$
+>
+> Both [columns](linear-algebra-matrices.llms.md#def-matrix-column) are multiples of $(1, 1)$, so the [column space](linear-algebra-column-null-space.llms.md#def-column-space) is the line through $(1, 1)$. The product $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ when $2 x_1 = x_2$, so the [null space](linear-algebra-column-null-space.llms.md#def-null-space) is the line through $(1, 2)$. By [Theorem 8](#thm-projector-idempotent), $\mathbf{P}$ projects onto the first line along the second. It sends $(3, 2)$ to $(4, 4)$, and the remainder $(3, 2) - (4, 4)$ is $-1 \cdot(1, 2)$. [Figure 3](#fig-projector-slanted) draws them.
+>
+> Show code
+>
+> ``` downlit
+> slanted_arrow_length <- grid::unit(0.1, "inches")
+> slanted_arrow_head <- grid::arrow(
+>   length = slanted_arrow_length,
+>   ends = "first"
+> )
+> slanted_colours <- c("#0072B2", "#D55E00")
+> axis_limits <- c(0, 5)
+> slanted_vectors <- tibble::tribble(
+>   ~vector, ~first, ~second,
+>   "y", 3, 2,
+>   "projection of y", 4, 4
+> ) |>
+>   labelled::set_variable_labels(
+>     first = "first coordinate",
+>     second = "second coordinate"
+>   )
+> slanted_step <- tibble::tribble(
+>   ~first, ~second, ~first_end, ~second_end,
+>   3, 2, 4, 4
+> )
+>
+> slanted_vectors |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = first, y = second) +
+>   ggplot2::geom_abline(slope = 1, colour = "grey60") +
+>   ggplot2::geom_abline(slope = 2, linetype = "dotted") +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(xend = 0, yend = 0, colour = vector),
+>     arrow = slanted_arrow_head,
+>     linewidth = 1
+>   ) +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(xend = first_end, yend = second_end),
+>     data = slanted_step,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::scale_colour_manual(values = slanted_colours) +
+>   ggplot2::coord_fixed(xlim = axis_limits, ylim = axis_limits) +
+>   ggplot2::labs(colour = NULL) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A solid gray line of slope 1 and a steeper dotted line of slope 2, both through the origin. An arrow from the origin ends at y = (3, 2), below the gray line. A second arrow runs along the gray line to (4, 4). A dashed line of slope 2 joins the two arrow tips.](linear-algebra-projections_files/figure-html/fig-projector-slanted-1.png)](linear-algebra-projections_files/figure-html/fig-projector-slanted-1.png "Figure 3: The vector y = (3, 2) and its projection (4, 4). The gray line is the column space, and the dotted line is the null space. The dashed line from y to its projection is parallel to the null space.")
+> >
+> > Figure 3: The vector y = (3, 2) and its projection (4, 4). The gray line is the column space, and the dotted line is the null space. The dashed line from y to its projection is parallel to the null space.
+
+> **NOTE:**
+>
+> **Exercise 3 (Symmetric projectors)** Let $\mathbf{P}$ be an [idempotent matrix](linear-algebra-special-matrices.llms.md#def-idempotent-matrix).
+>
+> Show that $\mathbf{P}$ is [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix) exactly when its [null space](linear-algebra-column-null-space.llms.md#def-null-space) is the [orthogonal complement](linear-algebra-orthogonal-complements.llms.md#def-orthogonal-complement) of its [column space](linear-algebra-column-null-space.llms.md#def-column-space).
+>
+> > **TIP:**
+> >
+> > For the harder direction, compare $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ with $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
+
+> **NOTE:**
+>
+> *Solution 3*. **First direction.** Let $\mathbf{P}$ be [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix). By [Theorem 3 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#thm-complement-null-space), the [orthogonal complement](linear-algebra-orthogonal-complements.llms.md#def-orthogonal-complement) of $\mathcal{C}(\mathbf{P})$ is $\mathcal{N}({\mathbf{P}}^{\top})$. Then
+>
+> $$\begin{aligned}
+> \mathcal{C}(\mathbf{P})^\perp
+> &= \mathcal{N}({\mathbf{P}}^{\top})
+> && \text{(the theorem)}
+> \\
+> &= \mathcal{N}(\mathbf{P}).
+> && \text{(} {\mathbf{P}}^{\top} = \mathbf{P} \text{)}
+> \end{aligned}
+> \tag{28}$$
+>
+> **Second direction.** Let $\mathcal{N}(\mathbf{P}) = \mathcal{C}(\mathbf{P})^\perp$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$. By [Theorem 8](#thm-projector-idempotent), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is in $\mathcal{N}(\mathbf{P})$, so by [Definition 1 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#def-orthogonal-complement), its [dot product](linear-algebra-vectors.llms.md#def-dot-product) with $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $0$:
+>
+> $$\begin{aligned}
+> \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> &= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+> && \text{(split } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \text{)}
+> \\
+> &= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.
+> && \text{(the last term is } 0 \text{)}
+> \end{aligned}
+> \tag{29}$$
+>
+> Swapping $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ gives $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ too, so $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. For the [indicator vectors](linear-algebra-vectors.llms.md#def-indicator-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i$, the left side is $p_{ij}$ and the right side is $p_{ji}$, so $\mathbf{P}$ is symmetric.
+
+> **NOTE:**
+>
+> **Theorem 9 (A projector is symmetric exactly when it projects along the orthogonal complement)** An [idempotent matrix](linear-algebra-special-matrices.llms.md#def-idempotent-matrix) $\mathbf{P}$ is [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix) exactly when its [null space](linear-algebra-column-null-space.llms.md#def-null-space) is the [orthogonal complement](linear-algebra-orthogonal-complements.llms.md#def-orthogonal-complement) of its [column space](linear-algebra-column-null-space.llms.md#def-column-space):
+>
+> $$\mathcal{N}(\mathbf{P}) = \mathcal{C}(\mathbf{P})^\perp.
+> \tag{30}$$
+
+> **NOTE:**
+>
+> *Proof*. By the solution to [Exercise 3](#exr-projector-symmetric).
+
+> **NOTE:**
+>
+> **Example 13 (Comparing three projectors)** [Figure 4](#fig-projector-angles) draws the two lines of each [projector](#def-projector) in the earlier examples. Only the second pair meets at a right [angle](linear-algebra-angles.llms.md#def-angle), and only the second [matrix](linear-algebra-matrices.llms.md#def-matrix) is [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix), as [Theorem 9](#thm-projector-symmetric) says. So the second one is an [orthogonal projection matrix](linear-algebra-special-matrices.llms.md#def-projection-matrix), and the other two are [oblique projections](linear-algebra-special-matrices.llms.md#def-oblique-projection).
+>
+> Show code
+>
+> ``` downlit
+> projector_lines <- tibble::tribble(
+>   ~rows, ~space, ~first, ~second,
+>   "(1, 1), (0, 0)", "column space", 1, 0,
+>   "(1, 1), (0, 0)", "null space", 1, -1,
+>   "(1, 0), (0, 0)", "column space", 1, 0,
+>   "(1, 0), (0, 0)", "null space", 0, 1,
+>   "(2, -1), (2, -1)", "column space", 1, 1,
+>   "(2, -1), (2, -1)", "null space", 1, 2
+> ) |>
+>   dplyr::mutate(
+>     rows = forcats::fct_inorder(rows),
+>     len = sqrt(first^2 + second^2),
+>     first = first / len,
+>     second = second / len
+>   ) |>
+>   labelled::set_variable_labels(
+>     first = "first coordinate",
+>     second = "second coordinate"
+>   )
+>
+> projector_lines |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = first,
+>     y = second,
+>     xend = -first,
+>     yend = -second,
+>     linetype = space
+>   ) +
+>   ggplot2::geom_segment(linewidth = 1) +
+>   ggplot2::facet_wrap(~rows) +
+>   ggplot2::coord_fixed() +
+>   ggplot2::labs(linetype = NULL) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three panels, each with a solid and a dashed line through the origin. In the first, the solid line is horizontal and the dashed one falls at 45 degrees. In the second, the solid line is horizontal and the dashed one vertical. In the third, both rise, with slopes 1 and 2, and the angle between them is small.](linear-algebra-projections_files/figure-html/fig-projector-angles-1.png)](linear-algebra-projections_files/figure-html/fig-projector-angles-1.png "Figure 4: The column space and the null space of three projectors, each named by its two rows. The lines meet at a right angle only for the symmetric matrix, in the middle panel.")
+> >
+> > Figure 4: The column space and the null space of three projectors, each named by its two rows. The lines meet at a right angle only for the symmetric matrix, in the middle panel.
+
 # Definitions on this page
 
 - [Definition 1 (Projection matrix onto a column space)](#def-column-space-projector)
 - [Definition 2 (Orthogonal projection onto a subspace)](#def-orthogonal-projection)
+- [Definition 3 (Projector onto a subspace along a complement)](#def-projector)
 
 Back to top
 
@@ -469,3 +935,7 @@ Wikipedia contributors, “Projection matrix — Wikipedia, the free encyclopedi
 \[3\]
 
 H. Zhou, “Orthogonal projections.” Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. \[Online\]. Available: <https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html>
+
+\[4\]
+
+Wiktionary contributors, “Projector — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/projector>

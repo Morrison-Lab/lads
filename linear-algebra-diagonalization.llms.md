@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 16:37:17 (PST)
+Last modified: 2026-12-27 16:35:51 (PST)
 
 # 1 Eigenspaces
 

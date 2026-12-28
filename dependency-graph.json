@@ -3014,6 +3014,16 @@
    "position": 3
   },
   {
+   "id": "lads/linear-algebra-projections#def-projector",
+   "site": "lads",
+   "page": "linear-algebra-projections",
+   "div": "def-projector",
+   "kind": "def",
+   "title": "Projector onto a subspace along a complement",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "lads/linear-algebra-projections#thm-closest-point",
    "site": "lads",
    "page": "linear-algebra-projections",
@@ -3064,6 +3074,16 @@
    "position": 6
   },
   {
+   "id": "lads/linear-algebra-projections#thm-projector-idempotent",
+   "site": "lads",
+   "page": "linear-algebra-projections",
+   "div": "thm-projector-idempotent",
+   "kind": "thm",
+   "title": "The projectors are the idempotent matrices",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "lads/linear-algebra-projections#thm-projector-onb",
    "site": "lads",
    "page": "linear-algebra-projections",
@@ -3072,6 +3092,26 @@
    "title": "Projecting with an orthonormal basis",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-projections#thm-projector-symmetric",
+   "site": "lads",
+   "page": "linear-algebra-projections",
+   "div": "thm-projector-symmetric",
+   "kind": "thm",
+   "title": "A projector is symmetric exactly when it projects along the orthogonal complement",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "lads/linear-algebra-projections#thm-projector-unique",
+   "site": "lads",
+   "page": "linear-algebra-projections",
+   "div": "thm-projector-unique",
+   "kind": "thm",
+   "title": "Each pair of complementary subspaces has exactly one projector",
+   "external": false,
+   "position": 9
   },
   {
    "id": "lads/linear-algebra-quadratic-forms#def-bilinear-form",
@@ -8740,6 +8780,30 @@
    "lads/linear-algebra-orthogonal-complements#thm-orthogonal-direct-sum"
   ],
   [
+   "lads/linear-algebra-projections#def-projector",
+   "lads/linear-algebra-direct-sums#def-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-projections#def-projector",
+   "lads/linear-algebra-direct-sums#def-projection"
+  ],
+  [
+   "lads/linear-algebra-projections#def-projector",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#def-projector",
+   "lads/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "lads/linear-algebra-projections#def-projector",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-projections#def-projector",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
    "lads/linear-algebra-projections#thm-closest-point",
    "lads/linear-algebra-inner-products#thm-norm-properties"
   ],
@@ -8900,6 +8964,26 @@
    "lads/linear-algebra-vectors#def-indicator-vector"
   ],
   [
+   "lads/linear-algebra-projections#thm-projector-idempotent",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-idempotent",
+   "lads/linear-algebra-column-null-space#def-null-space"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-idempotent",
+   "lads/linear-algebra-matrices#def-square-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-idempotent",
+   "lads/linear-algebra-projections#def-projector"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-idempotent",
+   "lads/linear-algebra-special-matrices#def-idempotent-matrix"
+  ],
+  [
    "lads/linear-algebra-projections#thm-projector-onb",
    "lads/linear-algebra-column-null-space#def-column-space"
   ],
@@ -8962,6 +9046,62 @@
   [
    "lads/linear-algebra-projections#thm-projector-onb",
    "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-symmetric",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-symmetric",
+   "lads/linear-algebra-column-null-space#def-null-space"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-symmetric",
+   "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-symmetric",
+   "lads/linear-algebra-special-matrices#def-idempotent-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-symmetric",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-direct-sums#def-direct-sum"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-direct-sums#def-projection"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-linear-maps#def-linear-map"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-linear-maps#thm-linear-map-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-projections#def-projector"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-subspaces#def-subspace"
+  ],
+  [
+   "lads/linear-algebra-projections#thm-projector-unique",
+   "lads/linear-algebra-vectors#def-indicator-vector"
   ],
   [
    "lads/linear-algebra-quadratic-forms#def-bilinear-form",

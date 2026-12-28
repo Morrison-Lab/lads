@@ -9,16 +9,18 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Linear Algebra for Data Science – Projections</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Linear Algebra for Data Science – Projections</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -36,6 +38,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -57,9 +125,8 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
-  
-  <script type="text/javascript" charset="UTF-8">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
+<script type="text/javascript" charset="UTF-8">
   document.addEventListener('DOMContentLoaded', function () {
   cookieconsent.run({
     "notice_banner_type":"simple",
@@ -74,13 +141,11 @@
   "language":"en"
     });
   });
-  </script> 
-    
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -168,7 +233,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -180,8 +245,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -210,7 +274,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -275,30 +339,22 @@
       init();
     }
   })();
-  </script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Projections</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Projections</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 16:37:12 (PST)</p>
-</section>
-<section class="slide level2">
-
-
-</section>
-<section id="sec-column-space-projector" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Projection onto a column space</h2>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-default">
+  <p class="date">Last modified: 2026-12-27 16:35:56 (PST)</p>
+</section><section class="slide level2"></section><section id="sec-column-space-projector" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Projection onto a column space</h2>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -335,11 +391,7 @@
     window.location.replace("https://morrison-lab.github.io/sds/correlation-regression.html#" + moved[id]);
   }
 })();
-</script>
-</section>
-<section class="slide level2">
-
-<div id="thm-gram-invertible" class="theorem">
+</script></section><section class="slide level2"><div id="thm-gram-invertible" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (<span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is invertible when <span class="math inline">\(\mathbf{X}\)</span> has full column rank)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, then the <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is <a href="./linear-algebra-special-matrices.html#def-invertible-matrix">invertible</a>: its <a href="./linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> exists <!-- check-term-links: allow: "exists" says the inverse matrix exists, not that a limit does --> and satisfies</p>
 <p><span id="eq-gram-invertible"><span class="math display">\[
 {\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}\,\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{} = \mathbf{I}_p.
@@ -362,10 +414,7 @@
 \]</span></span></p>
 <p>so <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Because <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = c_1 (\text{column } 1) + \cdots + c_p (\text{column } p)\)</span> and the columns of <span class="math inline">\(\mathbf{X}\)</span> are linearly independent, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. So the only solution of <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, which says that the columns of the square matrix <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> are linearly independent, and a square matrix with linearly independent columns is invertible <span class="citation" data-cites="banerjee2014linear"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, Corollary 5.7, p.&nbsp;143</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-gram-invertible" class="theorem example">
+</section><section class="slide level2"><div id="exm-gram-invertible" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Inverting <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span>)</strong></span> For the rank-<span class="math inline">\(2\)</span> matrix <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}\)</span> from <a href="./linear-algebra-subspaces.html#exm-rank">Example&nbsp;2 in Subspaces and Rank</a>:</p>
 <p><span id="eqn-08676e46" class="equation-anchor-auto"><span class="math display">\[
 {\mathbf{X}}^{\top}\mathbf{X}= \begin{bmatrix} 3 &amp; 6 \\ 6 &amp; 14 \end{bmatrix},
@@ -374,10 +423,7 @@
 \]</span></span></p>
 <p>and multiplying the two out gives <span class="math inline">\(\mathbf{I}_2\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-column-space-projector" class="theorem definition">
+</section><section class="slide level2"><div id="def-column-space-projector" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Projection matrix onto a column space)</strong></span> &nbsp;</p>
 <!-- no-figure: @exm-projection-matrix draws orthogonal projections onto a line and a plane -->
 <p>For an <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{X}\)</span> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, the <strong>projection matrix onto the column space</strong> of <span class="math inline">\(\mathbf{X}\)</span> <!-- check-term-links: allow: the bolded phrase is the term this div defines --> <span class="citation" data-cites="wikipedia_projection_matrix"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> is the <span class="math inline">\(n \times n\)</span> matrix</p>
@@ -390,10 +436,7 @@
 \tag{2}\]</span></span></p>
 <p>The <a href="./linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> exists <!-- check-term-links: allow: "exists" says the inverse matrix exists, not that a limit does --> by <a href="#/thm-gram-invertible" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-column-space-projector" class="theorem example">
+</section><section class="slide level2"><div id="exm-column-space-projector" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Projecting onto the span of a column of ones)</strong></span> &nbsp;</p>
 <!-- no-figure: a 2 x 2 matrix product -->
 <p>Let <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span>, a <span class="math inline">\(2 \times 1\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(1\)</span>. Then <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}= 2\)</span>, so</p>
@@ -409,10 +452,7 @@
 \tag{3}\]</span></span></p>
 <p>For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, y_2)\)</span>, <span class="math inline">\(\mathbf{P}_{\mathbf{X}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (\bar{y}, \bar{y})\)</span> with <span class="math inline">\(\bar{y} = (y_1 + y_2)/2\)</span>: <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">multiplying</a> by <span class="math inline">\(\mathbf{P}_{\mathbf{X}}\)</span> replaces each entry of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> with the <a href="./linear-algebra-vectors.html#def-mean">mean</a> of its entries.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-column-space-projector" class="theorem">
+</section><section class="slide level2"><div id="thm-column-space-projector" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (The projection matrix onto a column space is an orthogonal projection matrix)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, then the <a href="#/def-column-space-projector">projection matrix onto its column space</a>, <span class="math inline">\(\mathbf{P}_{\mathbf{X}}\)</span>, is an <a href="./linear-algebra-special-matrices.html#def-projection-matrix">orthogonal projection matrix</a>:</p>
 <p><span id="eq-column-space-projector-orthogonal"><span class="math display">\[
 {\mathbf{P}_{\mathbf{X}}}^{\top} = \mathbf{P}_{\mathbf{X}}
@@ -464,10 +504,7 @@
 &amp;&amp; \text{(}\href{#eq-column-space-projector}{\text{Equation~2}}\text{)}
 \end{aligned} \tag{7}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-column-space-projector-projection" class="theorem example">
+</section><section class="slide level2"><div id="exm-column-space-projector-projection" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The projection onto the span of a column of ones is an orthogonal projection matrix)</strong></span> &nbsp;</p>
 <!-- no-figure: a 2 x 2 matrix product -->
 <p>For <span class="math inline">\(\mathbf{P}_{\mathbf{X}} = \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix}\)</span> from <a href="#/exm-column-space-projector" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\({\mathbf{P}_{\mathbf{X}}}^{\top} = \mathbf{P}_{\mathbf{X}}\)</span>, and</p>
@@ -485,13 +522,9 @@
 \tag{8}\]</span></span></p>
 <p>as <a href="#/thm-column-space-projector" class="quarto-xref">Theorem&nbsp;2</a> says.</p>
 </div>
-</section>
-<section id="sec-orthogonal-projection" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> Orthogonal projection onto a subspace</h2>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-default">
+</section><section id="sec-orthogonal-projection" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Orthogonal projection onto a subspace</h2>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -504,28 +537,16 @@
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-orthogonal-projection" class="theorem definition">
+</section><section class="slide level2"><div id="def-orthogonal-projection" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Orthogonal projection onto a subspace)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> be a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. By <a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-direct-sum">Theorem&nbsp;4 in Orthogonal Complements and the Fundamental Theorem</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> for exactly one <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{S}^\perp\)</span>. The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> is the <strong>orthogonal projection</strong> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span>. It is the projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{S}^\perp\)</span> (<a href="./linear-algebra-direct-sums.html#def-projection">Definition&nbsp;4 in Sums and Direct Sums</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-orthogonal-projection" class="theorem example">
+</section><section class="slide level2"><div id="exm-orthogonal-projection" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Projecting onto a line in <span class="math inline">\(\mathbb{R}^3\)</span>)</strong></span> In <a href="./linear-algebra-orthogonal-complements.html#exm-orthogonal-direct-sum">Example&nbsp;5 in Orthogonal Complements and the Fundamental Theorem</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = (3, 1, 2)\)</span> splits as <span class="math inline">\((2, 2, 0) + (1, -1, 2)\)</span>, with <span class="math inline">\((2, 2, 0) \in \mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span> and <span class="math inline">\((1, -1, 2) \in \mathcal{S}^\perp\)</span>. So the orthogonal projection of <span class="math inline">\((3, 1, 2)\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> is <span class="math inline">\((2, 2, 0)\)</span>. A vector already in <span class="math inline">\(\mathcal{S}\)</span>, such as <span class="math inline">\((5, 5, 0)\)</span>, is its own projection, since <span class="math inline">\((5, 5, 0) = (5, 5, 0) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in \mathcal{S}^\perp\)</span> (<a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-complement-subspace">Theorem&nbsp;2 in Orthogonal Complements and the Fundamental Theorem</a>, <a href="./linear-algebra-subspaces.html#thm-subspace-zero">Theorem&nbsp;1 in Subspaces and Rank</a>); a vector of <span class="math inline">\(\mathcal{S}^\perp\)</span>, such as <span class="math inline">\((1, -1, 2)\)</span>, projects to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, since <span class="math inline">\((1, -1, 2) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}+ (1, -1, 2)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in \mathcal{S}\)</span> (<a href="./linear-algebra-subspaces.html#thm-subspace-zero">Theorem&nbsp;1 in Subspaces and Rank</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-not-orthogonal-projection" class="theorem example">
+</section><section class="slide level2"><div id="exm-not-orthogonal-projection" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (A split that is not the orthogonal one)</strong></span> <span class="math inline">\((3, 1, 2) = (3, 3, 0) + (0, -2, 2)\)</span> also writes <span class="math inline">\((3, 1, 2)\)</span> as a vector of <span class="math inline">\(\mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span> plus a remainder, but <span class="math inline">\((1, 1, 0) \cdot (0, -2, 2) = -2 \ne 0\)</span>, so the remainder is not in <span class="math inline">\(\mathcal{S}^\perp\)</span>, and <span class="math inline">\((3, 3, 0)\)</span> is not the orthogonal projection of <span class="math inline">\((3, 1, 2)\)</span> onto <span class="math inline">\(\mathcal{S}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-closest-point" class="theorem">
+</section><section class="slide level2"><div id="thm-closest-point" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The orthogonal projection is the closest point)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> be a subspace of <span class="math inline">\(\mathbb{R}^p\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> be the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> (<a href="#/def-orthogonal-projection" class="quarto-xref">Definition&nbsp;2</a>). Then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathcal{S}\)</span>,</p>
 <p><span id="eqn-dfb113ee" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\right\rVert\mathclose{},
@@ -549,10 +570,7 @@
 \]</span></span></p>
 <p>with equality exactly when <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\right\rVert\mathclose{} = 0\)</span>, that is, when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> (<a href="./linear-algebra-inner-products.html#thm-norm-properties">Theorem&nbsp;1 in Inner Products and the Cauchy-Schwarz Inequality</a>, part 1). Taking nonnegative square roots preserves the inequality.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-closest-point" class="theorem example">
+</section><section class="slide level2"><div id="exm-closest-point" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (No point of the line is closer)</strong></span> In <a href="#/exm-orthogonal-projection" class="quarto-xref">Example&nbsp;4</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = (3, 1, 2)\)</span> has projection <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = (2, 2, 0)\)</span> onto <span class="math inline">\(\mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span>, at distance <span class="math inline">\(\mathopen{}\left\lVert(1, -1, 2)\right\rVert\mathclose{} = \sqrt{6}\)</span>. Another point of <span class="math inline">\(\mathcal{S}\)</span>, such as <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (3, 3, 0)\)</span>, is farther:</p>
 <p><span id="eqn-94a0420f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -571,10 +589,7 @@
 \]</span></span></p>
 <p>by the Pythagorean theorem (<a href="./linear-algebra-inner-products.html#thm-norm-sum-square">Theorem&nbsp;2 in Inner Products and the Cauchy-Schwarz Inequality</a>), since <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}^\perp\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathcal{S}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-projector-onb" class="theorem">
+</section><section class="slide level2"><div id="thm-projector-onb" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Projecting with an orthonormal basis)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> be a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> with <span class="math inline">\(\dim(\mathcal{S}) = r \ge 1\)</span>, and let <span class="math inline">\(\mathbf{Q}\)</span> be the <span class="math inline">\(p \times r\)</span> matrix whose columns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_r\)</span> are an orthonormal basis of <span class="math inline">\(\mathcal{S}\)</span> (<a href="./linear-algebra-orthonormal-bases.html#def-orthonormal-basis">Definition&nbsp;1 in Orthonormal Bases, Outer Products and Hilbert Spaces</a>, <a href="./linear-algebra-orthonormal-bases.html#cor-orthonormal-basis-exists">Corollary&nbsp;1 in Orthonormal Bases, Outer Products and Hilbert Spaces</a>). Then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>, <span class="math inline">\(\mathbf{Q} {\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span>, and <span class="math inline">\(\mathbf{Q} {\mathbf{Q}}^{\top}\)</span> is an orthogonal projection matrix (<a href="./linear-algebra-special-matrices.html#def-projection-matrix">Definition&nbsp;9 in Special Matrices</a>).</p>
 </div>
 <div class="proof">
@@ -650,10 +665,7 @@
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-projector-onb" class="theorem example">
+</section><section class="slide level2"><div id="exm-projector-onb" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (The orthogonal projection matrix onto a line)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes a 3 x 3 matrix from a formula; there is no data or geometry beyond the line itself -->
 <p>For <span class="math inline">\(\mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span>, the single vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1, 0)\)</span> is an orthonormal basis: it spans <span class="math inline">\(\mathcal{S}\)</span>, it is nonzero and so linearly independent, and</p>
@@ -673,10 +685,7 @@
 \]</span></span></p>
 <p>Applied to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = (3, 1, 2)\)</span>, it gives <span class="math inline">\(\mathopen{}\left(\tfrac{3 + 1}{2}, \tfrac{3 + 1}{2}, 0\right)\mathclose{} = (2, 2, 0)\)</span>, the projection found in <a href="#/exm-orthogonal-projection" class="quarto-xref">Example&nbsp;4</a>.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="thm-projection-matrix-projects" class="theorem">
+</section><section class="slide level2 scrollable"><div id="thm-projection-matrix-projects" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (An orthogonal projection matrix projects orthogonally onto its column space, and is the only one that does)</strong></span> &nbsp;</p>
 <ol type="1">
 <li>If <span class="math inline">\(\mathbf{P}\)</span> is a <span class="math inline">\(p \times p\)</span> orthogonal projection matrix (<a href="./linear-algebra-special-matrices.html#def-projection-matrix">Definition&nbsp;9 in Special Matrices</a>), then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>, <span class="math inline">\(\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> (<a href="#/def-orthogonal-projection" class="quarto-xref">Definition&nbsp;2</a>).</li>
@@ -720,10 +729,7 @@
 <p>(<a href="./linear-algebra-orthogonal-complements.html#thm-complement-null-space">Theorem&nbsp;3 in Orthogonal Complements and the Fundamental Theorem</a>). By the uniqueness in <a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-direct-sum">Theorem&nbsp;4 in Orthogonal Complements and the Fundamental Theorem</a>, <span class="math inline">\(\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span>.</p>
 <p><strong>Part 2.</strong> The orthogonal projection of a vector onto <span class="math inline">\(\mathcal{S}\)</span> is unique (<a href="#/def-orthogonal-projection" class="quarto-xref">Definition&nbsp;2</a>), so <span class="math inline">\(\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j = \mathbf{P}_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> for each indicator vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;23 in Vectors</a>). <span class="math inline">\(\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> is column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{P}_1\)</span>: by <a href="./linear-algebra-subspaces.html#thm-matvec-columns">Theorem&nbsp;3 in Subspaces and Rank</a> it is the combination of the columns of <span class="math inline">\(\mathbf{P}_1\)</span> with coefficients the entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, which are <span class="math inline">\(1\)</span> in place <span class="math inline">\(j\)</span> and <span class="math inline">\(0\)</span> elsewhere (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;23 in Vectors</a>). Likewise for <span class="math inline">\(\mathbf{P}_2\)</span>, so the two matrices have the same columns.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-projection-matrix-projects" class="theorem example">
+</section><section class="slide level2"><div id="exm-projection-matrix-projects" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Two routes to the same orthogonal projection matrix)</strong></span> &nbsp;</p>
 <!-- no-figure: the special-matrices page draws these two matrices acting on a vector, in the orthogonal and oblique projection examples -->
 <p>The matrix <span class="math inline">\(\mathbf{P} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-projection-matrix">Example&nbsp;14 in Special Matrices</a> is an orthogonal projection matrix, and its column space is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 0)\right\}\mathclose{}\)</span>, the horizontal axis. By part 1, <span class="math inline">\(\mathbf{P}(v_1, v_2) = (v_1, 0)\)</span> is the orthogonal projection onto that axis: the remainder <span class="math inline">\((0, v_2)\)</span> is orthogonal to <span class="math inline">\((1, 0)\)</span>. The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = (1, 0)\)</span> has length <span class="math inline">\(1\)</span> and spans the axis, so it is an orthonormal basis of it, and with <span class="math inline">\(\mathbf{B} = [\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1]\)</span>,</p>
@@ -736,10 +742,7 @@
 <p>as part 2 and <a href="#/thm-projector-onb" class="quarto-xref">Theorem&nbsp;4</a> require.</p>
 <p>The oblique projection <span class="math inline">\(\mathbf{Q} = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span> of the <a href="./linear-algebra-special-matrices.html#exm-oblique-projection-matrix">oblique projection example</a> also <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">maps</a> every vector into the horizontal axis. It sends <span class="math inline">\((0, 1)\)</span> to <span class="math inline">\((1, 0)\)</span>, but the remainder <span class="math inline">\((0, 1) - (1, 0) = (-1, 1)\)</span> is not orthogonal to the axis, so <span class="math inline">\((1, 0)\)</span> is not the orthogonal projection of <span class="math inline">\((0, 1)\)</span> onto the axis, which is <span class="math inline">\(\mathbf{P}(0, 1) = (0, 0)\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-column-space-projector-projects" class="theorem">
+</section><section class="slide level2"><div id="thm-column-space-projector-projects" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Multiplying by the projection matrix onto a column space gives the orthogonal projection onto that column space)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, and <span class="math inline">\(\mathbf{Q}\)</span> is an <span class="math inline">\(n \times p\)</span> matrix whose <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are an <a href="./linear-algebra-orthonormal-bases.html#def-orthonormal-basis">orthonormal basis</a> of the <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a> <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>, then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n\)</span>, <a href="#/def-column-space-projector"><span class="math inline">\(\mathbf{P}_{\mathbf{X}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span></a> is the <a href="#/def-orthogonal-projection">orthogonal projection</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>, and</p>
 <p><span id="eq-column-space-projector-onb"><span class="math display">\[
 \mathbf{P}_{\mathbf{X}} = \mathbf{Q} {\mathbf{Q}}^{\top}.
@@ -768,10 +771,7 @@
 <p>So for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^p\)</span>, <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (\mathbf{P}_{\mathbf{X}} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, since <span class="math inline">\(\mathbf{P}_{\mathbf{X}} \mathbf{X}= \mathbf{X}\)</span>, and by <a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">associativity</a>, <span class="math inline">\((\mathbf{P}_{\mathbf{X}} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathbf{P}_{\mathbf{X}}\,(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}})\)</span>, which is in <span class="math inline">\(\mathcal{C}(\mathbf{P}_{\mathbf{X}})\)</span>.</p>
 <p><span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> has dimension <span class="math inline">\(p \ge 1\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-dim">Theorem&nbsp;1 in Rank-Nullity and Rank Factorization</a>), so an orthonormal basis of it has <span class="math inline">\(p\)</span> vectors (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>), and <span class="math inline">\(\mathbf{Q} {\mathbf{Q}}^{\top}\)</span> also gives the orthogonal projection onto <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> (<a href="#/thm-projector-onb" class="quarto-xref">Theorem&nbsp;4</a>, with <span class="math inline">\(n\)</span> in place of <span class="math inline">\(p\)</span> and <span class="math inline">\(r = p\)</span>). By <a href="#/thm-projection-matrix-projects" class="quarto-xref">Theorem&nbsp;5</a>, part 2, <span class="math inline">\(\mathbf{P}_{\mathbf{X}} = \mathbf{Q} {\mathbf{Q}}^{\top}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="exm-column-space-projector-projects" class="theorem example">
+</section><section class="slide level2"><div id="exm-column-space-projector-projects" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (The projection onto the span of a column of ones, from an orthonormal basis)</strong></span> &nbsp;</p>
 <!-- no-figure: @exm-orthogonal-projection draws nothing either; this is a 2 x 2 matrix product -->
 <p>For <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> of <a href="#/exm-column-space-projector" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\(\mathcal{C}(\mathbf{X}) = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}\)</span>, with orthonormal basis <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1)\)</span>, since</p>
@@ -797,6 +797,461 @@
 \end{aligned}
 \tag{14}\]</span></span></p>
 <p>since <span class="math inline">\(2\bar{y} = y_1 + y_2\)</span>.</p>
+</div>
+</section><section id="sec-projection-along-complement" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Projection along a complement</h2>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="def-projector" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Projector onto a subspace along a complement)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span> be <a href="./linear-algebra-subspaces.html#def-subspace">subspaces</a> of <span class="math inline">\(\mathbb{R}^p\)</span> whose <a href="./linear-algebra-direct-sums.html#def-direct-sum">direct sum</a> is <span class="math inline">\(\mathbb{R}^p\)</span>. A <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{P}\)</span> is a <strong>projector</strong> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span> if <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">multiplying</a> any <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> by <span class="math inline">\(\mathbf{P}\)</span> gives the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a> of that vector onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span> <span class="citation" data-cites="banerjee2014linear wiktionary_projector"><a href="#/references" role="doc-biblioref" onclick="">[1, Definition 6.4, p.&nbsp;164]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
+<p><span id="eq-projector"><span class="math display">\[
+\mathbf{P}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}
+\quad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S} \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{T}.
+\tag{15}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="exm-projector" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Two projectors onto the same line)</strong></span> <a href="./linear-algebra-direct-sums.html#exm-projection">Example&nbsp;10 in Sums and Direct Sums</a> projects onto the horizontal axis along <span class="math inline">\(\mathcal{T}_1\)</span>, the line through <span class="math inline">\((1, -1)\)</span>, and along <span class="math inline">\(\mathcal{T}_2\)</span>, the line through <span class="math inline">\((0, 1)\)</span>. Any <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> <span class="math inline">\((y_1, y_2)\)</span> splits along each of them:</p>
+<p><span id="eq-projector-two-splits"><span class="math display">\[
+\begin{aligned}
+(y_1, y_2) &amp;= (y_1 + y_2, 0) - y_2 \cdot(1, -1)
+&amp;&amp; \text{(along } \mathcal{T}_1 \text{)}
+\\
+(y_1, y_2) &amp;= (y_1, 0) + y_2 \cdot(0, 1).
+&amp;&amp; \text{(along } \mathcal{T}_2 \text{)}
+\end{aligned}
+\tag{16}\]</span></span></p>
+<p>The first term of each split is the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a>, so the two <a href="#/def-projector">projectors</a> are</p>
+<p><span id="eq-projector-two-matrices"><span class="math display">\[
+\mathbf{P}_1 = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}
+\quad \text{and} \quad
+\mathbf{P}_2 = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.
+\tag{17}\]</span></span></p>
+<p>They send <span class="math inline">\((3, 2)\)</span> to <span class="math inline">\((5, 0)\)</span> and to <span class="math inline">\((3, 0)\)</span>, as <a href="#/fig-projector-complements" class="quarto-xref">Figure&nbsp;1</a> shows.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>arrow_length <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>arrow_head <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> arrow_length)</span>
+<span id="cb1-3"><a aria-label="3"></a>vector_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb1-4"><a aria-label="4"></a>projected_vectors <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="sc">~</span>complement, <span class="sc">~</span>vector, <span class="sc">~</span>first, <span class="sc">~</span>second,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="st">"along (1, -1)"</span>, <span class="st">"y"</span>, <span class="dv">3</span>, <span class="dv">2</span>,</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="st">"along (1, -1)"</span>, <span class="st">"projection of y"</span>, <span class="dv">5</span>, <span class="dv">0</span>,</span>
+<span id="cb1-8"><a aria-label="8"></a>  <span class="st">"along (0, 1)"</span>, <span class="st">"y"</span>, <span class="dv">3</span>, <span class="dv">2</span>,</span>
+<span id="cb1-9"><a aria-label="9"></a>  <span class="st">"along (0, 1)"</span>, <span class="st">"projection of y"</span>, <span class="dv">3</span>, <span class="dv">0</span></span>
+<span id="cb1-10"><a aria-label="10"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">complement =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(complement)) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a aria-label="12"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="at">first =</span> <span class="st">"first coordinate"</span>,</span>
+<span id="cb1-14"><a aria-label="14"></a>    <span class="at">second =</span> <span class="st">"second coordinate"</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  )</span>
+<span id="cb1-16"><a aria-label="16"></a>complement_steps <span class="ot">&lt;-</span> projected_vectors <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(vector <span class="sc">==</span> <span class="st">"projection of y"</span>)</span>
+<span id="cb1-18"><a aria-label="18"></a></span>
+<span id="cb1-19"><a aria-label="19"></a>projected_vectors <span class="sc">|&gt;</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> first, <span class="at">y =</span> second) <span class="sc">+</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> <span class="dv">3</span>, <span class="at">yend =</span> <span class="dv">2</span>),</span>
+<span id="cb1-25"><a aria-label="25"></a>    <span class="at">data =</span> complement_steps,</span>
+<span id="cb1-26"><a aria-label="26"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-29"><a aria-label="29"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-30"><a aria-label="30"></a>      <span class="at">x =</span> <span class="dv">0</span>,</span>
+<span id="cb1-31"><a aria-label="31"></a>      <span class="at">y =</span> <span class="dv">0</span>,</span>
+<span id="cb1-32"><a aria-label="32"></a>      <span class="at">xend =</span> first,</span>
+<span id="cb1-33"><a aria-label="33"></a>      <span class="at">yend =</span> second,</span>
+<span id="cb1-34"><a aria-label="34"></a>      <span class="at">colour =</span> vector</span>
+<span id="cb1-35"><a aria-label="35"></a>    ),</span>
+<span id="cb1-36"><a aria-label="36"></a>    <span class="at">arrow =</span> arrow_head,</span>
+<span id="cb1-37"><a aria-label="37"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb1-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>complement) <span class="sc">+</span></span>
+<span id="cb1-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> vector_colours) <span class="sc">+</span></span>
+<span id="cb1-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb1-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-projector-complements" class="quarto-float quarto-figure quarto-figure-center" alt="Two panels, each with an arrow from the origin to (3, 2). In the first, a dashed line slants down to the right from the arrow's tip and meets the horizontal axis at 5. In the second, a dashed line drops straight down from the tip and meets the axis at 3. An arrow along the axis ends at each meeting point.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-projector-complements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: One vector projected onto the horizontal axis along two complements. Each dashed line runs from y = (3, 2) in the direction of the complement and ends at the projection of y. Only the second one meets the axis at a right angle.
+</figcaption><div aria-describedby="fig-projector-complements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-projections_files/figure-revealjs/fig-projector-complements-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: One vector projected onto the horizontal axis along two complements. Each dashed line runs from y = (3, 2) in the direction of the complement and ends at the projection of y. Only the second one meets the axis at a right angle."><img data-src="linear-algebra-projections_files/figure-revealjs/fig-projector-complements-1.png" alt="Two panels, each with an arrow from the origin to (3, 2). In the first, a dashed line slants down to the right from the arrow's tip and meets the horizontal axis at 5. In the second, a dashed line drops straight down from the tip and meets the axis at 3. An arrow along the axis ends at each meeting point." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="exr-projector-unique" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Projecting a linear combination)</strong></span> Let <span class="math inline">\(\mathbb{R}^p\)</span> be the <a href="./linear-algebra-direct-sums.html#def-direct-sum">direct sum</a> of the <a href="./linear-algebra-subspaces.html#def-subspace">subspaces</a> <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span>, and let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> be the <a href="./linear-algebra-direct-sums.html#def-projection">projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span></a>.</p>
+<p>Show that <span class="math inline">\(f\)</span> is a <a href="./linear-algebra-linear-maps.html#def-linear-map">linear map</a>.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>Split two <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a> along <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span>, and collect the parts of their <a href="./linear-algebra-vectors.html#def-linear-combination">linear combination</a> that lie in <span class="math inline">\(\mathcal{S}\)</span> and in <span class="math inline">\(\mathcal{T}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="sol-projector-unique" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}' = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}'\)</span> be the splits of two <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' \in \mathcal{S}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}' \in \mathcal{T}\)</span>. For any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>,</p>
+<p><span id="eq-projector-linear-split"><span class="math display">\[
+\begin{aligned}
+a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}'
+&amp;= a\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) + b\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}' + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}')
+&amp;&amp; \text{(substitute the two splits)}
+\\
+&amp;= (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}') + (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}').
+&amp;&amp; \text{(regroup the terms)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p>The first group is in <span class="math inline">\(\mathcal{S}\)</span> and the second is in <span class="math inline">\(\mathcal{T}\)</span>, because each is a <a href="./linear-algebra-subspaces.html#def-subspace">subspace</a>. By <a href="./linear-algebra-direct-sums.html#thm-direct-sum-equiv">Theorem&nbsp;4 in Sums and Direct Sums</a>, a vector has only one split, so the first group is the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a>:</p>
+<p><span id="eq-projector-linear"><span class="math display">\[
+\begin{aligned}
+f(a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}')
+&amp;= a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}'
+&amp;&amp; \text{(}\href{linear-algebra-direct-sums.html#def-projection}{\text{Definition~4 in Sums and Direct Sums}}\text{)}
+\\
+&amp;= a f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + b f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}').
+&amp;&amp; \text{(}\href{linear-algebra-direct-sums.html#def-projection}{\text{Definition~4 in Sums and Direct Sums}}\text{)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>So <span class="math inline">\(f\)</span> is a <a href="./linear-algebra-linear-maps.html#def-linear-map">linear map</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="thm-projector-unique" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (Each pair of complementary subspaces has exactly one projector)</strong></span> Let <span class="math inline">\(\mathbb{R}^p\)</span> be the <a href="./linear-algebra-direct-sums.html#def-direct-sum">direct sum</a> of the <a href="./linear-algebra-subspaces.html#def-subspace">subspaces</a> <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span>, and let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> be the <a href="./linear-algebra-direct-sums.html#def-projection">projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span></a>. Exactly one <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{P}\)</span> is a <a href="#/def-projector">projector</a> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span>. Its <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are the values of <span class="math inline">\(f\)</span> at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a>:</p>
+<p><span id="eq-projector-columns"><span class="math display">\[
+\mathbf{P} = \begin{bmatrix} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) &amp; \cdots &amp; f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p) \end{bmatrix}.
+\tag{20}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the solution to <a href="#/exr-projector-unique" class="quarto-xref">Exercise&nbsp;1</a>, <span class="math inline">\(f\)</span> is a <a href="./linear-algebra-linear-maps.html#def-linear-map">linear map</a>. By <a href="./linear-algebra-linear-maps.html#thm-linear-map-matrix">Theorem&nbsp;4 in Linear Maps</a>, exactly one <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{P}\)</span> satisfies <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, and <a href="#/eq-projector-columns" class="quarto-xref">Equation&nbsp;20</a> is that matrix.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="exm-projector-unique" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (A projector from the projections of two vectors)</strong></span> <a href="./linear-algebra-direct-sums.html#exr-projection-practice">Exercise&nbsp;9 in Sums and Direct Sums</a> projects onto the horizontal axis along the line through <span class="math inline">\((1, 1)\)</span>. The two <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> split as</p>
+<p><span id="eq-projector-indicator-splits"><span class="math display">\[
+\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 &amp;= (1, 0) + 0 \cdot(1, 1)
+&amp;&amp; \text{(already on the axis)}
+\\
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 &amp;= (-1, 0) + 1 \cdot(1, 1),
+&amp;&amp; \text{(match the second entry first)}
+\end{aligned}
+\tag{21}\]</span></span></p>
+<p>as <a href="#/fig-projector-indicators" class="quarto-xref">Figure&nbsp;2</a> shows. By <a href="#/thm-projector-unique" class="quarto-xref">Theorem&nbsp;7</a>, the <a href="#/def-projector">projector</a> is</p>
+<p><span id="eq-projector-unique-example"><span class="math display">\[
+\mathbf{P} = \begin{bmatrix} 1 &amp; -1 \\ 0 &amp; 0 \end{bmatrix}.
+\tag{22}\]</span></span></p>
+<p>It sends <span class="math inline">\((4, 3)\)</span> to <span class="math inline">\((1, 0)\)</span>, the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a> that <a href="./linear-algebra-direct-sums.html#sol-projection-practice">Solution&nbsp;9 in Sums and Direct Sums</a> found by splitting <span class="math inline">\((4, 3)\)</span> itself.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>indicator_arrow_length <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>indicator_arrow_head <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(</span>
+<span id="cb2-3"><a aria-label="3"></a>  <span class="at">length =</span> indicator_arrow_length,</span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="at">ends =</span> <span class="st">"first"</span></span>
+<span id="cb2-5"><a aria-label="5"></a>)</span>
+<span id="cb2-6"><a aria-label="6"></a>indicator_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#0072B2"</span>)</span>
+<span id="cb2-7"><a aria-label="7"></a>indicator_vectors <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="sc">~</span>vector, <span class="sc">~</span>first, <span class="sc">~</span>second,</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="st">"first indicator vector, which is its own projection"</span>, <span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="st">"second indicator vector"</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="st">"projection of the second"</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span></span>
+<span id="cb2-12"><a aria-label="12"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb2-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">vector =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(vector)) <span class="sc">|&gt;</span></span>
+<span id="cb2-14"><a aria-label="14"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb2-15"><a aria-label="15"></a>    <span class="at">first =</span> <span class="st">"first coordinate"</span>,</span>
+<span id="cb2-16"><a aria-label="16"></a>    <span class="at">second =</span> <span class="st">"second coordinate"</span></span>
+<span id="cb2-17"><a aria-label="17"></a>  )</span>
+<span id="cb2-18"><a aria-label="18"></a>indicator_step <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="sc">~</span>first, <span class="sc">~</span>second, <span class="sc">~</span>first_end, <span class="sc">~</span>second_end,</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="dv">0</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span></span>
+<span id="cb2-21"><a aria-label="21"></a>)</span>
+<span id="cb2-22"><a aria-label="22"></a></span>
+<span id="cb2-23"><a aria-label="23"></a>indicator_vectors <span class="sc">|&gt;</span></span>
+<span id="cb2-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> first, <span class="at">y =</span> second) <span class="sc">+</span></span>
+<span id="cb2-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb2-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb2-28"><a aria-label="28"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="dv">0</span>, <span class="at">colour =</span> vector),</span>
+<span id="cb2-29"><a aria-label="29"></a>    <span class="at">arrow =</span> indicator_arrow_head,</span>
+<span id="cb2-30"><a aria-label="30"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb2-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb2-33"><a aria-label="33"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> first_end, <span class="at">yend =</span> second_end),</span>
+<span id="cb2-34"><a aria-label="34"></a>    <span class="at">data =</span> indicator_step,</span>
+<span id="cb2-35"><a aria-label="35"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb2-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> indicator_colours) <span class="sc">+</span></span>
+<span id="cb2-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb2-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb2-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
+<span id="cb2-41"><a aria-label="41"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb2-42"><a aria-label="42"></a>    <span class="at">legend.direction =</span> <span class="st">"vertical"</span></span>
+<span id="cb2-43"><a aria-label="43"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-projector-indicators" class="quarto-float quarto-figure quarto-figure-center" alt="Three arrows from the origin: one to (1, 0) and one to (-1, 0), both along a gray horizontal line, and one straight up to (0, 1). A dashed line of slope 1 joins the tips at (-1, 0) and (0, 1).">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-projector-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The two indicator vectors projected onto the horizontal axis along the line through (1, 1). The first one is on the axis already, so it does not move. The second one moves along the dashed line to (-1, 0).
+</figcaption><div aria-describedby="fig-projector-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-projections_files/figure-revealjs/fig-projector-indicators-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The two indicator vectors projected onto the horizontal axis along the line through (1, 1). The first one is on the axis already, so it does not move. The second one moves along the dashed line to (-1, 0)."><img data-src="linear-algebra-projections_files/figure-revealjs/fig-projector-indicators-1.png" alt="Three arrows from the origin: one to (1, 0) and one to (-1, 0), both along a gray horizontal line, and one straight up to (0, 1). A dashed line of slope 1 joins the tips at (-1, 0) and (0, 1)." width="480"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="exr-projector-idempotent" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Applying a projector twice)</strong></span> Let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a>.</p>
+<p>Show that <span class="math inline">\(\mathbf{P}\)</span> is a <a href="#/def-projector">projector</a> onto some <a href="./linear-algebra-subspaces.html#def-subspace">subspace</a> <span class="math inline">\(\mathcal{S}\)</span> along some complement <span class="math inline">\(\mathcal{T}\)</span> exactly when <span class="math inline">\(\mathbf{P}\)</span> is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>A <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> that is already in <span class="math inline">\(\mathcal{S}\)</span> is its own <a href="./linear-algebra-direct-sums.html#def-projection">projection</a>. In the other direction, split <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> into <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="sol-projector-idempotent" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span><strong>First direction.</strong> Let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="#/def-projector">projector</a> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{T}\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. Then <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathcal{S}\)</span>, and <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is its split along <span class="math inline">\(\mathcal{S}\)</span> and <span class="math inline">\(\mathcal{T}\)</span>, so <span class="math inline">\(\mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. Therefore <span class="math inline">\(\mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> included, so <span class="math inline">\(\mathbf{P}^2\)</span> and <span class="math inline">\(\mathbf{P}\)</span> have the same <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a>, and <span class="math inline">\(\mathbf{P}\)</span> is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>.</p>
+<p>The two <a href="./linear-algebra-subspaces.html#def-subspace">subspaces</a> can be read off <span class="math inline">\(\mathbf{P}\)</span>:</p>
+<ul>
+<li>
+<span class="math inline">\(\mathcal{S} = \mathcal{C}(\mathbf{P})\)</span>, because every <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is in <span class="math inline">\(\mathcal{S}\)</span> and every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}\)</span> is <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>.</li>
+<li>
+<span class="math inline">\(\mathcal{T} = \mathcal{N}(\mathbf{P})\)</span>, because the <a href="./linear-algebra-direct-sums.html#def-projection">projection</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>, which is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>, a <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> of <span class="math inline">\(\mathcal{T}\)</span>.</li>
+</ul>
+<p><strong>Second direction.</strong> Let <span class="math inline">\(\mathbf{P}^2 = \mathbf{P}\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. Split it as <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span>. The first term is in the <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a> <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span>. The second is in the <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> <span class="math inline">\(\mathcal{N}(\mathbf{P})\)</span>:</p>
+<p><span id="eq-projector-remainder"><span class="math display">\[
+\begin{aligned}
+\mathbf{P}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;&amp; \text{(}\href{linear-algebra-subspaces.html#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{)}
+\\
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+\\
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-idempotent-matrix}{\text{Definition~8 in Special Matrices}}\text{)}
+\\
+&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{23}\]</span></span></p>
+<p>The two subspaces share only <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be in both, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> for some <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span>, and <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Then</p>
+<p><span id="eq-projector-intersection"><span class="math display">\[
+\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
+&amp;&amp; \text{(}\href{linear-algebra-column-null-space.html#def-column-space}{\text{Definition~1 in Column Space and Null Space}}\text{)}
+\\
+&amp;= \mathbf{P}^2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-idempotent-matrix}{\text{Definition~8 in Special Matrices}}\text{)}
+\\
+&amp;= \mathbf{P}\,(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+\\
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \text{)}
+\\
+&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+&amp;&amp; \text{(}\href{linear-algebra-column-null-space.html#def-null-space}{\text{Definition~3 in Column Space and Null Space}}\text{)}
+\end{aligned}
+\tag{24}\]</span></span></p>
+<p>So <span class="math inline">\(\mathbb{R}^p\)</span> is the <a href="./linear-algebra-direct-sums.html#def-direct-sum">direct sum</a> of <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> and <span class="math inline">\(\mathcal{N}(\mathbf{P})\)</span>, and <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto the first along the second.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><!-- no-figure: @fig-projector-slanted, in the example after the proof, draws this --><div id="thm-projector-idempotent" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (The projectors are the idempotent matrices)</strong></span> A <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{P}\)</span> is a <a href="#/def-projector">projector</a> exactly when it is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>. It then projects onto its <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a> <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> along its <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> <span class="math inline">\(\mathcal{N}(\mathbf{P})\)</span>, and every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span> splits as</p>
+<p><span id="eq-projector-split"><span class="math display">\[
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+= \underbrace{\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{\in\, \mathcal{C}(\mathbf{P})}
++ \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{\in\, \mathcal{N}(\mathbf{P})}.
+\tag{25}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the solution to <a href="#/exr-projector-idempotent" class="quarto-xref">Exercise&nbsp;2</a>. See also <span class="citation" data-cites="banerjee2014linear">Banerjee and Roy <a href="#/references" role="doc-biblioref" onclick="">[1, Theorem 6.4 and Corollary 6.6, pp.&nbsp;164–166]</a></span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="exm-projector-idempotent" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Reading the two lines off an idempotent matrix)</strong></span> Let</p>
+<p><span id="eq-projector-slanted"><span class="math display">\[
+\mathbf{P} = \begin{bmatrix} 2 &amp; -1 \\ 2 &amp; -1 \end{bmatrix}.
+\tag{26}\]</span></span></p>
+<p>It is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>:</p>
+<p><span id="eq-projector-slanted-square"><span class="math display">\[
+\begin{aligned}
+\mathbf{P}^2
+&amp;= \begin{bmatrix} 2 \cdot 2 - 1 \cdot 2 &amp; 2 \cdot(-1) - 1 \cdot(-1) \\ 2 \cdot 2 - 1 \cdot 2 &amp; 2 \cdot(-1) - 1 \cdot(-1) \end{bmatrix}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+\\
+&amp;= \begin{bmatrix} 2 &amp; -1 \\ 2 &amp; -1 \end{bmatrix}
+&amp;&amp; \text{(arithmetic)}
+\\
+&amp;= \mathbf{P}.
+&amp;&amp; \text{(}\href{#eq-projector-slanted}{\text{Equation~26}}\text{)}
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>Both <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are multiples of <span class="math inline">\((1, 1)\)</span>, so the <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a> is the line through <span class="math inline">\((1, 1)\)</span>. The product <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> when <span class="math inline">\(2 x_1 = x_2\)</span>, so the <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> is the line through <span class="math inline">\((1, 2)\)</span>. By <a href="#/thm-projector-idempotent" class="quarto-xref">Theorem&nbsp;8</a>, <span class="math inline">\(\mathbf{P}\)</span> projects onto the first line along the second. It sends <span class="math inline">\((3, 2)\)</span> to <span class="math inline">\((4, 4)\)</span>, and the remainder <span class="math inline">\((3, 2) - (4, 4)\)</span> is <span class="math inline">\(-1 \cdot(1, 2)\)</span>. <a href="#/fig-projector-slanted" class="quarto-xref">Figure&nbsp;3</a> draws them.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>slanted_arrow_length <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>slanted_arrow_head <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(</span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="at">length =</span> slanted_arrow_length,</span>
+<span id="cb3-4"><a aria-label="4"></a>  <span class="at">ends =</span> <span class="st">"first"</span></span>
+<span id="cb3-5"><a aria-label="5"></a>)</span>
+<span id="cb3-6"><a aria-label="6"></a>slanted_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb3-7"><a aria-label="7"></a>axis_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a>slanted_vectors <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="sc">~</span>vector, <span class="sc">~</span>first, <span class="sc">~</span>second,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="st">"y"</span>, <span class="dv">3</span>, <span class="dv">2</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="st">"projection of y"</span>, <span class="dv">4</span>, <span class="dv">4</span></span>
+<span id="cb3-12"><a aria-label="12"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a aria-label="13"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb3-14"><a aria-label="14"></a>    <span class="at">first =</span> <span class="st">"first coordinate"</span>,</span>
+<span id="cb3-15"><a aria-label="15"></a>    <span class="at">second =</span> <span class="st">"second coordinate"</span></span>
+<span id="cb3-16"><a aria-label="16"></a>  )</span>
+<span id="cb3-17"><a aria-label="17"></a>slanted_step <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-18"><a aria-label="18"></a>  <span class="sc">~</span>first, <span class="sc">~</span>second, <span class="sc">~</span>first_end, <span class="sc">~</span>second_end,</span>
+<span id="cb3-19"><a aria-label="19"></a>  <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span></span>
+<span id="cb3-20"><a aria-label="20"></a>)</span>
+<span id="cb3-21"><a aria-label="21"></a></span>
+<span id="cb3-22"><a aria-label="22"></a>slanted_vectors <span class="sc">|&gt;</span></span>
+<span id="cb3-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> first, <span class="at">y =</span> second) <span class="sc">+</span></span>
+<span id="cb3-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb3-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">2</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb3-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb3-28"><a aria-label="28"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="dv">0</span>, <span class="at">colour =</span> vector),</span>
+<span id="cb3-29"><a aria-label="29"></a>    <span class="at">arrow =</span> slanted_arrow_head,</span>
+<span id="cb3-30"><a aria-label="30"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb3-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb3-33"><a aria-label="33"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> first_end, <span class="at">yend =</span> second_end),</span>
+<span id="cb3-34"><a aria-label="34"></a>    <span class="at">data =</span> slanted_step,</span>
+<span id="cb3-35"><a aria-label="35"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb3-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> slanted_colours) <span class="sc">+</span></span>
+<span id="cb3-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">xlim =</span> axis_limits, <span class="at">ylim =</span> axis_limits) <span class="sc">+</span></span>
+<span id="cb3-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb3-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-projector-slanted" class="quarto-float quarto-figure quarto-figure-center" alt="A solid gray line of slope 1 and a steeper dotted line of slope 2, both through the origin. An arrow from the origin ends at y = (3, 2), below the gray line. A second arrow runs along the gray line to (4, 4). A dashed line of slope 2 joins the two arrow tips.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-projector-slanted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The vector y = (3, 2) and its projection (4, 4). The gray line is the column space, and the dotted line is the null space. The dashed line from y to its projection is parallel to the null space.
+</figcaption><div aria-describedby="fig-projector-slanted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-projections_files/figure-revealjs/fig-projector-slanted-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The vector y = (3, 2) and its projection (4, 4). The gray line is the column space, and the dotted line is the null space. The dashed line from y to its projection is parallel to the null space."><img data-src="linear-algebra-projections_files/figure-revealjs/fig-projector-slanted-1.png" alt="A solid gray line of slope 1 and a steeper dotted line of slope 2, both through the origin. An arrow from the origin ends at y = (3, 2), below the gray line. A second arrow runs along the gray line to (4, 4). A dashed line of slope 2 joins the two arrow tips." width="432"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="exr-projector-symmetric" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Symmetric projectors)</strong></span> Let <span class="math inline">\(\mathbf{P}\)</span> be an <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent matrix</a>.</p>
+<p>Show that <span class="math inline">\(\mathbf{P}\)</span> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a> exactly when its <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> is the <a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">orthogonal complement</a> of its <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a>.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>For the harder direction, compare <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> with <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="sol-projector-symmetric" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span><strong>First direction.</strong> Let <span class="math inline">\(\mathbf{P}\)</span> be <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>. By <a href="./linear-algebra-orthogonal-complements.html#thm-complement-null-space">Theorem&nbsp;3 in Orthogonal Complements and the Fundamental Theorem</a>, the <a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">orthogonal complement</a> of <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> is <span class="math inline">\(\mathcal{N}({\mathbf{P}}^{\top})\)</span>. Then</p>
+<p><span id="eq-projector-symmetric-forward"><span class="math display">\[
+\begin{aligned}
+\mathcal{C}(\mathbf{P})^\perp
+&amp;= \mathcal{N}({\mathbf{P}}^{\top})
+&amp;&amp; \text{(the theorem)}
+\\
+&amp;= \mathcal{N}(\mathbf{P}).
+&amp;&amp; \text{(} {\mathbf{P}}^{\top} = \mathbf{P} \text{)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p><strong>Second direction.</strong> Let <span class="math inline">\(\mathcal{N}(\mathbf{P}) = \mathcal{C}(\mathbf{P})^\perp\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. By <a href="#/thm-projector-idempotent" class="quarto-xref">Theorem&nbsp;8</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is in <span class="math inline">\(\mathcal{N}(\mathbf{P})\)</span>, so by <a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">Definition&nbsp;1 in Orthogonal Complements and the Fundamental Theorem</a>, its <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a> with <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is <span class="math inline">\(0\)</span>:</p>
+<p><span id="eq-projector-symmetric-backward"><span class="math display">\[
+\begin{aligned}
+\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;&amp; \text{(split } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \text{)}
+\\
+&amp;= \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.
+&amp;&amp; \text{(the last term is } 0 \text{)}
+\end{aligned}
+\tag{29}\]</span></span></p>
+<p>Swapping <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> gives <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> too, so <span class="math inline">\(\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. For the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i\)</span>, the left side is <span class="math inline">\(p_{ij}\)</span> and the right side is <span class="math inline">\(p_{ji}\)</span>, so <span class="math inline">\(\mathbf{P}\)</span> is symmetric.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="thm-projector-symmetric" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (A projector is symmetric exactly when it projects along the orthogonal complement)</strong></span> An <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent matrix</a> <span class="math inline">\(\mathbf{P}\)</span> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a> exactly when its <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> is the <a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">orthogonal complement</a> of its <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a>:</p>
+<p><span id="eq-projector-symmetric"><span class="math display">\[
+\mathcal{N}(\mathbf{P}) = \mathcal{C}(\mathbf{P})^\perp.
+\tag{30}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the solution to <a href="#/exr-projector-symmetric" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="exm-projector-symmetric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Comparing three projectors)</strong></span> <a href="#/fig-projector-angles" class="quarto-xref">Figure&nbsp;4</a> draws the two lines of each <a href="#/def-projector">projector</a> in the earlier examples. Only the second pair meets at a right <a href="./linear-algebra-angles.html#def-angle">angle</a>, and only the second <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>, as <a href="#/thm-projector-symmetric" class="quarto-xref">Theorem&nbsp;9</a> says. So the second one is an <a href="./linear-algebra-special-matrices.html#def-projection-matrix">orthogonal projection matrix</a>, and the other two are <a href="./linear-algebra-special-matrices.html#def-oblique-projection">oblique projections</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>projector_lines <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="sc">~</span>rows, <span class="sc">~</span>space, <span class="sc">~</span>first, <span class="sc">~</span>second,</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="st">"(1, 1), (0, 0)"</span>, <span class="st">"column space"</span>, <span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="st">"(1, 1), (0, 0)"</span>, <span class="st">"null space"</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>,</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="st">"(1, 0), (0, 0)"</span>, <span class="st">"column space"</span>, <span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb4-6"><a aria-label="6"></a>  <span class="st">"(1, 0), (0, 0)"</span>, <span class="st">"null space"</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="st">"(2, -1), (2, -1)"</span>, <span class="st">"column space"</span>, <span class="dv">1</span>, <span class="dv">1</span>,</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="st">"(2, -1), (2, -1)"</span>, <span class="st">"null space"</span>, <span class="dv">1</span>, <span class="dv">2</span></span>
+<span id="cb4-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb4-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="at">rows =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(rows),</span>
+<span id="cb4-12"><a aria-label="12"></a>    <span class="at">len =</span> <span class="fu">sqrt</span>(first<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> second<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb4-13"><a aria-label="13"></a>    <span class="at">first =</span> first <span class="sc">/</span> len,</span>
+<span id="cb4-14"><a aria-label="14"></a>    <span class="at">second =</span> second <span class="sc">/</span> len</span>
+<span id="cb4-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb4-17"><a aria-label="17"></a>    <span class="at">first =</span> <span class="st">"first coordinate"</span>,</span>
+<span id="cb4-18"><a aria-label="18"></a>    <span class="at">second =</span> <span class="st">"second coordinate"</span></span>
+<span id="cb4-19"><a aria-label="19"></a>  )</span>
+<span id="cb4-20"><a aria-label="20"></a></span>
+<span id="cb4-21"><a aria-label="21"></a>projector_lines <span class="sc">|&gt;</span></span>
+<span id="cb4-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb4-24"><a aria-label="24"></a>    <span class="at">x =</span> first,</span>
+<span id="cb4-25"><a aria-label="25"></a>    <span class="at">y =</span> second,</span>
+<span id="cb4-26"><a aria-label="26"></a>    <span class="at">xend =</span> <span class="sc">-</span>first,</span>
+<span id="cb4-27"><a aria-label="27"></a>    <span class="at">yend =</span> <span class="sc">-</span>second,</span>
+<span id="cb4-28"><a aria-label="28"></a>    <span class="at">linetype =</span> space</span>
+<span id="cb4-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb4-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>rows) <span class="sc">+</span></span>
+<span id="cb4-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb4-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb4-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-projector-angles" class="quarto-float quarto-figure quarto-figure-center" alt="Three panels, each with a solid and a dashed line through the origin. In the first, the solid line is horizontal and the dashed one falls at 45 degrees. In the second, the solid line is horizontal and the dashed one vertical. In the third, both rise, with slopes 1 and 2, and the angle between them is small.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-projector-angles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The column space and the null space of three projectors, each named by its two rows. The lines meet at a right angle only for the symmetric matrix, in the middle panel.
+</figcaption><div aria-describedby="fig-projector-angles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-projections_files/figure-revealjs/fig-projector-angles-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The column space and the null space of three projectors, each named by its two rows. The lines meet at a right angle only for the symmetric matrix, in the middle panel."><img data-src="linear-algebra-projections_files/figure-revealjs/fig-projector-angles-1.png" alt="Three panels, each with a solid and a dashed line through the origin. In the first, the solid line is horizontal and the dashed one falls at 45 degrees. In the second, the solid line is horizontal and the dashed one vertical. In the third, both rise, with slopes 1 and 2, and the angle between them is small." width="720"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
 </div>
 
 
@@ -1073,9 +1528,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1189,44 +1642,37 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-banerjee2014linear" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Banerjee and A. Roy, <em>Linear algebra and matrix analysis for statistics</em>, vol. 181. Crc Press Boca Raton, 2014. Available: <a href="https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388">https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">S. Banerjee and A. Roy, <em>Linear algebra and matrix analysis for statistics</em>, vol. 181. Crc Press Boca Raton, 2014. Available: <a href="https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388">https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388</a>
+</div>
 </div>
 <div id="ref-wikipedia_projection_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Projection matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Projection_matrix">https://en.wikipedia.org/wiki/Projection_matrix</a></div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Projection matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Projection_matrix">https://en.wikipedia.org/wiki/Projection_matrix</a>
+</div>
 </div>
 <div id="ref-zhou2024orthproj" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Zhou, <span>“Orthogonal projections.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html">https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">H. Zhou, <span>“Orthogonal projections.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html">https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html</a>
+</div>
+</div>
+<div id="ref-wiktionary_projector" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Projector — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/projector">https://en.wiktionary.org/wiki/projector</a>
+</div>
 </div>
 </div>
 </section>
-    </div>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1417,8 +1863,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1462,8 +1907,42 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1693,7 +2172,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>

@@ -9,16 +9,18 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Linear Algebra for Data Science – Solving Linear Systems and Least Squares</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Linear Algebra for Data Science – Solving Linear Systems and Least Squares</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -36,6 +38,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -57,9 +125,8 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
-  
-  <script type="text/javascript" charset="UTF-8">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
+<script type="text/javascript" charset="UTF-8">
   document.addEventListener('DOMContentLoaded', function () {
   cookieconsent.run({
     "notice_banner_type":"simple",
@@ -74,13 +141,11 @@
   "language":"en"
     });
   });
-  </script> 
-    
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -168,7 +233,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -180,8 +245,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -210,7 +274,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -275,30 +339,22 @@
       init();
     }
   })();
-  </script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Solving Linear Systems and Least Squares</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Solving Linear Systems and Least Squares</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 16:37:12 (PST)</p>
-</section>
-<section class="slide level2">
-
-
-</section>
-<section id="sec-solving-linear-systems" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Solving linear systems and least squares</h2>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-default">
+  <p class="date">Last modified: 2026-12-27 16:35:56 (PST)</p>
+</section><section class="slide level2"></section><section id="sec-solving-linear-systems" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Solving linear systems and least squares</h2>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -318,40 +374,30 @@
 </div>
 <!-- check-term-links: ignore-file -->
 <!-- This note names source material by its own words, so its terms are mentions, not first uses. -->
-</section>
-<section class="slide level2">
-
+<h3 data-number="1.1" id="sec-triangular-systems">
+<span class="header-section-number">1.1</span> Triangular systems</h3>
 <div id="def-triangular-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Upper triangular matrix)</strong></span> A <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{U}\)</span> is <strong>upper triangular</strong> <span class="citation" data-cites="wikipedia_triangular_matrix"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> if every entry below the diagonal is <span class="math inline">\(0\)</span>: <span class="math inline">\(u_{ij} = 0\)</span> whenever <span class="math inline">\(i &gt; j\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-lower-triangular-matrix" class="theorem definition">
+</section><section class="slide level2"><div id="def-lower-triangular-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Lower triangular matrix)</strong></span> A <a href="./linear-algebra-matrices.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{L}\)</span> is <strong>lower triangular</strong> if every entry above the diagonal is <span class="math inline">\(0\)</span>: <span class="math inline">\(\ell_{ij} = 0\)</span> whenever <span class="math inline">\(i &lt; j\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-unit-lower-triangular-matrix" class="theorem definition">
+</section><section class="slide level2"><div id="def-unit-lower-triangular-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Unit lower triangular matrix)</strong></span> A lower triangular matrix (<a href="#/def-lower-triangular-matrix" class="quarto-xref">Definition&nbsp;2</a>) whose diagonal entries are all <span class="math inline">\(1\)</span> is <strong>unit lower triangular</strong>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-triangular-matrix" class="theorem example">
+</section><section class="slide level2"><div id="exm-triangular-matrix" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Triangular and not)</strong></span> &nbsp;</p>
 <ul>
-<li><span class="math inline">\(\begin{bmatrix} 2 &amp; 1 &amp; -1 \\ 0 &amp; \frac{1}{2} &amp; \frac{1}{2} \\ 0 &amp; 0 &amp; -1 \end{bmatrix}\)</span> is upper triangular: its entries below the diagonal, in positions <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((3, 1)\)</span> and <span class="math inline">\((3, 2)\)</span>, are <span class="math inline">\(0\)</span>.</li>
-<li><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 4 &amp; 1 \end{bmatrix}\)</span> is unit lower triangular.</li>
+<li>
+<span class="math inline">\(\begin{bmatrix} 2 &amp; 1 &amp; -1 \\ 0 &amp; \frac{1}{2} &amp; \frac{1}{2} \\ 0 &amp; 0 &amp; -1 \end{bmatrix}\)</span> is upper triangular: its entries below the diagonal, in positions <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((3, 1)\)</span> and <span class="math inline">\((3, 2)\)</span>, are <span class="math inline">\(0\)</span>.</li>
+<li>
+<span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 4 &amp; 1 \end{bmatrix}\)</span> is unit lower triangular.</li>
 <li>A diagonal matrix (<a href="./linear-algebra-special-matrices.html#def-diagonal-matrix">Definition&nbsp;4 in Special Matrices</a>) is both upper and lower triangular.</li>
-<li><span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> is neither: its <span class="math inline">\((2, 1)\)</span> entry is not <span class="math inline">\(0\)</span>, and neither is its <span class="math inline">\((1, 2)\)</span> entry.</li>
+<li>
+<span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> is neither: its <span class="math inline">\((2, 1)\)</span> entry is not <span class="math inline">\(0\)</span>, and neither is its <span class="math inline">\((1, 2)\)</span> entry.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-back-substitution" class="theorem">
+</section><section class="slide level2"><div id="thm-back-substitution" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Solving a triangular system by substitution)</strong></span> Let <span class="math inline">\(\mathbf{U}\)</span> be an <span class="math inline">\(n \times n\)</span> upper triangular matrix (<a href="#/def-triangular-matrix" class="quarto-xref">Definition&nbsp;1</a>) whose diagonal entries <span class="math inline">\(u_{11}, \ldots, u_{nn}\)</span> are all nonzero. For every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^n\)</span>, the system <span class="math inline">\(\mathbf{U} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> has exactly one solution, given for <span class="math inline">\(i = n, n - 1, \ldots, 1\)</span> in turn by</p>
 <p><span id="eqn-c97e6a59" class="equation-anchor-auto"><span class="math display">\[
 x_i = \frac{1}{u_{ii}} \mathopen{}\left(b_i - \sum_{j=i+1}^{n} u_{ij}\,x_j\right)\mathclose{}
@@ -385,10 +431,7 @@ x_i &amp;= \frac{1}{u_{ii}} \mathopen{}\left(b_i - \sum_{j=i+1}^{n} u_{ij}\,x_j\
 \]</span></span></p>
 <p>Row <span class="math inline">\(n\)</span> involves only <span class="math inline">\(x_n\)</span>, so it fixes <span class="math inline">\(x_n\)</span>; once <span class="math inline">\(x_{i+1}, \ldots, x_n\)</span> are fixed, row <span class="math inline">\(i\)</span> fixes <span class="math inline">\(x_i\)</span>. So the rows, taken from the last to the first, hold exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the vector the formula builds: there is one solution, and only one. For <span class="math inline">\(\mathbf{L}\)</span>, row <span class="math inline">\(i\)</span> reads <span class="math inline">\(\sum_{j=1}^{i-1} \ell_{ij}\,y_j + \ell_{ii}\,y_i = b_i\)</span>, and the same argument runs from the first row to the last.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exm-back-substitution" class="theorem example">
+</section><section class="slide level2 scrollable"><div id="exm-back-substitution" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Back substitution on a <span class="math inline">\(3 \times 3\)</span> system)</strong></span> Solve <span class="math inline">\(\begin{bmatrix} 2 &amp; 1 &amp; -1 \\ 0 &amp; \frac{1}{2} &amp; \frac{1}{2} \\ 0 &amp; 0 &amp; -1 \end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 = \begin{bmatrix} 8 \\ 1 \\ 1 \end{bmatrix}\)</span>:</p>
 <ol type="1">
@@ -415,10 +458,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 </ol>
 <p>So <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (2, 3, -1)\)</span>. Without a nonzero diagonal the method fails: <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (1, 1)\)</span> has no solution, since its second row reads <span class="math inline">\(0 = 1\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-qr" class="theorem">
+</section><section class="slide level2"><div id="thm-qr" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (QR factorization)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be an <span class="math inline">\(m \times n\)</span> matrix with <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span>. Then</p>
 <p><span id="eqn-d1488107" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\mathbf{A}}_{m \times n} = \underbrace{\mathbf{Q}}_{m \times n}\,\underbrace{\mathbf{R}}_{n \times n},
@@ -459,10 +499,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 \]</span></span></p>
 <p>So <span class="math inline">\(\mathbf{Q} \mathbf{R} = \mathbf{A}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-qr" class="theorem example">
+</section><section class="slide level2"><div id="exm-qr" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (A QR factorization from Gram-Schmidt)</strong></span> For <span class="math inline">\(\mathbf{A}\)</span> with columns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1 = (1, 1, 0)\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_2 = (1, 0, 1)\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_3 = (0, 1, 1)\)</span>, <a href="./linear-algebra-orthonormal-bases.html#exm-gram-schmidt">Example&nbsp;6 in Orthonormal Bases, Outer Products and Hilbert Spaces</a> and <a href="./linear-algebra-orthonormal-bases.html#exm-thm-gram-schmidt">Example&nbsp;8 in Orthonormal Bases, Outer Products and Hilbert Spaces</a> found <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1, 0)\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2 = \tfrac{1}{\sqrt{6}}\,(1, -1, 2)\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_3 = \tfrac{1}{\sqrt{3}}\,(-1, 1, 1)\)</span>, with <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}'_1\right\rVert\mathclose{} = \sqrt{2}\)</span>, <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}'_2\right\rVert\mathclose{} = \sqrt{3/2}\)</span>, <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}'_3\right\rVert\mathclose{} = 2/\sqrt{3}\)</span>,</p>
 <p><span id="eqn-15ad4667" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -487,9 +524,8 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
+<h3 data-number="1.2" id="sec-least-squares">
+<span class="header-section-number">1.2</span> Least squares</h3>
 <div id="def-least-squares" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Least squares solution)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be <span class="math inline">\(m \times n\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>. A <strong>least squares solution</strong> <span class="citation" data-cites="wikipedia_least_squares"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> of <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is a <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \in \mathbb{R}^n\)</span> that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin">minimizes</a> the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squares</a> of the entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, which is the square of its <a href="./linear-algebra-orthogonality.html#def-euclidean-norm">Euclidean norm</a>:</p>
 <p><span id="eq-least-squares"><span class="math display">\[
@@ -498,10 +534,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}}^2.
 \tag{1}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-least-squares" class="theorem example">
+</section><section class="slide level2"><div id="exm-least-squares" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Fitting a constant)</strong></span> Let <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (1, 3)\)</span>. The system <span class="math inline">\(x\,(1, 1) = (1, 3)\)</span> is inconsistent (<a href="./linear-algebra-generalized-inverses.html#def-consistent-system">Definition&nbsp;3 in Generalized Inverses and Linear Systems</a>): its first entry needs <span class="math inline">\(x = 1\)</span> and its second needs <span class="math inline">\(x = 3\)</span>. For any number <span class="math inline">\(x\)</span>,</p>
 <p><span id="eqn-91f4beed" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -511,19 +544,14 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 \]</span></span></p>
 <p>which is smallest at <span class="math inline">\(x = 2\)</span>, so <span class="math inline">\(\hat{x} = 2\)</span> is the least squares solution. The value <span class="math inline">\(x = 1\)</span> is not one: it gives <span class="math inline">\(0 + 4 = 4 &gt; 2\)</span>. The normal equations read <span class="math inline">\(2x = 4\)</span>, and their solution is <span class="math inline">\(x = 2\)</span> too.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-normal-equations" class="theorem definition">
+</section><section class="slide level2"><div id="def-normal-equations" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Normal equations)</strong></span> For <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> as in <a href="#/def-least-squares" class="quarto-xref">Definition&nbsp;4</a>, the equations <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> are the <strong>normal equations</strong> <span class="citation" data-cites="wikipedia_normal_equations"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="thm-normal-equations" class="theorem">
+</section><section class="slide level2 scrollable"><div id="thm-normal-equations" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Least squares solutions solve the normal equations)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be <span class="math inline">\(m \times n\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>.</p>
 <ol type="1">
-<li><span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}\)</span> is a least squares solution (<a href="#/def-least-squares" class="quarto-xref">Definition&nbsp;4</a>) exactly when it solves the normal equations <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>.</li>
+<li>
+<span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}\)</span> is a least squares solution (<a href="#/def-least-squares" class="quarto-xref">Definition&nbsp;4</a>) exactly when it solves the normal equations <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>.</li>
 <li>The normal equations are consistent (<a href="./linear-algebra-generalized-inverses.html#def-consistent-system">Definition&nbsp;3 in Generalized Inverses and Linear Systems</a>).</li>
 <li>Every least squares solution gives the same fitted vector <span class="math inline">\(\mathbf{A} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}\)</span>: the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{A})\)</span> (<a href="./linear-algebra-projections.html#def-orthogonal-projection">Definition&nbsp;2 in Projections</a>).</li>
 <li>The least squares solution is unique exactly when <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span>, and then <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = ({\mathbf{A}}^{\top} \mathbf{A})^{-1} {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>.</li>
@@ -576,10 +604,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-normal-equations" class="theorem example">
+</section><section class="slide level2"><div id="exm-normal-equations" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (A least squares line)</strong></span> Fit <span class="math inline">\(y = x_1 + x_2\,t\)</span> to the points <span class="math inline">\((t, y) = (1, 1), (2, 2), (3, 2)\)</span>: <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}\)</span> (the <span class="math inline">\(\mathbf{X}\)</span> of <a href="./linear-algebra-projections.html#exm-gram-invertible">Example&nbsp;1 in Projections</a>) and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (1, 2, 2)\)</span>. <span class="math inline">\(\mathbf{A}\)</span> has rank <span class="math inline">\(2\)</span> (<a href="./linear-algebra-subspaces.html#exm-rank">Example&nbsp;2 in Subspaces and Rank</a>), so the solution is unique (part 4). <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A} = \begin{bmatrix} 3 &amp; 6 \\ 6 &amp; 14 \end{bmatrix}\)</span> has inverse <span class="math inline">\(\frac{1}{6}\begin{bmatrix} 14 &amp; -6 \\ -6 &amp; 3 \end{bmatrix}\)</span> (<a href="./linear-algebra-projections.html#exm-gram-invertible">Example&nbsp;1 in Projections</a>), and</p>
 <p><span id="eqn-768e499a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -598,10 +623,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 \]</span></span></p>
 <p>The fitted values are <span class="math inline">\(\mathbf{A} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = \mathopen{}\left(\tfrac{7}{6}, \tfrac{5}{3}, \tfrac{13}{6}\right)\mathclose{}\)</span>, and the residuals <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = \mathopen{}\left(-\tfrac{1}{6}, \tfrac{1}{3}, -\tfrac{1}{6}\right)\mathclose{}\)</span> are orthogonal to both columns of <span class="math inline">\(\mathbf{A}\)</span>: <span class="math inline">\(-\tfrac{1}{6} + \tfrac{1}{3} - \tfrac{1}{6} = 0\)</span> and <span class="math inline">\(-\tfrac{1}{6} + \tfrac{2}{3} - \tfrac{1}{2} = 0\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-normal-equations-rank-deficient" class="theorem example">
+</section><section class="slide level2"><div id="exm-normal-equations-rank-deficient" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Many least squares solutions, one fitted vector)</strong></span> With the rank-<span class="math inline">\(1\)</span> matrix <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 1 &amp; 2 \\ 1 &amp; 2 \end{bmatrix}\)</span> (<a href="./linear-algebra-subspaces.html#exm-rank">Example&nbsp;2 in Subspaces and Rank</a>) and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (1, 2, 2)\)</span>, <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A} = \begin{bmatrix} 3 &amp; 6 \\ 6 &amp; 12 \end{bmatrix}\)</span> and <span class="math inline">\({\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (5, 10)\)</span>, so both normal equations say <span class="math inline">\(3 x_1 + 6 x_2 = 5\)</span>, that is, <span class="math inline">\(x_1 + 2 x_2 = \tfrac{5}{3}\)</span>. There are infinitely many least squares solutions, such as <span class="math inline">\((\tfrac{5}{3}, 0)\)</span> and <span class="math inline">\((0, \tfrac{5}{6})\)</span>, as part 4 predicts for <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = 1 &lt; 2\)</span>; but every one gives the same fitted vector</p>
 <p><span id="eqn-747b58ad" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -611,16 +633,10 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 \]</span></span></p>
 <p>as part 3 says.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-normal-equations-name" class="proof remark">
+</section><section class="slide level2"><div id="rem-normal-equations-name" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Why they are called the normal equations). </span>The <a href="#/def-normal-equations">normal equations</a> <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> say that <span class="math inline">\({\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\)</span>, as the proof of <a href="#/thm-normal-equations" class="quarto-xref">Theorem&nbsp;3</a> shows. Entry <span class="math inline">\(j\)</span> of <span class="math inline">\({\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> is the <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a> of <a href="./linear-algebra-matrices.html#def-matrix-column">column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span></a> with the <a href="https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-residual">residual</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, which vector calculus defines later. So the equations hold exactly when the residual is <a href="./linear-algebra-orthogonality.html#def-orthogonal-vectors">orthogonal</a> to every <a href="./linear-algebra-matrices.html#def-matrix-column">column</a> of <span class="math inline">\(\mathbf{A}\)</span>. “Normal” is the geometric word for perpendicular. It has the same sense in a <a href="./linear-algebra-affine-maps.html#def-normal-vector">normal vector of a hyperplane</a>. <!-- no-figure: this remark explains a name; @fig-hyperplane-line, with the normal vector's definition, draws a normal vector at a right angle to a line --> The equations say that the residual is normal to the <a href="./linear-algebra-matrices.html#def-matrix-column">columns of <span class="math inline">\(\mathbf{A}\)</span></a>. <a href="#/exm-normal-equations" class="quarto-xref">Example&nbsp;5</a> checks this orthogonality for a fitted line. The name has nothing to do with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">normal distribution</a> of <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>. <!-- check-avoided-words: allow --></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-qr-least-squares" class="theorem">
+</section><section class="slide level2"><div id="thm-qr-least-squares" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Solving least squares by QR)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be <span class="math inline">\(m \times n\)</span> with <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span>, with QR factorization <span class="math inline">\(\mathbf{A} = \mathbf{Q} \mathbf{R}\)</span> (<a href="#/thm-qr" class="quarto-xref">Theorem&nbsp;2</a>), and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>. The least squares solution (<a href="#/def-least-squares" class="quarto-xref">Definition&nbsp;4</a>) is the unique solution of</p>
 <p><span id="eqn-ca62e11f" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\mathbf{R}}_{n \times n}\,\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = \underbrace{{\mathbf{Q}}^{\top}}_{n \times m}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}},
@@ -669,10 +685,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 \]</span></span></p>
 <p>so <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is consistent for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> (<a href="./linear-algebra-generalized-inverses.html#cor-solution-unique">Corollary&nbsp;2 in Generalized Inverses and Linear Systems</a>, part 1), so its solution leaves residual <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, is a least squares solution, and is therefore <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-qr-least-squares" class="theorem example">
+</section><section class="slide level2"><div id="exm-qr-least-squares" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (The least squares line by QR)</strong></span> For <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> of <a href="#/exm-normal-equations" class="quarto-xref">Example&nbsp;5</a>, Gram-Schmidt gives <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \tfrac{1}{\sqrt{3}}\,(1, 1, 1)\)</span>; then</p>
 <p><span id="eqn-cfd36061" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -713,10 +726,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 \]</span></span></p>
 <p>the solution found in <a href="#/exm-normal-equations" class="quarto-xref">Example&nbsp;5</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-moore-penrose-least-squares" class="theorem">
+</section><section class="slide level2"><div id="thm-moore-penrose-least-squares" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The Moore-Penrose inverse gives a least squares solution)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be <span class="math inline">\(m \times n\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>. Then <span class="math inline">\(\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is a <a href="#/def-least-squares">least squares solution</a> of <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, and a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^n\)</span> is a least squares solution <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-iff">if and only if</a></p>
 <p><span id="eqn-e3bd9dd5" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{A}\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}.
@@ -766,10 +776,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 \]</span></span></p>
 <p>The first summand does not involve <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, and the second is nonnegative, with a zero at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>. So <span class="math inline">\(\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> minimizes <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\)</span>, and the smallest <a href="./linear-algebra-inner-products.html#def-norm">norm</a> is <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\right\rVert\mathclose{}\)</span>. A vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> attains that norm <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-iff">if and only if</a> <span class="math inline">\(\mathbf{A}(\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, which is <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{A}\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-moore-penrose-minimum-norm" class="theorem">
+</section><section class="slide level2"><div id="thm-moore-penrose-minimum-norm" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (The Moore-Penrose inverse gives the least squares solution of smallest norm)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be <span class="math inline">\(m \times n\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>. If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a least squares solution (<a href="#/def-least-squares" class="quarto-xref">Definition&nbsp;4</a>) of <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, then</p>
 <p><span id="eqn-ae56ccc1" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2 = \mathopen{}\left\lVert\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\right\rVert\mathclose{}^2 + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\right\rVert\mathclose{}^2.
@@ -822,10 +829,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 \]</span></span></p>
 <p>Equality in <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} \ge \mathopen{}\left\lVert\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\right\rVert\mathclose{}\)</span> holds only if <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right\rVert\mathclose{} = 0\)</span>, that is, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-moore-penrose-minimum-norm" class="theorem example">
+</section><section class="slide level2"><div id="exm-moore-penrose-minimum-norm" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (A rank-deficient least squares problem)</strong></span> Let <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 3)\)</span>. By <a href="./linear-algebra-generalized-inverses.html#exm-moore-penrose">Example&nbsp;5 in Generalized Inverses and Linear Systems</a>, <span class="math inline">\(\mathbf{A}^+ = \mathbf{A}\)</span>, so <span class="math inline">\(\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 0)\)</span> and <span class="math inline">\(\mathbf{A}\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 0)\)</span>.</p>
 <p>By <a href="#/thm-moore-penrose-least-squares" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (x_1, x_2)\)</span> is a <a href="#/def-least-squares">least squares solution</a> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-iff">if and only if</a> <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (x_1, 0) = (2, 0)\)</span>, that is, <span class="math inline">\(x_1 = 2\)</span> with <span class="math inline">\(x_2\)</span> arbitrary. Each of them leaves the same residual <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (0, 3)\)</span>, of <a href="./linear-algebra-inner-products.html#def-norm">norm</a> <span class="math inline">\(3\)</span>.</p>
 <p>For each such <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>,</p>
@@ -835,22 +839,15 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 \]</span></span></p>
 <p>as <a href="#/thm-moore-penrose-minimum-norm" class="quarto-xref">Theorem&nbsp;6</a> states. The smallest is <span class="math inline">\(4\)</span>, at <span class="math inline">\(x_2 = 0\)</span>, which is <span class="math inline">\(\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 0)\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
+<h3 data-number="1.3" id="sec-lu-decomposition">
+<span class="header-section-number">1.3</span> The LU decomposition</h3>
 <div id="def-lu" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (LU factorization)</strong></span> An <strong>LU factorization</strong> <span class="citation" data-cites="wikipedia_lu_decomposition"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> of an <span class="math inline">\(n \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is a product <span class="math inline">\(\mathbf{A} = \mathbf{L} \mathbf{U}\)</span> with <span class="math inline">\(\mathbf{L}\)</span> unit lower triangular (<a href="#/def-unit-lower-triangular-matrix" class="quarto-xref">Definition&nbsp;3</a>) and <span class="math inline">\(\mathbf{U}\)</span> upper triangular (<a href="#/def-triangular-matrix" class="quarto-xref">Definition&nbsp;1</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-lu" class="theorem example">
+</section><section class="slide level2"><div id="exm-lu" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (An LU factorization of a <span class="math inline">\(3 \times 3\)</span> matrix)</strong></span> Let <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 &amp; -1 \\ -3 &amp; -1 &amp; 2 \\ -2 &amp; 1 &amp; 2 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{L} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ -\frac{3}{2} &amp; 1 &amp; 0 \\ -1 &amp; 4 &amp; 1 \end{bmatrix}\)</span> (unit lower triangular) and <span class="math inline">\(\mathbf{U} = \begin{bmatrix} 2 &amp; 1 &amp; -1 \\ 0 &amp; \frac{1}{2} &amp; \frac{1}{2} \\ 0 &amp; 0 &amp; -1 \end{bmatrix}\)</span> (upper triangular). By <a href="./linear-algebra-matrix-multiplication.html#def-matrix-mult">Definition&nbsp;1 in Matrix Multiplication</a>, entry <span class="math inline">\((i, j)\)</span> of <span class="math inline">\(\mathbf{L} \mathbf{U}\)</span> is <span class="math inline">\(\sum_k \ell_{ik}\,u_{kj}\)</span>, so row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{L} \mathbf{U}\)</span> is <span class="math inline">\(\sum_k \ell_{ik}\)</span> times row <span class="math inline">\(k\)</span> of <span class="math inline">\(\mathbf{U}\)</span>. Row 1 is <span class="math inline">\(1 \cdot(2, 1, -1) = (2, 1, -1)\)</span>; row 2 is <span class="math inline">\(-\tfrac{3}{2}\,(2, 1, -1) + (0, \tfrac{1}{2}, \tfrac{1}{2}) = (-3, -1, 2)\)</span>, and row 3 is <span class="math inline">\(-(2, 1, -1) + 4\,(0, \tfrac{1}{2}, \tfrac{1}{2}) + (0, 0, -1) = (-2, 1, 2)\)</span>. These are the rows of <span class="math inline">\(\mathbf{A}\)</span>, so <span class="math inline">\(\mathbf{L} \mathbf{U} = \mathbf{A}\)</span> is an LU factorization. The below-diagonal entries of <span class="math inline">\(\mathbf{L}\)</span> are the negatives of the multiples of earlier rows that Gaussian elimination adds to reduce <span class="math inline">\(\mathbf{A}\)</span> to <span class="math inline">\(\mathbf{U}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-not-lu" class="theorem example">
+</section><section class="slide level2"><div id="exm-not-lu" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (An invertible matrix with no LU factorization)</strong></span> <span class="math inline">\(\mathbf{P} = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> is invertible: <span class="math inline">\(\mathbf{P}^2 = \mathbf{I}_2\)</span>, so <span class="math inline">\(\mathbf{P}^{-1} = \mathbf{P}\)</span> (<a href="./linear-algebra-special-matrices.html#def-matrix-inverse">Definition&nbsp;5 in Special Matrices</a>); but it has no LU factorization. If <span class="math inline">\(\mathbf{P} = \mathbf{L} \mathbf{U}\)</span>, the <span class="math inline">\((1, 1)\)</span> entry gives <span class="math inline">\(0 = 1 \cdot u_{11}\)</span>, so <span class="math inline">\(u_{11} = 0\)</span>, and then the <span class="math inline">\((2, 1)\)</span> entry gives</p>
 <p><span id="eqn-d2a6b63f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -860,10 +857,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 \]</span></span></p>
 <p>which is impossible. Swapping the two rows first removes the obstacle: the swapped matrix is <span class="math inline">\(\mathbf{I}_2 = \mathbf{I}_2\,\mathbf{I}_2\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-lu-solve" class="theorem">
+</section><section class="slide level2"><div id="thm-lu-solve" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Solving a system with an LU factorization)</strong></span> If <span class="math inline">\(\mathbf{A} = \mathbf{L} \mathbf{U}\)</span> is an LU factorization (<a href="#/def-lu" class="quarto-xref">Definition&nbsp;6</a>) and the diagonal entries of <span class="math inline">\(\mathbf{U}\)</span> are all nonzero, then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^n\)</span> the system <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> has exactly one solution: solve <span class="math inline">\(\mathbf{L} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> by forward substitution, then <span class="math inline">\(\mathbf{U} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> by back substitution (<a href="#/thm-back-substitution" class="quarto-xref">Theorem&nbsp;1</a>).</p>
 </div>
 <div class="proof">
@@ -886,10 +880,7 @@ x_1 &amp;= \tfrac{1}{\sqrt{3}} \mathopen{}\left(\tfrac{5}{\sqrt{3}} - 2\sqrt{3} 
 \]</span></span></p>
 <p>(<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>), so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the unique solution of that system, and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is then the unique solution of <span class="math inline">\(\mathbf{U} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
 </div>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="exm-lu-solve" class="theorem example">
+</section><section class="slide level2"><div id="exm-lu-solve" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Two triangular solves)</strong></span> With <span class="math inline">\(\mathbf{L}\)</span> and <span class="math inline">\(\mathbf{U}\)</span> of <a href="#/exm-lu" class="quarto-xref">Example&nbsp;9</a>, solve <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (8, -11, -3)\)</span>. Forward substitution on <span class="math inline">\(\mathbf{L} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = (8, -11, -3)\)</span> gives <span class="math inline">\(y_1 = 8\)</span>,</p>
 <p><span id="eqn-5c096315" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -910,6 +901,76 @@ y_3 &amp;= -3 + 8 - 4 \cdot 1 \\
 &amp;= (8, -11, -3).
 \end{aligned}
 \]</span></span></p>
+</div>
+<h3 data-number="1.4" id="sec-oblique-projections-regression">
+<span class="header-section-number">1.4</span> Oblique projections in regression</h3>
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+<div id="rem-oblique-projections-regression" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Oblique projections in regression). </span><a href="#/def-least-squares">Least squares</a> uses the <a href="./linear-algebra-special-matrices.html#def-projection-matrix">orthogonal projection matrix</a> <span class="math inline">\(\mathbf{P}_{\mathbf{X}}\)</span> of <a href="./linear-algebra-projections.html#eq-column-space-projector">Equation&nbsp;2 in Projections</a>. Other regression methods use <a href="./linear-algebra-special-matrices.html#def-oblique-projection">oblique projections</a> onto the same <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a>:</p>
+<ul>
+<li>
+<strong>Weighted least squares.</strong> With a <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>, <a href="./linear-algebra-definite-matrices.html#def-positive-definite">positive definite matrix</a> <span class="math inline">\(\mathbf{W}\)</span> of <a href="./linear-algebra-vectors.html#def-weight">weights</a>, the fitted values are <span class="math inline">\(\mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{W} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. The <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> that multiplies <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent</a>, but it is not symmetric in general <span class="citation" data-cites="wikipedia_projection_matrix"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. <a href="#/exm-weighted-projection" class="quarto-xref">Example&nbsp;12</a> works out a small case. Its <a href="./linear-algebra-column-null-space.html#def-null-space">null space</a> holds the <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a> that are <a href="./linear-algebra-mahalanobis.html#def-a-orthogonal"><span class="math inline">\(\mathbf{W}\)</span>-orthogonal</a> to the column space.</li>
+<li>
+<strong>Logistic regression.</strong> Iteratively reweighted least squares solves one weighted least squares problem at each step <span class="citation" data-cites="wikipedia_irls"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, so each step has an oblique projection of the kind in the first bullet.</li>
+<li>
+<strong>Two-stage least squares.</strong> The first stage projects the predictors orthogonally onto the column space of <span class="math inline">\(\mathbf{Z}\)</span>, the matrix whose <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are the instruments. The whole method multiplies <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> by <span class="math inline">\(\mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{P}_{\mathbf{Z}} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{P}_{\mathbf{Z}}\)</span>, which is idempotent but not symmetric in general <span class="citation" data-cites="wikipedia_instrumental_variables"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</li>
+</ul>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection --><div id="exm-weighted-projection" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Weighted least squares with two observations)</strong></span> Take one predictor <a href="./linear-algebra-matrices.html#def-matrix-column">column</a> <span class="math inline">\(\mathbf{X}= {(1, 1)}^{\top}\)</span>, outcomes <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= {(1, 3)}^{\top}\)</span>, and <a href="./linear-algebra-vectors.html#def-weight">weights</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, so <span class="math inline">\(\mathbf{W}\)</span> is the <a href="./linear-algebra-special-matrices.html#def-diagonal-matrix">diagonal matrix</a> with entries <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>. The <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> that gives the fitted values is</p>
+<p><span id="eq-weighted-projection"><span class="math display">\[
+\begin{aligned}
+\mathbf{P}
+&amp;= \mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{W}
+&amp;&amp; \text{(}\href{#rem-oblique-projections-regression}{\text{Remark~2}}\text{)}
+\\
+&amp;= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cdot\frac{1}{4} \cdot\begin{bmatrix} 3 &amp; 1 \end{bmatrix}
+&amp;&amp; \text{(substitute } \mathbf{X}\text{ and } \mathbf{W} \text{)}
+\\
+&amp;= \frac{1}{4} \begin{bmatrix} 3 &amp; 1 \\ 3 &amp; 1 \end{bmatrix}.
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p>It sends <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> to <span class="math inline">\((1.5, 1.5)\)</span>, which repeats the <a href="./linear-algebra-vectors.html#def-weighted-average">weighted mean</a> of the outcomes, <span class="math inline">\(\frac{3 \cdot 1 + 1 \cdot 3}{4} = 1.5\)</span>. With equal weights, the fitted values are <span class="math inline">\((2, 2)\)</span> instead. <a href="#/fig-weighted-projection" class="quarto-xref">Figure&nbsp;1</a> shows both <a href="./linear-algebra-direct-sums.html#def-projection">projections</a>: the larger weight on the first outcome pulls the fitted values toward it.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>fit_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>fit_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">3.5</span>)</span>
+<span id="cb1-3"><a aria-label="3"></a>fitted_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="sc">~</span>weights, <span class="sc">~</span>first, <span class="sc">~</span>second,</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="st">"equal weights"</span>, <span class="dv">2</span>, <span class="dv">2</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="st">"weights 3 and 1"</span>, <span class="fl">1.5</span>, <span class="fl">1.5</span></span>
+<span id="cb1-7"><a aria-label="7"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a aria-label="8"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="at">first =</span> <span class="st">"first observation"</span>,</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="at">second =</span> <span class="st">"second observation"</span></span>
+<span id="cb1-11"><a aria-label="11"></a>  )</span>
+<span id="cb1-12"><a aria-label="12"></a></span>
+<span id="cb1-13"><a aria-label="13"></a>fitted_points <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> first, <span class="at">y =</span> second, <span class="at">colour =</span> weights) <span class="sc">+</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> <span class="dv">1</span>, <span class="at">yend =</span> <span class="dv">3</span>),</span>
+<span id="cb1-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="dv">3</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="fl">3.2</span>, <span class="at">label =</span> <span class="st">"outcomes"</span>) <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> fit_colours) <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">xlim =</span> fit_limits, <span class="at">ylim =</span> fit_limits) <span class="sc">+</span></span>
+<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-weighted-projection" class="quarto-float quarto-figure quarto-figure-center" alt="A gray line of slope 1 through the origin, and a point at (1, 3) above it. One dashed segment runs from the point to (2, 2) and meets the line at a right angle. A steeper dashed segment runs from the point to (1.5, 1.5).">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weighted-projection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The outcomes (1, 3) projected onto the column space, the gray line. Equal weights give the orthogonal projection (2, 2). Weights 3 and 1 give the oblique projection (1.5, 1.5), whose first entry is closer to the first outcome.
+</figcaption><div aria-describedby="fig-weighted-projection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-algebra-least-squares_files/figure-revealjs/fig-weighted-projection-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The outcomes (1, 3) projected onto the column space, the gray line. Equal weights give the orthogonal projection (2, 2). Weights 3 and 1 give the oblique projection (1.5, 1.5), whose first entry is closer to the first outcome."><img data-src="linear-algebra-least-squares_files/figure-revealjs/fig-weighted-projection-1.png" alt="A gray line of slope 1 through the origin, and a point at (1, 3) above it. One dashed segment runs from the point to (2, 2) and meets the line at a right angle. A steeper dashed segment runs from the point to (1.5, 1.5)." width="432"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
 </div>
 
 
@@ -1186,9 +1247,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1302,53 +1361,62 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-zhou2024matinv" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Zhou, <span>“Linear equations and matrix inverses.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/07-matinv/07-matinv.html">https://ucla-biostat-216.github.io/2024fall/slides/07-matinv/07-matinv.html</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">H. Zhou, <span>“Linear equations and matrix inverses.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/07-matinv/07-matinv.html">https://ucla-biostat-216.github.io/2024fall/slides/07-matinv/07-matinv.html</a>
+</div>
 </div>
 <div id="ref-zhou2024ls" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">H. Zhou, <span>“Least squares.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/08-ls/08-ls.html">https://ucla-biostat-216.github.io/2024fall/slides/08-ls/08-ls.html</a></div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">H. Zhou, <span>“Least squares.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/08-ls/08-ls.html">https://ucla-biostat-216.github.io/2024fall/slides/08-ls/08-ls.html</a>
+</div>
 </div>
 <div id="ref-wikipedia_triangular_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Triangular matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Triangular_matrix">https://en.wikipedia.org/wiki/Triangular_matrix</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Triangular matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Triangular_matrix">https://en.wikipedia.org/wiki/Triangular_matrix</a>
+</div>
 </div>
 <div id="ref-wikipedia_least_squares" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Least squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Least_squares">https://en.wikipedia.org/wiki/Least_squares</a></div>
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Least squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Least_squares">https://en.wikipedia.org/wiki/Least_squares</a>
+</div>
 </div>
 <div id="ref-wikipedia_normal_equations" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Normal equations — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Normal_equations">https://en.wikipedia.org/wiki/Normal_equations</a></div>
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Normal equations — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Normal_equations">https://en.wikipedia.org/wiki/Normal_equations</a>
+</div>
 </div>
 <div id="ref-wikipedia_lu_decomposition" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Wikipedia contributors, <span>“LU decomposition — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/LU_decomposition">https://en.wikipedia.org/wiki/LU_decomposition</a></div>
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“LU decomposition — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/LU_decomposition">https://en.wikipedia.org/wiki/LU_decomposition</a>
+</div>
+</div>
+<div id="ref-wikipedia_projection_matrix" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Projection matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Projection_matrix">https://en.wikipedia.org/wiki/Projection_matrix</a>
+</div>
+</div>
+<div id="ref-wikipedia_irls" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Iteratively reweighted least squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Iteratively_reweighted_least_squares">https://en.wikipedia.org/wiki/Iteratively_reweighted_least_squares</a>
+</div>
+</div>
+<div id="ref-wikipedia_instrumental_variables" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Instrumental variables estimation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Instrumental_variables_estimation">https://en.wikipedia.org/wiki/Instrumental_variables_estimation</a>
+</div>
 </div>
 </div>
 </section>
-    </div>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1539,8 +1607,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1584,8 +1651,42 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1815,7 +1916,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>

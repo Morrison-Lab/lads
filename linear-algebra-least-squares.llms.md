@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-26 16:37:17 (PST)
+Last modified: 2026-12-27 16:35:51 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -15,6 +25,8 @@ Last modified: 2026-12-26 16:37:17 (PST)
 > - the operation counts for the triangular solves, LU and QR
 > - solving a system by inverting a matrix through its QR factorization, and the comparison of that with solving it directly
 > - the pivoted factorization $\mathbf{P}\mathbf{A} = \mathbf{L}\mathbf{U}$, which [Example 10](#exm-not-lu) only touches
+
+## 1.1 Triangular systems
 
 > **NOTE:**
 >
@@ -164,6 +176,8 @@ Last modified: 2026-12-26 16:37:17 (PST)
 > &= (1, 0, 1) \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_2.
 > \end{aligned}$$
+
+## 1.2 Least squares
 
 > **NOTE:**
 >
@@ -495,6 +509,8 @@ Last modified: 2026-12-26 16:37:17 (PST)
 >
 > as [Theorem 6](#thm-moore-penrose-minimum-norm) states. The smallest is $4$, at $x_2 = 0$, which is $\mathbf{A}^+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 0)$.
 
+## 1.3 The LU decomposition
+
 > **NOTE:**
 >
 > **Definition 6 (LU factorization)** An **LU factorization** [\[6\]](#ref-wikipedia_lu_decomposition) of an $n \times n$ matrix $\mathbf{A}$ is a product $\mathbf{A} = \mathbf{L} \mathbf{U}$ with $\mathbf{L}$ unit lower triangular ([Definition 3](#def-unit-lower-triangular-matrix)) and $\mathbf{U}$ upper triangular ([Definition 1](#def-triangular-matrix)).
@@ -560,6 +576,73 @@ Last modified: 2026-12-26 16:37:17 (PST)
 > &= (8, -11, -3).
 > \end{aligned}$$
 
+## 1.4 Oblique projections in regression
+
+> **NOTE:**
+>
+> *Remark 2* (Oblique projections in regression). [Least squares](#def-least-squares) uses the [orthogonal projection matrix](linear-algebra-special-matrices.llms.md#def-projection-matrix) $\mathbf{P}_{\mathbf{X}}$ of [Equation 2 in Projections](linear-algebra-projections.llms.md#eq-column-space-projector). Other regression methods use [oblique projections](linear-algebra-special-matrices.llms.md#def-oblique-projection) onto the same [column space](linear-algebra-column-null-space.llms.md#def-column-space):
+>
+> - **Weighted least squares.** With a [symmetric](linear-algebra-special-matrices.llms.md#def-symmetric-matrix), [positive definite matrix](linear-algebra-definite-matrices.llms.md#def-positive-definite) $\mathbf{W}$ of [weights](linear-algebra-vectors.llms.md#def-weight), the fitted values are $\mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{W} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. The [matrix](linear-algebra-matrices.llms.md#def-matrix) that multiplies $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [idempotent](linear-algebra-special-matrices.llms.md#def-idempotent-matrix), but it is not symmetric in general [\[7\]](#ref-wikipedia_projection_matrix). [Example 12](#exm-weighted-projection) works out a small case. Its [null space](linear-algebra-column-null-space.llms.md#def-null-space) holds the [vectors](linear-algebra-vectors.llms.md#def-column-vector) that are $\mathbf{W}$-orthogonal to the column space.
+> - **Logistic regression.** Iteratively reweighted least squares solves one weighted least squares problem at each step [\[8\]](#ref-wikipedia_irls), so each step has an oblique projection of the kind in the first bullet.
+> - **Two-stage least squares.** The first stage projects the predictors orthogonally onto the column space of $\mathbf{Z}$, the matrix whose [columns](linear-algebra-matrices.llms.md#def-matrix-column) are the instruments. The whole method multiplies $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by $\mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{P}_{\mathbf{Z}} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{P}_{\mathbf{Z}}$, which is idempotent but not symmetric in general [\[9\]](#ref-wikipedia_instrumental_variables).
+
+> **NOTE:**
+>
+> **Example 12 (Weighted least squares with two observations)** Take one predictor [column](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{X}= {(1, 1)}^{\top}$, outcomes $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= {(1, 3)}^{\top}$, and [weights](linear-algebra-vectors.llms.md#def-weight) $3$ and $1$, so $\mathbf{W}$ is the [diagonal matrix](linear-algebra-special-matrices.llms.md#def-diagonal-matrix) with entries $3$ and $1$. The [matrix](linear-algebra-matrices.llms.md#def-matrix) that gives the fitted values is
+>
+> $$\begin{aligned}
+> \mathbf{P}
+> &= \mathbf{X}\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}\right)\mathclose{}}^{-1}\,{\mathbf{X}}^{\top} \mathbf{W}
+> && \text{(}\href{#rem-oblique-projections-regression}{\text{Remark~2}}\text{)}
+> \\
+> &= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cdot\frac{1}{4} \cdot\begin{bmatrix} 3 & 1 \end{bmatrix}
+> && \text{(substitute } \mathbf{X}\text{ and } \mathbf{W} \text{)}
+> \\
+> &= \frac{1}{4} \begin{bmatrix} 3 & 1 \\ 3 & 1 \end{bmatrix}.
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+> \end{aligned}
+> \tag{2}$$
+>
+> It sends $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ to $(1.5, 1.5)$, which repeats the [weighted mean](linear-algebra-vectors.llms.md#def-weighted-average) of the outcomes, $\frac{3 \cdot 1 + 1 \cdot 3}{4} = 1.5$. With equal weights, the fitted values are $(2, 2)$ instead. [Figure 1](#fig-weighted-projection) shows both [projections](linear-algebra-direct-sums.llms.md#def-projection): the larger weight on the first outcome pulls the fitted values toward it.
+>
+> Show code
+>
+> ``` downlit
+> fit_colours <- c("#0072B2", "#D55E00")
+> fit_limits <- c(0, 3.5)
+> fitted_points <- tibble::tribble(
+>   ~weights, ~first, ~second,
+>   "equal weights", 2, 2,
+>   "weights 3 and 1", 1.5, 1.5
+> ) |>
+>   labelled::set_variable_labels(
+>     first = "first observation",
+>     second = "second observation"
+>   )
+>
+> fitted_points |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = first, y = second, colour = weights) +
+>   ggplot2::geom_abline(slope = 1, colour = "grey60") +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(xend = 1, yend = 3),
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_point(size = 3) +
+>   ggplot2::annotate("point", x = 1, y = 3, size = 3) +
+>   ggplot2::annotate("text", x = 1, y = 3.2, label = "outcomes") +
+>   ggplot2::scale_colour_manual(values = fit_colours) +
+>   ggplot2::coord_fixed(xlim = fit_limits, ylim = fit_limits) +
+>   ggplot2::labs(colour = NULL) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A gray line of slope 1 through the origin, and a point at (1, 3) above it. One dashed segment runs from the point to (2, 2) and meets the line at a right angle. A steeper dashed segment runs from the point to (1.5, 1.5).](linear-algebra-least-squares_files/figure-html/fig-weighted-projection-1.png)](linear-algebra-least-squares_files/figure-html/fig-weighted-projection-1.png "Figure 1: The outcomes (1, 3) projected onto the column space, the gray line. Equal weights give the orthogonal projection (2, 2). Weights 3 and 1 give the oblique projection (1.5, 1.5), whose first entry is closer to the first outcome.")
+> >
+> > Figure 1: The outcomes (1, 3) projected onto the column space, the gray line. Equal weights give the orthogonal projection (2, 2). Weights 3 and 1 give the oblique projection (1.5, 1.5), whose first entry is closer to the first outcome.
+
 # Definitions on this page
 
 - [Definition 1 (Upper triangular matrix)](#def-triangular-matrix)
@@ -596,3 +679,15 @@ Wikipedia contributors, “Normal equations — Wikipedia, the free encyclopedia
 \[6\]
 
 Wikipedia contributors, “LU decomposition — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/LU_decomposition>
+
+\[7\]
+
+Wikipedia contributors, “Projection matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Projection_matrix>
+
+\[8\]
+
+Wikipedia contributors, “Iteratively reweighted least squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Iteratively_reweighted_least_squares>
+
+\[9\]
+
+Wikipedia contributors, “Instrumental variables estimation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Instrumental_variables_estimation>
