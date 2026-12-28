@@ -13,8 +13,7 @@ format:
 {{< include latex-macros/macros.qmd >}}
 
 The [Kronecker product](#def-kronecker-product) puts a multiple of one [matrix](#def-matrix) in each [block](#def-block-matrix) of a larger one.
-The results on this page find [products](#def-matrix-mult), [inverses](#def-matrix-inverse), and [determinants](#def-determinant) of the large matrix
-by working only with the two small ones.
+Its [products](#def-matrix-mult), [inverses](#def-matrix-inverse), and [determinants](#def-determinant) can be computed from the two small matrices alone.
 
 # Products of Kronecker products {#sec-kronecker-mixed-product}
 
@@ -33,6 +32,14 @@ by working only with the two small ones.
 {{< include lads/_subfiles/linear-algebra/_exm-kronecker-mixed-product.qmd >}}
 
 # Transposes {#sec-kronecker-transpose}
+
+{{< include lads/_subfiles/linear-algebra/_exr-kronecker-transpose.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_sol-kronecker-transpose.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include lads/_subfiles/linear-algebra/_thm-kronecker-transpose.qmd >}}
 

@@ -1,0 +1,44 @@
+:::{#sol-kronecker-transpose}
+
+First, form the [Kronecker product](#def-kronecker-product), and then [transpose](#def-matrix-transpose) it:
+
+$$
+\ba
+\tp{(\genmat \otimes \genmatb)}
+&= \tp{\sbmat{
+3 & 4 & 6 & 8 \\
+0 & 0 & 3 & 4
+}}
+&& \text{(definition of the Kronecker product)}
+\\
+&= \sbmat{
+3 & 0 \\
+4 & 0 \\
+6 & 3 \\
+8 & 4
+}
+&& \text{(definition of the transpose)}
+\ea
+$$ {#eq-sol-kronecker-transpose-left}
+
+Second, transpose the two [matrices](#def-matrix), and then form the Kronecker product:
+
+$$
+\ba
+\tp{\genmat} \otimes \tp{\genmatb}
+&= \sbmat{1 & 0 \\ 2 & 1} \otimes \sbmat{3 \\ 4}
+&& \text{(definition of the transpose)}
+\\
+&= \sbmat{
+3 & 0 \\
+4 & 0 \\
+6 & 3 \\
+8 & 4
+}
+&& \text{(definition of the Kronecker product)}
+\ea
+$$ {#eq-sol-kronecker-transpose-right}
+
+The two results are the same matrix.
+
+:::

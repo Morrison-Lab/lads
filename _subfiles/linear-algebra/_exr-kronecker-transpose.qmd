@@ -1,0 +1,9 @@
+:::{#exr-kronecker-transpose}
+#### Transposing a Kronecker product
+
+Let $\genmat = \sbmat{1 & 2 \\ 0 & 1}$ and $\genmatb = \sbmat{3 & 4}$.
+
+Compare the [transpose](#def-matrix-transpose) of the [Kronecker product](#def-kronecker-product) $\genmat \otimes \genmatb$
+with the Kronecker product $\tp{\genmat} \otimes \tp{\genmatb}$ of the transposes.
+
+:::

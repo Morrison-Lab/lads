@@ -35,7 +35,7 @@ $$ {#eq-vec-triple-product-column}
 
 These steps are @thm-matmul-assoc, @thm-matvec-columns, and @thm-matmul-distrib with @thm-scalar-matmul.
 
-By @def-matrix-transpose, $\genentc{\sumidx}{\colidx}$ is entry $(\colidx, \sumidx)$ of $\tp{\genmatc}$,
+@def-matrix-transpose says that $\genentc{\sumidx}{\colidx}$ is entry $(\colidx, \sumidx)$ of $\tp{\genmatc}$,
 so $\genentc{\sumidx}{\colidx} \genmat$ is [block](#def-block-matrix) $(\colidx, \sumidx)$ of $\tp{\genmatc} \otimes \genmat$.
 The last line of @eq-vec-triple-product-column is therefore the [sum](#def-vector-addition) of the [products](#def-matrix-mult) of the blocks in the $\colidx$th block [row of](#def-matrix-row) $\tp{\genmatc} \otimes \genmat$ with the matching [columns of](#def-matrix-column) $\genmatb$.
 That [vector](#def-column-vector) is the $\colidx$th part of $\paren{\tp{\genmatc} \otimes \genmat} \vctf{\genmatb}$,

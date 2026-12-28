@@ -3,7 +3,7 @@
 
 Let $\genmat = \sbmat{1 & 2 \\ 0 & 1}$ and $\genmatb = \sbmat{1 & 3 \\ 2 & 4}$.
 [Multiplying](#def-matrix-mult) their [product](#def-matrix-mult) by an [identity matrix](#def-identity-matrix) does not change it.
-By @thm-vec-triple-product, its [vectorization](#def-vectorization) is
+@thm-vec-triple-product then gives its [vectorization](#def-vectorization):
 
 $$
 \ba

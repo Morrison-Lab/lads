@@ -1,6 +1,6 @@
 :::{#sol-kronecker-eigenvalues}
 
-By @eq-kronecker-eigendecomposition, each [eigenvalue](#def-eigenvalue) of the [Kronecker product](#def-kronecker-product) is an eigenvalue of $\genmat$ times an eigenvalue of $\genmatb$:
+@eq-kronecker-eigendecomposition shows that each [eigenvalue](#def-eigenvalue) of the [Kronecker product](#def-kronecker-product) is an eigenvalue of $\genmat$ times an eigenvalue of $\genmatb$:
 
 $$
 \ba

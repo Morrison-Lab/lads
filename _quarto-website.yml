@@ -91,7 +91,6 @@ website:
           - href: linear-algebra-trace.qmd
           - href: linear-algebra-decompositions.qmd
           - href: linear-algebra-determinants.qmd
-          - href: linear-algebra-kronecker.qmd
           - href: linear-algebra-definite-matrices.qmd
           - href: linear-algebra-mahalanobis.qmd
           - text: "---"
@@ -103,6 +102,7 @@ website:
           - text: "6. Factorizations and complex matrices"
           - href: linear-algebra-diagonalization.qmd
           - href: linear-algebra-cholesky.qmd
+          - href: linear-algebra-kronecker.qmd
           - href: linear-algebra-complex.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
@@ -158,7 +158,6 @@ website:
           - linear-algebra-trace.qmd
           - linear-algebra-decompositions.qmd
           - linear-algebra-determinants.qmd
-          - linear-algebra-kronecker.qmd
           - linear-algebra-definite-matrices.qmd
           - linear-algebra-mahalanobis.qmd
       - section: "5. Projections and least squares"
@@ -170,6 +169,7 @@ website:
         contents:
           - linear-algebra-diagonalization.qmd
           - linear-algebra-cholesky.qmd
+          - linear-algebra-kronecker.qmd
           - linear-algebra-complex.qmd
       - dependency-tree.qmd
 

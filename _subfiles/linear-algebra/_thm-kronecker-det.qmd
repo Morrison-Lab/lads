@@ -1,8 +1,8 @@
 :::{#thm-kronecker-det}
 #### The determinant of a Kronecker product raises each determinant to the size of the other matrix
 
-Let $\genmat$ and $\genmatb$ be [symmetric matrices](#def-symmetric-matrix) with [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) entries.
-Let $\matorder$ denote the number of [rows of](#def-matrix-row) $\genmat$,
+Let $\genmat$ and $\genmatb$ be [symmetric matrices](#def-symmetric-matrix) with [real](@mcs:def-real-numbers) entries.
+Let $\matorder$ [denote](@mcs:def-denotes) the number of [rows of](#def-matrix-row) $\genmat$,
 and let $\matorderb$ denote the number of [rows](#def-matrix-row) of $\genmatb$.
 The [determinant](#def-determinant) of their [Kronecker product](#def-kronecker-product) is the determinant of $\genmat$ raised to the number of rows of $\genmatb$,
 times the determinant of $\genmatb$ raised to the number of rows of $\genmat$
@@ -17,7 +17,7 @@ $$ {#eq-kronecker-det}
 
 ::: proof
 
-By @thm-spectral, the two [matrices](#def-matrix) have [eigendecompositions](#def-eigendecomposition)
+@thm-spectral gives each of the two [matrices](#def-matrix) an [eigendecomposition](#def-eigendecomposition):
 
 $$
 \ba
@@ -27,7 +27,7 @@ $$
 \ea
 $$ {#eq-kronecker-det-decompositions}
 
-Let $\eigval_{\rowidx}$ denote [diagonal entry](#def-diagonal-entry) $\rowidx$ of $\matr{\Eigvals}$,
+Let $\eigval_{\rowidx}$ [denote](@mcs:def-denotes) [diagonal entry](#def-diagonal-entry) $\rowidx$ of $\matr{\Eigvals}$,
 and let $\eigvalb_{\colidx}$ denote diagonal entry $\colidx$ of $\Eigvalsb$.
 The [Kronecker product](#def-kronecker-product) of the two matrices is
 

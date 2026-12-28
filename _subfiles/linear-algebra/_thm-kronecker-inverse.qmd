@@ -31,6 +31,7 @@ $$
 \ea
 $$ {#eq-kronecker-inverse-left}
 
-By @def-matrix-inverse, $\invn{\genmat} \otimes \invn{\genmatb}$ is the [inverse](#def-matrix-inverse) of $\genmat \otimes \genmatb$.
+Both products are identity matrices,
+so $\invn{\genmat} \otimes \invn{\genmatb}$ is the [inverse](#def-matrix-inverse) of $\genmat \otimes \genmatb$.
 
 :::

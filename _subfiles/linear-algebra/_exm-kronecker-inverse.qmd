@@ -5,7 +5,7 @@ Let $\genmat = \sbmat{2 & 0 \\ 0 & 1}$ and $\genmatb = \sbmat{1 & 1 \\ 0 & 1}$.
 Their [inverses](#def-matrix-inverse) are
 $\invn{\genmat} = \sbmat{1/2 & 0 \\ 0 & 1}$ and $\invn{\genmatb} = \sbmat{1 & -1 \\ 0 & 1}$.
 
-By @thm-kronecker-inverse, the inverse of the [Kronecker product](#def-kronecker-product) is
+@thm-kronecker-inverse gives the inverse of the [Kronecker product](#def-kronecker-product):
 
 $$
 \ba
@@ -29,7 +29,9 @@ and every block on the right is a multiple of $\invn{\genmatb}$.
 
 ```{r}
 #| label: fig-kronecker-inverse
-#| fig-cap: "The entries of a Kronecker product and of its inverse: thick lines separate the blocks"
+#| fig-cap: >-
+#|   The entries of a Kronecker product and of its inverse,
+#|   with thick lines between the blocks
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false
@@ -42,18 +44,30 @@ and every block on the right is a multiple of $\invn{\genmatb}$.
 #|   left block is half of the inverse of B, the bottom right block is the
 #|   inverse of B, and the other two blocks are zero.
 
-matrix_a <- matrix(c(2, 0, 0, 1), nrow = 2)
-matrix_b <- matrix(c(1, 0, 1, 1), nrow = 2)
+entries_a <- c(2, 0, 0, 1)
+entries_b <- c(1, 0, 1, 1)
+matrix_a <- matrix(entries_a, nrow = 2)
+matrix_b <- matrix(entries_b, nrow = 2)
+inverse_a <- solve(matrix_a)
+inverse_b <- solve(matrix_b)
+kronecker_ab <- kronecker(matrix_a, matrix_b)
+kronecker_inverses <- kronecker(inverse_a, inverse_b)
 panel_names <- c("Kronecker product", "Its inverse")
+# R stores a matrix column by column, so the row number changes fastest.
 entries <- tidyr::expand_grid(
-  panel = factor(panel_names, levels = panel_names),
+  panel = panel_names,
   column = 1:4,
   row = 1:4
 ) |>
   dplyr::mutate(
-    entry = c(kronecker(matrix_a, matrix_b), kronecker(solve(matrix_a), solve(matrix_b)))
+    panel = factor(panel, levels = panel_names),
+    entry = c(kronecker_ab, kronecker_inverses)
   ) |>
-  labelled::set_variable_labels(row = "Row", column = "Column", entry = "Entry")
+  labelled::set_variable_labels(
+    row = "Row",
+    column = "Column",
+    entry = "Entry"
+  )
 
 entries |>
   ggplot2::ggplot() +

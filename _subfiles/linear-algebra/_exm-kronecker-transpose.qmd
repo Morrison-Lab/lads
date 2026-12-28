@@ -1,5 +1,5 @@
 :::{#exm-kronecker-transpose}
-#### Transposing a Kronecker product
+#### Transposing the product of a row and a column
 
 Let $\genmat = \sbmat{2 & 1}$ and $\genmatb = \sbmat{1 \\ 3}$.
 The [transpose](#def-matrix-transpose) of their [Kronecker product](#def-kronecker-product) is

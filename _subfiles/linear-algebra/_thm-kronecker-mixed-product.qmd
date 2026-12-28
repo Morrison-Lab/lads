@@ -15,7 +15,7 @@ $$ {#eq-kronecker-mixed-product}
 
 ::: proof
 
-By @def-kronecker-product, [block](#def-block-matrix) $(\rowidx, \sumidx)$ of $\genmat \otimes \genmatb$ is $\genent{\rowidx}{\sumidx} \genmatb$,
+@def-kronecker-product says that [block](#def-block-matrix) $(\rowidx, \sumidx)$ of $\genmat \otimes \genmatb$ is $\genent{\rowidx}{\sumidx} \genmatb$,
 and block $(\sumidx, \colidx)$ of $\genmatc \otimes \genmatd$ is $\genentc{\sumidx}{\colidx} \genmatd$.
 Entry $(\rowidxalt, \colidxalt)$ of block $(\rowidx, \colidx)$ of the left side is
 

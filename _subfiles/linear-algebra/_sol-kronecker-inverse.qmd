@@ -1,6 +1,7 @@
 :::{#sol-kronecker-inverse}
 
-By @thm-kronecker-mixed-product, the [product](#def-matrix-mult) of two [Kronecker products](#def-kronecker-product) is built from the product of their first factors and the product of their second factors.
+@thm-kronecker-mixed-product builds the [product](#def-matrix-mult) of two [Kronecker products](#def-kronecker-product)
+from the product of their first factors and the product of their second factors.
 Both of these smaller products should be [identity matrices](#def-identity-matrix),
 which $\invn{\genmat}$ and $\invn{\genmatb}$ achieve:
 

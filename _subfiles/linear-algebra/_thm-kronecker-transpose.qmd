@@ -13,7 +13,7 @@ $$ {#eq-kronecker-transpose}
 
 ::: proof
 
-By @def-kronecker-product, entry $(\rowidxalt, \colidxalt)$ of [block](#def-block-matrix) $(\rowidx, \colidx)$ of $\genmat \otimes \genmatb$ is $\genent{\rowidx}{\colidx} \genentb{\rowidxalt}{\colidxalt}$.
+@def-kronecker-product says that entry $(\rowidxalt, \colidxalt)$ of [block](#def-block-matrix) $(\rowidx, \colidx)$ of $\genmat \otimes \genmatb$ is $\genent{\rowidx}{\colidx} \genentb{\rowidxalt}{\colidxalt}$.
 Transposing swaps the [row](#def-matrix-row) and the [column](#def-matrix-column), both of the block and within the block,
 so this number is entry $(\colidxalt, \rowidxalt)$ of block $(\colidx, \rowidx)$ of the left side.
 Entry $(\colidxalt, \rowidxalt)$ of block $(\colidx, \rowidx)$ of the right side is

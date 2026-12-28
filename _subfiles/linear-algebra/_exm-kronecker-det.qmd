@@ -3,7 +3,7 @@
 
 Let $\genmat = \sbmat{2 & 1 \\ 1 & 2}$ and $\genmatb = \sbmat{1 & 0 \\ 0 & 2}$.
 Their [determinants](#def-determinant) are 3 and 2, and both [matrices](#def-matrix) have two [rows](#def-matrix-row).
-By @thm-kronecker-det, the determinant of their [Kronecker product](#def-kronecker-product) is
+@thm-kronecker-det gives the determinant of their [Kronecker product](#def-kronecker-product):
 
 $$
 \ba

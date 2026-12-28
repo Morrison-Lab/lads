@@ -13,11 +13,12 @@ $$ {#eq-kronecker-pd}
 
 ::: proof
 
-Each of the two [matrices](#def-matrix) is its own [transpose](#def-matrix-transpose),
-so by @thm-kronecker-transpose their [Kronecker product](#def-kronecker-product) is its own transpose, and is a [symmetric matrix](#def-symmetric-matrix).
-By @eq-kronecker-eigendecomposition, each of its [eigenvalues](#def-eigenvalue) is an eigenvalue of $\genmat$ times an eigenvalue of $\genmatb$.
-By @thm-definite-eigenvalues, both of these eigenvalues are positive,
+Each of the two [matrices](#def-matrix) is its own [transpose](#def-matrix-transpose).
+@thm-kronecker-transpose shows that their [Kronecker product](#def-kronecker-product) is its own transpose too,
+which makes it a [symmetric matrix](#def-symmetric-matrix).
+@eq-kronecker-eigendecomposition shows that each of its [eigenvalues](#def-eigenvalue) is an eigenvalue of $\genmat$ times an eigenvalue of $\genmatb$.
+@thm-definite-eigenvalues shows that both of these eigenvalues are positive,
 so every eigenvalue of the Kronecker [product](#def-matrix-mult) is positive.
-By @thm-definite-eigenvalues again, the Kronecker product is [positive definite](#def-positive-definite).
+The same theorem, read in the other direction, shows that the Kronecker product is [positive definite](#def-positive-definite).
 
 :::
