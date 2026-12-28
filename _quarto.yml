@@ -154,6 +154,13 @@ format:
       - Morrison-Lab/callouty-theorem
       - _extensions/coatless-quarto/custom-callout/customcallout.lua
       - _extensions/coatless-quarto/custom-callout/fa.lua
+      # Numbers definitions and theorems through the whole handout,
+      # as the web page does, instead of afresh in each section.
+      - _extensions/Morrison-Lab/qwx/handout-numbers.lua
+      # Lets a figure that shows its code break across pages.
+      # Without it, a long one runs off the page and loses its caption.
+      - path: _extensions/Morrison-Lab/qwx/breakable-code-figures.lua
+        at: post-render
     include-in-header:
       text: |
         \usepackage{needspace}
