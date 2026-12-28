@@ -46,10 +46,11 @@ Authoritative style guides:
 - `label-first.lua` --- PDF-only post-render filter that moves each remark's and solution's `\label` to just after its title, so a callout box split across pages cannot drop it (the same file as in `Morrison-Lab/mcs`)
 - `cross-page-refs.lua` --- filter that turns `@def-foo`, cited on one page and defined on another page of the site, into a link to that page, which Quarto's own cross-references cannot do across website pages;
   a site that includes subfiles from another lab site's submodule lists those submodules under `cross-page-refs: fallbacks:` (the same file as in `Morrison-Lab/dsc` and `Morrison-Lab/fp`)
-- `_extensions/Morrison-Lab/qwx/` --- two PDF filters from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), listed under `format: pdf:`.
+- `_extensions/Morrison-Lab/qwx/` --- three filters from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), listed by path in `_quarto.yml`.
   Do not edit them here: fix them in qwx and copy them again.
-  - `breakable-code-figures.lua` lets a figure that shows its code break across pages
-  - `handout-numbers.lua` numbers definitions and theorems through a whole handout
+  - `breakable-code-figures.lua` lets a figure that shows its code break across pages of the PDF
+  - `handout-numbers.lua` numbers definitions and theorems through a whole PDF handout
+  - `drop-blank-slides.lua` drops slide breaks that would make a blank slide
 - `tabset-code-in-tabs.html` --- HTML and revealjs include (`include-after-body`) that moves each folded code cell into the language tab it belongs to, since Quarto hoists a cross-referenced figure's code fold out of its tabset (the same file as in `Morrison-Lab/mds`)
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same four-theme dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)

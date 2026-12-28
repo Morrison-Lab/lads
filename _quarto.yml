@@ -30,6 +30,10 @@ filters:
   - page-xrefs.lua
   - math-xrefs.lua
   - latex-macros/citations/numeric-citations.lua
+  # Last, once every slide break is resolved: drops the breaks that would make
+  # a blank slide.
+  - path: _extensions/Morrison-Lab/qwx/drop-blank-slides.lua
+    at: post-quarto
 
 # The pages of a chapter split across several pages, for page-xrefs.lua,
 # which resolves @id references from one of them to another, and sends
