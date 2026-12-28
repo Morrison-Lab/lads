@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 12:27:16 (PST)
+Last modified: 2026-12-28 13:46:04 (PST)
 
 # 1 Definition and equality of matrices
 
