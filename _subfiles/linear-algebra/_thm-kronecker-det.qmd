@@ -88,7 +88,7 @@ $$
 $$ {#eq-kronecker-det-proof}
 
 The formula holds for every pair of [square matrices](#def-square-matrix) [@wikipedia_kronecker_product].
-This proof assumes symmetric matrices
+This proof assumes [symmetric matrices](#def-symmetric-matrix)
 because @thm-spectral needs them.
 
 :::
