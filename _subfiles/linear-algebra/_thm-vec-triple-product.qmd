@@ -16,7 +16,7 @@ $$ {#eq-vec-triple-product}
 
 ::: proof
 
-Let $\genmatb_{:,\sumidx}$ denote [column $\sumidx$ of](#def-matrix-column) $\genmatb$.
+Let $\genmatb_{:,\sumidx}$ [denote](@mcs:def-denotes) [column $\sumidx$ of](#def-matrix-column) $\genmatb$.
 Column $\colidx$ of $\genmat\genmatb\genmatc$ is $\genmat\genmatb$ times [column](#def-matrix-column) $\colidx$ of $\genmatc$:
 
 $$

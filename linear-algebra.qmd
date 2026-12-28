@@ -99,8 +99,11 @@ The linear algebra notes are split across these pages:
   [Schur complements](linear-algebra-cholesky.qmd#def-schur-complement),
   and the [Cholesky factorization](linear-algebra-cholesky.qmd#thm-cholesky).
 - The [Kronecker Products](linear-algebra-kronecker.qmd) page:
-  their [products](#thm-kronecker-mixed-product), [transposes](#thm-kronecker-transpose), [inverses](#thm-kronecker-inverse), and [determinants](#thm-kronecker-det),
-  and the [vectorization of a product of three matrices](#thm-vec-triple-product).
+  their [products](linear-algebra-kronecker.qmd#thm-kronecker-mixed-product),
+  [transposes](linear-algebra-kronecker.qmd#thm-kronecker-transpose),
+  [inverses](linear-algebra-kronecker.qmd#thm-kronecker-inverse),
+  and [determinants](linear-algebra-kronecker.qmd#thm-kronecker-det),
+  and the [vectorization of a product of three matrices](linear-algebra-kronecker.qmd#thm-vec-triple-product).
 - The [Complex Vectors and Matrices](linear-algebra-complex.qmd) page:
   conjugate transposes and Hermitian matrices.
 

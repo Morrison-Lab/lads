@@ -19,6 +19,6 @@ which makes it a [symmetric matrix](#def-symmetric-matrix).
 @eq-kronecker-eigendecomposition shows that each of its [eigenvalues](#def-eigenvalue) is an eigenvalue of $\genmat$ times an eigenvalue of $\genmatb$.
 @thm-definite-eigenvalues shows that both of these eigenvalues are positive,
 so every eigenvalue of the Kronecker [product](#def-matrix-mult) is positive.
-The same theorem, read in the other direction, shows that the Kronecker product is [positive definite](#def-positive-definite).
+Read in the other direction, @thm-definite-eigenvalues shows that the Kronecker product is [positive definite](#def-positive-definite).
 
 :::
