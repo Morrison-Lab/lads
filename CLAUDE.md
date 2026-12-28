@@ -8,7 +8,7 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 It covers vectors and matrices, subspaces, inner products, eigenvalues, projections, least squares, and matrix factorizations.
 In the course sequence it follows [`mds`](https://github.com/Morrison-Lab/mds) and comes before [`vcods`](https://github.com/Morrison-Lab/vcods).
 Course sites link to its pages by URL, so a page's path and its `#id` anchors are an interface: renaming either breaks those links.
-It was made from the [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) template, so the layout below is qwt's.
+The layout below is that of the `qwt` website template, which this site was started from.
 A fix to a file shared with qwt goes to qwt too, or the next refresh overwrites it.
 
 Authoritative style guides:
