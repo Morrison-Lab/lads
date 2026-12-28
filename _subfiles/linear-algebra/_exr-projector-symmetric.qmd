@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#exr-projector-symmetric}
+#### Symmetric projectors
+
+Let $\matr{P}$ be an [idempotent matrix](#def-idempotent-matrix).
+
+Show that $\matr{P}$ is [symmetric](#def-symmetric-matrix)
+exactly when its [null space](#def-null-space) is the [orthogonal complement](#def-orthogonal-complement) of its [column space](#def-column-space).
+
+::: {.callout-tip}
+#### Hint
+
+For the harder direction,
+compare $\dprod{\matr{P}\vecf{x}}{\vecf{y}}$ and $\dprod{\vecf{x}}{\matr{P}\vecf{y}}$
+with $\dprod{\matr{P}\vecf{x}}{\matr{P}\vecf{y}}$.
+
+:::
+
+:::

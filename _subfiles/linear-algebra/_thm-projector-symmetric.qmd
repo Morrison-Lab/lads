@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#thm-projector-symmetric}
+#### A projector is symmetric exactly when it projects along the orthogonal complement
+
+An [idempotent matrix](#def-idempotent-matrix) $\matr{P}$ is [symmetric](#def-symmetric-matrix) exactly when
+its [null space](#def-null-space) is the [orthogonal complement](#def-orthogonal-complement) of its [column space](#def-column-space):
+
+$$
+\mathcal{N}(\matr{P}) = \mathcal{C}(\matr{P})^\perp.
+$$ {#eq-projector-symmetric}
+
+:::
+
+::: proof
+By the solution to @exr-projector-symmetric.
+:::

@@ -1,0 +1,43 @@
+```{r}
+#| label: fig-weighted-projection
+#| fig-cap: >-
+#|   The outcomes (1, 3) projected onto the column space, the gray line.
+#|   Equal weights give the orthogonal projection (2, 2).
+#|   Weights 3 and 1 give the oblique projection (1.5, 1.5),
+#|   whose first entry is closer to the first outcome.
+#| fig-alt: >-
+#|   A gray line of slope 1 through the origin,
+#|   and a point at (1, 3) above it.
+#|   One dashed segment runs from the point to (2, 2)
+#|   and meets the line at a right angle.
+#|   A steeper dashed segment runs from the point to (1.5, 1.5).
+#| fig-width: 4.5
+#| fig-height: 4.5
+fit_colours <- c("#0072B2", "#D55E00")
+fit_limits <- c(0, 3.5)
+fitted_points <- tibble::tribble(
+  ~weights, ~first, ~second,
+  "equal weights", 2, 2,
+  "weights 3 and 1", 1.5, 1.5
+) |>
+  labelled::set_variable_labels(
+    first = "first observation",
+    second = "second observation"
+  )
+
+fitted_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = first, y = second, colour = weights) +
+  ggplot2::geom_abline(slope = 1, colour = "grey60") +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = 1, yend = 3),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::annotate("point", x = 1, y = 3, size = 3) +
+  ggplot2::annotate("text", x = 1, y = 3.2, label = "outcomes") +
+  ggplot2::scale_colour_manual(values = fit_colours) +
+  ggplot2::coord_fixed(xlim = fit_limits, ylim = fit_limits) +
+  ggplot2::labs(colour = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```

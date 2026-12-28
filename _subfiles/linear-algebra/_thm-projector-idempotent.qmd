@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+<!-- no-figure: @fig-projector-slanted, in the example after the proof, draws this -->
+
+:::{#thm-projector-idempotent}
+#### The projectors are the idempotent matrices
+
+A [square matrix](#def-square-matrix) $\matr{P}$ is a [projector](#def-projector) exactly when it is [idempotent](#def-idempotent-matrix).
+It then projects onto its [column space](#def-column-space) $\mathcal{C}(\matr{P})$
+along its [null space](#def-null-space) $\mathcal{N}(\matr{P})$,
+and every $\vecf{y} \in \reals^p$ splits as
+
+$$
+\vecf{y}
+= \underbrace{\matr{P}\vecf{y}}_{\in\, \mathcal{C}(\matr{P})}
++ \underbrace{\vecf{y} - \matr{P}\vecf{y}}_{\in\, \mathcal{N}(\matr{P})}.
+$$ {#eq-projector-split}
+
+:::
+
+::: proof
+By the solution to @exr-projector-idempotent.
+See also @banerjee2014linear [{Theorem 6.4 and Corollary 6.6, pp. 164--166}].
+:::

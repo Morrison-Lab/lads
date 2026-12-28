@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#def-projector}
+#### Projector onto a subspace along a complement
+
+Let $\mathcal{S}$ and $\mathcal{T}$ be [subspaces](#def-subspace) of $\reals^p$
+whose [direct sum](#def-direct-sum) is $\reals^p$.
+A [matrix](#def-matrix) $\matr{P}$ is a **projector** onto $\mathcal{S}$ along $\mathcal{T}$
+if [multiplying](#def-matvec-mult) any [vector](#def-column-vector) by $\matr{P}$
+gives the [projection](#def-projection) of that vector onto $\mathcal{S}$ along $\mathcal{T}$
+[@banerjee2014linear, {Definition 6.4, p. 164}; @wiktionary_projector]:
+
+$$
+\matr{P}\paren{\vecf{u} + \vecf{v}} \eqdef \vecf{u}
+\quad \text{for every } \vecf{u} \in \mathcal{S} \text{ and } \vecf{v} \in \mathcal{T}.
+$$ {#eq-projector}
+
+:::

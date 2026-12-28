@@ -1,6 +1,6 @@
 {{< include /lads/_subfiles/linear-algebra/_prose-linear-systems-attribution.qmd >}}
 
-{{< slidebreak >}}
+## Triangular systems {#sec-triangular-systems}
 
 {{< include /lads/_subfiles/linear-algebra/_def-triangular-matrix.qmd >}}
 
@@ -24,7 +24,7 @@
 
 {{< include /lads/_subfiles/linear-algebra/_thm-qr.qmd >}}
 
-{{< slidebreak >}}
+## Least squares {#sec-least-squares}
 
 {{< include /lads/_subfiles/linear-algebra/_def-least-squares.qmd >}}
 
@@ -56,10 +56,18 @@
 
 {{< include /lads/_subfiles/linear-algebra/_exm-moore-penrose-minimum-norm.qmd >}}
 
-{{< slidebreak >}}
+## The LU decomposition {#sec-lu-decomposition}
 
 {{< include /lads/_subfiles/linear-algebra/_def-lu.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include /lads/_subfiles/linear-algebra/_thm-lu-solve.qmd >}}
+
+## Oblique projections in regression {#sec-oblique-projections-regression}
+
+{{< include /lads/_subfiles/linear-algebra/_rem-oblique-projections-regression.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-weighted-projection.qmd >}}

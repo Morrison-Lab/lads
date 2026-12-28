@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#exm-projector-idempotent}
+#### Reading the two lines off an idempotent matrix
+
+Let
+
+$$
+\matr{P} = \begin{bmatrix} 2 & -1 \\ 2 & -1 \end{bmatrix}.
+$$ {#eq-projector-slanted}
+
+It is [idempotent](#def-idempotent-matrix):
+
+$$
+\ba
+\matr{P}^2
+&= \begin{bmatrix} 2 \cd 2 - 1 \cd 2 & 2 \cd (-1) - 1 \cd (-1) \\ 2 \cd 2 - 1 \cd 2 & 2 \cd (-1) - 1 \cd (-1) \end{bmatrix}
+&& \text{(@def-matrix-mult)}
+\\
+&= \begin{bmatrix} 2 & -1 \\ 2 & -1 \end{bmatrix}
+&& \text{(arithmetic)}
+\\
+&= \matr{P}.
+&& \text{(@eq-projector-slanted)}
+\ea
+$$ {#eq-projector-slanted-square}
+
+Both [columns](#def-matrix-column) are multiples of $(1, 1)$,
+so the [column space](#def-column-space) is the line through $(1, 1)$.
+The product $\matr{P}\vecf{x}$ is $\vzero$
+when $2 x_1 = x_2$,
+so the [null space](#def-null-space) is the line through $(1, 2)$.
+By @thm-projector-idempotent,
+$\matr{P}$ projects onto the first line along the second.
+It sends $(3, 2)$ to $(4, 4)$,
+and the remainder $(3, 2) - (4, 4)$ is $-1 \cd (1, 2)$.
+@fig-projector-slanted draws them.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-projector-slanted.qmd >}}
+
+:::

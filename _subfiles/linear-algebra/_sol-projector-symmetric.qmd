@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#sol-projector-symmetric}
+
+**First direction.**
+Let $\matr{P}$ be [symmetric](#def-symmetric-matrix).
+By @thm-complement-null-space,
+the [orthogonal complement](#def-orthogonal-complement) of $\mathcal{C}(\matr{P})$ is $\mathcal{N}(\tp{\matr{P}})$.
+Then
+
+$$
+\ba
+\mathcal{C}(\matr{P})^\perp
+&= \mathcal{N}(\tp{\matr{P}})
+&& \text{(the theorem)}
+\\
+&= \mathcal{N}(\matr{P}).
+&& \text{(} \tp{\matr{P}} = \matr{P} \text{)}
+\ea
+$$ {#eq-projector-symmetric-forward}
+
+**Second direction.**
+Let $\mathcal{N}(\matr{P}) = \mathcal{C}(\matr{P})^\perp$,
+and let $\vecf{x}, \vecf{y} \in \reals^p$.
+By @thm-projector-idempotent,
+$\vecf{y} - \matr{P}\vecf{y}$ is in $\mathcal{N}(\matr{P})$,
+so by @def-orthogonal-complement,
+its [dot product](#def-dot-product) with $\matr{P}\vecf{x}$ is $0$:
+
+$$
+\ba
+\dprod{\matr{P}\vecf{x}}{\vecf{y}}
+&= \dprod{\matr{P}\vecf{x}}{\matr{P}\vecf{y}} + \dprod{\matr{P}\vecf{x}}{(\vecf{y} - \matr{P}\vecf{y})}
+&& \text{(split } \vecf{y} \text{)}
+\\
+&= \dprod{\matr{P}\vecf{x}}{\matr{P}\vecf{y}}.
+&& \text{(the last term is } 0 \text{)}
+\ea
+$$ {#eq-projector-symmetric-backward}
+
+Swapping $\vecf{x}$ and $\vecf{y}$ gives $\dprod{\vecf{x}}{\matr{P}\vecf{y}} = \dprod{\matr{P}\vecf{x}}{\matr{P}\vecf{y}}$ too,
+so $\dprod{\matr{P}\vecf{x}}{\vecf{y}} = \dprod{\vecf{x}}{\matr{P}\vecf{y}}$.
+For the [indicator vectors](#def-indicator-vector) $\vecf{x} = \vecf{e}_j$ and $\vecf{y} = \vecf{e}_i$,
+the left side is $p_{ij}$ and the right side is $p_{ji}$,
+so $\matr{P}$ is symmetric.
+
+:::

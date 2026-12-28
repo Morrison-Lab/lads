@@ -1,0 +1,80 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#sol-projector-idempotent}
+
+**First direction.**
+Let $\matr{P}$ be a [projector](#def-projector) onto $\mathcal{S}$ along $\mathcal{T}$,
+and let $\vecf{y} \in \reals^p$.
+Then $\matr{P}\vecf{y} \in \mathcal{S}$,
+and $\matr{P}\vecf{y} = \matr{P}\vecf{y} + \vzero$ is its split along $\mathcal{S}$ and $\mathcal{T}$,
+so $\matr{P}\,(\matr{P}\vecf{y}) = \matr{P}\vecf{y}$.
+Therefore $\matr{P}^2\vecf{y} = \matr{P}\vecf{y}$ for every $\vecf{y}$,
+the [indicator vectors](#def-indicator-vector) included,
+so $\matr{P}^2$ and $\matr{P}$ have the same [columns](#def-matrix-column),
+and $\matr{P}$ is [idempotent](#def-idempotent-matrix).
+
+The two [subspaces](#def-subspace) can be read off $\matr{P}$:
+
+- $\mathcal{S} = \mathcal{C}(\matr{P})$,
+  because every $\matr{P}\vecf{y}$ is in $\mathcal{S}$
+  and every $\vecf{u} \in \mathcal{S}$ is $\matr{P}\vecf{u}$.
+- $\mathcal{T} = \mathcal{N}(\matr{P})$,
+  because the [projection](#def-projection) of $\vecf{y} = \vecf{u} + \vecf{v}$ is $\vecf{u}$,
+  which is $\vzero$
+  exactly when $\vecf{y} = \vecf{v}$,
+  a [vector](#def-column-vector) of $\mathcal{T}$.
+
+**Second direction.**
+Let $\matr{P}^2 = \matr{P}$,
+and let $\vecf{y} \in \reals^p$.
+Split it as $\vecf{y} = \matr{P}\vecf{y} + (\vecf{y} - \matr{P}\vecf{y})$.
+The first term is in the [column space](#def-column-space) $\mathcal{C}(\matr{P})$.
+The second is in the [null space](#def-null-space) $\mathcal{N}(\matr{P})$:
+
+$$
+\ba
+\matr{P}\,(\vecf{y} - \matr{P}\vecf{y})
+&= \matr{P}\vecf{y} - \matr{P}\,(\matr{P}\vecf{y})
+&& \text{(@thm-matvec-linear)}
+\\
+&= \matr{P}\vecf{y} - \matr{P}^2\vecf{y}
+&& \text{(@thm-matmul-assoc)}
+\\
+&= \matr{P}\vecf{y} - \matr{P}\vecf{y}
+&& \text{(@def-idempotent-matrix)}
+\\
+&= \vzero.
+&& \text{(subtract)}
+\ea
+$$ {#eq-projector-remainder}
+
+The two subspaces share only $\vzero$.
+Let $\vecf{x}$ be in both,
+so $\vecf{x} = \matr{P}\vecf{z}$ for some $\vecf{z}$,
+and $\matr{P}\vecf{x} = \vzero$.
+Then
+
+$$
+\ba
+\vecf{x}
+&= \matr{P}\vecf{z}
+&& \text{(@def-column-space)}
+\\
+&= \matr{P}^2\vecf{z}
+&& \text{(@def-idempotent-matrix)}
+\\
+&= \matr{P}\,(\matr{P}\vecf{z})
+&& \text{(@thm-matmul-assoc)}
+\\
+&= \matr{P}\vecf{x}
+&& \text{(} \vecf{x} = \matr{P}\vecf{z} \text{)}
+\\
+&= \vzero.
+&& \text{(@def-null-space)}
+\ea
+$$ {#eq-projector-intersection}
+
+So $\reals^p$ is the [direct sum](#def-direct-sum) of $\mathcal{C}(\matr{P})$ and $\mathcal{N}(\matr{P})$,
+and $\matr{P}\vecf{y}$ is the projection of $\vecf{y}$ onto the first along the second.
+
+:::

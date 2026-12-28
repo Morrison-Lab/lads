@@ -1,0 +1,51 @@
+```{r}
+#| label: fig-projector-angles
+#| fig-cap: >-
+#|   The column space and the null space of three projectors,
+#|   each named by its two rows.
+#|   The lines meet at a right angle only for the symmetric matrix,
+#|   in the middle panel.
+#| fig-alt: >-
+#|   Three panels, each with a solid and a dashed line through the origin.
+#|   In the first, the solid line is horizontal
+#|   and the dashed one falls at 45 degrees.
+#|   In the second, the solid line is horizontal and the dashed one vertical.
+#|   In the third, both rise, with slopes 1 and 2,
+#|   and the angle between them is small.
+#| fig-width: 7.5
+#| fig-height: 3.4
+projector_lines <- tibble::tribble(
+  ~rows, ~space, ~first, ~second,
+  "(1, 1), (0, 0)", "column space", 1, 0,
+  "(1, 1), (0, 0)", "null space", 1, -1,
+  "(1, 0), (0, 0)", "column space", 1, 0,
+  "(1, 0), (0, 0)", "null space", 0, 1,
+  "(2, -1), (2, -1)", "column space", 1, 1,
+  "(2, -1), (2, -1)", "null space", 1, 2
+) |>
+  dplyr::mutate(
+    rows = forcats::fct_inorder(rows),
+    len = sqrt(first^2 + second^2),
+    first = first / len,
+    second = second / len
+  ) |>
+  labelled::set_variable_labels(
+    first = "first coordinate",
+    second = "second coordinate"
+  )
+
+projector_lines |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second,
+    xend = -first,
+    yend = -second,
+    linetype = space
+  ) +
+  ggplot2::geom_segment(linewidth = 1) +
+  ggplot2::facet_wrap(~rows) +
+  ggplot2::coord_fixed() +
+  ggplot2::labs(linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```

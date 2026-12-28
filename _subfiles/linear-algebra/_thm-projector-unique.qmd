@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#thm-projector-unique}
+#### Each pair of complementary subspaces has exactly one projector
+
+Let $\reals^p$ be the [direct sum](#def-direct-sum) of the [subspaces](#def-subspace) $\mathcal{S}$ and $\mathcal{T}$,
+and let $f(\vecf{y})$ be the [projection of $\vecf{y}$ onto $\mathcal{S}$ along $\mathcal{T}$](#def-projection).
+Exactly one [matrix](#def-matrix) $\matr{P}$ is a [projector](#def-projector) onto $\mathcal{S}$ along $\mathcal{T}$.
+Its [columns](#def-matrix-column) are the values of $f$ at the [indicator vectors](#def-indicator-vector):
+
+$$
+\matr{P} = \begin{bmatrix} f(\vecf{e}_1) & \cdots & f(\vecf{e}_p) \end{bmatrix}.
+$$ {#eq-projector-columns}
+
+:::
+
+::: proof
+By the solution to @exr-projector-unique,
+$f$ is a [linear map](#def-linear-map).
+By @thm-linear-map-matrix,
+exactly one [matrix](#def-matrix) $\matr{P}$ satisfies $f(\vecf{y}) = \matr{P}\vecf{y}$ for every $\vecf{y}$,
+and @eq-projector-columns is that matrix.
+:::

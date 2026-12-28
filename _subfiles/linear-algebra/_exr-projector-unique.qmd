@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#exr-projector-unique}
+#### Projecting a linear combination
+
+Let $\reals^p$ be the [direct sum](#def-direct-sum) of the [subspaces](#def-subspace) $\mathcal{S}$ and $\mathcal{T}$,
+and let $f(\vecf{y})$ be the [projection of $\vecf{y}$ onto $\mathcal{S}$ along $\mathcal{T}$](#def-projection).
+
+Show that $f$ is a [linear map](#def-linear-map).
+
+::: {.callout-tip}
+#### Hint
+
+Split two [vectors](#def-column-vector) along $\mathcal{S}$ and $\mathcal{T}$,
+and collect the parts of their [linear combination](#def-linear-combination) that lie in $\mathcal{S}$ and in $\mathcal{T}$.
+
+:::
+
+:::

@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#exr-projector-idempotent}
+#### Applying a projector twice
+
+Let $\matr{P}$ be a [square matrix](#def-square-matrix).
+
+Show that $\matr{P}$ is a [projector](#def-projector) onto some [subspace](#def-subspace) $\mathcal{S}$ along some complement $\mathcal{T}$
+exactly when $\matr{P}$ is [idempotent](#def-idempotent-matrix).
+
+::: {.callout-tip}
+#### Hint
+
+A [vector](#def-column-vector) that is already in $\mathcal{S}$ is its own [projection](#def-projection).
+In the other direction,
+split $\vecf{y}$ into $\matr{P}\vecf{y}$ and $\vecf{y} - \matr{P}\vecf{y}$.
+
+:::
+
+:::

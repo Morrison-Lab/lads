@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: P is a generic matrix, S and T are generic subspaces, and u, v, x, y and z are generic vectors, as in the definition of a projection -->
+
+:::{#exm-projector}
+#### Two projectors onto the same line
+
+@exm-projection projects onto the horizontal axis
+along $\mathcal{T}_1$, the line through $(1, -1)$,
+and along $\mathcal{T}_2$, the line through $(0, 1)$.
+Any [vector](#def-column-vector) $(y_1, y_2)$ splits along each of them:
+
+$$
+\ba
+(y_1, y_2) &= (y_1 + y_2, 0) - y_2 \cd (1, -1)
+&& \text{(along } \mathcal{T}_1 \text{)}
+\\
+(y_1, y_2) &= (y_1, 0) + y_2 \cd (0, 1).
+&& \text{(along } \mathcal{T}_2 \text{)}
+\ea
+$$ {#eq-projector-two-splits}
+
+The first term of each split is the [projection](#def-projection),
+so the two [projectors](#def-projector) are
+
+$$
+\matr{P}_1 = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}
+\quad \text{and} \quad
+\matr{P}_2 = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}.
+$$ {#eq-projector-two-matrices}
+
+They send $(3, 2)$ to $(5, 0)$ and to $(3, 0)$,
+as @fig-projector-complements shows.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-projector-complements.qmd >}}
+
+:::

@@ -1,0 +1,60 @@
+```{r}
+#| label: fig-projector-complements
+#| fig-cap: >-
+#|   One vector projected onto the horizontal axis along two complements.
+#|   Each dashed line runs from y = (3, 2) in the direction of the complement
+#|   and ends at the projection of y.
+#|   Only the second one meets the axis at a right angle.
+#| fig-alt: >-
+#|   Two panels, each with an arrow from the origin to (3, 2).
+#|   In the first, a dashed line slants down to the right from the arrow's tip
+#|   and meets the horizontal axis at 5.
+#|   In the second, a dashed line drops straight down from the tip
+#|   and meets the axis at 3.
+#|   An arrow along the axis ends at each meeting point.
+#| fig-width: 7
+#| fig-height: 3.4
+arrow_length <- grid::unit(0.1, "inches")
+arrow_head <- grid::arrow(length = arrow_length)
+vector_colours <- c("#0072B2", "#D55E00")
+projected_vectors <- tibble::tribble(
+  ~complement, ~vector, ~first, ~second,
+  "along (1, -1)", "y", 3, 2,
+  "along (1, -1)", "projection of y", 5, 0,
+  "along (0, 1)", "y", 3, 2,
+  "along (0, 1)", "projection of y", 3, 0
+) |>
+  dplyr::mutate(complement = forcats::fct_inorder(complement)) |>
+  labelled::set_variable_labels(
+    first = "first coordinate",
+    second = "second coordinate"
+  )
+complement_steps <- projected_vectors |>
+  dplyr::filter(vector == "projection of y")
+
+projected_vectors |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = first, y = second) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = 3, yend = 2),
+    data = complement_steps,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = 0,
+      y = 0,
+      xend = first,
+      yend = second,
+      colour = vector
+    ),
+    arrow = arrow_head,
+    linewidth = 1
+  ) +
+  ggplot2::facet_wrap(~complement) +
+  ggplot2::scale_colour_manual(values = vector_colours) +
+  ggplot2::coord_fixed() +
+  ggplot2::labs(colour = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
