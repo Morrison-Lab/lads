@@ -73,7 +73,10 @@ local function rewrite(tex)
           -- the target of a Link to the .html output. A \href inside math is
           -- not a Link, so it keeps ".qmd" and 404s on the site: rewrite it here.
           local url = far.url:gsub("%.qmd#", ".html#")
-          if is_latex then url = site_url() .. url:gsub("#", "\\#") end
+          if is_latex then
+            if not url:match("^%a+:") then url = site_url() .. url end
+            url = url:gsub("#", "\\#")
+          end
           shown = "\\href{" .. url .. "}{" .. shown .. "}"
         end
         if text_depths[depth] then
