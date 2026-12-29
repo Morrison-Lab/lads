@@ -80,6 +80,15 @@
       "source_url": "https://github.com/d-morrison/equation-anchors/blob/2965b72dd95b0d4329334efd5231e396369aeed6/_extensions/equation-anchors/equation-anchors.lua",
       "source_repo": "d-morrison/equation-anchors",
       "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/cross-page-refs.lua",
+      "source_path": "_extensions/qwx/cross-page-refs.lua",
+      "commit": "f992ad0e313ee5e0a777229e91e799ae2e6e29af",
+      "sha256": "442a338a566ada27406358b863865b5c1d480cc56a211542e04ac286fb43b4fe",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/f992ad0e313ee5e0a777229e91e799ae2e6e29af/_extensions/qwx/cross-page-refs.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
     }
   ]
 }
