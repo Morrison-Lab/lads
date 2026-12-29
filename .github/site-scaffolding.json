@@ -1,11 +1,29 @@
 {
   "files": [
     {
+      "path": "tabset-code-in-tabs.html",
+      "source_path": "tabset-code-in-tabs.html",
+      "commit": "600a00d98e005235684bd0c98934fed9e4a81cf1",
+      "sha256": "872df8cd65c9f31078ee78b9fc3cb1a4be0d8b3672608e238b40fb6b7e77f658",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/600a00d98e005235684bd0c98934fed9e4a81cf1/tabset-code-in-tabs.html",
+      "source_repo": "Morrison-Lab/qwt",
+      "source_ref": "main"
+    },
+    {
       "path": "_extensions/Morrison-Lab/qwx/breakable-code-figures.lua",
       "source_path": "_extensions/qwx/breakable-code-figures.lua",
       "commit": "8bc6184480925f18e0a4b303e4fa0f0357e71dfd",
       "sha256": "72cf6dea4683915a9bbef9c4983a931b827f295d49c3253531c94ab0647dd458",
       "source_url": "https://github.com/Morrison-Lab/qwx/blob/8bc6184480925f18e0a4b303e4fa0f0357e71dfd/_extensions/qwx/breakable-code-figures.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/cross-page-refs.lua",
+      "source_path": "_extensions/qwx/cross-page-refs.lua",
+      "commit": "0cd37aee642aa26bb3c30f5d5299c621fac6171c",
+      "sha256": "b61a1cb585da955381b4d0509f3f30fee7c9f104c96b65657264768d0615ffd6",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/0cd37aee642aa26bb3c30f5d5299c621fac6171c/_extensions/qwx/cross-page-refs.lua",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -79,15 +97,6 @@
       "sha256": "f2e07e4e7ee5f5567f12e0c6284a117f3f3d50128ca12bc304f6a4bb703fe96d",
       "source_url": "https://github.com/d-morrison/equation-anchors/blob/2965b72dd95b0d4329334efd5231e396369aeed6/_extensions/equation-anchors/equation-anchors.lua",
       "source_repo": "d-morrison/equation-anchors",
-      "source_ref": "main"
-    },
-    {
-      "path": "_extensions/Morrison-Lab/qwx/cross-page-refs.lua",
-      "source_path": "_extensions/qwx/cross-page-refs.lua",
-      "commit": "f992ad0e313ee5e0a777229e91e799ae2e6e29af",
-      "sha256": "442a338a566ada27406358b863865b5c1d480cc56a211542e04ac286fb43b4fe",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/f992ad0e313ee5e0a777229e91e799ae2e6e29af/_extensions/qwx/cross-page-refs.lua",
-      "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     }
   ]
