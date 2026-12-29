@@ -48,8 +48,8 @@ Authoritative style guides:
   a site that includes subfiles from another lab site's submodule lists those submodules under `cross-page-refs: fallbacks:` (the same file as in `Morrison-Lab/dsc` and `Morrison-Lab/fp`)
 - `_extensions/Morrison-Lab/qwx/` --- three filters from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), listed by path in `_quarto.yml`.
   Do not edit them here: fix them in qwx,
-  and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here:
-  each gha list it names also updates the lab extensions that this site has.
+  and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here.
+  The sync updates every lab extension that this site has a copy of, even though the workflow does not name them.
   - `breakable-code-figures.lua` lets a figure that shows its code break across pages of the PDF
   - `handout-numbers.lua` numbers definitions and theorems through a whole PDF handout
   - `drop-blank-slides.lua` drops slide breaks that would make a blank slide
