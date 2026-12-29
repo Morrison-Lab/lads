@@ -52,7 +52,7 @@ Authoritative style guides:
   - `handout-numbers.lua` numbers definitions and theorems through a whole PDF handout
   - `drop-blank-slides.lua` drops slide breaks that would make a blank slide
   - `cross-page-refs.lua` gives each link to another page its published address, in PDF and Word handouts;
-    the root `cross-page-refs.lua` does not run ([#58](https://github.com/Morrison-Lab/lads/issues/58))
+    [the root `cross-page-refs.lua` does not run](https://github.com/Morrison-Lab/lads/issues/58)
 - `tabset-code-in-tabs.html` --- HTML and revealjs include (`include-after-body`) that moves each folded code cell into the language tab it belongs to, since Quarto hoists a cross-referenced figure's code fold out of its tabset (the same file as in `Morrison-Lab/mds`)
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same four-theme dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)
