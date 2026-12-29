@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 03:43:48 (PST)
+Last modified: 2026-12-29 08:10:06 (PST)
 
 # 1 Projection onto a column space
 
