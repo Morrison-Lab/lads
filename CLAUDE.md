@@ -49,7 +49,7 @@ Authoritative style guides:
 - `_extensions/Morrison-Lab/qwx/` --- three filters from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), listed by path in `_quarto.yml`.
   Do not edit them here: fix them in qwx,
   and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here.
-  The sync updates every lab extension that this site has a copy of, even though the workflow does not name them.
+  The sync also updates this site's copy of each other extension in gha's [`quarto-extensions.csv`](https://github.com/Morrison-Lab/gha/blob/main/vendor-shared-files/bundles/quarto-extensions.csv), which the workflow does not name.
   - `breakable-code-figures.lua` lets a figure that shows its code break across pages of the PDF
   - `handout-numbers.lua` numbers definitions and theorems through a whole PDF handout
   - `drop-blank-slides.lua` drops slide breaks that would make a blank slide
