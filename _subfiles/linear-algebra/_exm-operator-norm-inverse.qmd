@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-operator-norm-inverse}
+#### The operator norm of an inverse
+
+<!-- no-figure: the example is a short check by hand of one number -->
+
+@exm-pd-inverse finds the [inverse](#def-matrix-inverse) of $\matr{A} = \sbmat{ 2 & 1 \\ 1 & 2 }$.
+The smallest [singular value](#def-singular-values) of $\matr{A}$ is $1$ (@exm-smallest-stretch),
+so the inverse has [operator norm](#def-operator-norm) $1$,
+as @cor-operator-norm-inverse shows.
+The [vector](#def-column-vector) $\vecf{b} = (1, -1)$ reaches this [ratio](@mds:def-ratio),
+because the inverse leaves it as it is:
+
+$$
+\ba
+\inv{\matr{A}}\vecf{b}
+&= \frac{1}{3} \sbmat{ 2 & -1 \\ -1 & 2 } \sbmat{ 1 \\ -1 }
+&& \text{(insert)}
+\\
+&= \frac{1}{3} \sbmat{ 3 \\ -3 }
+&& \text{(multiply)}
+\\
+&= \sbmat{ 1 \\ -1 }
+&& \text{(divide)}
+\ea
+$$ {#eq-operator-norm-inverse-example}
+
+:::

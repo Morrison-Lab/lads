@@ -1,0 +1,86 @@
+---
+title: "Operator Norms"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-operator-norms-slides.html
+  pdf:
+    output-file: linear-algebra-operator-norms-handout.pdf
+  docx:
+    output-file: linear-algebra-operator-norms.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+reticulate::py_require("numpy")
+```
+
+The [operator norm](#def-operator-norm) of a [matrix](#def-matrix) is the most that it can lengthen a [vector](#def-column-vector).
+It explains the [condition number](#def-matrix-condition-number):
+how much rounding can change the [solution of a linear system](#def-linear-system).
+
+# Operator norm {#sec-operator-norm}
+
+{{< include lads/_subfiles/linear-algebra/_def-operator-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-operator-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_thm-operator-norm-svd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-operator-norm-svd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_cor-operator-norm-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-operator-norm-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_rem-other-operator-norms.qmd >}}
+
+# Condition number from two operator norms {#sec-condition-number-norms}
+
+{{< include lads/_subfiles/linear-algebra/_thm-smallest-stretch.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-smallest-stretch.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_cor-operator-norm-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-operator-norm-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_cor-condition-number-norms.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-condition-number-norms.qmd >}}
+
+# Changes in the solution of a linear system {#sec-solution-changes}
+
+{{< include lads/_subfiles/linear-algebra/_thm-relative-change-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_exm-rounding-normal-equations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include lads/_subfiles/linear-algebra/_rem-avoid-normal-equations.qmd >}}

@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-smallest-stretch}
+#### The smallest ratio for a $2 \times 2$ matrix
+
+<!-- no-figure: the figure of the operator norm example shows this smallest ratio -->
+
+Take the [matrix](#def-matrix) $\matr{A} = \sbmat{ 2 & 1 \\ 1 & 2 }$ from @exm-operator-norm.
+For it, @eq-operator-norm-angle gives the squared [ratio](@mds:def-ratio) $5 + 4 \sin 2\theta$.
+Its smallest value is $1$, at $\theta = 135°$.
+It is the lowest place on the curve in @fig-operator-norm.
+The [singular values](#def-singular-values) agree.
+$\matr{A}$ is [positive definite](#def-positive-definite) with [eigenvalues](#def-eigenvalue) $3$ and $1$ (@exm-definite-eigenvalues),
+and @thm-pd-singular-values shows
+that its singular values are the same two numbers.
+
+:::

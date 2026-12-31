@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-operator-norm-bound}
+#### A bound on the length of a matrix-vector product
+
+<!-- no-figure: the figure of the operator norm example draws every ratio for this matrix -->
+
+@exm-operator-norm finds the [operator norm](#def-operator-norm) $3$ for the [matrix](#def-matrix) $\matr{A} = \sbmat{ 2 & 1 \\ 1 & 2 }$.
+The [vector](#def-column-vector) $\vx = (3, -4)$ has [length](#def-euclidean-norm) $5$,
+so @cor-operator-norm-bound says that $\matr{A}\vx$ has length at most $15$.
+The product is $\matr{A}\vx = (2, -5)$.
+Its length is less than $15$:
+
+$$
+\ba
+\norm{\matr{A}\vx}
+&= \sqrt{2^2 + (-5)^2}
+&& \text{(length)}
+\\
+&= \sqrt{29}
+&& \text{(add)}
+\\
+&\approx 5.4
+&& \text{(round)}
+\ea
+$$ {#eq-operator-norm-bound-example}
+
+:::

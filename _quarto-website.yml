@@ -92,6 +92,7 @@ website:
           - href: linear-algebra-decompositions.qmd
           - href: linear-algebra-determinants.qmd
           - href: linear-algebra-definite-matrices.qmd
+          - href: linear-algebra-operator-norms.qmd
           - href: linear-algebra-mahalanobis.qmd
           - text: "---"
           - text: "5. Projections and least squares"
@@ -159,6 +160,7 @@ website:
           - linear-algebra-decompositions.qmd
           - linear-algebra-determinants.qmd
           - linear-algebra-definite-matrices.qmd
+          - linear-algebra-operator-norms.qmd
           - linear-algebra-mahalanobis.qmd
       - section: "5. Projections and least squares"
         contents:

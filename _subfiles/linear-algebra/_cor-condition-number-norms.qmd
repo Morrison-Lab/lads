@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#cor-condition-number-norms}
+#### The condition number of an invertible matrix is the product of two operator norms
+
+Let $\matr{A}$ be a $p \times p$ [invertible matrix](#def-invertible-matrix) with [real](@mcs:def-real-numbers) entries.
+Its [condition number](#def-matrix-condition-number) is its [operator norm](#def-operator-norm) times the operator norm of its [inverse](#def-matrix-inverse):
+
+$$
+\condnum(\matr{A}) = \norm{\matr{A}}_2 \norm{\inv{\matr{A}}}_2.
+$$ {#eq-condition-number-norms}
+
+:::
+
+::: proof
+
+In @def-matrix-condition-number, the [condition number](#def-matrix-condition-number) is $\singval_1 / \singval_p$,
+the largest [singular value](#def-singular-values) over the smallest.
+@thm-operator-norm-svd gives $\singval_1$ as the first factor in @eq-condition-number-norms,
+and @cor-operator-norm-inverse gives $1 / \singval_p$ as the second.
+
+:::

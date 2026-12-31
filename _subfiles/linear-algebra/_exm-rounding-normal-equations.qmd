@@ -1,0 +1,136 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-rounding-normal-equations}
+#### Rounding the normal equations changes a parabola's coefficients by more than half
+
+R's `women` data hold the [average](#def-mean) body weight, in pounds, of American women aged 30 to 39 at each of 15 heights, in inches. <!-- check-term-links: allow: "weight" is body weight here, not a weight in a sum -->
+Fit a parabola: at height $h$, the predicted weight is $c_0 + c_1 h + c_2 h^2$. <!-- check-term-links: allow: "weight" is body weight here, not a weight in a sum -->
+Let $\matr{X}$ have the [rows](#def-matrix-row) $(1, h, h^2)$, one for each height.
+Let $\vecf{w}$ hold the weights. <!-- check-term-links: allow: "weights" are body weights here, not weights in a sum -->
+The [least squares](#def-least-squares) [coefficients](#def-lincom-coefficient) solve the [normal equations](#def-normal-equations) $\stprod{\matr{X}}\vecf{c} = \tprod{\matr{X}}{\vecf{w}}$, <!-- check-forward-crossrefs: allow: a later page derives the normal equations, and this example only solves them as a linear system -->
+a [linear system](#def-linear-system) with a $3 \times 3$ [matrix](#def-matrix).
+The code solves this [system](#def-linear-system),
+rounds the right-hand side to five significant digits,
+and solves it again:
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: rounding-normal-equations-r
+#| code-fold: show
+x_women <- cbind(1, women$height, women$height^2)
+gram_women <- crossprod(x_women)
+b_women <- crossprod(x_women, women$weight)
+b_rounded <- signif(b_women, 5)
+c_women <- solve(gram_women, b_women)
+c_rounded <- solve(gram_women, b_rounded)
+cbind(b_women, b_rounded)
+cbind(c_women, c_rounded)
+
+# relative changes, and the condition number
+length_of <- function(v) sqrt(sum(v^2))
+rel_b <- length_of(b_rounded - b_women) / length_of(b_women)
+rel_c <- length_of(c_rounded - c_women) / length_of(c_women)
+sv_gram <- svd(gram_women)$d
+condition <- sv_gram[1] / sv_gram[3]
+c(rel_b, rel_c, condition, condition * rel_b)
+```
+
+### Python
+
+```{python}
+#| label: rounding-normal-equations-python
+#| code-fold: show
+import numpy as np
+
+height = np.linspace(58, 72, num=15)
+shorter = [115, 117, 120, 123, 126, 129, 132, 135]
+taller = [139, 142, 146, 150, 154, 159, 164]
+weight = np.array(shorter + taller)
+ones = np.ones_like(height)
+x_women = np.column_stack([ones, height, height**2])
+gram_women = x_women.T @ x_women
+b_women = x_women.T @ weight
+b_rounded = np.array([float(f"{entry:.5g}") for entry in b_women])
+c_women = np.linalg.solve(gram_women, b_women)
+c_rounded = np.linalg.solve(gram_women, b_rounded)
+np.set_printoptions(suppress=True, precision=5)
+print(b_women)
+print(b_rounded)
+print(c_women)
+print(c_rounded)
+
+# relative changes, and the condition number
+b_change = np.linalg.norm(b_rounded - b_women)
+c_change = np.linalg.norm(c_rounded - c_women)
+rel_b = b_change / np.linalg.norm(b_women)
+rel_c = c_change / np.linalg.norm(c_women)
+condition = np.linalg.cond(gram_women)
+print(f"{rel_b:.3e}  {rel_c:.3e}")
+print(f"{condition:.3e}  {condition * rel_b:.3e}")
+```
+
+:::
+
+```{r}
+#| include: false
+# The checks behind the numbers in the text and the alternative text.
+fitted_gap <- abs(x_women %*% (c_rounded - c_women))
+max_gap <- max(fitted_gap)
+at_forty <- c(1, 40, 1600)
+stopifnot(
+  round(sum(at_forty * c_women)) == 101,
+  round(sum(at_forty * c_rounded)) == 123,
+  range(women$weight) == c(115, 164),
+  rel_c < condition * rel_b
+)
+```
+
+Rounding changes the right-hand side by about $`r round(rel_b * 1e6, 1)`$ parts in a million,
+and it changes the coefficients by `r round(100 * rel_c)`%.
+The [condition number](#def-matrix-condition-number) is about $`r round(condition / 1e12, 1)` \times 10^{12}$,
+so @thm-relative-change-solution allows even larger changes.
+
+@fig-rounding-normal-equations draws the two parabolas.
+At the heights in the data, they differ by at most `r round(max_gap, 1)` pounds,
+although the coefficients are far apart.
+The parabolas separate at heights below the data.
+
+```{r}
+#| label: fig-rounding-normal-equations
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-cap: >-
+#|   Parabolas from the exact normal equations (solid)
+#|   and from the rounded ones (dashed), with the data as points.
+#| fig-alt: >-
+#|   Weight in pounds against height in inches, from 40 to 75 inches.
+#|   Fifteen points rise from 115 pounds at 58 inches to 164 at 72 inches.
+#|   Both curves pass through the points and look like one curve there.
+#|   Below 55 inches they separate: at 40 inches the solid curve is near
+#|   101 pounds and the dashed curve near 123.
+curve_height <- seq(40, 75, by = 0.5)
+curve_x <- cbind(1, curve_height, curve_height^2)
+parabolas <- tibble::tibble(
+  height = rep(curve_height, 2),
+  weight = c(curve_x %*% c_women, curve_x %*% c_rounded),
+  equations = rep(c("exact", "rounded"), each = length(curve_height))
+)
+parabolas |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = height, y = weight) +
+  ggplot2::geom_line(
+    ggplot2::aes(linetype = equations),
+    linewidth = 0.8
+  ) +
+  ggplot2::geom_point(data = women, size = 2) +
+  ggplot2::scale_linetype_manual(
+    values = c(exact = "solid", rounded = "dashed")
+  ) +
+  ggplot2::labs(x = "height (inches)", y = "weight (pounds)") +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

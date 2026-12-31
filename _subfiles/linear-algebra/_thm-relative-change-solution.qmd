@@ -1,0 +1,60 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-relative-change-solution}
+#### The relative change of the solution of a linear system is at most the condition number times the relative change of the right-hand side
+
+Let $\matr{A}$ be a $p \times p$ [invertible matrix](#def-invertible-matrix) with [real](@mcs:def-real-numbers) entries,
+and let $\vx$ be the [solution of the linear system](#def-linear-system) $\matr{A}\vx = \vecf{b}$,
+where the right-hand side is a nonzero [vector](#def-column-vector) $\vecf{b}$.
+Change that side to $\vecf{b} + \vecf{e}$,
+and let $\vx + \vecf{d}$ be the new [solution](#def-linear-system).
+The relative change of the solution is at most the [condition number](#def-matrix-condition-number) times the relative change of the right-hand side
+[@trefethen1997numerical, {Lecture 12}]:
+
+$$
+\frac{\norm{\vecf{d}}}{\norm{\vx}}
+\le \condnum(\matr{A}) \cd \frac{\norm{\vecf{e}}}{\norm{\vecf{b}}}.
+$$ {#eq-relative-change-solution}
+
+:::
+
+::: proof
+
+Subtract $\matr{A}\vx = \vecf{b}$ from $\matr{A}\paren{\vx + \vecf{d}} = \vecf{b} + \vecf{e}$.
+What is left is $\matr{A}\vecf{d} = \vecf{e}$.
+Multiply it by $\inv{\matr{A}}$:
+
+$$\vecf{d} = \inv{\matr{A}}\vecf{e}.$$ {#eq-relative-change-difference}
+
+Use @cor-operator-norm-bound twice,
+first for $\inv{\matr{A}}\vecf{e}$ and then for $\matr{A}\vx$:
+
+$$
+\ba
+\norm{\vecf{d}} &\le \norm{\inv{\matr{A}}}_2 \norm{\vecf{e}}
+\\
+\norm{\vecf{b}} &\le \norm{\matr{A}}_2 \norm{\vx}
+\ea
+$$ {#eq-relative-change-two-bounds}
+
+The [lengths](#def-euclidean-norm) of $\vecf{b}$ and $\vx$ are positive,
+because $\vecf{b}$ is not $\vzero$
+and $\matr{A}\vzero$ is $\vzero$.
+Divide the second bound by $\norm{\vx} \norm{\vecf{b}}$.
+Then
+
+$$
+\ba
+\frac{\norm{\vecf{d}}}{\norm{\vx}}
+&\le \norm{\inv{\matr{A}}}_2 \cd \frac{\norm{\vecf{e}}}{\norm{\vx}}
+&& \text{(first bound)}
+\\
+&\le \norm{\inv{\matr{A}}}_2 \norm{\matr{A}}_2 \cd \frac{\norm{\vecf{e}}}{\norm{\vecf{b}}}
+&& \text{(second bound)}
+\\
+&= \condnum(\matr{A}) \cd \frac{\norm{\vecf{e}}}{\norm{\vecf{b}}}
+&& \text{(@cor-condition-number-norms)}
+\ea
+$$ {#eq-relative-change-proof}
+
+:::

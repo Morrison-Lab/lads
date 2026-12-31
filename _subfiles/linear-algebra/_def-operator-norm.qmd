@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#def-operator-norm}
+#### Operator norm (spectral norm, $2$-norm of a matrix)
+
+Let $\matr{A}$ be an $n \times p$ [matrix](#def-matrix) with [real](@mcs:def-real-numbers) entries.
+The **operator norm** of $\matr{A}$
+(also the **spectral norm** or the **$2$-norm** of $\matr{A}$)
+[@wikipedia_operator_norm]
+is the largest [ratio](@mds:def-ratio) of the [length](#def-euclidean-norm) of $\matr{A}\vx$ to the length of $\vx$,
+over the nonzero [vectors](#def-column-vector) $\vx \in \reals^p$:
+
+$$
+\norm{\matr{A}}_2 \eqdef \max_{\vx \neq \vzero} \frac{\norm{\matr{A}\vx}}{\norm{\vx}}.
+$$ {#eq-operator-norm}
+
+A largest ratio always exists:
+a later result, @thm-operator-norm-svd, proves it. <!-- check-forward-crossrefs: allow: the sentence says that the result comes later -->
+
+:::

@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-smallest-stretch}
+#### The smallest ratio of lengths is the smallest singular value, for a matrix with at least as many rows as columns
+
+Let $\matr{A}$ be an $n \times p$ [matrix](#def-matrix) with [real](@mcs:def-real-numbers) entries
+and at least as many [rows](#def-matrix-row) as [columns](#def-matrix-column) ($n \ge p$).
+Let $\singval_p$ be the smallest of its $p$ [singular values](#def-singular-values),
+with zeros counted (@rem-svd-zero-singular-values).
+The smallest [ratio](@mds:def-ratio) of the [length](#def-euclidean-norm) of $\matr{A}\vx$ to the length of $\vx$ is $\singval_p$:
+
+$$
+\min_{\vx \neq \vzero} \frac{\norm{\matr{A}\vx}}{\norm{\vx}} = \singval_p.
+$$ {#eq-smallest-stretch}
+
+:::
+
+::: proof
+
+Take a [singular value decomposition](#def-svd) $\matr{A} = \matr{U}\matr{D}\tp{\matr{V}}$,
+a nonzero [vector](#def-column-vector) $\vx \in \reals^p$,
+and let $\vecf{y} = \tprod{\matr{V}}{\vx}$,
+as in the proof of @thm-operator-norm-svd.
+With zeros counted, the first $p$ entries of $\matr{D}\vecf{y}$ are $\singval_1 y_1, \ldots, \singval_p y_p$,
+and its other entries are zeros.
+Then
+
+$$
+\ba
+\normsq{\matr{A}\vx}
+&= \sumto{i}{p} \singval_i^2 y_i^2
+&& \text{(entries of } \matr{D}\vecf{y} \text{)}
+\\
+&\ge \singval_p^2 \sumto{i}{p} y_i^2
+&& \text{(} \singval_i \ge \singval_p \text{)}
+\\
+&= \singval_p^2 \normsq{\vx}
+&& \text{(} \tp{\matr{V}} \text{ keeps lengths)}
+\ea
+$$ {#eq-smallest-stretch-proof}
+
+So no [ratio](@mds:def-ratio) is smaller than $\singval_p$.
+The last [column of $\matr{V}$](#def-matrix-column), $\vecf{v}_p$, reaches $\singval_p$.
+For $\vx = \vecf{v}_p$, the vector $\vecf{y}$ has last entry $1$ and every other entry $0$,
+so the first line of @eq-smallest-stretch-proof is $\singval_p^2$.
+
+:::
