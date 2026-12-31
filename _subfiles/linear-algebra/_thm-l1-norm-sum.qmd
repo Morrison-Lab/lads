@@ -14,8 +14,17 @@ $$ {#eq-l1-norm-sum}
 
 ::: proof
 
-@def-vector-p-norm with $k = 1$ has two powers,
-and both are $1$.
-A power of $1$ changes nothing.
+@def-vector-p-norm with $k = 1$ gives
+
+$$
+\ba
+\norm{\vx}_1
+&= \paren{\sumip \abs{x_i}^1}^{1/1}
+&& \text{(definition)}
+\\
+&= \sumip \abs{x_i}
+&& \text{(powers of } 1 \text{)}
+\ea
+$$ {#eq-l1-norm-sum-proof}
 
 :::

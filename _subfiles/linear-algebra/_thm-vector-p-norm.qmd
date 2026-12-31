@@ -20,7 +20,8 @@ Let $\vx$ and $\vy$ be [vectors](linear-algebra-vectors.qmd#def-column-vector) i
 and let $c$ be a [real number](@mcs:def-real-numbers).
 
 - *[Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness).*
-  No term $\abs{x_i}^k$ is negative, so $\norm{\vx}_k$ is not negative.
+  No term $\abs{x_i}^k$ is negative,
+  so $\norm{\vx}_k$ is not negative.
   The [sum](@mds:def-summation) of the terms is $0$ exactly when every term is $0$,
   and every term is $0$ exactly when $\vx = \vzero$.
 - *[Absolute homogeneity](#def-norm-absolute-homogeneity).*
@@ -42,7 +43,8 @@ and let $c$ be a [real number](@mcs:def-real-numbers).
 - *[Triangle inequality](#def-norm-subadditivity).*
   If $\vx = \vzero$ or $\vy = \vzero$,
   the two sides are equal.
-  Otherwise, let $a = \norm{\vx}_k$ and $b = \norm{\vy}_k$, which are both positive.
+  Otherwise, let $a = \norm{\vx}_k$ and $b = \norm{\vy}_k$.
+  Both numbers are positive.
   Scale the two vectors, and name the share of $a$ in $a + b$:
 
   $$
@@ -56,7 +58,7 @@ and let $c$ be a [real number](@mcs:def-real-numbers).
   $$ {#eq-vector-p-norm-scaled}
 
   By absolute homogeneity, $\vecf{u}$ and $\vecf{v}$ both have [norm](#def-vector-p-norm) $1$.
-  Dividing $\vx + \vy$ by $a + b$ gives a [weighted average](#def-weighted-average) of $\vecf{u}$ and $\vecf{v}$:
+  Dividing $\vx + \vy$ by $a + b$ gives a [weighted average](linear-algebra-vectors.qmd#def-weighted-average) of $\vecf{u}$ and $\vecf{v}$:
 
   $$
   \frac{\vx + \vy}{a + b} = \lambda\,\vecf{u} + (1 - \lambda)\,\vecf{v}

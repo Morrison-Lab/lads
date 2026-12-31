@@ -18,8 +18,10 @@ If $\vx = \vzero$,
 every [norm](#def-norm) of $\vx$ is $0$.
 
 Otherwise, let $M = \norm{\vx}_\infty$.
-It is positive, and some entry $x_j$ has [absolute value](@mds:def-absolute-value) $M$.
-Every term of $\sumip \abs{x_i}^k$ is at most $M^k$, and term $j$ equals $M^k$.
+It is positive,
+and some entry $x_j$ has [absolute value](@mds:def-absolute-value) $M$.
+Every term of $\sumip \abs{x_i}^k$ is at most $M^k$,
+and term $j$ equals $M^k$.
 So the [sum](@mds:def-summation) has a lower and an upper bound:
 
 $$

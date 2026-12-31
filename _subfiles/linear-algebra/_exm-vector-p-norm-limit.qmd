@@ -3,40 +3,46 @@
 :::{#exm-vector-p-norm-limit}
 #### The $\lpnorm{k}$ norm approaches the infinity norm as $k$ grows
 
+```{r}
+#| label: vector-p-norm-limit-data
+#| include: false
+lk_norm <- function(x, k) sum(abs(x)^k)^(1 / k)
+
+x <- c(3, -4)
+exponents <- seq(1, 12, by = 0.1)
+norm_of_x <- sapply(exponents, function(k) lk_norm(x, k))
+largest_entry <- max(abs(x))
+x_norms <- sapply(c(1, 2, 4, 8), function(k) lk_norm(x, k))
+stopifnot(diff(norm_of_x) < 0)
+```
+
 Take the [vector](linear-algebra-vectors.qmd#def-column-vector) $\vx = (3, -4)$ in $\reals^2$.
-Its [infinity norm](#def-infinity-norm) is $4$.
+Its [infinity norm](#def-infinity-norm) is $`r largest_entry`$.
 @fig-vector-p-norm-limit draws $\norm{\vx}_k$ for the exponents $k$ from $1$ to $12$.
-It falls from $7$ toward $4$,
+It falls from $`r x_norms[1]`$ toward $`r largest_entry`$,
 as @thm-vector-p-norm-limit says.
 
 ```{r}
 #| label: fig-vector-p-norm-limit
 #| code-fold: true
 #| fig-height: 3.6
-#| fig-cap: >-
-#|   The norm of $(3, -4)$ with exponent $k$ (solid)
-#|   and its infinity norm, 4 (dashed).
-#| fig-alt: >-
-#|   A curve that falls as the exponent grows from 1 to 12.
-#|   It is 7 at exponent 1, 5 at exponent 2 and about 4.28 at exponent 4.
-#|   From exponent 8 on it is within 0.05 of a dashed horizontal line at 4.
-lk_norm <- function(x, k) sum(abs(x)^k)^(1 / k)
-
-x <- c(3, -4)
-exponents <- seq(1, 12, by = 0.1)
-norm_of_x <- sapply(exponents, function(k) lk_norm(x, k))
-stopifnot(
-  all.equal(lk_norm(x, 1), 7),
-  all.equal(lk_norm(x, 2), 5),
-  round(lk_norm(x, 4), 2) == 4.28,
-  lk_norm(x, 8) - 4 < 0.05,
-  diff(norm_of_x) < 0
-)
-
+#| fig-cap: !expr |-
+#|   paste0(
+#|     "The norm of $(3, -4)$ with exponent $k$ (solid) ",
+#|     "and its infinity norm, ", largest_entry, " (dashed)."
+#|   )
+#| fig-alt: !expr |-
+#|   paste0(
+#|     "A curve that falls as the exponent grows from 1 to 12. It is ",
+#|     x_norms[1], " at exponent 1, ", x_norms[2], " at exponent 2, about ",
+#|     round(x_norms[3], 2), " at exponent 4, and about ",
+#|     round(x_norms[4], 2), " at exponent 8. ",
+#|     "A dashed horizontal line is at ", largest_entry, "."
+#|   )
 tibble::tibble(exponents, norm_of_x) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = exponents, y = norm_of_x) +
-  ggplot2::geom_hline(yintercept = 4, linetype = "dashed") +
+  ggplot2::geom_hline(yintercept = largest_entry, linetype = "dashed") +
   ggplot2::geom_line(linewidth = 0.8) +
   ggplot2::expand_limits(y = 0) +
   ggplot2::labs(x = "exponent k", y = "norm of the vector")
