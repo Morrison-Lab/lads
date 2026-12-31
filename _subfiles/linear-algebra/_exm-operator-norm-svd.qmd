@@ -1,0 +1,79 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-operator-norm-svd}
+#### The operator norm of a $3 \times 2$ matrix from its singular values
+
+The [matrix](#def-matrix) in @exm-svd has [singular values](#def-singular-values) $2$ and $\sqrt{2}$,
+so by @thm-operator-norm-svd its [operator norm](#def-operator-norm) is $2$.
+The first [column of $\matr{V}$](#def-matrix-column) there is $\vecf{v}_1 = \frac{1}{\sqrt{2}} (1, 1)$,
+a [vector](#def-column-vector) of [length](#def-euclidean-norm) $1$.
+[Multiplying](#def-matvec-mult) it by $\matr{A}$ gives a vector of length $2$:
+
+$$
+\ba
+\norm{\matr{A}\vecf{v}_1}
+&= \frac{1}{\sqrt{2}} \norm{(1 + 1, 1 - 1, 1 + 1)}
+&& \text{(multiply)}
+\\
+&= \frac{1}{\sqrt{2}} \sqrt{2^2 + 0^2 + 2^2}
+&& \text{(length)}
+\\
+&= \frac{\sqrt{8}}{\sqrt{2}}
+&& \text{(add)}
+\\
+&= 2
+&& \text{(divide)}
+\ea
+$$ {#eq-operator-norm-svd-example}
+
+@fig-operator-norm-svd draws the length of $\matr{A}\vx$ for the [unit vector](#def-unit-vector) $\vx$ in each direction.
+Its highest value is the larger singular value,
+and its lowest value is the smaller one.
+The horizontal axis marks every $45°$,
+because these two values are at $45°$ and $135°$.
+
+```{r}
+#| label: fig-operator-norm-svd
+#| code-fold: true
+#| fig-height: 3.6
+#| fig-cap: >-
+#|   Length of $\mathbf{A}x$ for the unit vector $x$ at each angle,
+#|   for the $3 \times 2$ matrix.
+#|   The dashed lines mark its two singular values.
+#| fig-alt: >-
+#|   A smooth curve against the angle of the vector, from 0 to 180 degrees.
+#|   It starts at about 1.7, rises to its highest value, 2, at 45 degrees,
+#|   falls to its lowest value, about 1.4, at 135 degrees,
+#|   and rises again to about 1.7.
+#|   Dashed horizontal lines at 2 and at 1.4 touch the curve
+#|   at its highest and lowest points.
+a_tall <- matrix(c(1, 1, 1, 1, -1, 1), nrow = 3)
+degrees <- seq(0, 180, by = 1)
+theta <- degrees * pi / 180
+images <- a_tall %*% rbind(cos(theta), sin(theta))
+tall_length <- sqrt(colSums(images^2))
+tall_singular <- svd(a_tall)$d
+stopifnot(
+  which.max(tall_length) == which(degrees == 45),
+  which.min(tall_length) == which(degrees == 135),
+  all.equal(range(tall_length), rev(tall_singular)),
+  all.equal(tall_singular, c(2, sqrt(2)))
+)
+
+tibble::tibble(degrees, tall_length) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = degrees, y = tall_length) +
+  ggplot2::geom_hline(
+    yintercept = tall_singular,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::scale_x_continuous(breaks = seq(0, 180, by = 45)) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "angle of the vector (degrees)",
+    y = "length of its image"
+  )
+```
+
+:::

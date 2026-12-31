@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#cor-operator-norm-inverse}
+#### The operator norm of the inverse is one over the smallest singular value
+
+Let $\matr{A}$ be a $p \times p$ [invertible matrix](#def-invertible-matrix) with [real](@mcs:def-real-numbers) entries,
+and let $\singval_p$ be its smallest [singular value](#def-singular-values).
+The [operator norm](#def-operator-norm) of the [inverse](#def-matrix-inverse) is one over that singular value:
+
+$$
+\norm{\inv{\matr{A}}}_2 = \frac{1}{\singval_p}.
+$$ {#eq-operator-norm-inverse}
+
+:::
+
+::: proof
+
+Because $\matr{A}$ is [invertible](#def-invertible-matrix), it sends no nonzero [vector](#def-column-vector) to $\vzero$.
+So the smallest [ratio](@mds:def-ratio) in @thm-smallest-stretch is positive,
+and that ratio is $\singval_p$.
+
+Every nonzero vector $\vecf{b} \in \reals^p$ is $\matr{A}\vx$ for one nonzero $\vx$,
+namely $\vx = \inv{\matr{A}}\vecf{b}$.
+Then
+
+$$
+\ba
+\norm{\inv{\matr{A}}}_2
+&= \max_{\vecf{b} \neq \vzero} \frac{\norm{\inv{\matr{A}}\vecf{b}}}{\norm{\vecf{b}}}
+&& \text{(definition)}
+\\
+&= \max_{\vx \neq \vzero} \frac{\norm{\vx}}{\norm{\matr{A}\vx}}
+&& \text{(substitute)}
+\\
+&= \frac{1}{\singval_p}
+&& \text{(@thm-smallest-stretch)}
+\ea
+$$ {#eq-operator-norm-inverse-proof}
+
+The last step holds
+because the largest value of a ratio is one over the smallest value of the ratio turned upside down.
+
+:::

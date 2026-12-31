@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#rem-avoid-normal-equations}
+#### R's `lm()` does not solve the normal equations
+
+@thm-condition-number-gram says that forming $\stprod{\matr{X}}$ [squares](@mds:def-square) the [condition number](#def-matrix-condition-number).
+In @exm-rounding-normal-equations, $\matr{X}$ itself has a condition number of about $`r round(sqrt(condition) / 1e6, 1)` \times 10^6$.
+R's `lm()` works with a factorization of $\matr{X}$ and never forms $\stprod{\matr{X}}$,
+so it loses fewer digits.
+
+:::

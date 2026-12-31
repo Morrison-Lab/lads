@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#rem-other-operator-norms}
+#### Other vector norms give other operator norms
+
+@def-operator-norm measures both $\vx$ and $\matr{A}\vx$ with the [Euclidean norm](#def-euclidean-norm).
+Another [norm](#def-norm) in both places,
+such as the [$\ell_1$ norm](#def-vector-p-norm) or the [infinity norm](#def-infinity-norm),
+gives another [operator norm](#def-operator-norm) of the same [matrix](#def-matrix)
+[@wikipedia_operator_norm].
+
+:::

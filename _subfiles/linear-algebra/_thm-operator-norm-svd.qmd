@@ -1,0 +1,65 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-operator-norm-svd}
+#### The operator norm of a matrix is its largest singular value
+
+Let $\matr{A}$ be an $n \times p$ [matrix](#def-matrix) with [real](@mcs:def-real-numbers) entries,
+and let $\singval_1$ be its largest [singular value](#def-singular-values),
+with zeros counted (@rem-svd-zero-singular-values).
+Then the [operator norm](#def-operator-norm) of $\matr{A}$ is $\singval_1$:
+
+$$
+\norm{\matr{A}}_2 = \singval_1.
+$$ {#eq-operator-norm-svd}
+
+:::
+
+::: proof
+
+Let $r$ be the [rank](#def-rank) of $\matr{A}$.
+If the rank is $0$,
+then every entry of $\matr{A}$ is $0$.
+Every [ratio](@mds:def-ratio) in @eq-operator-norm is then $0$,
+and so is every [singular value](#def-singular-values).
+
+Now suppose that the rank is at least $1$.
+Take a [singular value decomposition](#def-svd) $\matr{A} = \matr{U}\matr{D}\tp{\matr{V}}$,
+a nonzero [vector](#def-column-vector) $\vx \in \reals^p$,
+and let $\vecf{y} = \tprod{\matr{V}}{\vx}$.
+The [matrices](#def-matrix) $\matr{U}$ and $\tp{\matr{V}}$ are [orthogonal](#def-orthogonal-matrix),
+so by @thm-orthogonal-norm they keep every [length](#def-euclidean-norm).
+In particular, $\norm{\vecf{y}} = \norm{\vx}$.
+Then
+
+$$
+\ba
+\normsq{\matr{A}\vx}
+&= \normsq{\matr{U}\matr{D}\vecf{y}}
+&& \text{(substitute)}
+\\
+&= \normsq{\matr{D}\vecf{y}}
+&& \text{(} \matr{U} \text{ keeps lengths)}
+\\
+&= \sumto{i}{r} \singval_i^2 y_i^2
+&& \text{(entries of } \matr{D} \text{)}
+\\
+&\le \singval_1^2 \sumto{i}{r} y_i^2
+&& \text{(} \singval_i \le \singval_1 \text{)}
+\\
+&\le \singval_1^2 \normsq{\vecf{y}}
+&& \text{(} r \le p \text{)}
+\\
+&= \singval_1^2 \normsq{\vx}
+&& \text{(} \tp{\matr{V}} \text{ keeps lengths)}
+\ea
+$$ {#eq-operator-norm-proof}
+
+So no ratio $\norm{\matr{A}\vx} / \norm{\vx}$ is larger than $\singval_1$.
+
+The first [column of $\matr{V}$](#def-matrix-column), $\vecf{v}_1$, reaches $\singval_1$.
+For $\vx = \vecf{v}_1$, the vector $\vecf{y}$ has first entry $1$ and every other entry $0$.
+The third line of @eq-operator-norm-proof is then $\singval_1^2$.
+The [length](#def-euclidean-norm) of $\vecf{v}_1$ is $1$,
+so its ratio is $\singval_1$, the largest one.
+
+:::

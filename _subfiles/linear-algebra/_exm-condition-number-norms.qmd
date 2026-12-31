@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-condition-number-norms}
+#### A condition number from two operator norms
+
+<!-- no-figure: the figure of the operator norm example shows both ratios -->
+
+For $\matr{A} = \sbmat{ 2 & 1 \\ 1 & 2 }$,
+@exm-operator-norm gives $\norm{\matr{A}}_2 = 3$ and @exm-operator-norm-inverse gives $\norm{\inv{\matr{A}}}_2 = 1$.
+By @cor-condition-number-norms, the [condition number](#def-matrix-condition-number) is their product:
+
+$$
+\ba
+\condnum(\matr{A})
+&= 3 \cd 1
+\\
+&= 3.
+\ea
+$$
+
+@exm-condition-number finds the same number from the [eigenvalues](#def-eigenvalue).
+
+:::

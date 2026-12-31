@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#cor-operator-norm-bound}
+#### The length of a matrix-vector product is at most the operator norm times the length of the vector
+
+Let $\matr{A}$ be an $n \times p$ [matrix](#def-matrix) with [real](@mcs:def-real-numbers) entries, and let $\vx \in \reals^p$.
+The [length](#def-euclidean-norm) of $\matr{A}\vx$ is at most the [operator norm](#def-operator-norm) of $\matr{A}$ times the length of $\vx$:
+
+$$
+\norm{\matr{A}\vx} \le \norm{\matr{A}}_2 \norm{\vx}.
+$$ {#eq-operator-norm-bound}
+
+:::
+
+::: proof
+
+If $\vx = \vzero$,
+both sides are $0$.
+Otherwise, @thm-operator-norm-svd shows that a largest [ratio](@mds:def-ratio) of $\norm{\matr{A}\vx}$ to $\norm{\vx}$ exists,
+and @eq-operator-norm gives it the name $\norm{\matr{A}}_2$.
+The ratio for this $\vx$ is no larger.
+Multiply both sides by $\norm{\vx}$.
+
+:::
