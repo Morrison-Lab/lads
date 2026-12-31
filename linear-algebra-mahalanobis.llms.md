@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 06:08:23 (PST)
+Last modified: 2026-12-31 07:01:25 (PST)
 
 # 1 Matrix-induced inner products
 
@@ -690,7 +690,7 @@ Last modified: 2026-12-31 06:08:23 (PST)
 > \end{aligned}
 > \tag{12}$$
 >
-> So the [Mahalanobis distance](#def-mahalanobis) is the distance induced by the norm $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_{{\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}}$, and [Theorem 8 in Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md#thm-norm-metric) applies. Its second condition, [Equation 4 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-symmetric), gives [Theorem 2](#thm-mahalanobis-symmetric) again.
+> So the [Mahalanobis distance](#def-mahalanobis) is the distance induced by the norm $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_{{\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}}$, and [Theorem 12 in Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md#thm-norm-metric) applies. Its second condition, [Equation 4 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-symmetric), gives [Theorem 2](#thm-mahalanobis-symmetric) again.
 
 > **NOTE:**
 >

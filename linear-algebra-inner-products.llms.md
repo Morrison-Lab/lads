@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-31 06:08:23 (PST)
+Last modified: 2026-12-31 07:01:25 (PST)
 
 # 1 Inner products
 
@@ -1008,37 +1018,157 @@ Last modified: 2026-12-31 06:08:23 (PST)
 
 > **NOTE:**
 >
+> **Theorem 7 (The** $\ell_{1}$ norm is the sum of the absolute values of the entries) For a [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p$, the $\ell_{1}$ norm is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the entries:
+>
+> $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}.
+> \tag{22}$$
+
+> **NOTE:**
+>
+> *Proof*. [Definition 15](#def-vector-p-norm) with $k = 1$ gives
+>
+> $$\begin{aligned}
+> \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1
+> &= \mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^1\right)\mathclose{}^{1/1}
+> && \text{(definition)}
+> \\
+> &= \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}
+> && \text{(powers of } 1 \text{)}
+> \end{aligned}
+> \tag{23}$$
+
+> **NOTE:**
+>
+> **Example 19 (The** $\ell_{1}$ norm of a vector with four entries)  
+>
+> For the [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, -2, 0, 5)$, [Theorem 7](#thm-l1-norm-sum) adds the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the entries:
+>
+> $$\begin{aligned}
+> \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1
+> &= \mathopen{}\left|1\right|\mathclose{} + \mathopen{}\left|-2\right|\mathclose{} + \mathopen{}\left|0\right|\mathclose{} + \mathopen{}\left|5\right|\mathclose{}
+> \\
+> &= 8.
+> \end{aligned}
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Theorem 8 (The** $\ell_{2}$ norm is the Euclidean norm) For a [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p$, the $\ell_{2}$ norm equals the [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm):
+>
+> $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_2 = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}.
+> \tag{25}$$
+
+> **NOTE:**
+>
+> *Proof*. [Definition 15](#def-vector-p-norm) with $k = 2$ gives
+>
+> $$\begin{aligned}
+> \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_2
+> &= \mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^2\right)\mathclose{}^{1/2}
+> && \text{(definition)}
+> \\
+> &= \sqrt{\sum_{i=1}^px_i^2}
+> && \text{(} \mathopen{}\left|x_i\right|\mathclose{}^2 = x_i^2 \text{)}
+> \\
+> &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
+> && \text{(length)}
+> \end{aligned}
+> \tag{26}$$
+
+> **NOTE:**
+>
+> **Example 20 (The** $\ell_{2}$ norm of a vector with three entries)  
+>
+> For the [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (2, -1, 2)$, the $\ell_{2}$ norm is the [length](linear-algebra-orthogonality.llms.md#def-euclidean-norm) of the vector, as [Theorem 8](#thm-l2-norm-euclidean) says:
+>
+> $$\begin{aligned}
+> \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_2
+> &= \sqrt{2^2 + (-1)^2 + 2^2}
+> && \text{(length)}
+> \\
+> &= \sqrt{9}
+> && \text{(add)}
+> \\
+> &= 3
+> && \text{(root)}
+> \end{aligned}
+> \tag{27}$$
+
+> **NOTE:**
+>
 > **Definition 16 (Infinity norm (**$\ell_\infty$ norm, maximum norm, Chebyshev norm)) For a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p$, the **infinity norm** [\[13\]](#ref-wikipedia_uniform_norm) (also the $\ell_\infty$ norm, **maximum norm**, or **Chebyshev norm**) is defined separately from the $p$-norms ([Definition 15](#def-vector-p-norm)) by
 >
 > $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty \stackrel{\text{def}}{=}\max_{1 \le i \le p} \mathopen{}\left|x_i\right|\mathclose{}.$$
 
 > **NOTE:**
 >
-> **Theorem 7 (The** $\ell_1$, $\ell_2$ and infinity norms, and the norm axioms) Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p$.
+> **Theorem 9 (The vector** $p$-norm tends to the infinity norm as its exponent grows) For every [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, the $p$-norm with exponent $k$ tends to the [infinity norm](#def-infinity-norm) as $k$ grows without bound:
 >
-> 1.  $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$, and $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_2 = \sqrt{\sum_{i=1}^px_i^2}$, which is the Euclidean norm ([Definition 2 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-euclidean-norm)).
-> 2.  $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty = \lim_{k \to \infty} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$.
-> 3.  For every real number $k \ge 1$, and for $k = \infty$, $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_k$ is a norm on $\mathbb{R}^p$ ([Definition 12](#def-norm)).
+> $$\lim_{k \to \infty} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty.
+> \tag{28}$$
 
 > **NOTE:**
 >
-> *Proof*. **Part 1.** Setting $k = 1$ in [Definition 15](#def-vector-p-norm) gives $\mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}\right)\mathclose{}^{1/1} = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$. Setting $k = 2$ gives $\mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^2\right)\mathclose{}^{1/2}$, and $\mathopen{}\left|x_i\right|\mathclose{}^2 = x_i^2$ for every real number $x_i$.
+> *Proof*. If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, every [norm](#def-norm) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $0$.
 >
-> **Part 2.** If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, every $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ is $0$, and so is $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty$. Otherwise, let $M \stackrel{\text{def}}{=}\max_i \mathopen{}\left|x_i\right|\mathclose{} > 0$, and pick $j$ with $\mathopen{}\left|x_j\right|\mathclose{} = M$. Every term of $\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k$ is at most $M^k$, and the $j$th term equals $M^k$, so
+> Otherwise, let $M = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty$. It is positive, and some entry $x_j$ has [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) $M$. Every term of $\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k$ is at most $M^k$, and term $j$ equals $M^k$. So the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) has a lower and an upper bound:
 >
-> $$M^k \le \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k \le p\,M^k.$$
+> $$\begin{aligned}
+> M^k &\le \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k
+> \\
+> \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k &\le p\,M^k
+> \end{aligned}
+> \tag{29}$$
 >
-> Taking the $1/k$ power, which preserves order on $[0, \infty)$, gives
+> Take the power $1/k$ of every side. That power keeps the order of nonnegative numbers. The results are
 >
-> $$M \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k \le p^{1/k} M.$$
+> $$\begin{aligned}
+> M &\le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k
+> \\
+> \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k &\le p^{1/k} M
+> \end{aligned}
+> \tag{30}$$
 >
-> As $k \to \infty$, $p^{1/k} = {\operatorname{exp}\mathopen{}\left\{\frac{\ln p}{k}\right\}\mathclose{}} \to 1$, so $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ is squeezed between $M$ and a quantity that tends to $M$. Thus $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k \to M = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty$.
+> As $k$ grows, $p^{1/k} = {\operatorname{exp}\mathopen{}\left\{\frac{\ln p}{k}\right\}\mathclose{}}$ tends to $1$, so the upper bound tends to $M$. The norm lies between $M$ and that bound, so it tends to $M$ too.
+
+> **NOTE:**
 >
-> **Part 3, finite** $k$.
+> **Example 21 (The** $\ell_{k}$ norm approaches the infinity norm as $k$ grows) Take the [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4)$ in $\mathbb{R}^2$. Its [infinity norm](#def-infinity-norm) is $4$. [Figure 2](#fig-vector-p-norm-limit) draws $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ for the exponents $k$ from $1$ to $12$. It falls from $7$ toward $4$, as [Theorem 9](#thm-vector-p-norm-limit) says.
 >
-> - *[Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness).* Each term $\mathopen{}\left|x_i\right|\mathclose{}^k$ is at least $0$, so $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k \ge 0$. The sum $\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k$ is $0$ exactly when every term is $0$, that is, when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> Show code
 >
-> - *[Absolute homogeneity](#def-norm-absolute-homogeneity).* For a number $c$,
+> ``` downlit
+> tibble::tibble(exponents, norm_of_x) |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = exponents, y = norm_of_x) +
+>   ggplot2::geom_hline(yintercept = largest_entry, linetype = "dashed") +
+>   ggplot2::geom_line(linewidth = 0.8) +
+>   ggplot2::expand_limits(y = 0) +
+>   ggplot2::labs(x = "exponent k", y = "norm of the vector")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A curve that falls as the exponent grows from 1 to 12. It is 7 at exponent 1, 5 at exponent 2, about 4.28 at exponent 4, and about 4.05 at exponent 8. A dashed horizontal line is at 4.](linear-algebra-inner-products_files/figure-html/fig-vector-p-norm-limit-1.png)](linear-algebra-inner-products_files/figure-html/fig-vector-p-norm-limit-1.png "Figure 2: The norm of (3, -4) with exponent k (solid) and its infinity norm, 4 (dashed).")
+> >
+> > Figure 2: The norm of $(3, -4)$ with exponent $k$ (solid) and its infinity norm, 4 (dashed).
+
+> **NOTE:**
+>
+> **Theorem 10 (Every vector** $p$-norm is a norm) For every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) exponent $k$ that is at least $1$, the [vector](#def-vector-p-norm) $p$-norm
+>
+> $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k = \mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k\right)\mathclose{}^{1/k}
+> \tag{31}$$
+>
+> is a [norm](#def-norm) on $\mathbb{R}^p$.
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be [vectors](linear-algebra-vectors.llms.md#def-column-vector) in $\mathbb{R}^p$, and let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+>
+> - *[Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness).* No term $\mathopen{}\left|x_i\right|\mathclose{}^k$ is negative, so $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ is not negative. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the terms is $0$ exactly when every term is $0$, and every term is $0$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+>
+> - *[Absolute homogeneity](#def-norm-absolute-homogeneity).*
 >
 >   $$\begin{aligned}
 >   \mathopen{}\left\lVert c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k
@@ -1046,74 +1176,135 @@ Last modified: 2026-12-31 06:08:23 (PST)
 >   && \text{(definition)}
 >   \\
 >   &= \mathopen{}\left(\mathopen{}\left|c\right|\mathclose{}^k \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k\right)\mathclose{}^{1/k}
->   && \text{(} \mathopen{}\left|c\,x_i\right|\mathclose{} = \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left|x_i\right|\mathclose{} \text{, and factor out } \mathopen{}\left|c\right|\mathclose{}^k \text{)}
+>   && \text{(factor)}
 >   \\
->   &= \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k.
->   && \text{(take the } 1/k \text{ power of each factor)}
->   \end{aligned}$$
+>   &= \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k
+>   && \text{(power } 1/k \text{)}
+>   \end{aligned}
+>   \tag{32}$$
 >
-> - *[Triangle inequality](#def-norm-subadditivity).* Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$. If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ or $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, both sides of $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_k \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_k$ are equal. Otherwise, let $a \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k > 0$, $b \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_k > 0$, $\lambda \stackrel{\text{def}}{=}\frac{a}{a + b}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}/ a$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}/ b$. By absolute homogeneity, $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}_k = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}_k = 1$, and
->
->   $$\frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}{a + b} = \lambda\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + (1 - \lambda)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}.$$
->
->   The function $s \mapsto s^k$ is non-decreasing and convex on $[0, \infty)$ (its second derivative $k (k - 1) s^{k - 2}$ is nonnegative). So for each coordinate $i$,
+> - *[Triangle inequality](#def-norm-subadditivity).* If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ or $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the two sides are equal. Otherwise, let $a = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ and $b = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_k$. Both numbers are positive. Scale the two vectors, and name the share of $a$ in $a + b$:
 >
 >   $$\begin{aligned}
->   \mathopen{}\left|\lambda u_i + (1 - \lambda) v_i\right|\mathclose{}^k
->   &\le \mathopen{}\left(\lambda \mathopen{}\left|u_i\right|\mathclose{} + (1 - \lambda) \mathopen{}\left|v_i\right|\mathclose{}\right)\mathclose{}^k
->   && \text{(triangle inequality for numbers; } s^k \text{ is non-decreasing)}
+>   \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} &\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}/ a
 >   \\
->   &\le \lambda \mathopen{}\left|u_i\right|\mathclose{}^k + (1 - \lambda) \mathopen{}\left|v_i\right|\mathclose{}^k.
->   && \text{(} s^k \text{ is convex)}
->   \end{aligned}$$
+>   \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} &\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}/ b
+>   \\
+>   \lambda &\stackrel{\text{def}}{=}\frac{a}{a + b}
+>   \end{aligned}
+>   \tag{33}$$
 >
->   Summing over $i$, and using $\sum_{i=1}^p\mathopen{}\left|u_i\right|\mathclose{}^k = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}_k^k = 1$ and likewise for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$,
+>   By absolute homogeneity, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ both have [norm](#def-vector-p-norm) $1$. Dividing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by $a + b$ gives a [weighted average](linear-algebra-vectors.llms.md#def-weighted-average) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$:
 >
->   $$\mathopen{}\left\lVert\lambda\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + (1 - \lambda)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}_k^k \le \lambda + (1 - \lambda) = 1.$$
+>   $$\frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}{a + b} = \lambda\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + (1 - \lambda)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+>   \tag{34}$$
 >
->   So $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_k / (a + b) \le 1$ by absolute homogeneity, that is, $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_k \le a + b$.
+>   On the nonnegative numbers, the power function $s \mapsto s^k$ never falls, and its [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) never lies above a [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord), because its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $k (k - 1) s^{k - 2}$ is not negative at any positive $s$. So for each entry $i$,
 >
-> **Part 3,** $k = \infty$. Every $\mathopen{}\left|x_i\right|\mathclose{}$ is at least $0$, and the largest of them is $0$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. For a number $c$, $\max_i \mathopen{}\left|c\,x_i\right|\mathclose{} = \mathopen{}\left|c\right|\mathclose{} \max_i \mathopen{}\left|x_i\right|\mathclose{}$. For each $i$,
+>   $$\begin{aligned}
+>   &\mathopen{}\left|\lambda u_i + (1 - \lambda) v_i\right|\mathclose{}^k
+>   \\
+>   &\quad\le \mathopen{}\left(\lambda \mathopen{}\left|u_i\right|\mathclose{} + (1 - \lambda) \mathopen{}\left|v_i\right|\mathclose{}\right)\mathclose{}^k
+>   && \text{(never falls)}
+>   \\
+>   &\quad\le \lambda \mathopen{}\left|u_i\right|\mathclose{}^k + (1 - \lambda) \mathopen{}\left|v_i\right|\mathclose{}^k
+>   && \text{(chord)}
+>   \end{aligned}
+>   \tag{35}$$
 >
-> $$\begin{aligned}
-> \mathopen{}\left|x_i + y_i\right|\mathclose{}
-> &\le \mathopen{}\left|x_i\right|\mathclose{} + \mathopen{}\left|y_i\right|\mathclose{}
-> && \text{(triangle inequality for numbers)}
-> \\
-> &\le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty,
-> && \text{(each is at most the maximum)}
-> \end{aligned}$$
+>   Add these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) over $i$. The numbers $\mathopen{}\left|u_i\right|\mathclose{}^k$ add to $1$, because $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ has norm $1$. The numbers $\mathopen{}\left|v_i\right|\mathclose{}^k$ add to $1$ for the same reason, so
 >
-> and taking the maximum over $i$ on the left gives $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty$.
+>   $$\begin{aligned}
+>   \mathopen{}\left\lVert\lambda\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + (1 - \lambda)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}_k^k
+>   &\le \lambda + (1 - \lambda)
+>   \\
+>   &= 1
+>   \end{aligned}
+>   \tag{36}$$
+>
+>   The left side of [Equation 34](#eq-vector-p-norm-average) therefore has norm at most $1$. Multiply by $a + b$, using absolute homogeneity:
+>
+>   $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_k \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_k
+>   \tag{37}$$
 
 > **NOTE:**
 >
-> **Example 19 (The** $\ell_k$ norm approaches the maximum norm as $k$ grows) Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (-1, 5)$ in $\mathbb{R}^2$. The code computes $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ for several values of $k$, including $k = \infty$ as the maximum, and checks the triangle inequality for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ at each of them.
+> **Example 22 (The triangle inequality for several exponents)** Take the [vectors](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (-1, 5)$ in $\mathbb{R}^2$. Their [sum](linear-algebra-vectors.llms.md#def-vector-addition) is $(2, 1)$. [Figure 3](#fig-vector-p-norm-triangle) draws both sides of the [triangle inequality](#def-norm-subadditivity) for the exponents $k$ from $1$ to $12$. The [norm](#def-vector-p-norm) of the sum is the lower curve at every one of them, as [Theorem 10](#thm-vector-p-norm) says.
+>
+> Show code
 >
 > ``` downlit
-> lk_norm <- function(x, k) {
->   if (is.infinite(k)) max(abs(x)) else sum(abs(x)^k)^(1 / k)
-> }
->
-> x <- c(3, -4)
-> y <- c(-1, 5)
-> ks <- c(1, 2, 4, 8, 16, 32, 64, Inf)
-> norms <- sapply(ks, function(k) lk_norm(x, k))
-> triangle <- sapply(
->   ks,
->   function(k) lk_norm(x + y, k) <= lk_norm(x, k) + lk_norm(y, k)
-> )
-> data.frame(k = ks, norm = norms, triangle_holds = triangle)
+> tibble::tibble(
+>   exponent = rep(exponents, 2),
+>   value = c(norm_of_sum, sum_of_norms),
+>   side = rep(
+>     c("norm of the sum", "sum of the norms"),
+>     each = length(exponents)
+>   )
+> ) |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = exponent, y = value, linetype = side) +
+>   ggplot2::geom_line(linewidth = 0.8) +
+>   ggplot2::expand_limits(y = 0) +
+>   ggplot2::labs(x = "exponent k", y = "value", linetype = NULL) +
+>   ggplot2::theme(legend.position = "bottom")
 > ```
 >
-> By part 1 of [Theorem 7](#thm-vector-p-norm), the $\ell_1$ norm 7 equals $\mathopen{}\left|3\right|\mathclose{} + \mathopen{}\left|-4\right|\mathclose{} = 7$, and the $\ell_2$ norm 5 equals $\sqrt{3^2 + (-4)^2} = 5$. By part 2, the norms approach the maximum norm 4: at $k = 64$ the $\ell_k$ norm is within 0.00000000063 of it. By part 3, the triangle inequality holds at all 8 of the 8 values of $k$.
+> > **NOTE:**
+> >
+> > [![Two curves that fall as the exponent grows from 1 to 12. The dashed curve, the sum of the two norms, falls from 13 to about 9. The solid curve, the norm of the sum, falls from 3 to about 2. It is far below the dashed curve everywhere.](linear-algebra-inner-products_files/figure-html/fig-vector-p-norm-triangle-1.png)](linear-algebra-inner-products_files/figure-html/fig-vector-p-norm-triangle-1.png "Figure 3: The norm of the sum of (3, -4) and (-1, 5) (solid) and the sum of their norms (dashed), for each exponent k.")
+> >
+> > Figure 3: The norm of the sum of $(3, -4)$ and $(-1, 5)$ (solid) and the sum of their norms (dashed), for each exponent $k$.
 
 > **NOTE:**
 >
-> **Theorem 8 (The distance induced by a norm is a metric)** Let $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}$ be a [norm](#def-norm) on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$. The function $d : V \times V \to \mathbb{R}$ given by
+> **Theorem 11 (The infinity norm is a norm)** The [infinity norm](#def-infinity-norm)
+>
+> $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty = \max_i \mathopen{}\left|x_i\right|\mathclose{}
+> \tag{38}$$
+>
+> is a [norm](#def-norm) on $\mathbb{R}^p$.
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be [vectors](linear-algebra-vectors.llms.md#def-column-vector) in $\mathbb{R}^p$, and let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+>
+> - *[Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness).* No $\mathopen{}\left|x_i\right|\mathclose{}$ is negative. The largest of them is $0$ exactly when every entry is $0$.
+>
+> - *[Absolute homogeneity](#def-norm-absolute-homogeneity).* The entries of $c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ have [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) $\mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left|x_i\right|\mathclose{}$, and the largest of these numbers is $\mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty$.
+>
+> - *[Triangle inequality](#def-norm-subadditivity).* For each entry $i$,
+>
+>   $$\begin{aligned}
+>   \mathopen{}\left|x_i + y_i\right|\mathclose{}
+>   &\le \mathopen{}\left|x_i\right|\mathclose{} + \mathopen{}\left|y_i\right|\mathclose{}
+>   && \text{(numbers)}
+>   \\
+>   &\le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty
+>   && \text{(largest)}
+>   \end{aligned}
+>   \tag{39}$$
+>
+>   The bound holds for every entry, so it holds for the largest one:
+>
+>   $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty
+>   \tag{40}$$
+
+> **NOTE:**
+>
+> **Example 23 (The triangle inequality for the infinity norm)**  
+>
+> Take the [vectors](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (-1, 5)$ of [Example 22](#exm-vector-p-norm-triangle). Their [infinity norms](#def-infinity-norm) are $4$ and $5$, and the infinity norm of their [sum](linear-algebra-vectors.llms.md#def-vector-addition) $(2, 1)$ is $2$. The [triangle inequality](#def-norm-subadditivity) of [Theorem 11](#thm-infinity-norm-is-norm) holds:
+>
+> $$2 \le 4 + 5
+> \tag{41}$$
+
+> **NOTE:**
+>
+> **Theorem 12 (The distance induced by a norm is a metric)** Let $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}$ be a [norm](#def-norm) on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$. The function $d : V \times V \to \mathbb{R}$ given by
 >
 > $$d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}
-> \tag{22}$$
+> \tag{42}$$
 >
 > is a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric) on $V$.
 
@@ -1128,7 +1319,7 @@ Last modified: 2026-12-31 06:08:23 (PST)
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~22}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~42}}\text{)}
 > \\
 > &= \mathopen{}\left\lVert(-1)(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\right\rVert\mathclose{}
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (-1)(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \text{)}
@@ -1137,16 +1328,16 @@ Last modified: 2026-12-31 06:08:23 (PST)
 > && \text{(absolute homogeneity)}
 > \\
 > &= d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
-> && \text{(} \mathopen{}\left|-1\right|\mathclose{} = 1 \text{, and }\href{#eq-norm-metric}{\text{Equation~22}}\text{)}
+> && \text{(} \mathopen{}\left|-1\right|\mathclose{} = 1 \text{, and }\href{#eq-norm-metric}{\text{Equation~42}}\text{)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{43}$$
 >
 > [Subadditivity](#def-norm-subadditivity) gives [Equation 5 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle):
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
 > &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~22}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~42}}\text{)}
 > \\
 > &= \mathopen{}\left\lVert(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\right\rVert\mathclose{}
 > && \text{(add and subtract } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{)}
@@ -1155,29 +1346,29 @@ Last modified: 2026-12-31 06:08:23 (PST)
 > && \text{(subadditivity)}
 > \\
 > &= d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}).
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~22}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~42}}\text{)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{44}$$
 
 > **NOTE:**
 >
-> **Example 20 (The distance induced by the** $\ell_{1}$ norm) The $\ell_{1}$ norm $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$ is a [norm](#def-norm) on $\mathbb{R}^p$, by part 3 of [Theorem 7](#thm-vector-p-norm). So by [Theorem 8](#thm-norm-metric), $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_1$ is a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric) on $\mathbb{R}^p$. It adds the [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [coordinates](linear-algebra-bases.llms.md#def-coordinates), as a taxi does when it can drive only along a street grid.
+> **Example 24 (The distance induced by the** $\ell_{1}$ norm) The $\ell_{1}$ norm $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$ is a [norm](#def-norm) on $\mathbb{R}^p$, as [Theorem 10](#thm-vector-p-norm) shows. So by [Theorem 12](#thm-norm-metric), $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_1$ is a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric) on $\mathbb{R}^p$. It adds the [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [coordinates](linear-algebra-bases.llms.md#def-coordinates), as a taxi does when it can drive only along a street grid.
 >
 > Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)$ in $\mathbb{R}^2$. Then
 >
 > $$\begin{aligned}
 > d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &= \mathopen{}\left|0 - 1\right|\mathclose{} + \mathopen{}\left|0 - 0\right|\mathclose{} = 1,
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~22}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~42}}\text{)}
 > \\
 > d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &= \mathopen{}\left|1 - 1\right|\mathclose{} + \mathopen{}\left|0 - 1\right|\mathclose{} = 1,
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~22}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~42}}\text{)}
 > \\
 > d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &= \mathopen{}\left|0 - 1\right|\mathclose{} + \mathopen{}\left|0 - 1\right|\mathclose{} = 2.
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~22}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~42}}\text{)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{45}$$
 >
-> Here $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})$, so [Equation 5 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) holds with equality: going from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is no longer than going straight. The [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is $\sqrt{2}$ instead. [Figure 2](#fig-norm-metric-l1) draws the three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) and the two distances from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$.
+> Here $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})$, so [Equation 5 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) holds with equality: going from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is no longer than going straight. The [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is $\sqrt{2}$ instead. [Figure 4](#fig-norm-metric-l1) draws the three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) and the two distances from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$.
 >
 > > **NOTE:**
 > >
@@ -1228,9 +1419,9 @@ Last modified: 2026-12-31 06:08:23 (PST)
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1). A dashed path runs from x right to y and then up to z, each leg labeled 1; its total length 2 is the l1 distance from x to z. A solid diagonal from x straight to z is labeled square root of 2, about 1.41, the Euclidean distance.](linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png)](linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png "Figure 2: The \ell_{1} distance from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} (dashed path, total length 2) and the Euclidean distance (solid diagonal, length \sqrt{2}), for the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example 20.")
+> > [![Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1). A dashed path runs from x right to y and then up to z, each leg labeled 1; its total length 2 is the l1 distance from x to z. A solid diagonal from x straight to z is labeled square root of 2, about 1.41, the Euclidean distance.](linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png)](linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png "Figure 4: The \ell_{1} distance from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} (dashed path, total length 2) and the Euclidean distance (solid diagonal, length \sqrt{2}), for the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example 24.")
 > >
-> > Figure 2: The $\ell_{1}$ distance from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ (dashed path, total [length](linear-algebra-orthogonality.llms.md#def-euclidean-norm) $2$) and the [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) (solid diagonal, length $\sqrt{2}$), for the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of [Example 20](#exm-norm-metric-l1).
+> > Figure 4: The $\ell_{1}$ distance from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ (dashed path, total [length](linear-algebra-orthogonality.llms.md#def-euclidean-norm) $2$) and the [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) (solid diagonal, length $\sqrt{2}$), for the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of [Example 24](#exm-norm-metric-l1).
 
 > **NOTE:**
 >
@@ -1243,15 +1434,15 @@ Last modified: 2026-12-31 06:08:23 (PST)
 > \\
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) \le d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}).
 > \end{gathered}
-> \tag{26}$$
+> \tag{46}$$
 
 > **NOTE:**
 >
-> *Proof*. The [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm) is a [norm](#def-norm) on $\mathbb{R}^p$, by [Example 14](#exm-norm-euclidean). The [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) is the distance that this norm induces, by [Equation 7 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-euclidean-distance). So [Theorem 8](#thm-norm-metric) applies.
+> *Proof*. The [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm) is a [norm](#def-norm) on $\mathbb{R}^p$, by [Example 14](#exm-norm-euclidean). The [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) is the distance that this norm induces, by [Equation 7 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-euclidean-distance). So [Theorem 12](#thm-norm-metric) applies.
 
 > **NOTE:**
 >
-> **Example 21 (Checking the metric conditions at three points)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)$ in $\mathbb{R}^2$. The [Euclidean distances](linear-algebra-orthogonality.llms.md#def-euclidean-distance) between them are
+> **Example 25 (Checking the metric conditions at three points)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)$ in $\mathbb{R}^2$. The [Euclidean distances](linear-algebra-orthogonality.llms.md#def-euclidean-distance) between them are
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &= \mathopen{}\left\lVert(-1, 0)\right\rVert\mathclose{} = 1,
@@ -1263,9 +1454,9 @@ Last modified: 2026-12-31 06:08:23 (PST)
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &= \mathopen{}\left\lVert(-1, -1)\right\rVert\mathclose{} = \sqrt{2}.
 > && \text{(}\href{linear-algebra-orthogonality.html#eq-euclidean-distance}{\text{Equation~7 in Orthogonality, Length, and Distance}}\text{)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{47}$$
 >
-> Swapping the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) changes the sign of each difference and not its [norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm), so $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1$, as [Corollary 1](#cor-euclidean-distance-metric) says. The [triangle inequality](#thm-triangle-inequality) holds strictly: $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = \sqrt{2} \approx 1.41$, which is less than $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = 2$. Going from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is longer than going straight. [Figure 3](#fig-euclidean-distance-metric) draws the three points and the [lengths](linear-algebra-orthogonality.llms.md#def-euclidean-norm) of the three sides between them.
+> Swapping the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) changes the sign of each difference and not its [norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm), so $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1$, as [Corollary 1](#cor-euclidean-distance-metric) says. The [triangle inequality](#thm-triangle-inequality) holds strictly: $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = \sqrt{2} \approx 1.41$, which is less than $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = 2$. Going from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is longer than going straight. [Figure 5](#fig-euclidean-distance-metric) draws the three points and the [lengths](linear-algebra-orthogonality.llms.md#def-euclidean-norm) of the three sides between them.
 >
 > > **NOTE:**
 > >
@@ -1308,9 +1499,9 @@ Last modified: 2026-12-31 06:08:23 (PST)
 > >   ggplot2::coord_fixed(clip = "off")
 > > ```
 > >
-> > [![A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and z at (1, 1). The side from x to y and the side from y to z are labeled 1. The diagonal side from x to z is labeled square root of 2, about 1.41, which is shorter than the two other sides together.](linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png)](linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png "Figure 3: The Euclidean distances between the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example 21. The straight side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} is shorter than the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} together.")
+> > [![A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and z at (1, 1). The side from x to y and the side from y to z are labeled 1. The diagonal side from x to z is labeled square root of 2, about 1.41, which is shorter than the two other sides together.](linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png)](linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png "Figure 5: The Euclidean distances between the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example 25. The straight side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} is shorter than the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} together.")
 > >
-> > Figure 3: The [Euclidean distances](linear-algebra-orthogonality.llms.md#def-euclidean-distance) between the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of [Example 21](#exm-euclidean-distance-metric). The straight side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is shorter than the side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and the side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ together.
+> > Figure 5: The [Euclidean distances](linear-algebra-orthogonality.llms.md#def-euclidean-distance) between the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of [Example 25](#exm-euclidean-distance-metric). The straight side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is shorter than the side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and the side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ together.
 
 # Definitions on this page
 

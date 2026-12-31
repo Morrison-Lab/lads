@@ -1729,7 +1729,7 @@
    "kind": "cor",
    "title": "Euclidean distance is a metric",
    "external": false,
-   "position": 24
+   "position": 28
   },
   {
    "id": "lads/linear-algebra-inner-products#def-induced-norm",
@@ -1749,7 +1749,7 @@
    "kind": "def",
    "title": "Infinity norm ($\\ell_\\infty$ norm, maximum norm, Chebyshev norm)",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "lads/linear-algebra-inner-products#def-inner-product",
@@ -1922,6 +1922,36 @@
    "position": 19
   },
   {
+   "id": "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-infinity-norm-is-norm",
+   "kind": "thm",
+   "title": "The infinity norm is a norm",
+   "external": false,
+   "position": 26
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-l1-norm-sum",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-l1-norm-sum",
+   "kind": "thm",
+   "title": "The $\\lpnorm{1}$ norm is the sum of the absolute values of the entries",
+   "external": false,
+   "position": 21
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-l2-norm-euclidean",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-l2-norm-euclidean",
+   "kind": "thm",
+   "title": "The $\\lpnorm{2}$ norm is the Euclidean norm",
+   "external": false,
+   "position": 22
+  },
+  {
    "id": "lads/linear-algebra-inner-products#thm-norm-metric",
    "site": "lads",
    "page": "linear-algebra-inner-products",
@@ -1929,7 +1959,7 @@
    "kind": "thm",
    "title": "The distance induced by a norm is a metric",
    "external": false,
-   "position": 23
+   "position": 27
   },
   {
    "id": "lads/linear-algebra-inner-products#thm-norm-properties",
@@ -1967,9 +1997,19 @@
    "page": "linear-algebra-inner-products",
    "div": "thm-vector-p-norm",
    "kind": "thm",
-   "title": "The $\\ell_1$, $\\ell_2$ and infinity norms, and the norm axioms",
+   "title": "Every vector $p$-norm is a norm",
    "external": false,
-   "position": 22
+   "position": 25
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-vector-p-norm-limit",
+   "kind": "thm",
+   "title": "The vector $p$-norm tends to the infinity norm as its exponent grows",
+   "external": false,
+   "position": 24
   },
   {
    "id": "lads/linear-algebra-kronecker#cor-kronecker-pd",
@@ -7572,6 +7612,50 @@
    "lads/linear-algebra-vectors#def-scalar"
   ],
   [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-infinity-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm-absolute-homogeneity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm-definiteness"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm-positivity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "lads/linear-algebra-inner-products#def-norm-subadditivity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-l1-norm-sum",
+   "lads/linear-algebra-inner-products#def-vector-p-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-l1-norm-sum",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-l2-norm-euclidean",
+   "lads/linear-algebra-inner-products#def-vector-p-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-l2-norm-euclidean",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
    "lads/linear-algebra-inner-products#thm-norm-metric",
    "lads/linear-algebra-inner-products#def-norm"
   ],
@@ -7629,7 +7713,47 @@
   ],
   [
    "lads/linear-algebra-inner-products#thm-vector-p-norm",
-   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+   "lads/linear-algebra-inner-products#def-norm-absolute-homogeneity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "lads/linear-algebra-inner-products#def-norm-definiteness"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "lads/linear-algebra-inner-products#def-norm-positivity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "lads/linear-algebra-inner-products#def-norm-subadditivity"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "lads/linear-algebra-inner-products#def-vector-p-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
+   "lads/linear-algebra-inner-products#def-infinity-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
+   "lads/linear-algebra-inner-products#def-vector-p-norm"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "lads/linear-algebra-kronecker#cor-kronecker-pd",
