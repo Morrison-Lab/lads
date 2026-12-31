@@ -8192,6 +8192,14 @@
    "lads/linear-algebra-linear-maps#thm-matrix-map-linear"
   ],
   [
+   "lads/linear-algebra-linear-maps#cor-linear-scalar",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#cor-linear-scalar",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
    "lads/linear-algebra-linear-maps#def-additive-function",
    "lads/linear-algebra-linear-maps#def-preserves-operation"
   ],
@@ -8248,6 +8256,14 @@
    "lads/linear-algebra-linear-maps#thm-linear-map-matrix"
   ],
   [
+   "lads/linear-algebra-linear-maps#def-matrix-of-linear-map",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-matrix-of-linear-map",
+   "lads/linear-algebra-vectors#def-indicator-vector"
+  ],
+  [
    "lads/linear-algebra-linear-maps#def-preserves-operation",
    "lads/linear-algebra-matrices#def-scalar-mult"
   ],
@@ -8274,6 +8290,10 @@
   [
    "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
    "lads/linear-algebra-linear-maps#thm-linear-map-lincom"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
+   "lads/linear-algebra-matrices#def-matrix-column"
   ],
   [
    "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
