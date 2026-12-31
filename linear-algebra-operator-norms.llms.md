@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:46:51 (PST)
+Last modified: 2026-12-31 10:10:06 (PST)
 
 The [operator norm](#def-operator-norm) of a [matrix](linear-algebra-matrices.llms.md#def-matrix) is the most that it can lengthen a [vector](linear-algebra-vectors.llms.md#def-column-vector). It explains the [condition number](linear-algebra-definite-matrices.llms.md#def-matrix-condition-number): how much rounding can change the [solution of a linear system](linear-algebra-matrix-multiplication.llms.md#def-linear-system).
 
