@@ -1,6 +1,8 @@
 # Keep the files this site shares with the lab's other sites, such as the
 # theme dropdown, and its copies of the lab's Quarto extensions the same as
 # their originals (gha#1796, gha#3009).
+# The `dest-files` are qwt's tools/install-extensions.py, which fetches
+# custom-callout before a render, and its helpers (gha#1797).
 # The weekly run (or a manual dispatch) copies each file at its pinned
 # upstream commit, records the commit and sha256 hash in the manifest,
 # and opens a PR only when something changed.
@@ -23,6 +25,13 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
     with:
       bundles: notes-site
+      dest-files: |
+        Morrison-Lab/qwt:tools/install-extensions.py=tools/install-extensions.py
+        Morrison-Lab/qwt:tools/install_extensions/__init__.py=tools/install_extensions/__init__.py
+        Morrison-Lab/qwt:tools/install_extensions/config.py=tools/install_extensions/config.py
+        Morrison-Lab/qwt:tools/install_extensions/fix_font_path.py=tools/install_extensions/fix_font_path.py
+        Morrison-Lab/qwt:tools/install_extensions/install.py=tools/install_extensions/install.py
+        Morrison-Lab/qwt:tools/install_extensions/run.py=tools/install_extensions/run.py
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:

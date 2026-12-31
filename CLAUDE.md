@@ -24,11 +24,12 @@ Authoritative style guides:
   normal site build
 - `_quarto.yml`, `_quarto-website.yml` --- Quarto project + website config
 - `_extensions/` --- vendored Quarto extensions (including `code-language-labels`, which labels each code block with its language in HTML and revealjs output; vendored from [`d-morrison/code-language-labels`](https://github.com/d-morrison/code-language-labels))
-- `tools/install-extensions.py` --- `pre-render` step that fetches `coatless-quarto/custom-callout` at a pinned commit into `_extensions/`;
+- `tools/install-extensions.py`, `tools/install_extensions/` --- `pre-render` step that fetches `coatless-quarto/custom-callout` at a pinned commit into `_extensions/`;
   that extension is under the AGPL-3.0.
   A committed copy would have to ship that license's text,
   so it is not vendored.
-  The formats list its filters by path
+  The formats list its filters by path.
+  `.github/workflows/sync-site-scaffolding.yml` copies the script and its helpers from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt), so edit them there, not here
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
