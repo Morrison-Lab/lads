@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-l2-norm-euclidean}
+#### The $\lpnorm{2}$ norm of a vector with three entries
+
+<!-- no-figure: the example computes one number from three entries -->
+
+For the [vector](linear-algebra-vectors.qmd#def-column-vector) $\vx = (2, -1, 2)$,
+the [$\lpnorm{2}$ norm](#def-vector-p-norm) is the [length](linear-algebra-vectors.qmd#def-euclidean-norm) of the vector,
+as @thm-l2-norm-euclidean says:
+
+$$
+\ba
+\norm{\vx}_2
+&= \sqrt{2^2 + (-1)^2 + 2^2}
+&& \text{(length)}
+\\
+&= \sqrt{9}
+&& \text{(add)}
+\\
+&= 3
+&& \text{(root)}
+\ea
+$$ {#eq-l2-norm-euclidean-example}
+
+:::

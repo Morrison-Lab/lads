@@ -1,0 +1,52 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-vector-p-norm-limit}
+#### The vector $p$-norm tends to the infinity norm as its exponent grows
+
+For every [vector](linear-algebra-vectors.qmd#def-column-vector) $\vx \in \reals^p$,
+the [$p$-norm](#def-vector-p-norm) with exponent $k$ tends to the [infinity norm](#def-infinity-norm) as $k$ grows without bound:
+
+$$
+\lim_{k \to \infty} \norm{\vx}_k = \norm{\vx}_\infty.
+$$ {#eq-vector-p-norm-limit}
+
+:::
+
+::: proof
+
+If $\vx = \vzero$,
+every [norm](#def-norm) of $\vx$ is $0$.
+
+Otherwise, let $M = \norm{\vx}_\infty$.
+It is positive,
+and some entry $x_j$ has [absolute value](@mds:def-absolute-value) $M$.
+Every term of $\sumip \abs{x_i}^k$ is at most $M^k$,
+and term $j$ equals $M^k$.
+So the [sum](@mds:def-summation) has a lower and an upper bound:
+
+$$
+\ba
+M^k &\le \sumip \abs{x_i}^k
+\\
+\sumip \abs{x_i}^k &\le p\,M^k
+\ea
+$$ {#eq-vector-p-norm-sum-bounds}
+
+Take the power $1/k$ of every side.
+That power keeps the order of nonnegative numbers.
+The results are
+
+$$
+\ba
+M &\le \norm{\vx}_k
+\\
+\norm{\vx}_k &\le p^{1/k} M
+\ea
+$$ {#eq-vector-p-norm-bounds}
+
+As $k$ grows, $p^{1/k} = \expf{\frac{\ln p}{k}}$ tends to $1$,
+so the upper bound tends to $M$.
+The norm lies between $M$ and that bound,
+so it tends to $M$ too.
+
+:::

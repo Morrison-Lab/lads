@@ -1,0 +1,65 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-vector-p-norm-triangle}
+#### The triangle inequality for several exponents
+
+```{r}
+#| label: vector-p-norm-triangle-data
+#| include: false
+vector_norms <- function(x, exponents) {
+  sapply(exponents, function(k) sum(abs(x)^k)^(1 / k))
+}
+
+x <- c(3, -4)
+y <- c(-1, 5)
+exponents <- seq(1, 12, by = 0.1)
+sum_of_norms <- vector_norms(x, exponents) + vector_norms(y, exponents)
+norm_of_sum <- vector_norms(x + y, exponents)
+sum_ends <- round(range(sum_of_norms), 1)
+norm_ends <- round(range(norm_of_sum), 1)
+stopifnot(
+  norm_of_sum <= sum_of_norms,
+  diff(sum_of_norms) < 0,
+  diff(norm_of_sum) < 0
+)
+```
+
+Take the [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vx = (3, -4)$ and $\vy = (-1, 5)$ in $\reals^2$.
+Their [sum](linear-algebra-vectors.qmd#def-vector-addition) is $(`r x[1] + y[1]`, `r x[2] + y[2]`)$.
+@fig-vector-p-norm-triangle draws both sides of the [triangle inequality](#def-norm-subadditivity) for the exponents $k$ from $1$ to $12$.
+The [norm](#def-vector-p-norm) of the sum is the lower curve at every one of them,
+as @thm-vector-p-norm says.
+
+```{r}
+#| label: fig-vector-p-norm-triangle
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-cap: >-
+#|   The norm of the sum of $(3, -4)$ and $(-1, 5)$ (solid)
+#|   and the sum of their norms (dashed), for each exponent $k$.
+#| fig-alt: !expr |-
+#|   paste0(
+#|     "Two curves that fall as the exponent grows from 1 to 12. ",
+#|     "The dashed curve, the sum of the two norms, falls from ",
+#|     sum_ends[2], " to about ", sum_ends[1], ". ",
+#|     "The solid curve, the norm of the sum, falls from ",
+#|     norm_ends[2], " to about ", norm_ends[1], ". ",
+#|     "It is far below the dashed curve everywhere."
+#|   )
+tibble::tibble(
+  exponent = rep(exponents, 2),
+  value = c(norm_of_sum, sum_of_norms),
+  side = rep(
+    c("norm of the sum", "sum of the norms"),
+    each = length(exponents)
+  )
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = exponent, y = value, linetype = side) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "exponent k", y = "value", linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

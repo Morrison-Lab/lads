@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-l2-norm-euclidean}
+#### The $\lpnorm{2}$ norm is the Euclidean norm
+
+For a [vector](linear-algebra-vectors.qmd#def-column-vector) $\vx = (x_1, \ldots, x_p) \in \reals^p$,
+the [$\lpnorm{2}$ norm](#def-vector-p-norm) equals the [Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm):
+
+$$
+\norm{\vx}_2 = \norm{\vx}.
+$$ {#eq-l2-norm-euclidean}
+
+:::
+
+::: proof
+
+@def-vector-p-norm with $k = 2$ gives
+
+$$
+\ba
+\norm{\vx}_2
+&= \paren{\sumip \abs{x_i}^2}^{1/2}
+&& \text{(definition)}
+\\
+&= \sqrt{\sumip x_i^2}
+&& \text{(} \abs{x_i}^2 = x_i^2 \text{)}
+\\
+&= \norm{\vx}
+&& \text{(length)}
+\ea
+$$ {#eq-l2-norm-euclidean-proof}
+
+:::

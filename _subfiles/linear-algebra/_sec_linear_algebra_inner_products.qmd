@@ -156,7 +156,31 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_thm-l1-norm-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-l1-norm-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-l2-norm-euclidean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-l2-norm-euclidean.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-infinity-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-vector-p-norm-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-vector-p-norm-limit.qmd >}}
 
 {{< slidebreak >}}
 
@@ -164,7 +188,15 @@
 
 {{< slidebreak >}}
 
-{{< include /lads/_subfiles/linear-algebra/_exm-vector-p-norm-limit.qmd >}}
+{{< include /lads/_subfiles/linear-algebra/_exm-vector-p-norm-triangle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-infinity-norm-is-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-infinity-norm-is-norm.qmd >}}
 
 {{< slidebreak >}}
 

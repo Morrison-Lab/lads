@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-l1-norm-sum}
+#### The $\lpnorm{1}$ norm is the sum of the absolute values of the entries
+
+For a [vector](linear-algebra-vectors.qmd#def-column-vector) $\vx = (x_1, \ldots, x_p) \in \reals^p$,
+the [$\lpnorm{1}$ norm](#def-vector-p-norm) is the [sum](@mds:def-summation) of the [absolute values](@mds:def-absolute-value) of the entries:
+
+$$
+\norm{\vx}_1 = \sumip \abs{x_i}.
+$$ {#eq-l1-norm-sum}
+
+:::
+
+::: proof
+
+@def-vector-p-norm with $k = 1$ gives
+
+$$
+\ba
+\norm{\vx}_1
+&= \paren{\sumip \abs{x_i}^1}^{1/1}
+&& \text{(definition)}
+\\
+&= \sumip \abs{x_i}
+&& \text{(powers of } 1 \text{)}
+\ea
+$$ {#eq-l1-norm-sum-proof}
+
+:::
