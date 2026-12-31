@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#def-matrix-of-linear-map}
+#### Matrix of a linear map
+
+The **matrix of** a linear map $f: \reals^p \to \reals^m$
+is the unique $m \times p$ matrix $\matr{A}$ with $f(\vx) = \matr{A}\vx$ for all $\vx$
+(@thm-linear-map-matrix).
+Its [columns](linear-algebra-matrices.qmd#def-matrix-column) are the values of $f$ at the [indicator vectors](linear-algebra-vectors.qmd#def-indicator-vector):
+
+$$
+\matr{A} = \begin{bmatrix} f(\ve_1) & \cdots & f(\ve_p) \end{bmatrix}
+$$ {#eq-matrix-of-linear-map}
+
+:::

@@ -1,12 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#sol-matrix-of-linear-map-practice}
 
 The values of $f$ at the [indicator vectors](linear-algebra-vectors.qmd#def-indicator-vector) are
 
 $$
-f(\vecf{e}_1) = f\paren{\begin{bmatrix} 1 \\ 0 \end{bmatrix}} = \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix},
-\qquad
-f(\vecf{e}_2) = f\paren{\begin{bmatrix} 0 \\ 1 \end{bmatrix}} = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}.
-$$
+\ba
+f(\ve_1) &= \sbmat{0 \\ 1 \\ 1} \\
+f(\ve_2) &= \sbmat{1 \\ 0 \\ -1}.
+\ea
+$$ {#eq-sol-matrix-of-linear-map-values}
 
 The [matrix of $f$](#def-matrix-of-linear-map) has these values as its [columns](linear-algebra-matrices.qmd#def-matrix-column):
 

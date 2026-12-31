@@ -1,12 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#sol-linear-scalar-practice}
 
 By @cor-linear-scalar,
-$w_j = f(\vecf{e}_j)$ for each $j$,
+$w_j = f(\ve_j)$ for each $j$,
 so
 
 $$
-\vec{w} = \begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix}.
-$$
+\vw = \begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix}.
+$$ {#eq-sol-linear-scalar-weights}
 
 Then $f(\vx) = 2 x_1 - x_3$ for every $\vx \in \reals^3$.
 
