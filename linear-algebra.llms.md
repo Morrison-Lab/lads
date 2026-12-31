@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 20:48:12 (PST)
+Last modified: 2026-12-31 06:08:23 (PST)
 
 # 1 Topics by page
 
@@ -33,6 +33,7 @@ The linear algebra notes are split across these pages:
 - The [Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md) page: eigenvalues, the spectral theorem, [eigendecompositions](linear-algebra-decompositions.llms.md#def-eigendecomposition) and the SVD.
 - The [Determinants](linear-algebra-determinants.llms.md) page: the [determinant](linear-algebra-determinants.llms.md#def-determinant) and its value for [diagonal matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix), matrix products, and in terms of eigenvalues.
 - The [Definite Matrices](linear-algebra-definite-matrices.llms.md) page: [positive definite](linear-algebra-definite-matrices.llms.md#def-positive-definite) and semidefinite matrices, and [condition numbers](linear-algebra-definite-matrices.llms.md#def-matrix-condition-number).
+- The [Operator Norms](linear-algebra-operator-norms.llms.md) page: the [operator norm](linear-algebra-operator-norms.llms.md#def-operator-norm) of a matrix, and how much rounding can change the [solution of a linear system](linear-algebra-matrix-multiplication.llms.md#def-linear-system).
 - The [Matrix-Induced Inner Products and Mahalanobis Distance](linear-algebra-mahalanobis.llms.md) page: [matrix-induced inner products](linear-algebra-mahalanobis.llms.md#def-matrix-induced-inner-product), the [Mahalanobis distance](linear-algebra-mahalanobis.llms.md#def-mahalanobis), and $\mathbf{A}$-orthogonal vectors.
 - The [Projections](linear-algebra-projections.llms.md) page: the [projection matrix onto a column space](linear-algebra-projections.llms.md#def-column-space-projector) and [orthogonal projection](linear-algebra-projections.llms.md#def-orthogonal-projection).
 - The [Generalized Inverses and Linear Systems](linear-algebra-generalized-inverses.llms.md) page: generalized inverses, the [Moore-Penrose inverse](linear-algebra-generalized-inverses.llms.md#def-moore-penrose), and when a linear system has a solution.

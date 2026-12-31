@@ -133,6 +133,10 @@
      "title": "Definite Matrices"
     },
     {
+     "page": "linear-algebra-operator-norms",
+     "title": "Operator Norms"
+    },
+    {
      "page": "linear-algebra-mahalanobis",
      "title": "Matrix-Induced Inner Products and Mahalanobis Distance"
     }
@@ -2696,6 +2700,76 @@
    "title": "Product of two sums of matrices",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "site": "lads",
+   "page": "linear-algebra-operator-norms",
+   "div": "cor-condition-number-norms",
+   "kind": "cor",
+   "title": "The condition number of an invertible matrix is the product of two operator norms",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
+   "site": "lads",
+   "page": "linear-algebra-operator-norms",
+   "div": "cor-operator-norm-bound",
+   "kind": "cor",
+   "title": "The length of a matrix-vector product is at most the operator norm times the length of the vector",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "site": "lads",
+   "page": "linear-algebra-operator-norms",
+   "div": "cor-operator-norm-inverse",
+   "kind": "cor",
+   "title": "The operator norm of the inverse is one over the smallest singular value",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-operator-norms#def-operator-norm",
+   "site": "lads",
+   "page": "linear-algebra-operator-norms",
+   "div": "def-operator-norm",
+   "kind": "def",
+   "title": "Operator norm (spectral norm, $2$-norm of a matrix)",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "site": "lads",
+   "page": "linear-algebra-operator-norms",
+   "div": "thm-operator-norm-svd",
+   "kind": "thm",
+   "title": "The operator norm of a matrix is its largest singular value",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "site": "lads",
+   "page": "linear-algebra-operator-norms",
+   "div": "thm-relative-change-solution",
+   "kind": "thm",
+   "title": "The relative change of the solution of a linear system is at most the condition number times the relative change of the right-hand side",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "site": "lads",
+   "page": "linear-algebra-operator-norms",
+   "div": "thm-smallest-stretch",
+   "kind": "thm",
+   "title": "The smallest ratio of lengths is the smallest singular value, for a matrix with at least as many rows as columns",
+   "external": false,
+   "position": 3
   },
   {
    "id": "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement",
@@ -8486,6 +8560,190 @@
    "lads/linear-algebra-matrix-multiplication#thm-matmul-distrib"
   ],
   [
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "lads/linear-algebra-decompositions#def-singular-values"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "lads/linear-algebra-definite-matrices#def-matrix-condition-number"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "lads/linear-algebra-operator-norms#def-operator-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
+   "lads/linear-algebra-operator-norms#def-operator-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "lads/linear-algebra-decompositions#def-singular-values"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "lads/linear-algebra-operator-norms#def-operator-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#def-operator-norm",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#def-operator-norm",
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#def-operator-norm",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#def-operator-norm",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-decompositions#def-singular-values"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-decompositions#def-svd"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-operator-norms#def-operator-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "lads/linear-algebra-definite-matrices#def-matrix-condition-number"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "lads/linear-algebra-matrix-multiplication#def-linear-system"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "lads/linear-algebra-operator-norms#cor-operator-norm-bound"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "lads/linear-algebra-decompositions#def-singular-values"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "lads/linear-algebra-decompositions#def-svd"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
    "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement",
    "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
   ],
@@ -10034,6 +10292,16 @@
    "lads/linear-algebra-vectors#def-sum-of-elements"
   ]
  ],
- "cycles": [],
- "forwardReferences": []
+ "cycles": [
+  [
+   "lads/linear-algebra-operator-norms#def-operator-norm",
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
+  ]
+ ],
+ "forwardReferences": [
+  [
+   "lads/linear-algebra-operator-norms#def-operator-norm",
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
+  ]
+ ]
 }
