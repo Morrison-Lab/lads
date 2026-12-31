@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 10:18:36 (PST)
+Last modified: 2026-12-30 20:48:12 (PST)
 
 # 1 Column vectors
 
@@ -46,13 +46,13 @@ Last modified: 2026-12-30 10:18:36 (PST)
 >
 > **Definition 1 (Array)**  
 >
-> An **array** is an arrangement of [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) entries, with each entry’s position given by the same number of [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) [\[1\]](#ref-wikipedia_array), [\[2\]](#ref-wiktionary_array).
+> An **array** is an arrangement of [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) entries, with each entry’s position given by the same number of [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) [\[1\]](#ref-wikipedia_array), [\[2\]](#ref-wiktionary_array).
 
 > **NOTE:**
 >
 > **Definition 2 (Index of an entry)**  
 >
-> The **indices** (singular: **index**) of an entry of an [array](#def-array) are the [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) that give its position [\[1\]](#ref-wikipedia_array).
+> The **indices** (singular: **index**) of an entry of an [array](#def-array) are the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) that give its position [\[1\]](#ref-wikipedia_array).
 
 > **NOTE:**
 >
