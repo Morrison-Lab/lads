@@ -124,6 +124,14 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_def-matrix-of-linear-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-linear-map-matrix.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_exr-linear-map-matrix-practice.qmd >}}
 
 {{< slidebreak >}}
@@ -145,6 +153,10 @@
 {{< slidebreak >}}
 
 {{< include /lads/_subfiles/linear-algebra/_cor-linear-scalar.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-linear-scalar.qmd >}}
 
 {{< slidebreak >}}
 

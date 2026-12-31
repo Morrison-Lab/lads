@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-linear-map-matrix}
+#### Finding the matrix of a linear map
+
+For $f(\vx) = (2 x_1,\ x_1 + x_2)$ from @exm-linear-map,
+the values of $f$ at the indicator vectors are
+
+$$
+\ba
+f(\ve_1) &= \sbmat{2 \cd 1 \\ 1 + 0} \\
+&= \sbmat{2 \\ 1}
+\ea
+$$ {#eq-linear-map-matrix-example-first}
+
+and
+
+$$
+\ba
+f(\ve_2) &= \sbmat{2 \cd 0 \\ 0 + 1} \\
+&= \sbmat{0 \\ 1}.
+\ea
+$$ {#eq-linear-map-matrix-example-second}
+
+These two [vectors](linear-algebra-vectors.qmd#def-column-vector) are the [columns of](linear-algebra-matrices.qmd#def-matrix-column) the [matrix of](#def-matrix-of-linear-map) $f$:
+
+$$
+\matr{A} = \sbmat{2 & 0 \\ 1 & 1}
+$$ {#eq-linear-map-matrix-example}
+
+<!-- no-figure: the example only evaluates the map at two vectors -->
+
+:::

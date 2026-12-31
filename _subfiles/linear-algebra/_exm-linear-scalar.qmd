@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+:::{#exm-linear-scalar}
+#### A linear function from $\reals^2$ to $\reals$
+
+$f(\vx) = 3 x_1 + 5 x_2$ is $\dprod{\vw}{\vx}$ with $\vw = \tp{(3, 5)}$,
+so it is linear by @cor-linear-scalar.
+The entries of $\vw$ are the values at the [indicator vectors](linear-algebra-vectors.qmd#def-indicator-vector):
+
+$$
+\begin{aligned}
+f(\ve_1) &= 3 \cd 1 + 5 \cd 0 \\
+&= 3
+\end{aligned}
+$$ {#eq-linear-scalar-example-first}
+
+and
+
+$$
+\begin{aligned}
+f(\ve_2) &= 3 \cd 0 + 5 \cd 1 \\
+&= 5.
+\end{aligned}
+$$ {#eq-linear-scalar-example-second}
+
+$g(\vx) = 3 x_1 + 5 x_2 + 1$ is not linear,
+because $g(\vzero) = 1 \neq 0$ (@thm-linear-map-zero).
+
+<!-- no-figure: the example only evaluates the function at two vectors -->
+
+:::

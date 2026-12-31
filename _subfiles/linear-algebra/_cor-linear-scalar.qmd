@@ -1,21 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#cor-linear-scalar}
 #### Linear functions from vectors to numbers
 
 A function $f: \reals^p \to \reals$ is linear (@def-linear-map)
-if and only if there is a vector $\vec{w} \in \reals^p$ such that
+[if and only if](@mcs:def-iff) there is a [vector](linear-algebra-vectors.qmd#def-column-vector) $\vw \in \reals^p$ such that
 
-$$f(\vx) = \dprod{\vec{w}}{\vx} \quad \text{for all } \vx \in \reals^p$$
+$$f(\vx) = \dprod{\vw}{\vx} \quad \text{for all } \vx \in \reals^p$$ {#eq-linear-scalar-dot-product}
 
-and then $w_j = f(\vecf{e}_j)$ for each $j$.
+and then $w_j = f(\ve_j)$ for each $j$.
+Every [linear function](#def-linear-map) from vectors to numbers is a [dot product](linear-algebra-vectors.qmd#def-dot-product) with one fixed vector.
 
 :::
 
 ::: proof
 
-**If $f$ is linear.** @thm-linear-map-matrix with $m = 1$
+**If $f$ is linear.**
+@thm-linear-map-matrix with $m = 1$
 gives a $1 \times p$ matrix $\matr{A}$ with $f(\vx) = \matr{A}\vx$
-and $a_{1j} = f(\vecf{e}_j)$.
-Let $\vec{w}$ be the vector with $w_j = a_{1j}$, so that $\matr{A} = \vec{w}\'$.
+and $\genent{1}{j} = f(\ve_j)$.
+Let $\vw$ be the [vector](linear-algebra-vectors.qmd#def-column-vector) with $w_j = \genent{1}{j}$,
+so that $\matr{A} = \tp{\vw}$.
 Then
 
 $$
@@ -23,51 +27,22 @@ $$
 f(\vx)
 &= \matr{A}\vx
 && \text{(@thm-linear-map-matrix)}
-\\&= \dprod{\vec{w}}{\vx}
-&& (\matr{A} = \vec{w}\')
+\\&= \dprod{\vw}{\vx}
+&& (\matr{A} = \tp{\vw})
 \ea
-$$
+$$ {#eq-linear-scalar-proof-dot-product}
 
 and
 
 $$
 \begin{aligned}
-w_j &= a_{1j} \\
-&= f(\vecf{e}_j).
+w_j &= \genent{1}{j} \\
+&= f(\ve_j).
 \end{aligned}
-$$
+$$ {#eq-linear-scalar-proof-weights}
 
-**If $f(\vx) = \vec{w}\' \vx$.** Here $\vec{w}\'$ is a $1 \times p$ matrix,
+**If $f(\vx) = \tprod{\vw}{\vx}$.**
+Here $\tp{\vw}$ is a $1 \times p$ matrix,
 so $f$ is linear by @thm-matrix-map-linear.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-linear-scalar}
-#### A linear function from $\reals^2$ to $\reals$
-
-$f(\vx) = 3 x_1 + 5 x_2$ is $\dprod{\vec{w}}{\vx}$ with $\vec{w} = \tp{(3, 5)}$,
-so it is linear by @cor-linear-scalar.
-The entries of $\vec{w}$ are the values at the indicator vectors:
-
-$$
-\begin{aligned}
-f(\vecf{e}_1) &= 3 \cd 1 + 5 \cd 0 \\
-&= 3
-\end{aligned}
-$$
-
-and
-
-$$
-\begin{aligned}
-f(\vecf{e}_2) &= 3 \cd 0 + 5 \cd 1 \\
-&= 5.
-\end{aligned}
-$$
-
-$g(\vx) = 3 x_1 + 5 x_2 + 1$ is not linear,
-because $g(\vzero) = 1 \neq 0$ (@thm-linear-map-zero).
 
 :::

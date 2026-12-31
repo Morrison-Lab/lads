@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#exr-matrix-of-linear-map-practice}
 #### Finding the matrix of a linear map into $\reals^3$
 
@@ -14,7 +15,7 @@ Find the [matrix of $f$](#def-matrix-of-linear-map).
 ::: {.callout-tip}
 #### Hint
 
-[Column $j$ of the matrix](linear-algebra-matrices.qmd#def-matrix-column) is $f(\vecf{e}_j)$.
+[Column $j$ of the matrix](linear-algebra-matrices.qmd#def-matrix-column) is $f(\ve_j)$.
 
 :::
 

@@ -1,24 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 :::{#exr-linear-scalar-practice}
-#### Finding the weight vector of a linear score
+#### Finding the weight vector of a linear function
 
-A linear score of $p$ measurements is a [dot product](linear-algebra-vectors.qmd#def-dot-product) of the measurements with a vector of [weights](linear-algebra-vectors.qmd#def-weight),
-by @cor-linear-scalar.
+@cor-linear-scalar says that a [linear function](#def-linear-map) from [vectors](linear-algebra-vectors.qmd#def-column-vector) to numbers is a [dot product](linear-algebra-vectors.qmd#def-dot-product) with a vector of [weights](linear-algebra-vectors.qmd#def-weight).
 Let $f: \reals^3 \to \reals$ be a [linear map](#def-linear-map) with
 
 $$
-f(\vecf{e}_1) = 2,
+f(\ve_1) = 2,
 \qquad
-f(\vecf{e}_2) = 0,
+f(\ve_2) = 0,
 \qquad
-f(\vecf{e}_3) = -1.
-$$
+f(\ve_3) = -1.
+$$ {#eq-exr-linear-scalar-values}
 
-Find the vector $\vec{w}$ with $f(\vx) = \dprod{\vec{w}}{\vx}$ for every $\vx \in \reals^3$.
+Find the vector $\vw$ with $f(\vx) = \dprod{\vw}{\vx}$ for every $\vx \in \reals^3$.
 
 ::: {.callout-tip}
 #### Hint
 
-@cor-linear-scalar gives each entry $w_j$ of $\vec{w}$.
+@cor-linear-scalar gives each entry $w_j$ of $\vw$.
 
 :::
 
