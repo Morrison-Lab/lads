@@ -1,34 +1,45 @@
-:::{#exm-vector-p-norm-limit}
-#### The $\ell_k$ norm approaches the maximum norm as $k$ grows
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 
-Take $\vx = (3, -4)$ and $\vy = (-1, 5)$ in $\reals^2$.
-The code computes $\norm{\vx}_k$ for several values of $k$, including $k = \infty$ as the maximum,
-and checks the triangle inequality for $\vx$ and $\vy$ at each of them.
+:::{#exm-vector-p-norm-limit}
+#### The $\lpnorm{k}$ norm approaches the infinity norm as $k$ grows
+
+Take the [vector](linear-algebra-vectors.qmd#def-column-vector) $\vx = (3, -4)$ in $\reals^2$.
+Its [infinity norm](#def-infinity-norm) is $4$.
+@fig-vector-p-norm-limit draws $\norm{\vx}_k$ for the exponents $k$ from $1$ to $12$.
+It falls from $7$ toward $4$,
+as @thm-vector-p-norm-limit says.
 
 ```{r}
-#| label: vector-p-norm-limit
-#| code-fold: false
-lk_norm <- function(x, k) {
-  if (is.infinite(k)) max(abs(x)) else sum(abs(x)^k)^(1 / k)
-}
+#| label: fig-vector-p-norm-limit
+#| code-fold: true
+#| fig-height: 3.6
+#| fig-cap: >-
+#|   The norm of $(3, -4)$ with exponent $k$ (solid)
+#|   and its infinity norm, 4 (dashed).
+#| fig-alt: >-
+#|   A curve that falls as the exponent grows from 1 to 12.
+#|   It is 7 at exponent 1, 5 at exponent 2 and about 4.28 at exponent 4.
+#|   From exponent 8 on it is within 0.05 of a dashed horizontal line at 4.
+lk_norm <- function(x, k) sum(abs(x)^k)^(1 / k)
 
 x <- c(3, -4)
-y <- c(-1, 5)
-ks <- c(1, 2, 4, 8, 16, 32, 64, Inf)
-norms <- sapply(ks, function(k) lk_norm(x, k))
-triangle <- sapply(
-  ks,
-  function(k) lk_norm(x + y, k) <= lk_norm(x, k) + lk_norm(y, k)
+exponents <- seq(1, 12, by = 0.1)
+norm_of_x <- sapply(exponents, function(k) lk_norm(x, k))
+stopifnot(
+  all.equal(lk_norm(x, 1), 7),
+  all.equal(lk_norm(x, 2), 5),
+  round(lk_norm(x, 4), 2) == 4.28,
+  lk_norm(x, 8) - 4 < 0.05,
+  diff(norm_of_x) < 0
 )
-data.frame(k = ks, norm = norms, triangle_holds = triangle)
-```
 
-By part 1 of @thm-vector-p-norm, the $\ell_1$ norm `{r} norms[1]` equals
-$\abs{3} + \abs{-4} = `{r} sum(abs(x))`$,
-and the $\ell_2$ norm `{r} norms[2]` equals $\sqrt{3^2 + (-4)^2} = `{r} sqrt(sum(x^2))`$.
-By part 2, the norms approach the maximum norm `{r} norms[length(ks)]`:
-at $k = `{r} ks[length(ks) - 1]`$ the $\ell_k$ norm is within
-`{r} format(norms[length(ks) - 1] - norms[length(ks)], digits = 2, scientific = FALSE)` of it.
-By part 3, the triangle inequality holds at all `{r} sum(triangle)` of the `{r} length(ks)` values of $k$.
+tibble::tibble(exponents, norm_of_x) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = exponents, y = norm_of_x) +
+  ggplot2::geom_hline(yintercept = 4, linetype = "dashed") +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "exponent k", y = "norm of the vector")
+```
 
 :::

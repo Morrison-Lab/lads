@@ -1,51 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
 :::{#thm-vector-p-norm}
-#### The $\ell_1$, $\ell_2$ and infinity norms, and the norm axioms
+#### Every vector $p$-norm is a norm
 
-Let $\vx = (x_1, \ldots, x_p) \in \reals^p$.
+For every [real](@mcs:def-real-numbers) exponent $k$ that is at least $1$,
+the [vector $p$-norm](#def-vector-p-norm)
 
-1. $\norm{\vx}_1 = \sumip \abs{x_i}$, and $\norm{\vx}_2 = \sqrt{\sumip x_i^2}$,
-   which is the Euclidean norm (@def-euclidean-norm).
-2. $\norm{\vx}_\infty = \lim_{k \to \infty} \norm{\vx}_k$.
-3. For every real number $k \ge 1$, and for $k = \infty$,
-   $\norm{\cdot}_k$ is a norm on $\reals^p$ (@def-norm).
+$$
+\norm{\vx}_k = \paren{\sumip \abs{x_i}^k}^{1/k}
+$$ {#eq-vector-p-norm-is-norm}
+
+is a [norm](#def-norm) on $\reals^p$.
 
 :::
 
-{{< slidebreak >}}
-
 ::: proof
 
-**Part 1.**
-Setting $k = 1$ in @def-vector-p-norm gives $\paren{\sumip \abs{x_i}}^{1/1} = \sumip \abs{x_i}$.
-Setting $k = 2$ gives $\paren{\sumip \abs{x_i}^2}^{1/2}$,
-and $\abs{x_i}^2 = x_i^2$ for every real number $x_i$.
-
-**Part 2.**
-If $\vx = \vzero$, every $\norm{\vx}_k$ is $0$, and so is $\norm{\vx}_\infty$.
-Otherwise, let $M \eqdef \max_i \abs{x_i} > 0$, and pick $j$ with $\abs{x_j} = M$.
-Every term of $\sumip \abs{x_i}^k$ is at most $M^k$, and the $j$th term equals $M^k$, so
-
-$$
-M^k \le \sumip \abs{x_i}^k \le p\,M^k.
-$$
-
-Taking the $1/k$ power, which preserves order on $[0, \infty)$, gives
-
-$$
-M \le \norm{\vx}_k \le p^{1/k} M.
-$$
-
-As $k \to \infty$, $p^{1/k} = \expf{\frac{\ln p}{k}} \to 1$,
-so $\norm{\vx}_k$ is squeezed between $M$ and a quantity that tends to $M$.
-Thus $\norm{\vx}_k \to M = \norm{\vx}_\infty$.
-
-**Part 3, finite $k$.**
+Let $\vx$ and $\vy$ be [vectors](linear-algebra-vectors.qmd#def-column-vector) in $\reals^p$,
+and let $c$ be a [real number](@mcs:def-real-numbers).
 
 - *[Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness).*
-  Each term $\abs{x_i}^k$ is at least $0$, so $\norm{\vx}_k \ge 0$.
-  The sum $\sumip \abs{x_i}^k$ is $0$ exactly when every term is $0$, that is, when $\vx = \vzero$.
+  No term $\abs{x_i}^k$ is negative, so $\norm{\vx}_k$ is not negative.
+  The [sum](@mds:def-summation) of the terms is $0$ exactly when every term is $0$,
+  and every term is $0$ exactly when $\vx = \vzero$.
 - *[Absolute homogeneity](#def-norm-absolute-homogeneity).*
-  For a number $c$,
 
   $$
   \ba
@@ -54,63 +32,72 @@ Thus $\norm{\vx}_k \to M = \norm{\vx}_\infty$.
   && \text{(definition)}
   \\
   &= \paren{\abs{c}^k \sumip \abs{x_i}^k}^{1/k}
-  && \text{(} \abs{c\,x_i} = \abs{c}\,\abs{x_i} \text{, and factor out } \abs{c}^k \text{)}
+  && \text{(factor)}
   \\
-  &= \abs{c}\,\norm{\vx}_k.
-  && \text{(take the } 1/k \text{ power of each factor)}
+  &= \abs{c}\,\norm{\vx}_k
+  && \text{(power } 1/k \text{)}
   \ea
-  $$
+  $$ {#eq-vector-p-norm-homogeneity}
+
 - *[Triangle inequality](#def-norm-subadditivity).*
-  Let $\vy \in \reals^p$.
-  If $\vx = \vzero$ or $\vy = \vzero$, both sides of $\norm{\vx + \vy}_k \le \norm{\vx}_k + \norm{\vy}_k$ are equal.
-  Otherwise, let $a \eqdef \norm{\vx}_k > 0$, $b \eqdef \norm{\vy}_k > 0$,
-  $\lambda \eqdef \frac{a}{a + b}$, $\vecf{u} \eqdef \vx / a$ and $\vecf{v} \eqdef \vy / b$.
-  By absolute homogeneity, $\norm{\vecf{u}}_k = \norm{\vecf{v}}_k = 1$,
-  and
-
-  $$
-  \frac{\vx + \vy}{a + b} = \lambda\,\vecf{u} + (1 - \lambda)\,\vecf{v}.
-  $$
-
-  The function $s \mapsto s^k$ is non-decreasing and convex on $[0, \infty)$
-  (its second derivative $k (k - 1) s^{k - 2}$ is nonnegative).
-  So for each coordinate $i$,
+  If $\vx = \vzero$ or $\vy = \vzero$,
+  the two sides are equal.
+  Otherwise, let $a = \norm{\vx}_k$ and $b = \norm{\vy}_k$, which are both positive.
+  Scale the two vectors, and name the share of $a$ in $a + b$:
 
   $$
   \ba
-  \abs{\lambda u_i + (1 - \lambda) v_i}^k
-  &\le \paren{\lambda \abs{u_i} + (1 - \lambda) \abs{v_i}}^k
-  && \text{(triangle inequality for numbers; } s^k \text{ is non-decreasing)}
+  \vecf{u} &\eqdef \vx / a
   \\
-  &\le \lambda \abs{u_i}^k + (1 - \lambda) \abs{v_i}^k.
-  && \text{(} s^k \text{ is convex)}
+  \vecf{v} &\eqdef \vy / b
+  \\
+  \lambda &\eqdef \frac{a}{a + b}
   \ea
+  $$ {#eq-vector-p-norm-scaled}
+
+  By absolute homogeneity, $\vecf{u}$ and $\vecf{v}$ both have [norm](#def-vector-p-norm) $1$.
+  Dividing $\vx + \vy$ by $a + b$ gives a [weighted average](#def-weighted-average) of $\vecf{u}$ and $\vecf{v}$:
+
   $$
+  \frac{\vx + \vy}{a + b} = \lambda\,\vecf{u} + (1 - \lambda)\,\vecf{v}
+  $$ {#eq-vector-p-norm-average}
 
-  Summing over $i$, and using $\sumip \abs{u_i}^k = \norm{\vecf{u}}_k^k = 1$ and likewise for $\vecf{v}$,
+  On the nonnegative numbers, the power function $s \mapsto s^k$ never falls,
+  and its [graph](@mcs:def-graph) never lies above a [chord](@mds:def-chord),
+  because its [second derivative](@mds:def-second-derivative) $k (k - 1) s^{k - 2}$ is not negative at any positive $s$.
+  So for each entry $i$,
 
   $$
-  \norm{\lambda\,\vecf{u} + (1 - \lambda)\,\vecf{v}}_k^k \le \lambda + (1 - \lambda) = 1.
+  \ba
+  &\abs{\lambda u_i + (1 - \lambda) v_i}^k
+  \\
+  &\quad\le \paren{\lambda \abs{u_i} + (1 - \lambda) \abs{v_i}}^k
+  && \text{(never falls)}
+  \\
+  &\quad\le \lambda \abs{u_i}^k + (1 - \lambda) \abs{v_i}^k
+  && \text{(chord)}
+  \ea
+  $$ {#eq-vector-p-norm-convexity}
+
+  Add these [inequalities](@mcs:def-inequality) over $i$.
+  The numbers $\abs{u_i}^k$ add to $1$,
+  because $\vecf{u}$ has norm $1$.
+  The numbers $\abs{v_i}^k$ add to $1$ for the same reason, so
+
   $$
+  \ba
+  \norm{\lambda\,\vecf{u} + (1 - \lambda)\,\vecf{v}}_k^k
+  &\le \lambda + (1 - \lambda)
+  \\
+  &= 1
+  \ea
+  $$ {#eq-vector-p-norm-average-bound}
 
-  So $\norm{\vx + \vy}_k / (a + b) \le 1$ by absolute homogeneity, that is, $\norm{\vx + \vy}_k \le a + b$.
+  The left side of @eq-vector-p-norm-average therefore has norm at most $1$.
+  Multiply by $a + b$, using absolute homogeneity:
 
-**Part 3, $k = \infty$.**
-Every $\abs{x_i}$ is at least $0$, and the largest of them is $0$ exactly when $\vx = \vzero$.
-For a number $c$, $\max_i \abs{c\,x_i} = \abs{c} \max_i \abs{x_i}$.
-For each $i$,
-
-$$
-\ba
-\abs{x_i + y_i}
-&\le \abs{x_i} + \abs{y_i}
-&& \text{(triangle inequality for numbers)}
-\\
-&\le \norm{\vx}_\infty + \norm{\vy}_\infty,
-&& \text{(each is at most the maximum)}
-\ea
-$$
-
-and taking the maximum over $i$ on the left gives $\norm{\vx + \vy}_\infty \le \norm{\vx}_\infty + \norm{\vy}_\infty$.
+  $$
+  \norm{\vx + \vy}_k \le \norm{\vx}_k + \norm{\vy}_k
+  $$ {#eq-vector-p-norm-triangle}
 
 :::

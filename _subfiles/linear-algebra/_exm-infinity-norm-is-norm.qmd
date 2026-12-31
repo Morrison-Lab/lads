@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-infinity-norm-is-norm}
+#### The triangle inequality for the infinity norm
+
+<!-- no-figure: the example compares three numbers -->
+
+Take the [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vx = (3, -4)$ and $\vy = (-1, 5)$ of @exm-vector-p-norm-triangle.
+Their [infinity norms](#def-infinity-norm) are $4$ and $5$,
+and the infinity norm of their [sum](linear-algebra-vectors.qmd#def-vector-addition) $(2, 1)$ is $2$.
+The [triangle inequality](#def-norm-subadditivity) of @thm-infinity-norm-is-norm holds:
+
+$$
+2 \le 4 + 5
+$$ {#eq-infinity-norm-example}
+
+:::

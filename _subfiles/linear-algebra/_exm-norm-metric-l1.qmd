@@ -2,7 +2,7 @@
 #### The distance induced by the $\lpnorm{1}$ norm
 
 The [$\lpnorm{1}$ norm](#def-vector-p-norm) $\norm{\vx}_1 = \sumip \abs{x_i}$ is a [norm](#def-norm) on $\reals^p$,
-by part 3 of @thm-vector-p-norm.
+as @thm-vector-p-norm shows.
 So by @thm-norm-metric, $d_1(\vx, \vy) \eqdef \norm{\vx - \vy}_1$ is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $\reals^p$.
 It adds the [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [coordinates](linear-algebra-bases.qmd#def-coordinates),
 as a taxi does

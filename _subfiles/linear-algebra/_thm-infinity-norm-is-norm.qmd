@@ -1,0 +1,49 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#thm-infinity-norm-is-norm}
+#### The infinity norm is a norm
+
+The [infinity norm](#def-infinity-norm)
+
+$$
+\norm{\vx}_\infty = \max_i \abs{x_i}
+$$ {#eq-infinity-norm-is-norm}
+
+is a [norm](#def-norm) on $\reals^p$.
+
+:::
+
+::: proof
+
+Let $\vx$ and $\vy$ be [vectors](linear-algebra-vectors.qmd#def-column-vector) in $\reals^p$,
+and let $c$ be a [real number](@mcs:def-real-numbers).
+
+- *[Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness).*
+  No $\abs{x_i}$ is negative.
+  The largest of them is $0$
+  exactly when every entry is $0$.
+- *[Absolute homogeneity](#def-norm-absolute-homogeneity).*
+  The entries of $c\,\vx$ have [absolute values](@mds:def-absolute-value) $\abs{c}\,\abs{x_i}$,
+  and the largest of these numbers is $\abs{c}\,\norm{\vx}_\infty$.
+- *[Triangle inequality](#def-norm-subadditivity).*
+  For each entry $i$,
+
+  $$
+  \ba
+  \abs{x_i + y_i}
+  &\le \abs{x_i} + \abs{y_i}
+  && \text{(numbers)}
+  \\
+  &\le \norm{\vx}_\infty + \norm{\vy}_\infty
+  && \text{(largest)}
+  \ea
+  $$ {#eq-infinity-norm-triangle-entry}
+
+  The bound holds for every entry,
+  so it holds for the largest one:
+
+  $$
+  \norm{\vx + \vy}_\infty \le \norm{\vx}_\infty + \norm{\vy}_\infty
+  $$ {#eq-infinity-norm-triangle}
+
+:::
