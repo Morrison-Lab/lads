@@ -7,7 +7,8 @@
 
 @exm-pd-inverse finds the [inverse](#def-matrix-inverse) of $\matr{A} = \sbmat{ 2 & 1 \\ 1 & 2 }$.
 The smallest [singular value](#def-singular-values) of $\matr{A}$ is $1$ (@exm-smallest-stretch),
-so by @cor-operator-norm-inverse the inverse has [operator norm](#def-operator-norm) $1$.
+so the inverse has [operator norm](#def-operator-norm) $1$,
+as @cor-operator-norm-inverse shows.
 The [vector](#def-column-vector) $\vecf{b} = (1, -1)$ reaches this [ratio](@mds:def-ratio),
 because the inverse leaves it as it is:
 

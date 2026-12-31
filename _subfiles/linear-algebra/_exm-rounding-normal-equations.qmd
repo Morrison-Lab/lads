@@ -5,8 +5,8 @@
 
 R's `women` data hold the [average](#def-mean) body weight, in pounds, of American women aged 30 to 39 at each of 15 heights, in inches. <!-- check-term-links: allow: "weight" is body weight here, not a weight in a sum -->
 Fit a parabola: at height $h$, the predicted weight is $c_0 + c_1 h + c_2 h^2$. <!-- check-term-links: allow: "weight" is body weight here, not a weight in a sum -->
-Let $\matr{X}$ have the [rows](#def-matrix-row) $(1, h, h^2)$, one for each height,
-and let $\vecf{w}$ hold the weights. <!-- check-term-links: allow: "weights" are body weights here, not weights in a sum -->
+Let $\matr{X}$ have the [rows](#def-matrix-row) $(1, h, h^2)$, one for each height.
+Let $\vecf{w}$ hold the weights. <!-- check-term-links: allow: "weights" are body weights here, not weights in a sum -->
 The [least squares](#def-least-squares) [coefficients](#def-lincom-coefficient) solve the [normal equations](#def-normal-equations) $\stprod{\matr{X}}\vecf{c} = \tprod{\matr{X}}{\vecf{w}}$, <!-- check-forward-crossrefs: allow: a later page derives the normal equations, and this example only solves them as a linear system -->
 a [linear system](#def-linear-system) with a $3 \times 3$ [matrix](#def-matrix).
 The code solves this [system](#def-linear-system),
@@ -45,7 +45,7 @@ c(rel_b, rel_c, condition, condition * rel_b)
 #| code-fold: show
 import numpy as np
 
-height = np.arange(58.0, 73.0)
+height = np.linspace(58, 72, num=15)
 shorter = [115, 117, 120, 123, 126, 129, 132, 135]
 taller = [139, 142, 146, 150, 154, 159, 164]
 weight = np.array(shorter + taller)

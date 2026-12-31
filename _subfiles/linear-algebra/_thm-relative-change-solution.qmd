@@ -1,12 +1,13 @@
 <!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
 
 :::{#thm-relative-change-solution}
-#### The condition number bounds the relative change of the solution of a linear system
+#### The relative change of the solution of a linear system is at most the condition number times the relative change of the right-hand side
 
 Let $\matr{A}$ be a $p \times p$ [invertible matrix](#def-invertible-matrix) with [real](@mcs:def-real-numbers) entries,
-and let $\vx$ be the [solution of the linear system](#def-linear-system) $\matr{A}\vx = \vecf{b}$ with $\vecf{b} \neq \vzero$.
-Change the right-hand side to $\vecf{b} + \vecf{e}$,
-and let $\vx + \vecf{d}$ be the new solution.
+and let $\vx$ be the [solution of the linear system](#def-linear-system) $\matr{A}\vx = \vecf{b}$,
+where the right-hand side is a nonzero [vector](#def-column-vector) $\vecf{b}$.
+Change that side to $\vecf{b} + \vecf{e}$,
+and let $\vx + \vecf{d}$ be the new [solution](#def-linear-system).
 The relative change of the solution is at most the [condition number](#def-matrix-condition-number) times the relative change of the right-hand side
 [@trefethen1997numerical, {Lecture 12}]:
 

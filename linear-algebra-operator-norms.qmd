@@ -19,7 +19,7 @@ reticulate::py_require("numpy")
 
 The [operator norm](#def-operator-norm) of a [matrix](#def-matrix) is the most that it can lengthen a [vector](#def-column-vector).
 It explains the [condition number](#def-matrix-condition-number):
-how much a small change in a [linear system](#def-linear-system) can change its solution.
+how much rounding can change the [solution of a linear system](#def-linear-system).
 
 # Operator norm {#sec-operator-norm}
 

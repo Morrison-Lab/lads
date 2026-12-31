@@ -29,7 +29,7 @@ The largest value of $\sin 2\theta$ is $1$, at $\theta = 45°$.
 So the largest squared length is $9$,
 and the [operator norm](#def-operator-norm) is
 
-$$\norm{\matr{A}}_2 = 3.$$
+$$\norm{\matr{A}}_2 = 3.$$ {#eq-operator-norm-example}
 
 @fig-operator-norm draws the length for every direction.
 Its horizontal axis marks every $45°$,

@@ -27,7 +27,8 @@ Take a [singular value decomposition](#def-svd) $\matr{A} = \matr{U}\matr{D}\tp{
 a nonzero [vector](#def-column-vector) $\vx \in \reals^p$,
 and let $\vecf{y} = \tprod{\matr{V}}{\vx}$.
 The [matrices](#def-matrix) $\matr{U}$ and $\tp{\matr{V}}$ are [orthogonal](#def-orthogonal-matrix),
-so by @thm-orthogonal-norm they keep every [length](#def-euclidean-norm).
+so they keep every [length](#def-euclidean-norm),
+as @thm-orthogonal-norm shows.
 In particular, $\norm{\vecf{y}} = \norm{\vx}$.
 Then
 

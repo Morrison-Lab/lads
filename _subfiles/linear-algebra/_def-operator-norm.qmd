@@ -14,6 +14,7 @@ $$
 \norm{\matr{A}}_2 \eqdef \max_{\vx \neq \vzero} \frac{\norm{\matr{A}\vx}}{\norm{\vx}}.
 $$ {#eq-operator-norm}
 
-A largest ratio always exists, as the proof that it is a [singular value](#def-singular-values) shows.
+A largest ratio always exists:
+a later result, @thm-operator-norm-svd, proves it. <!-- check-forward-crossrefs: allow: the sentence says that the result comes later -->
 
 :::

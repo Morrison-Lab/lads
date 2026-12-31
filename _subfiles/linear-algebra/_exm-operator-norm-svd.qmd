@@ -4,7 +4,8 @@
 #### The operator norm of a $3 \times 2$ matrix from its singular values
 
 The [matrix](#def-matrix) in @exm-svd has [singular values](#def-singular-values) $2$ and $\sqrt{2}$,
-so by @thm-operator-norm-svd its [operator norm](#def-operator-norm) is $2$.
+so its [operator norm](#def-operator-norm) is $2$,
+as @thm-operator-norm-svd shows.
 The first [column of $\matr{V}$](#def-matrix-column) there is $\vecf{v}_1 = \frac{1}{\sqrt{2}} (1, 1)$,
 a [vector](#def-column-vector) of [length](#def-euclidean-norm) $1$.
 [Multiplying](#def-matvec-mult) it by $\matr{A}$ gives a vector of length $2$:
