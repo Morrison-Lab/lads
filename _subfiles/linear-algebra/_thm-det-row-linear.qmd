@@ -1,5 +1,7 @@
 <!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
 
+<!-- A theorem and not a lemma: linearity in each row is one of the properties that define the determinant, and this page teaches it with its own example. -->
+
 :::{#thm-det-row-linear}
 #### The determinant is linear in each row
 

@@ -1,5 +1,7 @@
 <!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
 
+<!-- A theorem and not a lemma: with linearity in each row, this property fixes the effect of every row operation, and this page teaches it with its own example. -->
+
 :::{#thm-det-equal-rows}
 #### A matrix with two equal rows has determinant zero
 
