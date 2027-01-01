@@ -20,6 +20,34 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_rem-morphism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-endomorphism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-endomorphism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-isomorphism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-isomorphism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-inverse-isomorphism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-inverse-isomorphism.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-additive-function.qmd >}}
 
 {{< slidebreak >}}

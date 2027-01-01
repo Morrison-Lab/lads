@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page -->
+
+::: {#exm-isomorphism}
+#### Cubing is an isomorphism for multiplication, and the absolute value is not one
+
+Cubing and the [absolute value](@mds:def-absolute-value) are both [homomorphisms](#def-homomorphism) from $(\reals, \cdot)$ to itself
+(@exm-endomorphism and @exm-homomorphism).
+
+- Cubing is an [isomorphism](#def-isomorphism):
+  every [real number](@mcs:def-real-numbers) is the cube of exactly one real number,
+  so the [cube root](https://en.wikipedia.org/wiki/Cube_root) is its [inverse function](@mcs:def-inverse-function).
+- The absolute value is not an isomorphism:
+  $-1$ and $1$ have the same absolute value, $1$,
+  so no function can recover the input from the output $1$.
+
+In @fig-isomorphism, the dashed line at height $1$ meets the cubing curve once
+and the absolute-value [graph](@mcs:def-graph) twice.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-isomorphism.qmd >}}
+
+:::

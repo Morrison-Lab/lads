@@ -1,0 +1,58 @@
+<!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page -->
+
+::: {#fig-isomorphism}
+
+```{r}
+#| label: isomorphism-two-functions-fig
+#| fig-alt: >-
+#|   Two line graphs for inputs from minus 1.5 to 1.5, with a dashed
+#|   horizontal line at output 1. The cubing curve rises from left to right
+#|   and meets the dashed line once, at input 1. The absolute-value graph is
+#|   a V that meets the dashed line twice, at inputs minus 1 and 1.
+#| fig-height: 3
+#| fig-width: 6
+#| code-fold: true
+iso_input <- seq(-1.5, 1.5, by = 0.01)
+iso_kinds <- c("Cubing", "Absolute value")
+iso_kind_factor <- factor(iso_kinds, levels = iso_kinds)
+iso_curves <- tidyr::expand_grid(
+  kind = iso_kind_factor,
+  input = iso_input
+) |>
+  dplyr::mutate(
+    output = dplyr::if_else(kind == "Cubing", input^3, abs(input))
+  )
+iso_meets <- iso_curves |>
+  dplyr::filter(dplyr::near(output, 1))
+iso_limits <- c(-2, 2)
+iso_input_label <- "Input"
+iso_output_label <- "Output"
+iso_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = input,
+    y = output
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 1,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_point(
+    data = iso_meets,
+    colour = "#0072B2",
+    size = 2.5
+  ) +
+  ggplot2::facet_wrap("kind") +
+  ggplot2::coord_cartesian(ylim = iso_limits) +
+  ggplot2::labs(
+    x = iso_input_label,
+    y = iso_output_label
+  )
+```
+
+Cubing and the [absolute value](@mds:def-absolute-value) as [functions](@mcs:def-function) from $\reals$ to $\reals$.
+The dots mark the inputs whose output is $1$:
+one for cubing, two for the absolute value.
+
+:::

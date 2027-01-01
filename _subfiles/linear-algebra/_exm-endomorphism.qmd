@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page -->
+
+::: {#exm-endomorphism}
+#### Cubing is an endomorphism for multiplication, and the exponential function is not one
+
+Cubing, $f(x) = x^3$ on $\reals$,
+[preserves](#def-preserves-operation) multiplication as multiplication (@exm-preserves-operation).
+The [operation](@mcs:def-operation) is the same before and after $f$,
+so cubing is an [endomorphism](#def-endomorphism) of $(\reals, \cdot)$.
+
+The exponential [function](@mcs:def-function) also goes from $\reals$ to $\reals$,
+but it turns addition into multiplication (@exm-preserves-operation-exp).
+It is not an endomorphism of $(\reals, +)$:
+$\expf{0 + 0} = 1$ but $\expf{0} + \expf{0} = 2$.
+
+<!-- no-figure: the example checks an algebraic identity; it has no data or fitted model to plot -->
+
+:::
