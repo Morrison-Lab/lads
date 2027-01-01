@@ -136,10 +136,9 @@ goes on to the page that now holds it.
 - @deisenroth2020mml
   builds the linear algebra that machine learning uses,
   and its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
-  - Chapter 2 covers linear systems, matrices, vector spaces, bases, and [linear maps](linear-algebra-linear-maps.qmd#def-linear-map).
-  - Chapter 3 covers norms, [inner products](linear-algebra-inner-products.qmd#def-inner-product), angles, and orthogonal [projections](linear-algebra-projections.qmd).
-  - Chapter 4 covers [determinants](linear-algebra-determinants.qmd#def-determinant), [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue),
-    the [Cholesky factorization](linear-algebra-cholesky.qmd#thm-cholesky), and the singular value decomposition.
+  - Chapter 2 covers [linear systems](#def-linear-system), [matrices](#def-matrix), [bases](#def-basis), and [linear maps](#def-linear-map). <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  - Chapter 3 covers [norms](#def-norm), [inner products](#def-inner-product), [angles](#def-angle), and [orthogonal projections](#def-orthogonal-projection). <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  - Chapter 4 covers [determinants](#def-determinant), [eigenvalues](#def-eigenvalue), the [Cholesky factorization](#thm-cholesky), and the singular value decomposition. <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
 - [The Linear Algebra Game](https://adam.math.hhu.de/g/zrtmrh/linearalgebragame)
   is a free browser game
   in which you prove linear algebra results in [Lean](https://lean-lang.org/),
