@@ -6,7 +6,7 @@
 <!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
 
 Take the [matrix](#def-matrix) $\matr{A}$ in @eq-cofactor-matrix.
-The [cofactors](#def-cofactor) of its second [row](#def-matrix-row) $4$, $-8$, and $4$.
+The [cofactors](#def-cofactor) of its second [row](#def-matrix-row) are $4$, $-8$, and $4$.
 Its first row is $(1, 2, 3)$.
 So
 
