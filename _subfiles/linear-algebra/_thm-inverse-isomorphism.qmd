@@ -15,7 +15,8 @@ $$ {#eq-inverse-isomorphism}
 
 ::: proof
 Let $\vx_i = \invn{f}(\vy_i)$ for $i = 1, \ldots, k$.
-Applying $f$ to $\vx_i$ gives back $\vy_i$, so
+Applying $f$ to $\vx_i$ gives back $\vy_i$,
+so
 
 $$
 \begin{aligned}
