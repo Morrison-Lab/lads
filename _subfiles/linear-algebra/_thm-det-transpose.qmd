@@ -17,7 +17,7 @@ For $p = 1$, the [matrix](#def-matrix) is its own [transpose](#def-matrix-transp
 
 For $p \ge 2$, suppose that the result holds for matrices of size $p - 1$.
 Entry $(1, j)$ of $\tp{\matr{A}}$ is $\genent{j}{1}$.
-Deleting [row](#def-matrix-row) $1$ and [column](#def-matrix-column) $j$ of $\tp{\matr{A}}$
+Deleting [row](#def-matrix-row) $1$ and [column $j$ of](#def-matrix-column) $\tp{\matr{A}}$
 leaves the transpose of $\matr{A}_{(j1)}$.
 So
 

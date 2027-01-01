@@ -1,15 +1,18 @@
 <!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
 
 :::{#thm-cofactor-expansion}
-#### Every row and every column expands to the determinant
+#### The determinant is the expansion along any row or any column
 
-Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix) with $p \ge 2$,
-and let $\genentc{i}{j}$ be the [cofactor](#def-cofactor) of entry $(i, j)$.
-For [every](@mcs:def-universal-quantifier) [row](#def-matrix-row) $i$,
+Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix) with at least two [rows](#def-matrix-row), $p \ge 2$.
+Let $\genentc{i}{j}$ be the [cofactor](#def-cofactor) of entry $(i, j)$.
+The products of the entries of any row with their cofactors add to the [determinant](#def-determinant).
+So do the products for any [column](#def-matrix-column).
+
+For [every](@mcs:def-universal-quantifier) row $i$,
 
 $$\detf{\matr{A}} = \sumjp \genent{i}{j} \genentc{i}{j}.$$ {#eq-expansion-row}
 
-For every [column](#def-matrix-column) $j$,
+For every column $j$,
 
 $$\detf{\matr{A}} = \sumto{i}{p} \genent{i}{j} \genentc{i}{j}.$$ {#eq-expansion-column}
 
@@ -17,13 +20,14 @@ $$\detf{\matr{A}} = \sumto{i}{p} \genent{i}{j} \genentc{i}{j}.$$ {#eq-expansion-
 
 ::: proof
 
-**Row $i$.**
-Swap [row](#def-matrix-row) $i$ with the row above it,
+**[Row](#def-matrix-row) $i$.**
+Swap row $i$ with the row above it,
 and repeat until it is the first row.
-That takes $i - 1$ swaps, and the other rows keep their order.
+That takes $i - 1$ swaps.
+The other rows keep their order.
 Let $\matr{B}$ be the result.
-Each swap changes the sign of the [determinant](#def-determinant), by @thm-det-row-operations.
-Deleting row $1$ and [column](#def-matrix-column) $j$ of $\matr{B}$ leaves $\matr{A}_{(ij)}$.
+Each swap [changes the sign](#thm-det-row-operations) of the [determinant](#def-determinant).
+Deleting row $1$ and [column $j$ of](#def-matrix-column) $\matr{B}$ leaves $\matr{A}_{(ij)}$.
 So
 
 $$
@@ -40,9 +44,9 @@ $$
 \ea
 $$ {#eq-expansion-row-steps}
 
-**Column $j$.**
-Column $j$ of $\matr{A}$ is row $j$ of $\tp{\matr{A}}$.
-By @thm-det-transpose, $\matr{A}$ and $\tp{\matr{A}}$ have the same determinant,
+**[Column](#def-matrix-column) $j$.**
+Column $j$ of $\matr{A}$ is [row $j$ of](#def-matrix-row) $\tp{\matr{A}}$.
+$\matr{A}$ and its [transpose](#def-matrix-transpose) [have the same determinant](#thm-det-transpose),
 and so do $\matr{A}_{(ij)}$ and its transpose.
 So @eq-expansion-row for row $j$ of $\tp{\matr{A}}$ is @eq-expansion-column.
 

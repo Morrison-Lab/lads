@@ -17,6 +17,7 @@
 cell_names <- c("1", "2", "3")
 panel_names <- c("entries", "signs of the cofactors")
 tile_fills <- c("white", "grey75")
+value_columns <- c("entry", "sign_label")
 tibble::tribble(
   ~row_id, ~column_id, ~entry,
   1, 1, "1",
@@ -35,7 +36,7 @@ tibble::tribble(
     is_deleted = row_id == 2 | column_id == 3
   ) |>
   tidyr::pivot_longer(
-    cols = c(entry, sign_label),
+    cols = tidyselect::all_of(value_columns),
     names_to = "panel",
     values_to = "cell_label"
   ) |>

@@ -13,7 +13,7 @@ $$
 \matr{C} = \begin{bmatrix} d & -c \\ -b & a \end{bmatrix}
 $$ {#eq-cofactors-two}
 
-If $ad - bc$ is not zero, then @thm-inverse-cofactors gives the [inverse](#def-matrix-inverse):
+When $ad - bc$ is not zero, [the theorem](#thm-inverse-cofactors) gives the [inverse](#def-matrix-inverse):
 
 $$\invn{\matr{A}} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$ {#eq-inverse-two-formula}
 

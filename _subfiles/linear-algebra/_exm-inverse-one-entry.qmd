@@ -13,10 +13,13 @@ $$
 \ba
 \paren{\invn{\matr{A}}}_{12}
 &= \frac{\genentc{2}{1}}{\detf{\matr{A}}}
+&& \text{(formula)}
 \\
 &= \frac{4}{-32}
+&& \text{(values)}
 \\
 &= -\frac{1}{8}
+&& \text{(simplify)}
 \ea
 $$ {#eq-inverse-one-entry}
 

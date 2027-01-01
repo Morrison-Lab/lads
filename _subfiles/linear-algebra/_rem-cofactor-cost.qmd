@@ -5,12 +5,13 @@
 
 [Expanding](#thm-cofactor-expansion) a [determinant](#def-determinant) of size $p$
 takes $p$ determinants of size $p - 1$.
-Each of those takes $p - 1$ determinants of size $p - 2$, and so on.
+Each of those takes $p - 1$ determinants of size $p - 2$.
+That goes on down to size $1$.
 So a full expansion adds $p!$ products.
 For $p = 20$, that is about $2.4 \times 10^{18}$ products.
 [Gaussian elimination](#def-gaussian-elimination) reaches a
 [triangular matrix](#thm-det-triangular)
-in a number of operations that grows like $p^3$
+in a number of [operations](@mcs:def-operation) that grows like $p^3$
 [@wikipedia_laplace_expansion],
 which is $8000$ for $p = 20$.
 

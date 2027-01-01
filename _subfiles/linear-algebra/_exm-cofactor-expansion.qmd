@@ -5,17 +5,20 @@
 
 <!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
 
-The second [row](#def-matrix-row) of the [matrix](#def-matrix) $\matr{A}$ in @eq-cofactor-matrix is $(0, 4, 0)$.
+The second [row of](#def-matrix-row) the [matrix](#def-matrix) $\matr{A}$ in @eq-cofactor-matrix is $(0, 4, 0)$.
 Only one term of its expansion is not zero:
 
 $$
 \ba
 \detf{\matr{A}}
 &= 4 \genentc{2}{2}
+&& \text{(row 2)}
 \\
 &= 4 \paren{1 \cd 7 - 3 \cd 5}
+&& \text{(cofactor)}
 \\
 &= -32
+&& \text{(arithmetic)}
 \ea
 $$ {#eq-det-along-zeros}
 

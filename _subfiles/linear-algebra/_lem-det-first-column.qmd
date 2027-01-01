@@ -3,7 +3,7 @@
 :::{#lem-det-first-column}
 #### Expanding down the first column gives the determinant
 
-Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix) with $p \ge 2$.
+Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix) with at least two [rows](#def-matrix-row), $p \ge 2$.
 Its [determinant](#def-determinant) is
 
 $$\detf{\matr{A}} = \sumto{i}{p} \genent{i}{1} \genentc{i}{1}$$ {#eq-det-first-column}
@@ -18,13 +18,13 @@ By [induction](@mcs:def-proof-by-induction) on $p$.
 For $p = 2$, both sides of @eq-det-first-column are $\genent{1}{1} \genent{2}{2} - \genent{1}{2} \genent{2}{1}$.
 
 For $p \ge 3$, suppose that the result holds for [matrices](#def-matrix) of size $p - 1$.
-For $i \ge 2$ and $j \ge 2$, let $\matr{M}_{ij}$ be $\matr{A}$ without [rows](#def-matrix-row) $1$ and $i$
+For $i \ge 2$ and $j \ge 2$, let $\matr{M}_{ij}$ be $\matr{A}$ without rows $1$ and $i$
 and without [columns](#def-matrix-column) $1$ and $j$.
 
 **The expansion along row $1$.**
 Its first term is $\genent{1}{1} \detf{\matr{A}_{(11)}}$.
 For $j \ge 2$, expand $\detf{\matr{A}_{(1j)}}$ down its first column.
-Row $i$ of $\matr{A}$ is row $i - 1$ of $\matr{A}_{(1j)}$.
+[Row $i$ of](#def-matrix-row) $\matr{A}$ is row $i - 1$ of $\matr{A}_{(1j)}$.
 So the terms with $j \ge 2$ are
 
 $$
@@ -35,7 +35,7 @@ $$ {#eq-det-terms-row}
 **The expansion down column $1$.**
 Its first term is also $\genent{1}{1} \detf{\matr{A}_{(11)}}$.
 For $i \ge 2$, expand $\detf{\matr{A}_{(i1)}}$ along its first row.
-Column $j$ of $\matr{A}$ is column $j - 1$ of $\matr{A}_{(i1)}$.
+[Column $j$ of](#def-matrix-column) $\matr{A}$ is column $j - 1$ of $\matr{A}_{(i1)}$.
 So the terms with $i \ge 2$ are
 
 $$
