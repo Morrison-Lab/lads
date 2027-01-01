@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:35:16 (PST)
+Last modified: 2027-01-01 12:58:55 (PST)
 
 # 1 Topics by page
 
@@ -64,24 +64,28 @@ A link to a section, theorem or definition on this page from before the split go
 - Strang [\[3\]](#ref-strang2023linear) is a widely used first course in linear algebra. It covers vectors, elimination, vector spaces, orthogonality, determinants, eigenvalues, and the singular value decomposition.
 - Nield [\[4\]](#ref-nield2022essential) is a short, code-driven introduction to the linear algebra used in data science (Chapter 4).
 - Axler [\[5\]](#ref-axler2024linear) is a proof-based treatment centered on vector spaces and linear maps. A free electronic version is available from the publisher.
+- Deisenroth et al. [\[6\]](#ref-deisenroth2020mml) builds the linear algebra that machine learning uses, and its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
+  - Chapter 2 covers [linear systems](linear-algebra-matrix-multiplication.llms.md#def-linear-system), [matrices](linear-algebra-matrices.llms.md#def-matrix), [bases](linear-algebra-bases.llms.md#def-basis), and [linear maps](linear-algebra-linear-maps.llms.md#def-linear-map).
+  - Chapter 3 covers [norms](linear-algebra-inner-products.llms.md#def-norm), [inner products](linear-algebra-inner-products.llms.md#def-inner-product), [angles](linear-algebra-angles.llms.md#def-angle), and [orthogonal projections](linear-algebra-projections.llms.md#def-orthogonal-projection).
+  - Chapter 4 covers [determinants](linear-algebra-determinants.llms.md#def-determinant), [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue), the [Cholesky factorization](linear-algebra-cholesky.llms.md#thm-cholesky), and the [singular value decomposition](linear-algebra-decompositions.llms.md#def-svd).
 - [The Linear Algebra Game](https://adam.math.hhu.de/g/zrtmrh/linearalgebragame) is a free browser game in which you prove linear algebra results in [Lean](https://lean-lang.org/), a programming language that checks proofs, with nothing to install. It follows Axler [\[5\]](#ref-axler2024linear) and works up to [inner products](linear-algebra-inner-products.llms.md#def-inner-product) and the [Cauchy-Schwarz inequality](linear-algebra-inner-products.llms.md#thm-cauchy-schwarz). It is optional.
-- Lange [\[6\]](#ref-lange2010numerical) covers computing [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) and [eigenvectors](linear-algebra-decompositions.llms.md#def-eigenvector), including Jacobi’s method (Chapter 8), and the singular value decomposition, its properties, and its applications (Chapter 9).
-- Fieller [\[7\]](#ref-fieller2018basics)
+- Lange [\[7\]](#ref-lange2010numerical) covers computing [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) and [eigenvectors](linear-algebra-decompositions.llms.md#def-eigenvector), including Jacobi’s method (Chapter 8), and the singular value decomposition, its properties, and its applications (Chapter 9).
+- Fieller [\[8\]](#ref-fieller2018basics)
 - Banerjee and Roy [\[2\]](#ref-banerjee2014linear)
-- Searle and Khuri [\[8\]](#ref-searle2017matrix)
-- Petersen and Pedersen [\[9\]](#ref-petersen2012matrix) is a free desk reference that collects matrix identities: it lists results on determinants, inverses, decompositions, and [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of vectors and matrices, so it is a quick place to look up a formula these pages prove.
-- Stanford University [\[10\]](#ref-stanford2024ee278notes) (Stanford EE 278, taught by Tsachy Weissman) applies this page’s tools to probability and inference. Its “MMSE Geometry” lecture treats the best estimate as an orthogonal [projection](linear-algebra-projections.llms.md), and its lectures on spectral decomposition, the Karhunen-Loeve expansion and principal component analysis treat [diagonalization](linear-algebra-diagonalization.llms.md) of a covariance matrix.
+- Searle and Khuri [\[9\]](#ref-searle2017matrix)
+- Petersen and Pedersen [\[10\]](#ref-petersen2012matrix) is a free desk reference that collects matrix identities: it lists results on determinants, inverses, decompositions, and [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of vectors and matrices, so it is a quick place to look up a formula these pages prove.
+- Stanford University [\[11\]](#ref-stanford2024ee278notes) (Stanford EE 278, taught by Tsachy Weissman) applies this page’s tools to probability and inference. Its “MMSE Geometry” lecture treats the best estimate as an orthogonal [projection](linear-algebra-projections.llms.md), and its lectures on spectral decomposition, the Karhunen-Loeve expansion and principal component analysis treat [diagonalization](linear-algebra-diagonalization.llms.md) of a covariance matrix.
 - Peter Hammond’s lecture notes for a mathematics course for economics graduate students (<https://web.stanford.edu/~hammond/pjhLects.html>) include four parts on matrix algebra: [Part A](https://web.stanford.edu/~hammond/matrixAlgA20.pdf), [Part B](https://web.stanford.edu/~hammond/matrixAlgB20.pdf), [Part C](https://web.stanford.edu/~hammond/matrixAlgC20.pdf), and [Part D](https://web.stanford.edu/~hammond/matrixAlgD20.pdf).
 - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) is a 16-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops visual and geometric intuition for vectors, linear combinations, spans, linear transformations, matrix multiplication, determinants, inverses, dot and cross products, change of basis, and eigenvectors and eigenvalues.
 - [Linear Algebra](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxfUl0tcqPNTJsb7R6BqSLo6) is a full-course YouTube playlist by Trefor Bazett. It covers solving [linear systems](linear-algebra-matrix-multiplication.llms.md#def-linear-system) by [row](linear-algebra-matrices.llms.md#def-matrix-row) reduction, [matrix](linear-algebra-matrices.llms.md#def-matrix) multiplication, [determinants](linear-algebra-determinants.llms.md#def-determinant), bases, [dimension](linear-algebra-bases.llms.md#def-dimension), [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue), [diagonalization](linear-algebra-diagonalization.llms.md), [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) projections, Gram-Schmidt, and [least squares](linear-algebra-least-squares.llms.md#def-least-squares).
 - [MATH 204, Elementary Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164342) at Western Washington University covers systems of linear equations, [matrices](linear-algebra-matrices.llms.md#def-matrix), linear independence, bases and [dimension](linear-algebra-bases.llms.md#def-dimension) in $\mathbb{R}^n$, [determinants](linear-algebra-determinants.llms.md#def-determinant), and [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue). Branko Curgus’s [Fall 2024 page for the course](https://faculty.curgus.wwu.edu/Courses/204_202440/204.html) has its course materials.
 - [MATH 304, Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164350) at Western Washington University covers [orthogonal](linear-algebra-orthogonality.llms.md#def-orthogonal-vectors) bases, [linear maps](linear-algebra-linear-maps.llms.md#def-linear-map), [least squares](linear-algebra-least-squares.llms.md#def-least-squares), eigenvalues and eigenvectors, and abstract [vector spaces](linear-algebra-subspaces.llms.md#def-vector-space). Branko Curgus’s [Fall 2024 page for the course](https://faculty.curgus.wwu.edu/Courses/304_202440/304.html) has its course materials.
 - [MATH 473, Numerical Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165294) at Western Washington University covers [norms](linear-algebra-inner-products.llms.md#def-norm), matrix factorizations, linear least squares, rounding error, conditioning and stability, and computing eigenvalues with the QR method.
-- [MAT 226B, Numerical Methods: Large-Scale Matrix Computations](https://catalog.ucdavis.edu/search/?q=MAT+226B) at UC Davis covers solving [linear systems](linear-algebra-matrix-multiplication.llms.md#def-linear-system) directly or iteratively, computing [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) and [singular values](linear-algebra-decompositions.llms.md#def-singular-values), and solving [least squares](linear-algebra-least-squares.llms.md#def-least-squares) problems, when the matrices are very large. [Its syllabus](https://www.math.ucdavis.edu/courses/syllabus_detail?cm_id=143) lists three reference books: *Matrix Computations* (third edition, 1996), Saad [\[11\]](#ref-saad2003iterative), and Davis [\[12\]](#ref-davis2006direct). The current edition of *Matrix Computations* is the fourth [\[13\]](#ref-golub2013matrix).
+- [MAT 226B, Numerical Methods: Large-Scale Matrix Computations](https://catalog.ucdavis.edu/search/?q=MAT+226B) at UC Davis covers solving [linear systems](linear-algebra-matrix-multiplication.llms.md#def-linear-system) directly or iteratively, computing [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) and [singular values](linear-algebra-decompositions.llms.md#def-singular-values), and solving [least squares](linear-algebra-least-squares.llms.md#def-least-squares) problems, when the matrices are very large. [Its syllabus](https://www.math.ucdavis.edu/courses/syllabus_detail?cm_id=143) lists three reference books: *Matrix Computations* (third edition, 1996), Saad [\[12\]](#ref-saad2003iterative), and Davis [\[13\]](#ref-davis2006direct). The current edition of *Matrix Computations* is the fourth [\[14\]](#ref-golub2013matrix).
 - [ECS 231, Large-Scale Scientific Computation](https://catalog.ucdavis.edu/search/?q=ECS+231) at UC Davis covers high performance computing, [iterative methods](https://morrison-lab.github.io/vcods/optimization-newton.html#def-iterative-method), the fast Fourier transform, and spectral [graph](https://morrison-lab.github.io/dsc/chapters/graphs.html#def-simple-graph) partitioning.
 - [Biostat 216, Mathematical Methods for Biostatistics](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html) at UCLA, by Hua Zhou, posts its materials. It covers linear algebra and multivariate calculus.
 - [Biostat M257, Statistical Computing](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html) at UCLA, also by Hua Zhou, posts its materials. It covers numerical linear algebra and optimization in Julia.
-- [*Numerical Methods for Data Science*](https://www.cs.cornell.edu/~bindel/nmds/) [\[14\]](#ref-bindel2024numerical) is a free online book, still a draft, that grew out of Cornell’s [CS 6241](https://www.cs.cornell.edu/courses/cs6241/2025sp/). It teaches numerical linear algebra and optimization with code in Julia, and applies them to data science.
+- [*Numerical Methods for Data Science*](https://www.cs.cornell.edu/~bindel/nmds/) [\[15\]](#ref-bindel2024numerical) is a free online book, still a draft, that grew out of Cornell’s [CS 6241](https://www.cs.cornell.edu/courses/cs6241/2025sp/). It teaches numerical linear algebra and optimization with code in Julia, and applies them to data science.
 - [MATH 504, Abstract Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164382) at Western Washington University covers abstract vector spaces, linear maps, and spectral theory. Branko Curgus’s [Winter 2026 page for the course](https://faculty.curgus.wwu.edu/Courses/504_202610/504.html) has its course materials.
 - [MATH 421, Metric Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164367) at Western Washington University studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric), such as the distance from one vector to another, and covers [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on metric spaces, compactness, and [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), with an emphasis on writing proofs.
 
@@ -113,37 +117,41 @@ S. Axler, *Linear algebra done right*, 4th ed. in Undergraduate texts in mathema
 
 \[6\]
 
-K. Lange, *Numerical analysis for statisticians*, 2nd ed. in Statistics and computing. Springer, 2010. doi: [10.1007/978-1-4419-5945-4](https://doi.org/10.1007/978-1-4419-5945-4).
+M. P. Deisenroth, A. A. Faisal, and C. S. Ong, *Mathematics for machine learning*. Cambridge University Press, 2020. doi: [10.1017/9781108679930](https://doi.org/10.1017/9781108679930).
 
 \[7\]
 
-N. Fieller, *Basics of matrix algebra for statistics with R*. Chapman and Hall/CRC, 2016. doi: [10.1201/9781315370200](https://doi.org/10.1201/9781315370200).
+K. Lange, *Numerical analysis for statisticians*, 2nd ed. in Statistics and computing. Springer, 2010. doi: [10.1007/978-1-4419-5945-4](https://doi.org/10.1007/978-1-4419-5945-4).
 
 \[8\]
 
-S. R. Searle and A. I. Khuri, *Matrix algebra useful for statistics*. John Wiley & Sons, 2017.
+N. Fieller, *Basics of matrix algebra for statistics with R*. Chapman and Hall/CRC, 2016. doi: [10.1201/9781315370200](https://doi.org/10.1201/9781315370200).
 
 \[9\]
 
-K. B. Petersen and M. S. Pedersen, “The matrix cookbook,” Technical University of Denmark, Nov. 2012. Available: <https://www2.imm.dtu.dk/pubdb/edoc/imm3274.pdf>
+S. R. Searle and A. I. Khuri, *Matrix algebra useful for statistics*. John Wiley & Sons, 2017.
 
 \[10\]
 
-Stanford University, “EE 278, probability and statistical inference: Fall 2024 lecture notes.” Handwritten lecture notes, 2024. Available: <https://web.stanford.edu/class/ee278/lectures.html>
+K. B. Petersen and M. S. Pedersen, “The matrix cookbook,” Technical University of Denmark, Nov. 2012. Available: <https://www2.imm.dtu.dk/pubdb/edoc/imm3274.pdf>
 
 \[11\]
 
-Y. Saad, *Iterative methods for sparse linear systems*, 2nd ed. Philadelphia, PA: SIAM, 2003. doi: [10.1137/1.9780898718003](https://doi.org/10.1137/1.9780898718003).
+Stanford University, “EE 278, probability and statistical inference: Fall 2024 lecture notes.” Handwritten lecture notes, 2024. Available: <https://web.stanford.edu/class/ee278/lectures.html>
 
 \[12\]
 
-T. A. Davis, *Direct methods for sparse linear systems*. Philadelphia, PA: SIAM, 2006. doi: [10.1137/1.9780898718881](https://doi.org/10.1137/1.9780898718881).
+Y. Saad, *Iterative methods for sparse linear systems*, 2nd ed. Philadelphia, PA: SIAM, 2003. doi: [10.1137/1.9780898718003](https://doi.org/10.1137/1.9780898718003).
 
 \[13\]
 
-G. H. Golub and C. F. Van Loan, *Matrix computations*, 4th ed. Baltimore, MD: Johns Hopkins University Press, 2013. doi: [10.56021/9781421407944](https://doi.org/10.56021/9781421407944).
+T. A. Davis, *Direct methods for sparse linear systems*. Philadelphia, PA: SIAM, 2006. doi: [10.1137/1.9780898718881](https://doi.org/10.1137/1.9780898718881).
 
 \[14\]
+
+G. H. Golub and C. F. Van Loan, *Matrix computations*, 4th ed. Baltimore, MD: Johns Hopkins University Press, 2013. doi: [10.56021/9781421407944](https://doi.org/10.56021/9781421407944).
+
+\[15\]
 
 D. Bindel, “Numerical methods for data science.” 2024. Available: <https://www.cs.cornell.edu/~bindel/nmds/>
 
