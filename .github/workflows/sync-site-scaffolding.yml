@@ -1,6 +1,6 @@
 # Keep the files this site shares with the lab's other sites, such as the
-# theme dropdown, and its copies of the lab's Quarto extensions the same as
-# their originals (gha#1796, gha#3009).
+# theme dropdown and the dependency graph, and its copies of the lab's Quarto
+# extensions the same as their originals (gha#1796, gha#3009, gha#1797).
 # The `dest-files` are qwt's tools/install-extensions.py, which fetches
 # custom-callout before a render, and its helpers (gha#1797).
 # The weekly run (or a manual dispatch) copies each file at its pinned
@@ -24,7 +24,9 @@ jobs:
       pull-requests: write
     uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
     with:
-      bundles: notes-site
+      bundles: |
+        notes-site
+        dependency-graph
       dest-files: |
         Morrison-Lab/qwt:tools/install-extensions.py=tools/install-extensions.py
         Morrison-Lab/qwt:tools/install_extensions/__init__.py=tools/install_extensions/__init__.py
