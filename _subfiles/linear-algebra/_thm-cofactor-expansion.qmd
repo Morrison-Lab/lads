@@ -30,17 +30,17 @@ Each swap [changes the sign](#thm-det-row-operations) of the [determinant](#def-
 
 $$\detf{\matr{A}} = (-1)^{i-1} \detf{\matr{B}}$$ {#eq-expansion-swaps}
 
-The first row of $\matr{B}$ is row $i$ of $\matr{A}$.
+The first [row of](#def-matrix-row) $\matr{B}$ is row $i$ of $\matr{A}$.
 Deleting row $1$ and [column $j$ of](#def-matrix-column) $\matr{B}$ leaves $\matr{A}_{(ij)}$.
 So
 
 $$\detf{\matr{B}} = \sumjp (-1)^{1+j} \genent{i}{j} \detf{\matr{A}_{(ij)}}.$$ {#eq-expansion-moved-row}
 
-Multiplying by $(-1)^{i-1}$ makes the sign $(-1)^{i+j}$,
+[Multiplying](#def-scalar-mult) by $(-1)^{i-1}$ makes the sign $(-1)^{i+j}$,
 which turns each term into $\genent{i}{j} \genentc{i}{j}$.
 
 **[Column](#def-matrix-column) $j$.**
-Column $j$ of $\matr{A}$ is [row $j$ of](#def-matrix-row) $\tp{\matr{A}}$.
+Column $j$ of $\matr{A}$ is row $j$ of $\tp{\matr{A}}$.
 $\matr{A}$ and its [transpose](#def-matrix-transpose) [have the same determinant](#thm-det-transpose),
 and so do $\matr{A}_{(ij)}$ and its transpose.
 So @eq-expansion-row for row $j$ of $\tp{\matr{A}}$ is @eq-expansion-column.

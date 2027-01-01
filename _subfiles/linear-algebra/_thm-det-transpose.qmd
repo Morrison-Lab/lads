@@ -24,7 +24,7 @@ So
 $$\detf{\tp{\matr{A}}} = \sumjp (-1)^{1+j} \genent{j}{1} \detf{\tp{\matr{A}_{(j1)}}}.$$ {#eq-det-transpose-row}
 
 The matrices $\matr{A}_{(j1)}$ have size $p - 1$,
-so each has the same determinant as its transpose:
+so each has the same [determinant](#def-determinant) as its transpose:
 
 $$
 \ba
