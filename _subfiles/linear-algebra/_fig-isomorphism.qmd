@@ -15,22 +15,28 @@
 iso_input <- seq(-1.5, 1.5, by = 0.01)
 iso_kinds <- c("Cubing", "Absolute value")
 iso_kind_factor <- factor(iso_kinds, levels = iso_kinds)
-iso_curves <- tidyr::expand_grid(kind = iso_kind_factor, input = iso_input) |>
+iso_curves <- tidyr::expand_grid(
+  kind = iso_kind_factor,
+  input = iso_input
+) |>
   dplyr::mutate(
     output = dplyr::if_else(kind == "Cubing", input^3, abs(input))
   )
-iso_meets <- tibble::tibble(
-  kind = iso_kind_factor[c(1, 2, 2)],
-  input = c(1, -1, 1),
-  output = 1
-)
+iso_meets <- iso_curves |>
+  dplyr::filter(dplyr::near(output, 1))
+iso_limits <- c(-2, 2)
+iso_input_label <- "Input"
+iso_output_label <- "Output"
 iso_curves |>
   ggplot2::ggplot() +
   ggplot2::aes(
     x = input,
     y = output
   ) +
-  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::geom_hline(
+    yintercept = 1,
+    linetype = "dashed"
+  ) +
   ggplot2::geom_line(colour = "#0072B2") +
   ggplot2::geom_point(
     data = iso_meets,
@@ -38,14 +44,14 @@ iso_curves |>
     size = 2.5
   ) +
   ggplot2::facet_wrap("kind") +
-  ggplot2::coord_cartesian(ylim = c(-2, 2)) +
+  ggplot2::coord_cartesian(ylim = iso_limits) +
   ggplot2::labs(
-    x = "Input",
-    y = "Output"
+    x = iso_input_label,
+    y = iso_output_label
   )
 ```
 
-Cubing and the absolute value as functions from $\reals$ to $\reals$.
+Cubing and the [absolute value](@mds:def-absolute-value) as [functions](@mcs:def-function) from $\reals$ to $\reals$.
 The dots mark the inputs whose output is $1$:
 one for cubing, two for the absolute value.
 

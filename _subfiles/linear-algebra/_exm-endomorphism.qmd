@@ -4,8 +4,8 @@
 #### Cubing is an endomorphism for multiplication, and the exponential function is not one
 
 Cubing, $f(x) = x^3$ on $\reals$,
-preserves multiplication as multiplication (@exm-preserves-operation).
-The operation is the same before and after $f$,
+[preserves](#def-preserves-operation) multiplication as multiplication (@exm-preserves-operation).
+The [operation](@mcs:def-operation) is the same before and after $f$,
 so cubing is an [endomorphism](#def-endomorphism) of $(\reals, \cdot)$.
 
 The exponential [function](@mcs:def-function) also goes from $\reals$ to $\reals$,

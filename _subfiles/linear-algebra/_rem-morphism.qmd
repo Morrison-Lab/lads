@@ -1,11 +1,10 @@
 <!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page -->
 
 ::: {#rem-morphism}
-#### "Morphism" can mean "homomorphism" or something more general
+#### "Morphism" is a more general word than "homomorphism"
 
-Some authors shorten "[homomorphism](#def-homomorphism)" to "morphism".
-In category theory, a morphism is a more general object, which need not be a [function](@mcs:def-function)
-[@wikipedia_morphism].
+Category theory uses "morphism" for a more general idea than a [homomorphism](#def-homomorphism):
+a morphism need not be a [function](@mcs:def-function) [@wikipedia_morphism].
 These notes use only "homomorphism".
 
 :::

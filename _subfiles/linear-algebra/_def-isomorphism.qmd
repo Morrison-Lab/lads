@@ -4,9 +4,9 @@
 #### Isomorphism
 
 Let $f: \reals^p \to \reals^m$ be a [homomorphism](#def-homomorphism) from $(\reals^p, g)$ to $(\reals^m, h)$.
-The function $f$ is an **[isomorphism](https://en.wiktionary.org/wiki/isomorphism)**
-[@wikipedia_isomorphism]
-if it has an [inverse function](@mcs:def-inverse-function) $f^{-1}: \reals^m \to \reals^p$.
+The function $f$ is an **isomorphism**
+if it has an [inverse function](@mcs:def-inverse-function) $\invn{f}: \reals^m \to \reals^p$
+[@wikipedia_isomorphism; @wiktionary_isomorphism].
 
 <!-- def-prose-ok: the inverse function is defined, with its equations, at the link -->
 

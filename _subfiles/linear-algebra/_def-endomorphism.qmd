@@ -4,9 +4,8 @@
 #### Endomorphism
 
 Let $g$ be an [operation](@mcs:def-operation) on $\reals^p$ with $k \in \posints$ [inputs](@mcs:def-argument).
-An **[endomorphism](https://en.wiktionary.org/wiki/endomorphism)**
-[@wikipedia_endomorphism]
-of $(\reals^p, g)$ is a [homomorphism](#def-homomorphism) $f$ from $(\reals^p, g)$ to itself:
+An **endomorphism** of $(\reals^p, g)$ is a [homomorphism](#def-homomorphism) $f$ from $(\reals^p, g)$ to itself
+[@wikipedia_endomorphism; @wiktionary_endomorphism]:
 [for all](@mcs:def-universal-quantifier) $\vx_1, \ldots, \vx_k \in \reals^p$,
 
 $$

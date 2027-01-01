@@ -5,36 +5,36 @@
 
 Let $f$ be an [isomorphism](#def-isomorphism) from $(\reals^p, g)$ to $(\reals^m, h)$.
 Then its [inverse function](@mcs:def-inverse-function) is an isomorphism from $(\reals^m, h)$ to $(\reals^p, g)$:
-for all $\vy_1, \ldots, \vy_k \in \reals^m$,
+[for all](@mcs:def-universal-quantifier) $\vy_1, \ldots, \vy_k \in \reals^m$,
 
 $$
-f^{-1}(h(\vy_1, \ldots, \vy_k)) = g(f^{-1}(\vy_1), \ldots, f^{-1}(\vy_k)).
+\invn{f}(h(\vy_1, \ldots, \vy_k)) = g(\invn{f}(\vy_1), \ldots, \invn{f}(\vy_k)).
 $$ {#eq-inverse-isomorphism}
 
 :::
 
 ::: proof
-Let $\vx_i = f^{-1}(\vy_i)$ for $i = 1, \ldots, k$,
-so $f(\vx_i) = \vy_i$.
-Then
+Let $\vx_i = \invn{f}(\vy_i)$ for $i = 1, \ldots, k$.
+Applying $f$ to $\vx_i$ gives back $\vy_i$, so
 
 $$
 \begin{aligned}
-f^{-1}(h(\vy_1, \ldots, \vy_k))
-&= f^{-1}(h(f(\vx_1), \ldots, f(\vx_k)))
+\invn{f}(h(\vy_1, \ldots, \vy_k))
+&= \invn{f}(h(f(\vx_1), \ldots, f(\vx_k)))
 && \text{(substitute } \vy_i = f(\vx_i) \text{)}
 \\
-&= f^{-1}(f(g(\vx_1, \ldots, \vx_k)))
+&= \invn{f}(f(g(\vx_1, \ldots, \vx_k)))
 && \text{(} f \text{ is a homomorphism)}
 \\
 &= g(\vx_1, \ldots, \vx_k)
-&& \text{(} f^{-1} \text{ undoes } f \text{)}
+&& \text{(} \invn{f} \text{ undoes } f \text{)}
 \\
-&= g(f^{-1}(\vy_1), \ldots, f^{-1}(\vy_k)).
-&& \text{(substitute } \vx_i = f^{-1}(\vy_i) \text{)}
+&= g(\invn{f}(\vy_1), \ldots, \invn{f}(\vy_k)).
+&& \text{(substitute } \vx_i = \invn{f}(\vy_i) \text{)}
 \end{aligned}
 $$ {#eq-inverse-isomorphism-proof}
 
-So $f^{-1}$ is a [homomorphism](#def-homomorphism).
-Its inverse function is $f$, so it is an isomorphism.
+So $\invn{f}$ is a [homomorphism](#def-homomorphism).
+It has an [inverse function](@mcs:def-inverse-function), namely $f$,
+so it is an [isomorphism](#def-isomorphism).
 :::
