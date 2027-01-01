@@ -3,7 +3,8 @@
 ::: {#thm-inverse-isomorphism}
 #### The inverse of an isomorphism is an isomorphism
 
-Let $f$ be an [isomorphism](#def-isomorphism) from $(\reals^p, g)$ to $(\reals^m, h)$.
+Let $f$ be an [isomorphism](#def-isomorphism) from $(\reals^p, g)$ to $(\reals^m, h)$,
+where the [operations](@mcs:def-operation) $g$ and $h$ have $k \in \posints$ [inputs](@mcs:def-argument) each.
 Then its [inverse function](@mcs:def-inverse-function) is an isomorphism from $(\reals^m, h)$ to $(\reals^p, g)$:
 [for all](@mcs:def-universal-quantifier) $\vy_1, \ldots, \vy_k \in \reals^m$,
 
