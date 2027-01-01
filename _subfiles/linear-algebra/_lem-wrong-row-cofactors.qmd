@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#lem-wrong-row-cofactors}
+#### Cofactors of another row give zero
+
+Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix) with $p \ge 2$,
+and let $\genentc{k}{j}$ be the [cofactor](#def-cofactor) of entry $(k, j)$.
+For two different [rows](#def-matrix-row) $i$ and $k$,
+
+$$\sumjp \genent{i}{j} \genentc{k}{j} = 0.$$ {#eq-wrong-row}
+
+:::
+
+::: proof
+
+Let $\matr{B}$ be $\matr{A}$ with [row](#def-matrix-row) $k$ replaced by a copy of row $i$.
+Deleting row $k$ leaves the same smaller [matrices](#def-matrix) for $\matr{A}$ and $\matr{B}$,
+so the two matrices have the same [cofactors](#def-cofactor) in row $k$.
+The left side of @eq-wrong-row is therefore the [expansion](#thm-cofactor-expansion) of $\detf{\matr{B}}$ along row $k$.
+$\matr{B}$ has two equal rows, so its [determinant](#def-determinant) [is zero](#thm-det-equal-rows).
+
+:::

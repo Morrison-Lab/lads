@@ -1,0 +1,69 @@
+---
+title: "Cofactors and the Matrix Inverse"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-cofactors-slides.html
+  pdf:
+    output-file: linear-algebra-cofactors-handout.pdf
+  docx:
+    output-file: linear-algebra-cofactors.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Cofactors {#sec-cofactors}
+
+{{< include /lads/_subfiles/linear-algebra/_def-cofactor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-cofactor.qmd >}}
+
+# Determinant of the transpose {#sec-det-transpose}
+
+{{< include /lads/_subfiles/linear-algebra/_lem-det-first-column.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-det-first-column.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-det-transpose.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-det-transpose.qmd >}}
+
+# Expansion along any row or column {#sec-cofactor-expansion}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-cofactor-expansion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-cofactor-expansion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_rem-cofactor-cost.qmd >}}
+
+# Inverse from cofactors {#sec-inverse-cofactors}
+
+{{< include /lads/_subfiles/linear-algebra/_lem-wrong-row-cofactors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-wrong-row-cofactors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-inverse-cofactors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-inverse-cofactors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-inverse-one-entry.qmd >}}

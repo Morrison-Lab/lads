@@ -1,0 +1,49 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#thm-cofactor-expansion}
+#### Every row and every column expands to the determinant
+
+Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix) with $p \ge 2$,
+and let $\genentc{i}{j}$ be the [cofactor](#def-cofactor) of entry $(i, j)$.
+For [every](@mcs:def-universal-quantifier) [row](#def-matrix-row) $i$,
+
+$$\detf{\matr{A}} = \sumjp \genent{i}{j} \genentc{i}{j}.$$ {#eq-expansion-row}
+
+For every [column](#def-matrix-column) $j$,
+
+$$\detf{\matr{A}} = \sumto{i}{p} \genent{i}{j} \genentc{i}{j}.$$ {#eq-expansion-column}
+
+:::
+
+::: proof
+
+**Row $i$.**
+Swap [row](#def-matrix-row) $i$ with the row above it,
+and repeat until it is the first row.
+That takes $i - 1$ swaps, and the other rows keep their order.
+Let $\matr{B}$ be the result.
+Each swap changes the sign of the [determinant](#def-determinant), by @thm-det-row-operations.
+Deleting row $1$ and [column](#def-matrix-column) $j$ of $\matr{B}$ leaves $\matr{A}_{(ij)}$.
+So
+
+$$
+\ba
+\detf{\matr{A}}
+&= (-1)^{i-1} \detf{\matr{B}}
+&& \text{(swaps)}
+\\
+&= (-1)^{i-1} \sumjp (-1)^{1+j} \genent{i}{j} \detf{\matr{A}_{(ij)}}
+&& \text{(row 1)}
+\\
+&= \sumjp \genent{i}{j} \genentc{i}{j}.
+&& \text{(cofactor)}
+\ea
+$$ {#eq-expansion-row-steps}
+
+**Column $j$.**
+Column $j$ of $\matr{A}$ is row $j$ of $\tp{\matr{A}}$.
+By @thm-det-transpose, $\matr{A}$ and $\tp{\matr{A}}$ have the same determinant,
+and so do $\matr{A}_{(ij)}$ and its transpose.
+So @eq-expansion-row for row $j$ of $\tp{\matr{A}}$ is @eq-expansion-column.
+
+:::

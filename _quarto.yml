@@ -72,6 +72,7 @@ page-xrefs:
       - linear-algebra-least-squares.qmd
       - linear-algebra-diagonalization.qmd
       - linear-algebra-determinant-row-operations.qmd
+      - linear-algebra-cofactors.qmd
       - linear-algebra-cholesky.qmd
       - linear-algebra-complex.qmd
   # linear-algebra-diagonalization.qmd was split (Morrison-Lab/mds#156), so links to

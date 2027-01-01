@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#exm-inverse-cofactors}
+#### The inverse of a two-by-two matrix
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+The [cofactors](#def-cofactor) of a $2 \times 2$ [matrix](#def-matrix) are its entries, two of them with a minus sign:
+
+$$
+\matr{A} = \begin{bmatrix} a & b \\ c & d \end{bmatrix},
+\quad
+\matr{C} = \begin{bmatrix} d & -c \\ -b & a \end{bmatrix}
+$$ {#eq-cofactors-two}
+
+If $ad - bc$ is not zero, then @thm-inverse-cofactors gives the [inverse](#def-matrix-inverse):
+
+$$\invn{\matr{A}} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$ {#eq-inverse-two-formula}
+
+:::

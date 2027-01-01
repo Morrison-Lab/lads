@@ -106,6 +106,10 @@ The linear algebra notes are split across these pages:
   because _quarto.yml lists that page under page-xrefs. -->
   how each [row operation changes the determinant](#thm-det-row-operations), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
   and the [determinant test for an invertible matrix](#thm-det-invertible). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+- The [Cofactors and the Matrix Inverse](linear-algebra-cofactors.qmd) page:
+  [cofactors](#def-cofactor), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  the [determinant of a transpose](#thm-det-transpose), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  and a [formula for every entry of an inverse](#thm-inverse-cofactors). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Schur Complements and the Cholesky Factorization](linear-algebra-cholesky.qmd) page:
   Gram matrices, [block matrices](linear-algebra-cholesky.qmd#def-block-matrix),
   [Schur complements](linear-algebra-cholesky.qmd#def-schur-complement),

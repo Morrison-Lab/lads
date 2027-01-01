@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#def-cofactor}
+#### Cofactor
+
+Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix) with $p \ge 2$.
+Let $\matr{A}_{(ij)}$ be the matrix left after deleting [row](#def-matrix-row) $i$
+and [column](#def-matrix-column) $j$ of $\matr{A}$.
+The **cofactor** of entry $(i, j)$ is the number
+[@wikipedia_minor; @wiktionary_cofactor]
+
+$$\genentc{i}{j} \eqdef (-1)^{i+j} \detf{\matr{A}_{(ij)}}.$$ {#eq-cofactor}
+
+:::

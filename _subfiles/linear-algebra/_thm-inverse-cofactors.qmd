@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#thm-inverse-cofactors}
+#### Cofactors give every entry of the inverse
+
+Let $\matr{A}$ be a $p \times p$ [invertible matrix](#def-invertible-matrix) with $p \ge 2$.
+Let $\matr{C}$ be the [matrix](#def-matrix) whose entry $(i, j)$ is the [cofactor](#def-cofactor) $\genentc{i}{j}$.
+The [inverse](#def-matrix-inverse) is
+
+$$\invn{\matr{A}} = \frac{1}{\detf{\matr{A}}} \tp{\matr{C}}$$ {#eq-inverse-cofactors}
+
+:::
+
+::: proof
+
+Entry $(i, k)$ of $\matr{A} \tp{\matr{C}}$ is $\sumjp \genent{i}{j} \genentc{k}{j}$.
+It is $\detf{\matr{A}}$ when $i = k$, by @thm-cofactor-expansion.
+It is $0$ when $i \ne k$, by @lem-wrong-row-cofactors.
+So
+
+$$\matr{A} \tp{\matr{C}} = \detf{\matr{A}} \matr{I}_p.$$ {#eq-matrix-times-cofactors}
+
+[Multiply](#def-matrix-mult) both sides on the left by $\invn{\matr{A}}$:
+
+$$\tp{\matr{C}} = \detf{\matr{A}} \invn{\matr{A}}$$ {#eq-cofactors-transposed}
+
+Divide by $\detf{\matr{A}}$,
+which [is not zero](#thm-det-invertible).
+
+:::
