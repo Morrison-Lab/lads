@@ -2209,7 +2209,7 @@
    "kind": "cor",
    "title": "Linear functions from vectors to numbers",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "lads/linear-algebra-linear-maps#def-additive-function",
@@ -2218,6 +2218,16 @@
    "div": "def-additive-function",
    "kind": "def",
    "title": "Additive function",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-endomorphism",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-endomorphism",
+   "kind": "def",
+   "title": "Endomorphism",
    "external": false,
    "position": 2
   },
@@ -2229,7 +2239,7 @@
    "kind": "def",
    "title": "Homogeneous function",
    "external": false,
-   "position": 3
+   "position": 6
   },
   {
    "id": "lads/linear-algebra-linear-maps#def-homomorphism",
@@ -2242,6 +2252,16 @@
    "position": 1
   },
   {
+   "id": "lads/linear-algebra-linear-maps#def-isomorphism",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-isomorphism",
+   "kind": "def",
+   "title": "Isomorphism",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "lads/linear-algebra-linear-maps#def-linear-map",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -2249,7 +2269,7 @@
    "kind": "def",
    "title": "Linear map, linear transformation, linear function",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "lads/linear-algebra-linear-maps#def-linear-operator",
@@ -2259,7 +2279,7 @@
    "kind": "def",
    "title": "Linear operator",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "lads/linear-algebra-linear-maps#def-matrix-of-linear-map",
@@ -2269,7 +2289,7 @@
    "kind": "def",
    "title": "Matrix of a linear map",
    "external": false,
-   "position": 10
+   "position": 13
   },
   {
    "id": "lads/linear-algebra-linear-maps#def-preserves-operation",
@@ -2282,6 +2302,16 @@
    "position": 0
   },
   {
+   "id": "lads/linear-algebra-linear-maps#thm-inverse-isomorphism",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "thm-inverse-isomorphism",
+   "kind": "thm",
+   "title": "The inverse of an isomorphism is an isomorphism",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "lads/linear-algebra-linear-maps#thm-linear-map-lincom",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -2289,7 +2319,7 @@
    "kind": "thm",
    "title": "A linear map preserves linear combinations",
    "external": false,
-   "position": 8
+   "position": 11
   },
   {
    "id": "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
@@ -2299,7 +2329,7 @@
    "kind": "thm",
    "title": "Every linear map is multiplication by a matrix",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "lads/linear-algebra-linear-maps#thm-linear-map-zero",
@@ -2309,7 +2339,7 @@
    "kind": "thm",
    "title": "A linear map sends zero to zero",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "lads/linear-algebra-linear-maps#thm-matrix-map-linear",
@@ -2319,7 +2349,7 @@
    "kind": "thm",
    "title": "Multiplying by a matrix is a linear map",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "lads/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
@@ -8216,6 +8246,10 @@
    "mcs/proof-writing#def-universal-quantifier"
   ],
   [
+   "lads/linear-algebra-linear-maps#def-endomorphism",
+   "lads/linear-algebra-linear-maps#def-homomorphism"
+  ],
+  [
    "lads/linear-algebra-linear-maps#def-homogeneous-function",
    "lads/linear-algebra-linear-maps#def-preserves-operation"
   ],
@@ -8234,6 +8268,10 @@
   [
    "lads/linear-algebra-linear-maps#def-homomorphism",
    "lads/linear-algebra-linear-maps#def-preserves-operation"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-isomorphism",
+   "lads/linear-algebra-linear-maps#def-homomorphism"
   ],
   [
    "lads/linear-algebra-linear-maps#def-linear-map",
@@ -8274,6 +8312,14 @@
   [
    "lads/linear-algebra-linear-maps#def-preserves-operation",
    "lads/linear-algebra-vectors#def-vector-addition"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-inverse-isomorphism",
+   "lads/linear-algebra-linear-maps#def-homomorphism"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-inverse-isomorphism",
+   "lads/linear-algebra-linear-maps#def-isomorphism"
   ],
   [
    "lads/linear-algebra-linear-maps#thm-linear-map-lincom",

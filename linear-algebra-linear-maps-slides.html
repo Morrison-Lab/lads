@@ -351,7 +351,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:41:47 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:39:12 (PST)</p>
 </section><section id="maps-that-preserve-an-operation" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maps that preserve an operation</h2>
 
@@ -398,23 +398,132 @@ f(x y) &amp;= \mathopen{}\left|x y\right|\mathclose{} \\
 <p>The same <span class="math inline">\(f\)</span> is not a homomorphism from <span class="math inline">\((\mathbb{R}, +)\)</span> to <span class="math inline">\((\mathbb{R}, +)\)</span>, since <span class="math inline">\(f(1 + (-1)) = 0\)</span> but <span class="math inline">\(f(1) + f(-1) = 2\)</span>.</p>
 <!-- no-figure: the example checks an algebraic identity; it has no data or fitted model to plot -->
 </div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page --><div id="rem-morphism" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (“Morphism” is a more general word than “homomorphism”). </span>Category theory uses “morphism” for a more general idea than a <a href="#/def-homomorphism">homomorphism</a>: a morphism need not be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="citation" data-cites="wikipedia_morphism"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. These notes use only “homomorphism”.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page --><div id="def-endomorphism" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Endomorphism)</strong></span> Let <span class="math inline">\(g\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-operation" class="cross-site-xref">operation</a> on <span class="math inline">\(\mathbb{R}^p\)</span> with <span class="math inline">\(k \in {\mathbb{Z}_{&gt; 0}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a>. An <strong>endomorphism</strong> of <span class="math inline">\((\mathbb{R}^p, g)\)</span> is a <a href="#/def-homomorphism">homomorphism</a> <span class="math inline">\(f\)</span> from <span class="math inline">\((\mathbb{R}^p, g)\)</span> to itself <span class="citation" data-cites="wikipedia_endomorphism wiktionary_endomorphism"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>: <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \in \mathbb{R}^p\)</span>,</p>
+<p><span id="eq-endomorphism"><span class="math display">\[
+f(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)) = g(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1), \ldots, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)).
+\tag{5}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page --><div id="exm-endomorphism" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Cubing is an endomorphism for multiplication, and the exponential function is not one)</strong></span> Cubing, <span class="math inline">\(f(x) = x^3\)</span> on <span class="math inline">\(\mathbb{R}\)</span>, <a href="#/def-preserves-operation">preserves</a> multiplication as multiplication (<a href="#/exm-preserves-operation" class="quarto-xref">Example&nbsp;1</a>). The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-operation" class="cross-site-xref">operation</a> is the same before and after <span class="math inline">\(f\)</span>, so cubing is an <a href="#/def-endomorphism">endomorphism</a> of <span class="math inline">\((\mathbb{R}, \cdot)\)</span>.</p>
+<p>The exponential <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> also goes from <span class="math inline">\(\mathbb{R}\)</span> to <span class="math inline">\(\mathbb{R}\)</span>, but it turns addition into multiplication (<a href="#/exm-preserves-operation-exp" class="quarto-xref">Example&nbsp;2</a>). It is not an endomorphism of <span class="math inline">\((\mathbb{R}, +)\)</span>: <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{0 + 0\right\}\mathclose{}} = 1\)</span> but <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} = 2\)</span>.</p>
+<!-- no-figure: the example checks an algebraic identity; it has no data or fitted model to plot -->
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page --><div id="def-isomorphism" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Isomorphism)</strong></span> Let <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> be a <a href="#/def-homomorphism">homomorphism</a> from <span class="math inline">\((\mathbb{R}^p, g)\)</span> to <span class="math inline">\((\mathbb{R}^m, h)\)</span>, where the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-operation" class="cross-site-xref">operations</a> <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> have <span class="math inline">\(k \in {\mathbb{Z}_{&gt; 0}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a> each. The function <span class="math inline">\(f\)</span> is an <strong>isomorphism</strong> if it has an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> <span class="math inline">\({f^{-1}}: \mathbb{R}^m \to \mathbb{R}^p\)</span> <span class="citation" data-cites="wikipedia_isomorphism wiktionary_isomorphism"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<!-- def-prose-ok: the inverse function is defined, with its equations, at the link -->
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page --><div id="exm-isomorphism" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Cubing is an isomorphism for multiplication, and the absolute value is not one)</strong></span> Cubing and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> are both <a href="#/def-homomorphism">homomorphisms</a> from <span class="math inline">\((\mathbb{R}, \cdot)\)</span> to itself (<a href="#/exm-endomorphism" class="quarto-xref">Example&nbsp;4</a> and <a href="#/exm-homomorphism" class="quarto-xref">Example&nbsp;3</a>).</p>
+<ul>
+<li>Cubing is an <a href="#/def-isomorphism">isomorphism</a>: every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> is the cube of exactly one real number, so the <a href="https://en.wikipedia.org/wiki/Cube_root">cube root</a> is its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a>.</li>
+<li>The absolute value is not an isomorphism: <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span> have the same absolute value, <span class="math inline">\(1\)</span>, so no function can recover the input from the output <span class="math inline">\(1\)</span>.</li>
+</ul>
+<p>In <a href="#/fig-isomorphism" class="quarto-xref">Figure&nbsp;1</a>, the dashed line at height <span class="math inline">\(1\)</span> meets the cubing curve once and the absolute-value <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graph</a> twice.</p>
+<!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>iso_input <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>iso_kinds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cubing"</span>, <span class="st">"Absolute value"</span>)</span>
+<span id="cb1-3"><a aria-label="3"></a>iso_kind_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(iso_kinds, <span class="at">levels =</span> iso_kinds)</span>
+<span id="cb1-4"><a aria-label="4"></a>iso_curves <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="at">kind =</span> iso_kind_factor,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="at">input =</span> iso_input</span>
+<span id="cb1-7"><a aria-label="7"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="at">output =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(kind <span class="sc">==</span> <span class="st">"Cubing"</span>, input<span class="sc">^</span><span class="dv">3</span>, <span class="fu">abs</span>(input))</span>
+<span id="cb1-10"><a aria-label="10"></a>  )</span>
+<span id="cb1-11"><a aria-label="11"></a>iso_meets <span class="ot">&lt;-</span> iso_curves <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(dplyr<span class="sc">::</span><span class="fu">near</span>(output, <span class="dv">1</span>))</span>
+<span id="cb1-13"><a aria-label="13"></a>iso_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb1-14"><a aria-label="14"></a>iso_input_label <span class="ot">&lt;-</span> <span class="st">"Input"</span></span>
+<span id="cb1-15"><a aria-label="15"></a>iso_output_label <span class="ot">&lt;-</span> <span class="st">"Output"</span></span>
+<span id="cb1-16"><a aria-label="16"></a>iso_curves <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-19"><a aria-label="19"></a>    <span class="at">x =</span> input,</span>
+<span id="cb1-20"><a aria-label="20"></a>    <span class="at">y =</span> output</span>
+<span id="cb1-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb1-23"><a aria-label="23"></a>    <span class="at">yintercept =</span> <span class="dv">1</span>,</span>
+<span id="cb1-24"><a aria-label="24"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb1-28"><a aria-label="28"></a>    <span class="at">data =</span> iso_meets,</span>
+<span id="cb1-29"><a aria-label="29"></a>    <span class="at">colour =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb1-30"><a aria-label="30"></a>    <span class="at">size =</span> <span class="fl">2.5</span></span>
+<span id="cb1-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"kind"</span>) <span class="sc">+</span></span>
+<span id="cb1-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> iso_limits) <span class="sc">+</span></span>
+<span id="cb1-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb1-35"><a aria-label="35"></a>    <span class="at">x =</span> iso_input_label,</span>
+<span id="cb1-36"><a aria-label="36"></a>    <span class="at">y =</span> iso_output_label</span>
+<span id="cb1-37"><a aria-label="37"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-isomorphism" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-isomorphism-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Cubing and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> as <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> from <span class="math inline">\(\mathbb{R}\)</span> to <span class="math inline">\(\mathbb{R}\)</span>. The dots mark the inputs whose output is <span class="math inline">\(1\)</span>: one for cubing, two for the absolute value.
+</figcaption><div aria-describedby="fig-isomorphism-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-algebra-linear-maps_files/figure-revealjs/isomorphism-two-functions-fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Cubing and the absolute value as functions from \mathbb{R} to \mathbb{R}. The dots mark the inputs whose output is 1: one for cubing, two for the absolute value."><img data-src="linear-algebra-linear-maps_files/figure-revealjs/isomorphism-two-functions-fig-1.png" alt="Two line graphs for inputs from minus 1.5 to 1.5, with a dashed horizontal line at output 1. The cubing curve rises from left to right and meets the dashed line once, at input 1. The absolute-value graph is a V that meets the dashed line twice, at inputs minus 1 and 1." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page --><div id="thm-inverse-isomorphism" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (The inverse of an isomorphism is an isomorphism)</strong></span> Let <span class="math inline">\(f\)</span> be an <a href="#/def-isomorphism">isomorphism</a> from <span class="math inline">\((\mathbb{R}^p, g)\)</span> to <span class="math inline">\((\mathbb{R}^m, h)\)</span>, where the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-operation" class="cross-site-xref">operations</a> <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> have <span class="math inline">\(k \in {\mathbb{Z}_{&gt; 0}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a> each. Then its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> is an isomorphism from <span class="math inline">\((\mathbb{R}^m, h)\)</span> to <span class="math inline">\((\mathbb{R}^p, g)\)</span>: <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_k \in \mathbb{R}^m\)</span>,</p>
+<p><span id="eq-inverse-isomorphism"><span class="math display">\[
+{f^{-1}}(h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_k)) = g({f^{-1}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_1), \ldots, {f^{-1}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_k)).
+\tag{6}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {f^{-1}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i)\)</span> for <span class="math inline">\(i = 1, \ldots, k\)</span>. Applying <span class="math inline">\(f\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> gives back <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i\)</span>, so</p>
+<p><span id="eq-inverse-isomorphism-proof"><span class="math display">\[
+\begin{aligned}
+{f^{-1}}(h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_k))
+&amp;= {f^{-1}}(h(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1), \ldots, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)))
+&amp;&amp; \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i) \text{)}
+\\
+&amp;= {f^{-1}}(f(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)))
+&amp;&amp; \text{(} f \text{ is a homomorphism)}
+\\
+&amp;= g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)
+&amp;&amp; \text{(} {f^{-1}} \text{ undoes } f \text{)}
+\\
+&amp;= g({f^{-1}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_1), \ldots, {f^{-1}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_k)).
+&amp;&amp; \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {f^{-1}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i) \text{)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p>So <span class="math inline">\({f^{-1}}\)</span> is a <a href="#/def-homomorphism">homomorphism</a>. It has an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a>, namely <span class="math inline">\(f\)</span>, so it is an <a href="#/def-isomorphism">isomorphism</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page --><div id="exm-inverse-isomorphism" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (The cube root preserves multiplication)</strong></span> The <a href="https://en.wikipedia.org/wiki/Cube_root">cube root</a> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> of cubing, an <a href="#/def-isomorphism">isomorphism</a> for multiplication (<a href="#/exm-isomorphism" class="quarto-xref">Example&nbsp;5</a>). So the cube root also <a href="#/def-preserves-operation">preserves</a> multiplication, as <a href="#/thm-inverse-isomorphism" class="quarto-xref">Theorem&nbsp;1</a> states. For instance, <span class="math inline">\(8 \cdot 27 = 216\)</span> has cube root <span class="math inline">\(6\)</span>, and the cube roots of <span class="math inline">\(8\)</span> and <span class="math inline">\(27\)</span> are <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, whose product is <span class="math inline">\(6\)</span>.</p>
+<!-- no-figure: the example checks one product of whole numbers, so there is nothing to plot -->
+</div>
 </section><section class="slide level2"><div id="def-additive-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Additive function)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is <strong>additive</strong> <span class="citation" data-cites="wikipedia_linear_map"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if it <a href="#/def-preserves-operation">preserves</a> <a href="./linear-algebra-vectors.html#def-vector-addition">vector addition</a>: <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p\)</span>,</p>
-<p><span id="eq-additive-function"><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \tag{5}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 5 (Additive function)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is <strong>additive</strong> <span class="citation" data-cites="wikipedia_linear_map"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> if it <a href="#/def-preserves-operation">preserves</a> <a href="./linear-algebra-vectors.html#def-vector-addition">vector addition</a>: <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p\)</span>,</p>
+<p><span id="eq-additive-function"><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-additive-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (An additive function)</strong></span> The function <span class="math inline">\(f(x) = 2x\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is <a href="#/def-additive-function">additive</a>. For <span class="math inline">\(x, y \in \mathbb{R}\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 7 (An additive function)</strong></span> The function <span class="math inline">\(f(x) = 2x\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is <a href="#/def-additive-function">additive</a>. For <span class="math inline">\(x, y \in \mathbb{R}\)</span>:</p>
 <p><span id="eq-additive-function-double"><span class="math display">\[
 \begin{aligned}
 f(x + y) &amp;= 2(x + y) \\
 &amp;= 2x + 2y \\
 &amp;= f(x) + f(y)
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{9}\]</span></span></p>
 <!-- no-figure: the example checks an algebraic identity; it has no data or fitted model to plot -->
 </div>
 </section><section class="slide level2"><div id="exm-not-additive-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A function that is not additive)</strong></span> The function <span class="math inline">\(g(x) = x + 1\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is not <a href="#/def-additive-function">additive</a>, since <span class="math inline">\(g(0 + 0) = 1\)</span> but <span class="math inline">\(g(0) + g(0) = 2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (A function that is not additive)</strong></span> The function <span class="math inline">\(g(x) = x + 1\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is not <a href="#/def-additive-function">additive</a>, since <span class="math inline">\(g(0 + 0) = 1\)</span> but <span class="math inline">\(g(0) + g(0) = 2\)</span>.</p>
 <!-- no-figure: the example checks an algebraic identity; it has no data or fitted model to plot -->
 </div>
 </section><section class="slide level2"><div id="exr-additive-product" class="theorem exercise">
@@ -429,7 +538,7 @@ f(x + y) &amp;= 2(x + y) \\
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Try <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (0, 1)\)</span> in <a href="#/def-additive-function" class="quarto-xref">Definition&nbsp;3</a>.</p>
+<p>Try <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (0, 1)\)</span> in <a href="#/def-additive-function" class="quarto-xref">Definition&nbsp;5</a>.</p>
 </div>
 </div>
 </div>
@@ -441,14 +550,14 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = 1 \cdot 0 + 0 \cdot 1 = 0.
 \]</span></span></p>
-<p>These differ, so <span class="math inline">\(f\)</span> does not satisfy <a href="#/def-additive-function" class="quarto-xref">Definition&nbsp;3</a> for this pair of inputs, and <span class="math inline">\(f\)</span> is not <a href="#/def-additive-function">additive</a>.</p>
+<p>These differ, so <span class="math inline">\(f\)</span> does not satisfy <a href="#/def-additive-function" class="quarto-xref">Definition&nbsp;5</a> for this pair of inputs, and <span class="math inline">\(f\)</span> is not <a href="#/def-additive-function">additive</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-homogeneous-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Homogeneous function)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is <strong>homogeneous</strong> <span class="citation" data-cites="wikipedia_linear_map"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if it <a href="#/def-preserves-operation">preserves</a> <a href="./linear-algebra-matrices.html#def-scalar-mult">multiplication by each scalar</a>: <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>,</p>
-<p><span id="eq-homogeneous-function"><span class="math display">\[f(c\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = c f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{7}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 6 (Homogeneous function)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is <strong>homogeneous</strong> <span class="citation" data-cites="wikipedia_linear_map"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> if it <a href="#/def-preserves-operation">preserves</a> <a href="./linear-algebra-matrices.html#def-scalar-mult">multiplication by each scalar</a>: <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>,</p>
+<p><span id="eq-homogeneous-function"><span class="math display">\[f(c\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = c f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-homogeneous-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Homogeneous functions, and one that is not)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (Homogeneous functions, and one that is not)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <p><span class="math inline">\(f(x) = 2x\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is <a href="#/def-homogeneous-function">homogeneous</a>. For <span class="math inline">\(x, c \in \mathbb{R}\)</span>:</p>
@@ -488,7 +597,7 @@ k(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Try a negative <span class="math inline">\(c\)</span> in <a href="#/def-homogeneous-function" class="quarto-xref">Definition&nbsp;4</a>.</p>
+<p>Try a negative <span class="math inline">\(c\)</span> in <a href="#/def-homogeneous-function" class="quarto-xref">Definition&nbsp;6</a>.</p>
 </div>
 </div>
 </div>
@@ -505,10 +614,10 @@ c f(x) = -1 \cdot\mathopen{}\left|1\right|\mathclose{} = -1.
 </section><section id="linear-maps-and-linear-operators" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Linear maps and linear operators</h2>
 </section><section class="slide level2"><div id="def-linear-map" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Linear map, linear transformation, linear function)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a <strong>linear map</strong> <span class="citation" data-cites="wikipedia_linear_map"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> (also called a <strong>linear transformation</strong> or <strong>linear function</strong>) if it is both <a href="#/def-additive-function">additive</a> and <a href="#/def-homogeneous-function">homogeneous</a>.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Linear map, linear transformation, linear function)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a <strong>linear map</strong> <span class="citation" data-cites="wikipedia_linear_map"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> (also called a <strong>linear transformation</strong> or <strong>linear function</strong>) if it is both <a href="#/def-additive-function">additive</a> and <a href="#/def-homogeneous-function">homogeneous</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-map" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A linear map, and two functions that are not)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (A linear map, and two functions that are not)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <p><span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> on <span class="math inline">\(\mathbb{R}^2\)</span> is linear. For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^2\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>:</p>
@@ -542,7 +651,7 @@ f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Check the two conditions in <a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;5</a> one at a time, for any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^2\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>.</p>
+<p>Check the two conditions in <a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;7</a> one at a time, for any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^2\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -573,10 +682,10 @@ f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 <p>Since <span class="math inline">\(f\)</span> is both, it is a <a href="#/def-linear-map">linear map</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-linear-operator" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Linear operator)</strong></span> A <strong>linear operator</strong> on <span class="math inline">\(\mathbb{R}^p\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;5</a>) from <span class="math inline">\(\mathbb{R}^p\)</span> to itself, that is, a linear map <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}^p\)</span> whose input and output have the same length. Some authors use “operator” more loosely, for any linear map.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Linear operator)</strong></span> A <strong>linear operator</strong> on <span class="math inline">\(\mathbb{R}^p\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;7</a>) from <span class="math inline">\(\mathbb{R}^p\)</span> to itself, that is, a linear map <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}^p\)</span> whose input and output have the same length. Some authors use “operator” more loosely, for any linear map.</p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-operator" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (A linear operator, and a linear map that is not one)</strong></span> The map <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> from <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;7</a> sends <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}^2\)</span>, so it is a linear operator on <span class="math inline">\(\mathbb{R}^2\)</span>. The linear map <span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1 + x_2\)</span> sends <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}\)</span>, so it is linear but not an operator: its outputs have length <span class="math inline">\(1\)</span>, not <span class="math inline">\(2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 11 (A linear operator, and a linear map that is not one)</strong></span> The map <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> from <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;10</a> sends <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}^2\)</span>, so it is a linear operator on <span class="math inline">\(\mathbb{R}^2\)</span>. The linear map <span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1 + x_2\)</span> sends <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}\)</span>, so it is linear but not an operator: its outputs have length <span class="math inline">\(1\)</span>, not <span class="math inline">\(2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-linear-operator-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Testing whether a projection is a linear operator)</strong></span> Dropping the last coordinate of a point in <span class="math inline">\(\mathbb{R}^3\)</span> projects it onto a plane, as a shadow does. Let <span class="math inline">\(f: \mathbb{R}^3 \to \mathbb{R}^2\)</span> be <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_1, x_2)\)</span>. This <span class="math inline">\(f\)</span> is a <a href="#/def-linear-map">linear map</a>.</p>
@@ -590,7 +699,7 @@ f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Write <span class="math inline">\(f\)</span> as <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span>, and compare <span class="math inline">\(p\)</span> with <span class="math inline">\(m\)</span> as in <a href="#/def-linear-operator" class="quarto-xref">Definition&nbsp;6</a>.</p>
+<p>Write <span class="math inline">\(f\)</span> as <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span>, and compare <span class="math inline">\(p\)</span> with <span class="math inline">\(m\)</span> as in <a href="#/def-linear-operator" class="quarto-xref">Definition&nbsp;8</a>.</p>
 </div>
 </div>
 </div>
@@ -601,7 +710,7 @@ f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 </section><section id="properties-of-linear-maps" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Properties of linear maps</h2>
 </section><section class="slide level2"><div id="thm-linear-map-zero" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (A linear map sends zero to zero)</strong></span> If <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;5</a>), then <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 2 (A linear map sends zero to zero)</strong></span> If <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;7</a>), then <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>On the left, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is the zero vector of length <span class="math inline">\(p\)</span>; on the right, it is the zero vector of length <span class="math inline">\(m\)</span>.</p>
@@ -618,11 +727,11 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-map-zero" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Ruling out linearity at zero)</strong></span> In <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;7</a>, <span class="math inline">\(g(x) = x + 1\)</span> has <span class="math inline">\(g(0) = 1 \neq 0\)</span>, so by <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a> it is not linear, without checking additivity or homogeneity.</p>
+<p><span class="theorem-title"><strong>Example 12 (Ruling out linearity at zero)</strong></span> In <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;10</a>, <span class="math inline">\(g(x) = x + 1\)</span> has <span class="math inline">\(g(0) = 1 \neq 0\)</span>, so by <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;2</a> it is not linear, without checking additivity or homogeneity.</p>
 <p>Sending <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is necessary but not sufficient: <span class="math inline">\(h(x) = x^2\)</span> in the same example has <span class="math inline">\(h(0) = 0\)</span> and is still not linear.</p>
 </div>
 </section><section class="slide level2"><div id="exr-linear-map-zero-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Ruling out a linear map from its value at zero)</strong></span> <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a> gives a quick test: a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that does not send <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> cannot be a <a href="#/def-linear-map">linear map</a>. Let <span class="math inline">\(g: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Ruling out a linear map from its value at zero)</strong></span> <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;2</a> gives a quick test: a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that does not send <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> cannot be a <a href="#/def-linear-map">linear map</a>. Let <span class="math inline">\(g: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be</p>
 <p><span id="eqn-904c9949" class="equation-anchor-auto"><span class="math display">\[
 g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_1 + x_2,\ x_2 - 1).
 \]</span></span></p>
@@ -646,10 +755,10 @@ g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 <p><span id="eqn-369a5bc3" class="equation-anchor-auto"><span class="math display">\[
 g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = (0 + 0,\ 0 - 1) = (0, -1) \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
 \]</span></span></p>
-<p>Every <a href="#/def-linear-map">linear map</a> sends <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> by <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a>, so <span class="math inline">\(g\)</span> is not one.</p>
+<p>Every <a href="#/def-linear-map">linear map</a> sends <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> by <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;2</a>, so <span class="math inline">\(g\)</span> is not one.</p>
 </div>
 </section><section class="slide level2"><div id="thm-matrix-map-linear" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Multiplying by a matrix is a linear map)</strong></span> For any <span class="math inline">\(m \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>, the function <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> defined by <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;5</a>).</p>
+<p><span class="theorem-title"><strong>Theorem 3 (Multiplying by a matrix is a linear map)</strong></span> For any <span class="math inline">\(m \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>, the function <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> defined by <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;7</a>).</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Both conditions are checked one entry at a time. For each <span class="math inline">\(i \in \{1, \ldots, m\}\)</span>, additivity:</p>
@@ -691,7 +800,7 @@ g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 <p>The four algebra rules cited here are on the <a href="https://morrison-lab.github.io/mds/algebra.html">algebra page</a>: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-mult-distr">distributivity</a>, <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-of-sums">a sum of sums</a>, <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-prod-symmetric">symmetry of products</a>, and <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-constant-factor">a constant factor</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-matrix-map-linear-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Recognizing a linear map as multiplication by a matrix)</strong></span> <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;2</a> saves checking additivity and homogeneity by hand: a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that multiplies its input by a fixed <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> is a <a href="#/def-linear-map">linear map</a>. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Recognizing a linear map as multiplication by a matrix)</strong></span> <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;3</a> saves checking additivity and homogeneity by hand: a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that multiplies its input by a fixed <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> is a <a href="#/def-linear-map">linear map</a>. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be</p>
 <p><span id="eqn-1314bc76" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_1 + 2 x_2,\ 3 x_1 - x_2).
 \]</span></span></p>
@@ -721,10 +830,10 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 = \begin{bmatrix} x_1 + 2 x_2 \\ 3 x_1 - x_2 \end{bmatrix}
 = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}).
 \]</span></span></p>
-<p>So <span class="math inline">\(f\)</span> multiplies its input by <span class="math inline">\(\mathbf{A}\)</span>, and <span class="math inline">\(f\)</span> is a <a href="#/def-linear-map">linear map</a> by <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;2</a>.</p>
+<p>So <span class="math inline">\(f\)</span> multiplies its input by <span class="math inline">\(\mathbf{A}\)</span>, and <span class="math inline">\(f\)</span> is a <a href="#/def-linear-map">linear map</a> by <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;3</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-linear-map-lincom" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (A linear map preserves linear combinations)</strong></span> If <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;5</a>), then for any vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p\)</span> and any coefficients <span class="math inline">\(c_1, \ldots, c_k \in \mathbb{R}\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 4 (A linear map preserves linear combinations)</strong></span> If <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;7</a>), then for any vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p\)</span> and any coefficients <span class="math inline">\(c_1, \ldots, c_k \in \mathbb{R}\)</span>:</p>
 <p><span id="eqn-23875d36" class="equation-anchor-auto"><span class="math display">\[f\mathopen{}\left(\sum_{j=1}^{k} c_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j\right)\mathclose{} = \sum_{j=1}^{k} c_j f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j)\]</span></span></p>
 </div>
 <div class="proof">
@@ -763,7 +872,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Apply <a href="#/thm-linear-map-lincom" class="quarto-xref">Theorem&nbsp;3</a> with <span class="math inline">\(c_1 = 3\)</span> and <span class="math inline">\(c_2 = -2\)</span>.</p>
+<p>Apply <a href="#/thm-linear-map-lincom" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(c_1 = 3\)</span> and <span class="math inline">\(c_2 = -2\)</span>.</p>
 </div>
 </div>
 </div>
@@ -773,7 +882,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom
 \begin{aligned}
 f(3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2)
 &amp;= 3 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1) - 2 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2)
-&amp;&amp; \text{(}\href{#thm-linear-map-lincom}{\text{Theorem~3}}\text{)}
+&amp;&amp; \text{(}\href{#thm-linear-map-lincom}{\text{Theorem~4}}\text{)}
 \\&amp;= 3 \begin{bmatrix} 1 \\ 2 \end{bmatrix} - 2 \begin{bmatrix} 0 \\ -1 \end{bmatrix}
 &amp;&amp; \text{(the given values)}
 \\&amp;= \begin{bmatrix} 3 \\ 6 \end{bmatrix} - \begin{bmatrix} 0 \\ -2 \end{bmatrix}
@@ -786,7 +895,7 @@ f(3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphant
 </section><section id="the-matrix-of-a-linear-map" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> The matrix of a linear map</h2>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="thm-linear-map-matrix" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Every linear map is multiplication by a matrix)</strong></span> If <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;5</a>), then there is exactly one <span class="math inline">\(m \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> such that</p>
+<p><span class="theorem-title"><strong>Theorem 5 (Every linear map is multiplication by a matrix)</strong></span> If <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;7</a>), then there is exactly one <span class="math inline">\(m \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> such that</p>
 <p><span id="eqn-860b9b52" class="equation-anchor-auto"><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\]</span></span></p>
 <p><a href="./linear-algebra-matrices.html#def-matrix-column">Column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span></a> is <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span>, the value of <span class="math inline">\(f\)</span> at the <span class="math inline">\(j\)</span>th <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vector</a>. The entries of <span class="math inline">\(\mathbf{A}\)</span> are <span class="math inline">\({a_{i j}} = \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i\)</span>.</p>
 </div>
@@ -798,9 +907,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 &amp;= f\mathopen{}\left(\sum_{j=1}^px_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\right)\mathclose{}
 &amp;&amp; \text{(}\href{linear-algebra-vectors.html#thm-standard-basis-expansion}{\text{Theorem~4 in Vectors}}\text{)}
 \\&amp;= \sum_{j=1}^px_j f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)
-&amp;&amp; \text{(}\href{#thm-linear-map-lincom}{\text{Theorem~3}}\text{)}
+&amp;&amp; \text{(}\href{#thm-linear-map-lincom}{\text{Theorem~4}}\text{)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>and entry <span class="math inline">\(i\)</span> of that sum is</p>
 <p><span id="eq-linear-map-matrix-entry"><span class="math display">\[
 \begin{aligned}
@@ -814,7 +923,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \\&amp;= (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_i
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p><strong>Uniqueness.</strong> Suppose <span class="math inline">\(\mathbf{B}\)</span> is any <span class="math inline">\(m \times p\)</span> matrix with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for all <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>. Taking <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, for each <span class="math inline">\(i\)</span>:</p>
 <p><span id="eq-linear-map-matrix-unique-column"><span class="math display">\[
 \begin{aligned}
@@ -830,50 +939,50 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \\&amp;= {b_{i j}}
 &amp;&amp; \text{(adding } 0 \text{ changes nothing)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>So</p>
 <p><span id="eq-linear-map-matrix-unique-entry"><span class="math display">\[
 \begin{aligned}
 {b_{i j}} &amp;= \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i \\
 &amp;= {a_{i j}}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, and <span class="math inline">\(\mathbf{B} = \mathbf{A}\)</span>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="def-matrix-of-linear-map" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Matrix of a linear map)</strong></span> The <strong>matrix of</strong> a linear map <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is the unique <span class="math inline">\(m \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for all <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> (<a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a>). Its <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are the values of <span class="math inline">\(f\)</span> at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a>:</p>
+<p><span class="theorem-title"><strong>Definition 9 (Matrix of a linear map)</strong></span> The <strong>matrix of</strong> a linear map <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is the unique <span class="math inline">\(m \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for all <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> (<a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;5</a>). Its <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are the values of <span class="math inline">\(f\)</span> at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a>:</p>
 <p><span id="eq-matrix-of-linear-map"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) &amp; \cdots &amp; f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p) \end{bmatrix}
-\tag{12}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exm-linear-map-matrix" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Finding the matrix of a linear map)</strong></span> For <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> from <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;7</a>, the values of <span class="math inline">\(f\)</span> at the indicator vectors are</p>
+<p><span class="theorem-title"><strong>Example 13 (Finding the matrix of a linear map)</strong></span> For <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> from <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;10</a>, the values of <span class="math inline">\(f\)</span> at the indicator vectors are</p>
 <p><span id="eq-linear-map-matrix-example-first"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) &amp;= \begin{bmatrix}2 \cdot 1 \\ 1 + 0\end{bmatrix} \\
 &amp;= \begin{bmatrix}2 \\ 1\end{bmatrix}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>and</p>
 <p><span id="eq-linear-map-matrix-example-second"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) &amp;= \begin{bmatrix}2 \cdot 0 \\ 0 + 1\end{bmatrix} \\
 &amp;= \begin{bmatrix}0 \\ 1\end{bmatrix}.
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>These two <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a> are the <a href="./linear-algebra-matrices.html#def-matrix-column">columns of</a> the <a href="#/def-matrix-of-linear-map">matrix of</a> <span class="math inline">\(f\)</span>:</p>
 <p><span id="eq-linear-map-matrix-example"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix}2 &amp; 0 \\ 1 &amp; 1\end{bmatrix}
-\tag{15}\]</span></span></p>
+\tag{18}\]</span></span></p>
 <!-- no-figure: the example only evaluates the map at two vectors -->
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exr-linear-map-matrix-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Evaluating a linear map from its values on the indicator vectors)</strong></span> By <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a>, the values of a <a href="#/def-linear-map">linear map</a> at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> determine it everywhere. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be a linear map with</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Evaluating a linear map from its values on the indicator vectors)</strong></span> By <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;5</a>, the values of a <a href="#/def-linear-map">linear map</a> at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> determine it everywhere. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be a linear map with</p>
 <p><span id="eq-exr-linear-map-matrix-values"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = \begin{bmatrix} 1 \\ 3 \end{bmatrix},
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = \begin{bmatrix} -2 \\ 0 \end{bmatrix}.
-\tag{16}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>Find <span class="math inline">\(f\mathopen{}\left(\begin{bmatrix} 4 \\ 1 \end{bmatrix}\right)\mathclose{}\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -890,7 +999,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
 </div>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="sol-linear-map-matrix-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>By <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, where <a href="./linear-algebra-matrices.html#def-matrix-column">column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span></a> is <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span>:</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span>By <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, where <a href="./linear-algebra-matrices.html#def-matrix-column">column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span></a> is <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span>:</p>
 <p><span id="eqn-f52825c4" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix} 1 &amp; -2 \\ 3 &amp; 0 \end{bmatrix}.
 \]</span></span></p>
@@ -928,7 +1037,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) &amp;= \begin{bmatrix}0 \\ 1 \\ 1\end{bmatrix} \\
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) &amp;= \begin{bmatrix}1 \\ 0 \\ -1\end{bmatrix}.
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p>The <a href="#/def-matrix-of-linear-map">matrix of <span class="math inline">\(f\)</span></a> has these values as its <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a>:</p>
 <p><span id="eqn-b4f08304" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \\ 1 &amp; -1 \end{bmatrix}.
@@ -936,52 +1045,52 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
 <p>It is <span class="math inline">\(3 \times 2\)</span>, since <span class="math inline">\(f\)</span> sends <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-map-unit-square" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (The image of the unit square under a linear map)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (The image of the unit square under a linear map)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: allow -->
-<p>Take the <a href="#/def-linear-map">linear map</a> <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> of <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;7</a>. The unit square is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> whose two entries are between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>. <!-- check-literal-math-letters: allow --> Each of its points is <span class="math inline">\(x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + x_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2\)</span>. <!-- check-literal-math-letters: allow --> <a href="#/thm-linear-map-lincom" class="quarto-xref">Theorem&nbsp;3</a> shows that <span class="math inline">\(f\)</span> sends it to <span class="math inline">\(x_1 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) + x_2 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2)\)</span>, <!-- check-literal-math-letters: allow --> where <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = (2, 1)\)</span> and <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = (0, 1)\)</span> (<a href="#/exm-linear-map-matrix" class="quarto-xref">Example&nbsp;10</a>). So the two arrows in <a href="#/fig-linear-map-unit-square" class="quarto-xref">Figure&nbsp;1</a>, <!-- check-literal-math-letters: allow --> drawn from the <a href="#/def-matrix-of-linear-map">matrix of <span class="math inline">\(f\)</span></a> one <a href="./linear-algebra-matrices.html#def-matrix-column">column</a> at a time, fix the whole <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"input, x"</span>, <span class="st">"output, f(x)"</span>)</span>
-<span id="cb1-2"><a aria-label="2"></a>square <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">x2 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb1-3"><a aria-label="3"></a>image <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">transmute</span>(square, <span class="at">new_x1 =</span> <span class="dv">2</span> <span class="sc">*</span> x1, <span class="at">new_x2 =</span> x1 <span class="sc">+</span> x2)</span>
-<span id="cb1-4"><a aria-label="4"></a>corners <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb1-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(square, <span class="at">panel =</span> panels[<span class="dv">1</span>]),</span>
-<span id="cb1-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(image, <span class="at">x1 =</span> new_x1, <span class="at">x2 =</span> new_x2, <span class="at">panel =</span> panels[<span class="dv">2</span>])</span>
-<span id="cb1-7"><a aria-label="7"></a>)</span>
-<span id="cb1-8"><a aria-label="8"></a>arrows <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb1-9"><a aria-label="9"></a>  <span class="sc">~</span>panel, <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label_height, <span class="sc">~</span>label,</span>
-<span id="cb1-10"><a aria-label="10"></a>  panels[<span class="dv">1</span>], <span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.13</span>, <span class="st">"e1 = (1, 0)"</span>,</span>
-<span id="cb1-11"><a aria-label="11"></a>  panels[<span class="dv">1</span>], <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">1.13</span>, <span class="st">"e2 = (0, 1)"</span>,</span>
-<span id="cb1-12"><a aria-label="12"></a>  panels[<span class="dv">2</span>], <span class="dv">2</span>, <span class="dv">1</span>, <span class="fl">1.13</span>, <span class="st">"f(e1) = (2, 1)"</span>,</span>
-<span id="cb1-13"><a aria-label="13"></a>  panels[<span class="dv">2</span>], <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.9</span>, <span class="st">"f(e2) = (0, 1)"</span></span>
-<span id="cb1-14"><a aria-label="14"></a>)</span>
-<span id="cb1-15"><a aria-label="15"></a></span>
-<span id="cb1-16"><a aria-label="16"></a>corners <span class="sc">|&gt;</span></span>
-<span id="cb1-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
-<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_polygon</span>(<span class="at">fill =</span> <span class="st">"#56B4E9"</span>, <span class="at">alpha =</span> <span class="fl">0.35</span>) <span class="sc">+</span></span>
-<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb1-21"><a aria-label="21"></a>    <span class="at">data =</span> arrows,</span>
-<span id="cb1-22"><a aria-label="22"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> x1, <span class="at">yend =</span> x2),</span>
-<span id="cb1-23"><a aria-label="23"></a>    <span class="at">arrow =</span> ggplot2<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)),</span>
-<span id="cb1-24"><a aria-label="24"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
-<span id="cb1-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb1-27"><a aria-label="27"></a>    <span class="at">data =</span> arrows,</span>
-<span id="cb1-28"><a aria-label="28"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> label_height, <span class="at">label =</span> label),</span>
-<span id="cb1-29"><a aria-label="29"></a>    <span class="at">hjust =</span> <span class="dv">0</span>,</span>
-<span id="cb1-30"><a aria-label="30"></a>    <span class="at">nudge_x =</span> <span class="fl">0.06</span></span>
-<span id="cb1-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(panel)) <span class="sc">+</span></span>
-<span id="cb1-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">3.1</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">2.2</span>)) <span class="sc">+</span></span>
-<span id="cb1-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"first coordinate"</span>, <span class="at">y =</span> <span class="st">"second coordinate"</span>) <span class="sc">+</span></span>
-<span id="cb1-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Take the <a href="#/def-linear-map">linear map</a> <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> of <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;10</a>. The unit square is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> whose two entries are between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>. <!-- check-literal-math-letters: allow --> Each of its points is <span class="math inline">\(x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + x_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2\)</span>. <!-- check-literal-math-letters: allow --> <a href="#/thm-linear-map-lincom" class="quarto-xref">Theorem&nbsp;4</a> shows that <span class="math inline">\(f\)</span> sends it to <span class="math inline">\(x_1 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) + x_2 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2)\)</span>, <!-- check-literal-math-letters: allow --> where <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = (2, 1)\)</span> and <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = (0, 1)\)</span> (<a href="#/exm-linear-map-matrix" class="quarto-xref">Example&nbsp;13</a>). So the two arrows in <a href="#/fig-linear-map-unit-square" class="quarto-xref">Figure&nbsp;2</a>, <!-- check-literal-math-letters: allow --> drawn from the <a href="#/def-matrix-of-linear-map">matrix of <span class="math inline">\(f\)</span></a> one <a href="./linear-algebra-matrices.html#def-matrix-column">column</a> at a time, fix the whole <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"input, x"</span>, <span class="st">"output, f(x)"</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>square <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">x2 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb2-3"><a aria-label="3"></a>image <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">transmute</span>(square, <span class="at">new_x1 =</span> <span class="dv">2</span> <span class="sc">*</span> x1, <span class="at">new_x2 =</span> x1 <span class="sc">+</span> x2)</span>
+<span id="cb2-4"><a aria-label="4"></a>corners <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb2-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(square, <span class="at">panel =</span> panels[<span class="dv">1</span>]),</span>
+<span id="cb2-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(image, <span class="at">x1 =</span> new_x1, <span class="at">x2 =</span> new_x2, <span class="at">panel =</span> panels[<span class="dv">2</span>])</span>
+<span id="cb2-7"><a aria-label="7"></a>)</span>
+<span id="cb2-8"><a aria-label="8"></a>arrows <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="sc">~</span>panel, <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label_height, <span class="sc">~</span>label,</span>
+<span id="cb2-10"><a aria-label="10"></a>  panels[<span class="dv">1</span>], <span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.13</span>, <span class="st">"e1 = (1, 0)"</span>,</span>
+<span id="cb2-11"><a aria-label="11"></a>  panels[<span class="dv">1</span>], <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">1.13</span>, <span class="st">"e2 = (0, 1)"</span>,</span>
+<span id="cb2-12"><a aria-label="12"></a>  panels[<span class="dv">2</span>], <span class="dv">2</span>, <span class="dv">1</span>, <span class="fl">1.13</span>, <span class="st">"f(e1) = (2, 1)"</span>,</span>
+<span id="cb2-13"><a aria-label="13"></a>  panels[<span class="dv">2</span>], <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.9</span>, <span class="st">"f(e2) = (0, 1)"</span></span>
+<span id="cb2-14"><a aria-label="14"></a>)</span>
+<span id="cb2-15"><a aria-label="15"></a></span>
+<span id="cb2-16"><a aria-label="16"></a>corners <span class="sc">|&gt;</span></span>
+<span id="cb2-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb2-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_polygon</span>(<span class="at">fill =</span> <span class="st">"#56B4E9"</span>, <span class="at">alpha =</span> <span class="fl">0.35</span>) <span class="sc">+</span></span>
+<span id="cb2-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb2-21"><a aria-label="21"></a>    <span class="at">data =</span> arrows,</span>
+<span id="cb2-22"><a aria-label="22"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> x1, <span class="at">yend =</span> x2),</span>
+<span id="cb2-23"><a aria-label="23"></a>    <span class="at">arrow =</span> ggplot2<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)),</span>
+<span id="cb2-24"><a aria-label="24"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
+<span id="cb2-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb2-27"><a aria-label="27"></a>    <span class="at">data =</span> arrows,</span>
+<span id="cb2-28"><a aria-label="28"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> label_height, <span class="at">label =</span> label),</span>
+<span id="cb2-29"><a aria-label="29"></a>    <span class="at">hjust =</span> <span class="dv">0</span>,</span>
+<span id="cb2-30"><a aria-label="30"></a>    <span class="at">nudge_x =</span> <span class="fl">0.06</span></span>
+<span id="cb2-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(panel)) <span class="sc">+</span></span>
+<span id="cb2-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">3.1</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">2.2</span>)) <span class="sc">+</span></span>
+<span id="cb2-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"first coordinate"</span>, <span class="at">y =</span> <span class="st">"second coordinate"</span>) <span class="sc">+</span></span>
+<span id="cb2-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-linear-map-unit-square" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-linear-map-unit-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The unit square (left) and its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> under <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> (right). <!-- check-literal-math-letters: allow --> The image is the parallelogram whose sides from the origin are <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1)\)</span> and <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2)\)</span>. The origin stays where it is.
+Figure&nbsp;2: The unit square (left) and its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> under <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> (right). <!-- check-literal-math-letters: allow --> The image is the parallelogram whose sides from the origin are <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1)\)</span> and <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2)\)</span>. The origin stays where it is.
 </figcaption><div aria-describedby="fig-linear-map-unit-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-algebra-linear-maps_files/figure-revealjs/linear-map-unit-square-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The unit square (left) and its image under f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2) (right).  The image is the parallelogram whose sides from the origin are f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) and f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2). The origin stays where it is."><img data-src="linear-algebra-linear-maps_files/figure-revealjs/linear-map-unit-square-plot-1.png" alt="Two panels on the same scale. The left panel, labeled input, shows the unit square with an arrow from the origin to (1, 0) and one to (0, 1). The right panel, labeled output, shows the parallelogram with corners (0, 0), (2, 1), (2, 2), and (0, 1), with an arrow from the origin to (2, 1) and one to (0, 1)." width="672"></a></p>
+<figure><p><a href="linear-algebra-linear-maps_files/figure-revealjs/linear-map-unit-square-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The unit square (left) and its image under f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2) (right).  The image is the parallelogram whose sides from the origin are f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) and f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2). The origin stays where it is."><img data-src="linear-algebra-linear-maps_files/figure-revealjs/linear-map-unit-square-plot-1.png" alt="Two panels on the same scale. The left panel, labeled input, shows the unit square with an arrow from the origin to (1, 0) and one to (0, 1). The right panel, labeled output, shows the parallelogram with corners (0, 0), (2, 1), (2, 2), and (0, 1), with an arrow from the origin to (2, 1) and one to (0, 1)." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -992,46 +1101,46 @@ Figure&nbsp;1: The unit square (left) and its <a href="https://morrison-lab.gith
 </div>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="cor-linear-scalar" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (Linear functions from vectors to numbers)</strong></span> A function <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}\)</span> is linear (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;5</a>) <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> there is a <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\in \mathbb{R}^p\)</span> such that</p>
-<p><span id="eq-linear-scalar-dot-product"><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p \tag{18}\]</span></span></p>
+<p><span class="theorem-title"><strong>Corollary 1 (Linear functions from vectors to numbers)</strong></span> A function <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}\)</span> is linear (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;7</a>) <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> there is a <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\in \mathbb{R}^p\)</span> such that</p>
+<p><span id="eq-linear-scalar-dot-product"><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p \tag{21}\]</span></span></p>
 <p>and then <span class="math inline">\(w_j = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span> for each <span class="math inline">\(j\)</span>. Every <a href="#/def-linear-map">linear function</a> from vectors to numbers is a <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a> with one fixed vector.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><strong>If <span class="math inline">\(f\)</span> is linear.</strong> <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(m = 1\)</span> gives a <span class="math inline">\(1 \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\({a_{1 j}} = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> be the <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> with <span class="math inline">\(w_j = {a_{1 j}}\)</span>, so that <span class="math inline">\(\mathbf{A} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top}\)</span>. Then</p>
+<p><span class="proof-title"><em>Proof</em>. </span><strong>If <span class="math inline">\(f\)</span> is linear.</strong> <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;5</a> with <span class="math inline">\(m = 1\)</span> gives a <span class="math inline">\(1 \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\({a_{1 j}} = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> be the <a href="./linear-algebra-vectors.html#def-column-vector">vector</a> with <span class="math inline">\(w_j = {a_{1 j}}\)</span>, so that <span class="math inline">\(\mathbf{A} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top}\)</span>. Then</p>
 <p><span id="eq-linear-scalar-proof-dot-product"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;&amp; \text{(}\href{#thm-linear-map-matrix}{\text{Theorem~4}}\text{)}
+&amp;&amp; \text{(}\href{#thm-linear-map-matrix}{\text{Theorem~5}}\text{)}
 \\&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 &amp;&amp; (\mathbf{A} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top})
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>and</p>
 <p><span id="eq-linear-scalar-proof-weights"><span class="math display">\[
 \begin{aligned}
 w_j &amp;= {a_{1 j}} \\
 &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j).
 \end{aligned}
-\tag{20}\]</span></span></p>
-<p><strong>If <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</strong> Here <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top}\)</span> is a <span class="math inline">\(1 \times p\)</span> matrix, so <span class="math inline">\(f\)</span> is linear by <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;2</a>.</p>
+\tag{23}\]</span></span></p>
+<p><strong>If <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</strong> Here <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top}\)</span> is a <span class="math inline">\(1 \times p\)</span> matrix, so <span class="math inline">\(f\)</span> is linear by <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;3</a>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exm-linear-scalar" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (A linear function from <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}\)</span>)</strong></span> <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 3 x_1 + 5 x_2\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= {(3, 5)}^{\top}\)</span>, so it is linear by <a href="#/cor-linear-scalar" class="quarto-xref">Corollary&nbsp;1</a>. The entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> are the values at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a>:</p>
+<p><span class="theorem-title"><strong>Example 15 (A linear function from <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}\)</span>)</strong></span> <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 3 x_1 + 5 x_2\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= {(3, 5)}^{\top}\)</span>, so it is linear by <a href="#/cor-linear-scalar" class="quarto-xref">Corollary&nbsp;1</a>. The entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> are the values at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a>:</p>
 <p><span id="eq-linear-scalar-example-first"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) &amp;= 3 \cdot 1 + 5 \cdot 0 \\
 &amp;= 3
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>and</p>
 <p><span id="eq-linear-scalar-example-second"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) &amp;= 3 \cdot 0 + 5 \cdot 1 \\
 &amp;= 5.
 \end{aligned}
-\tag{22}\]</span></span></p>
-<p><span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 3 x_1 + 5 x_2 + 1\)</span> is not linear, because <span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = 1 \neq 0\)</span> (<a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a>).</p>
+\tag{25}\]</span></span></p>
+<p><span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 3 x_1 + 5 x_2 + 1\)</span> is not linear, because <span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = 1 \neq 0\)</span> (<a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;2</a>).</p>
 <!-- no-figure: the example only evaluates the function at two vectors -->
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites --><div id="exr-linear-scalar-practice" class="theorem exercise">
@@ -1042,7 +1151,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = 0,
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_3) = -1.
-\tag{23}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>Find the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^3\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1062,7 +1171,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
 <p><span class="proof-title"><em>Solution 10</em>. </span>By <a href="#/cor-linear-scalar" class="quarto-xref">Corollary&nbsp;1</a>, <span class="math inline">\(w_j = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span> for each <span class="math inline">\(j\)</span>, so</p>
 <p><span id="eq-sol-linear-scalar-weights"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= \begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix}.
-\tag{24}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>Then <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 x_1 - x_3\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^3\)</span>.</p>
 </div>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -1077,7 +1186,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
 <p>Two chapters of the <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"><em>Essence of linear algebra</em></a> series by 3Blue1Brown show the results above geometrically:</p>
 <ul>
 <li>
-<a href="https://www.youtube.com/watch?v=kYB8IZa5AuE">Linear transformations and matrices</a> (Chapter 3) shows why a linear map is fixed by where it sends the indicator vectors, which become the columns of its matrix (<a href="#/def-matrix-of-linear-map" class="quarto-xref">Definition&nbsp;7</a>).</li>
+<a href="https://www.youtube.com/watch?v=kYB8IZa5AuE">Linear transformations and matrices</a> (Chapter 3) shows why a linear map is fixed by where it sends the indicator vectors, which become the columns of its matrix (<a href="#/def-matrix-of-linear-map" class="quarto-xref">Definition&nbsp;9</a>).</li>
 <li>
 <a href="https://www.youtube.com/watch?v=LyGKycYT2v0">Dot products and duality</a> (Chapter 9) shows why every linear map from <span class="math inline">\(\mathbb{R}^p\)</span> to <span class="math inline">\(\mathbb{R}\)</span> is a dot product with a fixed vector (<a href="#/cor-linear-scalar" class="quarto-xref">Corollary&nbsp;1</a>).</li>
 </ul>
@@ -1201,8 +1310,33 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
   }
 })();
 </script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-wikipedia_linear_map" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_morphism" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Morphism — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Morphism">https://en.wikipedia.org/wiki/Morphism</a>
+</div>
+</div>
+<div id="ref-wikipedia_endomorphism" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Endomorphism — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Endomorphism">https://en.wikipedia.org/wiki/Endomorphism</a>
+</div>
+</div>
+<div id="ref-wiktionary_endomorphism" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Endomorphism — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2027. Available: <a href="https://en.wiktionary.org/wiki/endomorphism">https://en.wiktionary.org/wiki/endomorphism</a>
+</div>
+</div>
+<div id="ref-wikipedia_isomorphism" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Isomorphism — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Isomorphism">https://en.wikipedia.org/wiki/Isomorphism</a>
+</div>
+</div>
+<div id="ref-wiktionary_isomorphism" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Isomorphism — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2027. Available: <a href="https://en.wiktionary.org/wiki/isomorphism">https://en.wiktionary.org/wiki/isomorphism</a>
+</div>
+</div>
+<div id="ref-wikipedia_linear_map" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Linear map — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Linear_map">https://en.wikipedia.org/wiki/Linear_map</a>
 </div>
 </div>

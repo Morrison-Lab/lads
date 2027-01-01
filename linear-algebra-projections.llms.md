@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:41:47 (PST)
+Last modified: 2027-01-01 09:39:14 (PST)
 
 # 1 Projection onto a column space
 
@@ -592,7 +592,7 @@ Last modified: 2027-01-01 00:41:47 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By the solution to [Exercise 1](#exr-projector-unique), $f$ is a [linear map](linear-algebra-linear-maps.llms.md#def-linear-map). By [Theorem 4 in Linear Maps](linear-algebra-linear-maps.llms.md#thm-linear-map-matrix), exactly one [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P}$ satisfies $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, and [Equation 20](#eq-projector-columns) is that matrix.
+> *Proof*. By the solution to [Exercise 1](#exr-projector-unique), $f$ is a [linear map](linear-algebra-linear-maps.llms.md#def-linear-map). By [Theorem 5 in Linear Maps](linear-algebra-linear-maps.llms.md#thm-linear-map-matrix), exactly one [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P}$ satisfies $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, and [Equation 20](#eq-projector-columns) is that matrix.
 
 > **NOTE:**
 >
