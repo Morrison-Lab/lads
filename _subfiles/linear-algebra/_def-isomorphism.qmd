@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page -->
+
+::: {#def-isomorphism}
+#### Isomorphism
+
+Let $f: \reals^p \to \reals^m$ be a [homomorphism](#def-homomorphism) from $(\reals^p, g)$ to $(\reals^m, h)$.
+The function $f$ is an **[isomorphism](https://en.wiktionary.org/wiki/isomorphism)**
+[@wikipedia_isomorphism]
+if it has an [inverse function](@mcs:def-inverse-function) $f^{-1}: \reals^m \to \reals^p$.
+
+<!-- def-prose-ok: the inverse function is defined, with its equations, at the link -->
+
+:::

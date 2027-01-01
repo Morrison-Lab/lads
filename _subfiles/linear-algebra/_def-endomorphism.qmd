@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page -->
+
+::: {#def-endomorphism}
+#### Endomorphism
+
+Let $g$ be an [operation](@mcs:def-operation) on $\reals^p$ with $k \in \posints$ [inputs](@mcs:def-argument).
+An **[endomorphism](https://en.wiktionary.org/wiki/endomorphism)**
+[@wikipedia_endomorphism]
+of $(\reals^p, g)$ is a [homomorphism](#def-homomorphism) $f$ from $(\reals^p, g)$ to itself:
+[for all](@mcs:def-universal-quantifier) $\vx_1, \ldots, \vx_k \in \reals^p$,
+
+$$
+f(g(\vx_1, \ldots, \vx_k)) = g(f(\vx_1), \ldots, f(\vx_k)).
+$$ {#eq-endomorphism}
+
+:::

@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: f is the function and g and h are the operations, as in the definition of a homomorphism on this page -->
+
+::: {#exm-inverse-isomorphism}
+#### The cube root preserves multiplication
+
+The cube root is the inverse of cubing, an [isomorphism](#def-isomorphism) for multiplication (@exm-isomorphism).
+By @thm-inverse-isomorphism, the cube root also preserves multiplication.
+For instance, $8 \cdot 27 = 216$ has cube root $6$,
+and the cube roots of $8$ and $27$ are $2$ and $3$, whose product is $6$.
+
+<!-- no-figure: the example checks one product of cube roots; @fig-isomorphism draws the function -->
+
+:::
