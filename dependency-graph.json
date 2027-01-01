@@ -79,6 +79,10 @@
      "title": "Affine Subspaces and Half-Spaces"
     },
     {
+     "page": "linear-algebra-gaussian-elimination",
+     "title": "Gaussian Elimination"
+    },
+    {
      "page": "linear-algebra-direct-sums",
      "title": "Sums and Direct Sums"
     },
@@ -1550,6 +1554,126 @@
    "title": "Sums and intersections of subspaces are subspaces",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#def-augmented-matrix",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "def-augmented-matrix",
+   "kind": "def",
+   "title": "Augmented matrix",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "def-elementary-row-operation",
+   "kind": "def",
+   "title": "Elementary row operation",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#def-free-variable",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "def-free-variable",
+   "kind": "def",
+   "title": "Free variable",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#def-gauss-jordan-elimination",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "def-gauss-jordan-elimination",
+   "kind": "def",
+   "title": "Gauss-Jordan elimination",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "def-gaussian-elimination",
+   "kind": "def",
+   "title": "Gaussian elimination",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#def-pivot",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "def-pivot",
+   "kind": "def",
+   "title": "Pivot",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "def-reduced-row-echelon-form",
+   "kind": "def",
+   "title": "Reduced row echelon form",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#def-row-echelon-form",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "def-row-echelon-form",
+   "kind": "def",
+   "title": "Row echelon form",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "thm-pivot-columns",
+   "kind": "thm",
+   "title": "The pivot columns are a basis of the column space",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#thm-row-operations-solutions",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "thm-row-operations-solutions",
+   "kind": "thm",
+   "title": "Row operations keep the solutions of a linear system",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "thm-rref-exists",
+   "kind": "thm",
+   "title": "Every matrix has a reduced row echelon form",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "site": "lads",
+   "page": "linear-algebra-gaussian-elimination",
+   "div": "thm-rref-unique",
+   "kind": "thm",
+   "title": "A matrix has only one reduced row echelon form",
+   "external": false,
+   "position": 10
   },
   {
    "id": "lads/linear-algebra-generalized-inverses#cor-moore-penrose-gram",
@@ -6964,6 +7088,286 @@
   [
    "lads/linear-algebra-direct-sums#thm-sum-intersection-subspace",
    "lads/linear-algebra-subspaces#thm-subspace-zero"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-augmented-matrix",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-augmented-matrix",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-augmented-matrix",
+   "lads/linear-algebra-matrix-multiplication#def-linear-system"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation",
+   "lads/linear-algebra-vectors#def-scalar"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-free-variable",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-free-variable",
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-free-variable",
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-free-variable",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-free-variable",
+   "lads/linear-algebra-matrix-multiplication#def-linear-system"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gauss-jordan-elimination",
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gauss-jordan-elimination",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gauss-jordan-elimination",
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gauss-jordan-elimination",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
+   "lads/linear-algebra-gaussian-elimination#def-row-echelon-form"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-pivot",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form",
+   "lads/linear-algebra-gaussian-elimination#def-row-echelon-form"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-row-echelon-form",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-row-echelon-form",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-row-echelon-form",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-column-null-space#thm-column-space-span"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-gaussian-elimination#thm-row-operations-solutions"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-rank-nullity#thm-rank-dim"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-subspaces#thm-matvec-columns"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-row-operations-solutions",
+   "lads/linear-algebra-gaussian-elimination#def-augmented-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-row-operations-solutions",
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-row-operations-solutions",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-row-operations-solutions",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-row-operations-solutions",
+   "lads/linear-algebra-matrix-multiplication#def-linear-system"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-gaussian-elimination#def-gauss-jordan-elimination"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-gaussian-elimination#def-row-echelon-form"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-gaussian-elimination#def-reduced-row-echelon-form"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-matrices#def-matrix-equality"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#thm-rref-unique",
+   "lads/linear-algebra-vectors#def-linear-combination"
   ],
   [
    "lads/linear-algebra-generalized-inverses#cor-moore-penrose-gram",

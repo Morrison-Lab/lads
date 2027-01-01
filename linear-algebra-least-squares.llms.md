@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:58:55 (PST)
+Last modified: 2027-01-01 13:42:40 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -568,7 +568,7 @@ Last modified: 2027-01-01 12:58:55 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (An LU factorization of a** $3 \times 3$ matrix) Let $\mathbf{A} = \begin{bmatrix} 2 & 1 & -1 \\ -3 & -1 & 2 \\ -2 & 1 & 2 \end{bmatrix}$, $\mathbf{L} = \begin{bmatrix} 1 & 0 & 0 \\ -\frac{3}{2} & 1 & 0 \\ -1 & 4 & 1 \end{bmatrix}$ (unit lower triangular) and $\mathbf{U} = \begin{bmatrix} 2 & 1 & -1 \\ 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & -1 \end{bmatrix}$ (upper triangular). By [Definition 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult), entry $(i, j)$ of $\mathbf{L} \mathbf{U}$ is $\sum_k \ell_{ik}\,u_{kj}$, so row $i$ of $\mathbf{L} \mathbf{U}$ is $\sum_k \ell_{ik}$ times row $k$ of $\mathbf{U}$. Row 1 is $1 \cdot(2, 1, -1) = (2, 1, -1)$; row 2 is $-\tfrac{3}{2}\,(2, 1, -1) + (0, \tfrac{1}{2}, \tfrac{1}{2}) = (-3, -1, 2)$, and row 3 is $-(2, 1, -1) + 4\,(0, \tfrac{1}{2}, \tfrac{1}{2}) + (0, 0, -1) = (-2, 1, 2)$. These are the rows of $\mathbf{A}$, so $\mathbf{L} \mathbf{U} = \mathbf{A}$ is an LU factorization. The below-diagonal entries of $\mathbf{L}$ are the negatives of the multiples of earlier rows that Gaussian elimination adds to reduce $\mathbf{A}$ to $\mathbf{U}$.
+> **Example 9 (An LU factorization of a** $3 \times 3$ matrix) Let $\mathbf{A} = \begin{bmatrix} 2 & 1 & -1 \\ -3 & -1 & 2 \\ -2 & 1 & 2 \end{bmatrix}$, $\mathbf{L} = \begin{bmatrix} 1 & 0 & 0 \\ -\frac{3}{2} & 1 & 0 \\ -1 & 4 & 1 \end{bmatrix}$ (unit lower triangular) and $\mathbf{U} = \begin{bmatrix} 2 & 1 & -1 \\ 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & -1 \end{bmatrix}$ (upper triangular). By [Definition 1 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult), entry $(i, j)$ of $\mathbf{L} \mathbf{U}$ is $\sum_k \ell_{ik}\,u_{kj}$, so row $i$ of $\mathbf{L} \mathbf{U}$ is $\sum_k \ell_{ik}$ times row $k$ of $\mathbf{U}$. Row 1 is $1 \cdot(2, 1, -1) = (2, 1, -1)$; row 2 is $-\tfrac{3}{2}\,(2, 1, -1) + (0, \tfrac{1}{2}, \tfrac{1}{2}) = (-3, -1, 2)$, and row 3 is $-(2, 1, -1) + 4\,(0, \tfrac{1}{2}, \tfrac{1}{2}) + (0, 0, -1) = (-2, 1, 2)$. These are the rows of $\mathbf{A}$, so $\mathbf{L} \mathbf{U} = \mathbf{A}$ is an LU factorization. The below-diagonal entries of $\mathbf{L}$ are the negatives of the multiples of earlier rows that [Gaussian elimination](#def-gaussian-elimination) adds to reduce $\mathbf{A}$ to $\mathbf{U}$.
 
 > **NOTE:**
 >

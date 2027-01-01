@@ -18,6 +18,7 @@
 - [Determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.llms.md)
 - [Similarity and Diagonalization](https://morrison-lab.github.io/lads/linear-algebra-diagonalization.llms.md)
 - [Sums and Direct Sums](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.llms.md)
+- [Gaussian Elimination](https://morrison-lab.github.io/lads/linear-algebra-gaussian-elimination.llms.md)
 - [Generalized Inverses and Linear Systems](https://morrison-lab.github.io/lads/linear-algebra-generalized-inverses.llms.md)
 - [Inner Products and the Cauchy-Schwarz Inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.llms.md)
 - [Kronecker Products](https://morrison-lab.github.io/lads/linear-algebra-kronecker.llms.md)
