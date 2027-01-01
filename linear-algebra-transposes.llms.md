@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:50:29 (PST)
+Last modified: 2027-01-01 00:41:47 (PST)
 
 # 1 Transpose of a sum
 

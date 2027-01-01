@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:50:29 (PST)
+Last modified: 2027-01-01 00:41:47 (PST)
 
 The [Kronecker product](linear-algebra-orthonormal-bases.llms.md#def-kronecker-product) puts a multiple of one [matrix](linear-algebra-matrices.llms.md#def-matrix) in each [block](linear-algebra-cholesky.llms.md#def-block-matrix) of a larger one. Its [products](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult), [inverses](linear-algebra-special-matrices.llms.md#def-matrix-inverse), and [determinants](linear-algebra-determinants.llms.md#def-determinant) can be computed from the two small matrices alone.
 
