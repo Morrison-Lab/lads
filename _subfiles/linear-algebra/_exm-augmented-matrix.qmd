@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#exm-augmented-matrix}
+#### The augmented matrix of two equations
+
+<!-- no-figure: the example only rewrites two equations as a table of numbers, which leaves nothing to plot -->
+
+Take the [linear system](#def-linear-system)
+
+$$
+\ba
+x_1 + x_2 &= 3 \\
+x_1 - x_2 &= 1
+\ea
+$$ {#eq-two-lines}
+
+Its [augmented matrix](#def-augmented-matrix) is
+
+$$\begin{bmatrix} 1 & 1 & 3 \\ 1 & -1 & 1 \end{bmatrix}$$ {#eq-two-lines-augmented}
+
+Each [row](#def-matrix-row) is one equation.
+Its last entry is the right-hand side,
+and its other entries are the [coefficients](#def-lincom-coefficient) of the unknowns.
+
+:::

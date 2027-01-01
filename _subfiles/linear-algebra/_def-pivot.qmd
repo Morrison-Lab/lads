@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#def-pivot}
+#### Pivot
+
+The **pivot** of a nonzero [row](#def-matrix-row) is its leftmost nonzero entry
+[@wikipedia_pivot_element; @hogben2007handbook, {Section 1.3}].
+<!-- wiktionary-link: wrong-sense: pivot -->
+
+<!-- def-prose-ok: a pivot is a position in a row, and the words give it exactly -->
+
+:::

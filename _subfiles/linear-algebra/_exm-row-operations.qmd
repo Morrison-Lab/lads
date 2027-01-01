@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#exm-row-operations}
+#### Solving two equations by row operations
+
+Start from the [augmented matrix](#def-augmented-matrix) of @exm-augmented-matrix,
+and apply three [elementary row operations](#def-elementary-row-operation):
+
+$$
+\ba
+&\phantom{{}\to{}}\begin{bmatrix} 1 & 1 & 3 \\ 1 & -1 & 1 \end{bmatrix}
+\\
+&\to \begin{bmatrix} 1 & 1 & 3 \\ 0 & -2 & -2 \end{bmatrix}
+&& \text{(row 2 minus row 1)}
+\\
+&\to \begin{bmatrix} 1 & 1 & 3 \\ 0 & 1 & 1 \end{bmatrix}
+&& \text{(row 2 divided by } -2 \text{)}
+\\
+&\to \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & 1 \end{bmatrix}
+&& \text{(row 1 minus row 2)}
+\ea
+$$ {#eq-row-operations}
+
+The last [matrix](#def-matrix) stands for the equations $x_1 = 2$ and $x_2 = 1$.
+So the [solution](#def-linear-system) is $\vx = (2, 1)$.
+@fig-row-operations draws the equations at each stage.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-row-operations.qmd >}}
+
+:::

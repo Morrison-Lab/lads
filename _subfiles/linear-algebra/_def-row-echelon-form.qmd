@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#def-row-echelon-form}
+#### Row echelon form
+
+A [matrix](#def-matrix) is in **row echelon form**
+if both of these conditions hold
+[@wikipedia_row_echelon_form; @wiktionary_row_echelon_form]:
+
+- every zero [row](#def-matrix-row) is below every nonzero row
+- each [pivot](#def-pivot) is to the right of the pivots above it.
+
+<!-- def-prose-ok: the two conditions on the positions of the pivots are the whole definition -->
+
+:::

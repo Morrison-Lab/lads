@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#exm-rref-exists}
+#### Counting the passes
+
+<!-- no-figure: the example counts the passes of one calculation, which leaves nothing to plot -->
+
+In @exm-gauss-jordan-elimination,
+the first pass clears [column](#def-matrix-column) 1 below its [pivot](#def-pivot).
+Column 2 is then zero below the first [row](#def-matrix-row).
+So the second pass finds its pivot in column 3.
+The third pass finds only a zero row and stops.
+Three rows needed three passes,
+and two of the passes found a pivot.
+
+:::

@@ -77,6 +77,7 @@ website:
           - href: linear-algebra-column-null-space.qmd
           - href: linear-algebra-rank-nullity.qmd
           - href: linear-algebra-affine-subspaces.qmd
+          - href: linear-algebra-gaussian-elimination.qmd
           - href: linear-algebra-direct-sums.qmd
           - href: linear-algebra-orthogonal-complements.qmd
           - text: "---"
@@ -145,6 +146,7 @@ website:
           - linear-algebra-column-null-space.qmd
           - linear-algebra-rank-nullity.qmd
           - linear-algebra-affine-subspaces.qmd
+          - linear-algebra-gaussian-elimination.qmd
           - linear-algebra-direct-sums.qmd
           - linear-algebra-orthogonal-complements.qmd
       - section: "3. Inner products and geometry"

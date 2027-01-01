@@ -1,0 +1,99 @@
+---
+title: "Gaussian Elimination"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-gaussian-elimination-slides.html
+  pdf:
+    output-file: linear-algebra-gaussian-elimination-handout.pdf
+  docx:
+    output-file: linear-algebra-gaussian-elimination.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+{{< include /lads/_subfiles/linear-algebra/_prose-gaussian-elimination-attribution.qmd >}}
+
+# Row operations {#sec-row-operations}
+
+{{< include /lads/_subfiles/linear-algebra/_def-augmented-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-augmented-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-elementary-row-operation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-row-operations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-row-operations-solutions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-row-operations-solutions.qmd >}}
+
+# Echelon forms {#sec-echelon-forms}
+
+{{< include /lads/_subfiles/linear-algebra/_def-pivot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-row-echelon-form.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-reduced-row-echelon-form.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-echelon-forms.qmd >}}
+
+# The elimination algorithm {#sec-elimination-algorithm}
+
+{{< include /lads/_subfiles/linear-algebra/_def-gaussian-elimination.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-gauss-jordan-elimination.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-gauss-jordan-elimination.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-rref-exists.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-rref-exists.qmd >}}
+
+# Reading the rank and the solutions from the pivots {#sec-reading-pivots}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-pivot-columns.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-pivot-columns.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-rref-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-rref-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-free-variable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-free-variable.qmd >}}

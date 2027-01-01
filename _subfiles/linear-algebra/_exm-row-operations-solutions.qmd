@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#exm-row-operations-solutions}
+#### Checking one solution at two stages
+
+<!-- no-figure: the example substitutes one pair of numbers into four equations, which leaves nothing to plot -->
+
+In @exm-row-operations, the second [augmented matrix](#def-augmented-matrix)
+stands for the equations $x_1 + x_2 = 3$ and $-2 x_2 = -2$.
+The [solution](#def-linear-system) $(2, 1)$ satisfies both:
+$2 + 1 = 3$ and $-2 \cd 1 = -2$.
+It also satisfies the two equations at the start:
+$2 + 1 = 3$ and $2 - 1 = 1$.
+
+:::
