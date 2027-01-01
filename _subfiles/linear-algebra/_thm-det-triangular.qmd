@@ -1,0 +1,42 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#thm-det-triangular}
+#### The determinant of an upper triangular matrix is the product of its diagonal entries
+
+Let $\matr{U}$ be a $p \times p$ [upper triangular matrix](#def-triangular-matrix)
+with entries $u_{ij}$.
+Its [determinant](#def-determinant) is the product of the entries on its [main diagonal](#def-main-diagonal):
+
+$$\detf{\matr{U}} = \prodto{i}{p} u_{ii}$$ {#eq-det-triangular}
+
+:::
+
+::: proof
+
+First, a [matrix](#def-matrix) whose first [column](#def-matrix-column) is zero has [determinant](#def-determinant) $0$,
+by [induction](@mcs:def-proof-by-induction) on its size.
+At size $1$, the matrix is $\sbmat{0}$.
+At a larger size, the first term of the determinant has the factor $0$.
+Every other term has a smaller matrix whose first column is zero.
+
+Now use induction on $p$ for @eq-det-triangular.
+For $p = 1$, both sides are $u_{11}$.
+For $p \ge 2$, the entries of $\matr{U}$ below $u_{11}$ are $0$.
+So for $j \ge 2$, $\matr{U}_{(1j)}$ has a zero first [column](#def-matrix-column).
+Therefore
+
+$$
+\ba
+\detf{\matr{U}}
+&= u_{11} \detf{\matr{U}_{(11)}}
+&& \text{(zeros)}
+\\
+&= u_{11} \cdot u_{22} \cdots u_{pp}
+&& \text{(size } p - 1 \text{)}
+\\
+&= \prodto{i}{p} u_{ii}.
+&& \text{(combine)}
+\ea
+$$ {#eq-det-triangular-step}
+
+:::

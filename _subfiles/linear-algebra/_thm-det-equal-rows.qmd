@@ -1,0 +1,80 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+<!-- A theorem and not a lemma: with linearity in each row, this property fixes the effect of every row operation, and this page teaches it with its own example. -->
+
+:::{#thm-det-equal-rows}
+#### A matrix with two equal rows has determinant zero
+
+Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix).
+If two [rows of](#def-matrix-row) $\matr{A}$ are equal,
+then its [determinant](#def-determinant) is zero:
+
+$$\detf{\matr{A}} = 0$$ {#eq-det-equal-rows}
+
+:::
+
+::: proof
+
+By [induction](@mcs:def-proof-by-induction) on $p$.
+For $p = 2$, let both [rows](#def-matrix-row) be $(a, b)$.
+The [determinant](#def-determinant) is then $ab - ba = 0$. <!-- inline-ok -->
+
+For $p \ge 3$, suppose that the result holds for [matrices](#def-matrix) of size $p - 1$.
+
+**Both rows are below row $1$.**
+Then every smaller matrix $\matr{A}_{(1j)}$ has two equal rows.
+So every term of the determinant is $0$.
+
+**Rows $1$ and $2$ are equal.**
+Expand along row $1$.
+Then expand each smaller determinant along its own first row.
+Each term picks a [column](#def-matrix-column) for row $1$ and a different column for row $2$.
+For $j < k$, let $\matr{M}$ be $\matr{A}$ without rows $1$ and $2$ and without columns $j$ and $k$.
+Two terms hold $\detf{\matr{M}}$:
+
+- Row $1$ picks column $j$, and row $2$ picks column $k$.
+  Column $k$ is number $k - 1$ among the columns that are left.
+  So the term is $(-1)^{1+j} (-1)^{k} \genent{1}{j} \genent{2}{k} \detf{\matr{M}}$.
+- Row $1$ picks column $k$, and row $2$ picks column $j$.
+  Column $j$ keeps its number.
+  So the term is $(-1)^{1+k} (-1)^{1+j} \genent{1}{k} \genent{2}{j} \detf{\matr{M}}$.
+
+The signs are opposite.
+The products $\genent{1}{j} \genent{2}{k}$ and $\genent{1}{k} \genent{2}{j}$ are equal,
+because rows $1$ and $2$ are equal.
+So the two terms add to $0$.
+Every term has such a partner,
+so the determinant is $0$.
+
+**Rows $1$ and $k$ are equal, with $k > 2$.**
+Let $g(\vu, \vv)$ be the determinant after [row $2$ of](#def-matrix-row) $\matr{A}$ is replaced by $\vu$
+and row $k$ by $\vv$.
+Let $\vecf{r}$ be row $1$, and let $\vecf{s}$ be row $2$.
+Row $k$ is also $\vecf{r}$.
+Then
+
+$$
+\ba
+0
+&= g(\vecf{r} + \vecf{s}, \vecf{r} + \vecf{s})
+&& \text{(equal)}
+\\
+&= g(\vecf{r}, \vecf{r}) + g(\vecf{r}, \vecf{s})
+&& \text{(linear)}
+\\
+&\phantom{{}={}} {} + g(\vecf{s}, \vecf{r}) + g(\vecf{s}, \vecf{s})
+\\
+&= g(\vecf{s}, \vecf{r})
+&& \text{(zeros)}
+\\
+&= \detf{\matr{A}}.
+&& \text{(definition)}
+\ea
+$$ {#eq-det-equal-rows-split}
+
+The first step holds because rows $2$ and $k$ are equal.
+The second step uses @thm-det-row-linear for row $2$ and for row $k$.
+In the third step, $g(\vecf{r}, \vecf{r})$ and $g(\vecf{s}, \vecf{s})$ have two equal rows below row $1$.
+In $g(\vecf{r}, \vecf{s})$, rows $1$ and $2$ are equal.
+
+:::
