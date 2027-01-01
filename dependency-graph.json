@@ -171,6 +171,10 @@
      "title": "Similarity and Diagonalization"
     },
     {
+     "page": "linear-algebra-determinant-row-operations",
+     "title": "Determinants and Row Operations"
+    },
+    {
      "page": "linear-algebra-cholesky",
      "title": "Schur Complements and the Cholesky Factorization"
     },
@@ -1264,6 +1268,66 @@
    "title": "The singular values of a positive definite matrix are its eigenvalues",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "lads/linear-algebra-determinant-row-operations#cor-det-inverse",
+   "site": "lads",
+   "page": "linear-algebra-determinant-row-operations",
+   "div": "cor-det-inverse",
+   "kind": "cor",
+   "title": "The determinant of the inverse is the reciprocal of the determinant",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows",
+   "site": "lads",
+   "page": "linear-algebra-determinant-row-operations",
+   "div": "thm-det-equal-rows",
+   "kind": "thm",
+   "title": "A matrix with two equal rows has determinant zero",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "site": "lads",
+   "page": "linear-algebra-determinant-row-operations",
+   "div": "thm-det-invertible",
+   "kind": "thm",
+   "title": "A matrix is invertible exactly when its determinant is not zero",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-determinant-row-operations#thm-det-row-linear",
+   "site": "lads",
+   "page": "linear-algebra-determinant-row-operations",
+   "div": "thm-det-row-linear",
+   "kind": "thm",
+   "title": "The determinant is linear in each row",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-determinant-row-operations#thm-det-row-operations",
+   "site": "lads",
+   "page": "linear-algebra-determinant-row-operations",
+   "div": "thm-det-row-operations",
+   "kind": "thm",
+   "title": "Each row operation multiplies the determinant by a nonzero number",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "lads/linear-algebra-determinant-row-operations#thm-det-triangular",
+   "site": "lads",
+   "page": "linear-algebra-determinant-row-operations",
+   "div": "thm-det-triangular",
+   "kind": "thm",
+   "title": "The determinant of an upper triangular matrix is the product of its diagonal entries",
+   "external": false,
+   "position": 3
   },
   {
    "id": "lads/linear-algebra-determinants#cor-det-pd",
@@ -6628,6 +6692,154 @@
   [
    "lads/linear-algebra-definite-matrices#thm-pd-singular-values",
    "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#cor-det-inverse",
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#cor-det-inverse",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#cor-det-inverse",
+   "lads/linear-algebra-determinants#thm-det-product"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#cor-det-inverse",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#cor-det-inverse",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows",
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-linear"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-linear"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-operations"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-diagonalization#thm-invertible-rank"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-gaussian-elimination#def-pivot"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-gaussian-elimination#thm-pivot-columns"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-gaussian-elimination#thm-rref-exists"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-linear",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-linear",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-linear",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-operations",
+   "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-operations",
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-linear"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-operations",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-operations",
+   "lads/linear-algebra-gaussian-elimination#def-elementary-row-operation"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-operations",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-operations",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-triangular",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-triangular",
+   "lads/linear-algebra-least-squares#def-triangular-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-triangular",
+   "lads/linear-algebra-matrices#def-main-diagonal"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-triangular",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-determinant-row-operations#thm-det-triangular",
+   "lads/linear-algebra-matrices#def-matrix-column"
   ],
   [
    "lads/linear-algebra-determinants#cor-det-pd",

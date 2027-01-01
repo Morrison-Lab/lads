@@ -15,6 +15,7 @@
 - [Complex Vectors and Matrices](https://morrison-lab.github.io/lads/linear-algebra-complex.llms.md)
 - [Eigenvalues and Matrix Decompositions](https://morrison-lab.github.io/lads/linear-algebra-decompositions.llms.md)
 - [Definite Matrices](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.llms.md)
+- [Determinants and Row Operations](https://morrison-lab.github.io/lads/linear-algebra-determinant-row-operations.llms.md)
 - [Determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.llms.md)
 - [Similarity and Diagonalization](https://morrison-lab.github.io/lads/linear-algebra-diagonalization.llms.md)
 - [Sums and Direct Sums](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.llms.md)

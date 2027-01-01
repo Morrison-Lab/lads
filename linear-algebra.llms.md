@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 13:42:40 (PST)
+Last modified: 2027-01-01 15:21:00 (PST)
 
 # 1 Topics by page
 
@@ -22,7 +22,7 @@ The linear algebra notes are split across these pages:
 - The [Column Space and Null Space](linear-algebra-column-null-space.llms.md) page: column, row and null spaces of a matrix, and [Gram matrices](linear-algebra-column-null-space.llms.md#def-gram-matrix).
 - The [Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md) page: [rank-nullity](linear-algebra-rank-nullity.llms.md#thm-rank-nullity), the rank of matrix products, and rank factorization.
 - The [Affine Subspaces and Half-Spaces](linear-algebra-affine-subspaces.llms.md) page: affine subspaces, hyperplanes, and half-spaces.
-- The [Gaussian Elimination](linear-algebra-gaussian-elimination.llms.md) page: [row operations](#def-elementary-row-operation), [reduced row echelon form](#def-reduced-row-echelon-form), and [solving a linear system](#def-gaussian-elimination) with them.
+- The [Gaussian Elimination](linear-algebra-gaussian-elimination.llms.md) page: [row operations](linear-algebra-gaussian-elimination.llms.md#def-elementary-row-operation), [reduced row echelon form](linear-algebra-gaussian-elimination.llms.md#def-reduced-row-echelon-form), and [solving a linear system](linear-algebra-gaussian-elimination.llms.md#def-gaussian-elimination) with them.
 - The [Sums and Direct Sums](linear-algebra-direct-sums.llms.md) page: sums and direct sums of subspaces.
 - The [Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md) page: orthogonal complements and the fundamental theorem of linear algebra.
 - The [Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md) page: inner products, the Cauchy-Schwarz inequality, the [triangle inequality](linear-algebra-inner-products.llms.md#thm-triangle-inequality), and the [norm](linear-algebra-inner-products.llms.md#def-norm) of a vector.
@@ -40,6 +40,7 @@ The linear algebra notes are split across these pages:
 - The [Generalized Inverses and Linear Systems](linear-algebra-generalized-inverses.llms.md) page: generalized inverses, the [Moore-Penrose inverse](linear-algebra-generalized-inverses.llms.md#def-moore-penrose), and when a linear system has a solution.
 - The [Solving Linear Systems and Least Squares](linear-algebra-least-squares.llms.md) page: back substitution, the QR factorization, the [LU factorization](linear-algebra-least-squares.llms.md#def-lu), least squares and the [normal equations](linear-algebra-least-squares.llms.md#def-normal-equations).
 - The [Similarity and Diagonalization](linear-algebra-diagonalization.llms.md) page: [eigenspaces](linear-algebra-diagonalization.llms.md#def-eigenspace), [similar matrices](linear-algebra-diagonalization.llms.md#def-similar), and [diagonalizable matrices](linear-algebra-diagonalization.llms.md#def-diagonalizable).
+- The [Determinants and Row Operations](linear-algebra-determinant-row-operations.llms.md) page: how each [row operation changes the determinant](linear-algebra-determinant-row-operations.llms.md#thm-det-row-operations), and the [determinant test for an invertible matrix](linear-algebra-determinant-row-operations.llms.md#thm-det-invertible).
 - The [Schur Complements and the Cholesky Factorization](linear-algebra-cholesky.llms.md) page: Gram matrices, [block matrices](linear-algebra-cholesky.llms.md#def-block-matrix), [Schur complements](linear-algebra-cholesky.llms.md#def-schur-complement), and the [Cholesky factorization](linear-algebra-cholesky.llms.md#thm-cholesky).
 - The [Kronecker Products](linear-algebra-kronecker.llms.md) page: [products](linear-algebra-kronecker.llms.md#thm-kronecker-mixed-product), [transposes](linear-algebra-kronecker.llms.md#thm-kronecker-transpose), [inverses](linear-algebra-kronecker.llms.md#thm-kronecker-inverse), [determinants](linear-algebra-kronecker.llms.md#thm-kronecker-det), [positive definiteness](linear-algebra-kronecker.llms.md#cor-kronecker-pd), and the [vectorization of a product of three matrices](linear-algebra-kronecker.llms.md#thm-vec-triple-product).
 - The [Complex Vectors and Matrices](linear-algebra-complex.llms.md) page: conjugate transposes and Hermitian matrices.
