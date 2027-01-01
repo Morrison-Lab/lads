@@ -14,7 +14,7 @@ $$\invn{\matr{A}} = \frac{1}{\detf{\matr{A}}} \tp{\matr{C}}$$ {#eq-inverse-cofac
 ::: proof
 
 Entry $(i, k)$ of $\oprod{\matr{A}}{\matr{C}}$ is $\sumjp \genent{i}{j} \genentc{k}{j}$.
-When $i = k$, it is the [expansion of $\detf{\matr{A}}$](#thm-cofactor-expansion) along row $i$.
+When $i = k$, it is the [expansion of $\detf{\matr{A}}$](#thm-cofactor-expansion) along [row](#def-matrix-row) $i$.
 When $i \ne k$, it [is zero](#lem-wrong-row-cofactors).
 So
 

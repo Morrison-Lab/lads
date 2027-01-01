@@ -18,7 +18,7 @@ By [induction](@mcs:def-proof-by-induction) on $p$.
 For $p = 2$, both sides of @eq-det-first-column are $\genent{1}{1} \genent{2}{2} - \genent{1}{2} \genent{2}{1}$.
 
 For $p \ge 3$, suppose that the result holds for [matrices](#def-matrix) of size $p - 1$.
-For $i \ge 2$ and $j \ge 2$, let $\matr{M}_{ij}$ be $\matr{A}$ without rows $1$ and $i$
+For $i \ge 2$ and $j \ge 2$, let $\matr{M}_{ij}$ be $\matr{A}$ without [rows](#def-matrix-row) $1$ and $i$
 and without [columns](#def-matrix-column) $1$ and $j$.
 
 **The expansion along row $1$.**

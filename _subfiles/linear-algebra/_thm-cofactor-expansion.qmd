@@ -6,7 +6,7 @@
 Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix) with at least two [rows](#def-matrix-row), $p \ge 2$.
 Let $\genentc{i}{j}$ be the [cofactor](#def-cofactor) of entry $(i, j)$.
 The products of the entries of any row with their cofactors add to the [determinant](#def-determinant).
-So do the products for any [column](#def-matrix-column).
+The products for any [column](#def-matrix-column) also add to the determinant.
 
 For [every](@mcs:def-universal-quantifier) row $i$,
 
