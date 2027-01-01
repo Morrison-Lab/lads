@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#exm-det-invertible}
+#### One matrix with an inverse and one without
+
+<!-- no-figure: the example compares two numbers, which leaves nothing to plot -->
+
+The [determinants](#def-determinant) of two [matrices](#def-matrix) are
+
+$$
+\ba
+\detf{\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}} &= 2 \cd 2 - 1 \cd 1
+\\
+&= 3
+\ea
+$$ {#eq-det-nonzero}
+
+and
+
+$$
+\ba
+\detf{\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}} &= 1 \cd 4 - 2 \cd 2
+\\
+&= 0.
+\ea
+$$ {#eq-det-zero}
+
+[A matrix is invertible exactly when its determinant is not zero](#thm-det-invertible). <!-- check-title-references: allow: the link text is the claim itself -->
+So only the first matrix is [invertible](#def-invertible-matrix).
+In the second matrix, [row](#def-matrix-row) $2$ is twice row $1$.
+
+:::

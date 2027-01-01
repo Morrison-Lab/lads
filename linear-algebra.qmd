@@ -100,6 +100,9 @@ The linear algebra notes are split across these pages:
 - The [Similarity and Diagonalization](linear-algebra-diagonalization.qmd) page:
   [eigenspaces](linear-algebra-diagonalization.qmd#def-eigenspace), [similar matrices](linear-algebra-diagonalization.qmd#def-similar),
   and [diagonalizable matrices](linear-algebra-diagonalization.qmd#def-diagonalizable).
+- The [Determinants and Row Operations](linear-algebra-determinant-row-operations.qmd) page:
+  how each [row operation changes the determinant](#thm-det-row-operations), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  and the [determinant test for an invertible matrix](#thm-det-invertible). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Schur Complements and the Cholesky Factorization](linear-algebra-cholesky.qmd) page:
   Gram matrices, [block matrices](linear-algebra-cholesky.qmd#def-block-matrix),
   [Schur complements](linear-algebra-cholesky.qmd#def-schur-complement),

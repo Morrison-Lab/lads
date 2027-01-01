@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#exm-det-equal-rows}
+#### First and third rows equal
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+The first and third [rows of](#def-matrix-row) this [matrix](#def-matrix) are equal.
+[So its determinant is zero](#thm-det-equal-rows).
+The [definition](#def-determinant) gives the same number.
+The smaller determinants along the first [row](#def-matrix-row) are $3$, $6$, and $3$:
+
+$$
+\ba
+&\phantom{{}={}} \detf{\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 1 & 2 & 3 \end{bmatrix}}
+\\
+&= 1 \cd 3 - 2 \cd 6 + 3 \cd 3
+&& \text{(expand)}
+\\
+&= 3 - 12 + 9
+&& \text{(multiply)}
+\\
+&= 0
+\ea
+$$ {#eq-det-equal-rows-example}
+
+:::

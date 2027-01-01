@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#exm-det-inverse}
+#### The determinant of an inverse
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+The [matrix](#def-matrix) $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has [determinant](#def-determinant) $3$.
+Its [inverse](#def-matrix-inverse) is
+
+$$\invn{\matr{A}} = \begin{bmatrix} 2/3 & -1/3 \\ -1/3 & 2/3 \end{bmatrix}$$ {#eq-inverse-two}
+
+and the determinant of the inverse is
+
+$$
+\ba
+\detf{\invn{\matr{A}}} &= \frac{2}{3} \cd \frac{2}{3} - \frac{1}{3} \cd \frac{1}{3}
+\\
+&= \frac{1}{3}.
+\ea
+$$ {#eq-det-inverse-two}
+
+:::

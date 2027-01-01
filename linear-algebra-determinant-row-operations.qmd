@@ -1,0 +1,61 @@
+---
+title: "Determinants and Row Operations"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-determinant-row-operations-slides.html
+  pdf:
+    output-file: linear-algebra-determinant-row-operations-handout.pdf
+  docx:
+    output-file: linear-algebra-determinant-row-operations.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Changing one row {#sec-det-one-row}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-det-row-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-det-row-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-det-equal-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-det-equal-rows.qmd >}}
+
+# Row operations {#sec-det-row-operations}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-det-row-operations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-det-row-operations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-det-triangular.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-det-triangular.qmd >}}
+
+# Invertible matrices {#sec-det-invertible}
+
+{{< include /lads/_subfiles/linear-algebra/_thm-det-invertible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-det-invertible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_cor-det-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-det-inverse.qmd >}}

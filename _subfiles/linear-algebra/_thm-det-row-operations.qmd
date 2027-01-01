@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#thm-det-row-operations}
+#### Each row operation multiplies the determinant by a nonzero number
+
+Let one [elementary row operation](#def-elementary-row-operation)
+change the $p \times p$ [matrix](#def-matrix) $\matr{A}$ into $\matr{C}$.
+Then its [determinant](#def-determinant) changes as follows:
+
+$$
+\detf{\matr{C}} =
+\begin{cases}
+-\detf{\matr{A}} & \text{swap two rows} \\
+c \detf{\matr{A}} & \text{multiply a row by } c \\
+\detf{\matr{A}} & \text{add a multiple of a row}
+\end{cases}
+$$ {#eq-det-row-operations}
+
+:::
+
+::: proof
+
+**One [row](#def-matrix-row) multiplied by $c$.**
+Take $d = 0$ in @thm-det-row-linear.
+
+**Row $l$ times $c$ added to row $k$.**
+Let $\matr{B}$ be $\matr{A}$ with row $k$ replaced by a copy of row $l$.
+Then
+
+$$
+\ba
+\detf{\matr{C}}
+&= \detf{\matr{A}} + c \detf{\matr{B}}
+&& \text{(linear)}
+\\
+&= \detf{\matr{A}}.
+&& \text{(equal)}
+\ea
+$$ {#eq-det-add-row}
+
+**Rows $k$ and $l$ swapped.**
+Let $g(\vu, \vv)$ be the [determinant](#def-determinant) after [row $k$ of](#def-matrix-row) $\matr{A}$ is replaced by $\vu$
+and row $l$ by $\vv$.
+Let $\vecf{r}$ and $\vecf{s}$ be rows $k$ and $l$ of $\matr{A}$.
+Then
+
+$$
+\ba
+0
+&= g(\vecf{r} + \vecf{s}, \vecf{r} + \vecf{s})
+&& \text{(equal)}
+\\
+&= g(\vecf{r}, \vecf{r}) + g(\vecf{r}, \vecf{s})
+&& \text{(linear)}
+\\
+&\phantom{{}={}} {} + g(\vecf{s}, \vecf{r}) + g(\vecf{s}, \vecf{s})
+\\
+&= g(\vecf{r}, \vecf{s}) + g(\vecf{s}, \vecf{r})
+&& \text{(equal)}
+\\
+&= \detf{\matr{A}} + \detf{\matr{C}}.
+&& \text{(definition)}
+\ea
+$$ {#eq-det-swap}
+
+Each step uses @thm-det-row-linear or @thm-det-equal-rows.
+
+:::

@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#exm-det-row-operations}
+#### Row operations on a parallelogram
+
+The [rows](#def-matrix-row) $(3, 1)$ and $(1, 2)$ are two sides of a parallelogram.
+The [absolute value](@mds:def-absolute-value) of the [determinant](#def-determinant) is its area [@wikipedia_determinant]:
+
+$$
+\ba
+\detf{\begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}} &= 3 \cd 2 - 1 \cd 1
+\\
+&= 5
+\ea
+$$ {#eq-det-parallelogram}
+
+@fig-det-row-operations shows what two [row operations](#def-elementary-row-operation) do to the area:
+
+- Adding row $1$ to row $2$ gives the rows $(3, 1)$ and $(4, 3)$.
+  The determinant is still $3 \cd 3 - 1 \cd 4 = 5$.
+- [Multiplying](#def-scalar-mult) row $2$ by $2$ gives the rows $(3, 1)$ and $(2, 4)$.
+  The determinant is $3 \cd 4 - 1 \cd 2 = 10$.
+
+Swapping the rows keeps the parallelogram and changes the sign: $1 \cd 1 - 2 \cd 3 = -5$.
+
+{{< include /lads/_subfiles/linear-algebra/_fig-det-row-operations.qmd >}}
+
+:::

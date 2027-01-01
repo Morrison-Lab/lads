@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#cor-det-inverse}
+#### The determinant of the inverse is the reciprocal of the determinant
+
+Let $\matr{A}$ be a $p \times p$ [invertible matrix](#def-invertible-matrix).
+The [determinant](#def-determinant) of its [inverse](#def-matrix-inverse) is
+
+$$\detf{\invn{\matr{A}}} = \frac{1}{\detf{\matr{A}}}$$ {#eq-det-inverse}
+
+:::
+
+::: proof
+
+$$
+\ba
+\detf{\matr{A}} \detf{\invn{\matr{A}}}
+&= \detf{\matr{A} \invn{\matr{A}}}
+&& \text{(product)}
+\\
+&= \detf{\matr{I}_p}
+&& \text{(inverse)}
+\\
+&= 1
+&& \text{(diagonal)}
+\ea
+$$ {#eq-det-inverse-product}
+
+Divide both sides by $\detf{\matr{A}}$,
+which [is not zero](#thm-det-invertible).
+The first step is @thm-det-product.
+
+:::

@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#exm-det-row-linear}
+#### Splitting the second row
+
+<!-- no-figure: the example is arithmetic on three small matrices, which leaves nothing to plot -->
+
+The second [row](#def-matrix-row) below is $(5, 4) = (3, 4) + 2 (1, 0)$.
+So @thm-det-row-linear splits the [determinant](#def-determinant) in two:
+
+$$
+\ba
+&\phantom{{}={}} \detf{\begin{bmatrix} 1 & 2 \\ 5 & 4 \end{bmatrix}}
+\\
+&= \detf{\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}} + 2 \detf{\begin{bmatrix} 1 & 2 \\ 1 & 0 \end{bmatrix}}
+&& \text{(linear)}
+\\
+&= -2 + 2 (-2)
+&& \text{(values)}
+\\
+&= -6
+\ea
+$$ {#eq-det-row-split}
+
+The formula for a $2 \times 2$ [matrix](#def-matrix) gives the same number: $1 \cd 4 - 2 \cd 5 = -6$.
+
+:::

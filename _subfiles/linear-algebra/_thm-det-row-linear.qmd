@@ -1,0 +1,63 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C, R, U and g are the matrices and the function of two rows that this page is stated in, c and d are multiples of a row, and p is the number of rows -->
+
+:::{#thm-det-row-linear}
+#### The determinant is linear in each row
+
+Let $\matr{A}$, $\matr{B}$, and $\matr{C}$ be $p \times p$ [matrices](#def-matrix)
+with the same [rows](#def-matrix-row), except for row $k$.
+Let [row $k$ of](#def-matrix-row) $\matr{C}$ be $c$ times row $k$ of $\matr{A}$ plus $d$ times row $k$ of $\matr{B}$.
+Then the [determinants](#def-determinant) combine in the same way:
+
+$$\detf{\matr{C}} = c \detf{\matr{A}} + d \detf{\matr{B}}$$ {#eq-det-row-linear}
+
+:::
+
+::: proof
+
+By [induction](@mcs:def-proof-by-induction) on $p$.
+For $p = 1$, the [determinants](#def-determinant) are the entries themselves,
+so @eq-det-row-linear is the assumption on [row](#def-matrix-row) $1$.
+
+For $p \ge 2$, suppose that the result holds for [matrices](#def-matrix) of size $p - 1$.
+
+**Row $1$ differs.**
+Deleting row $1$ leaves the same smaller matrices in the three cases.
+So
+
+$$
+\ba
+&\phantom{{}={}} \detf{\matr{C}}
+\\
+&= \sumjp (-1)^{1+j} \paren{c\, \genent{1}{j} + d\, \genentb{1}{j}} \detf{\matr{A}_{(1j)}}
+\\
+&= c \detf{\matr{A}} + d \detf{\matr{B}}.
+\ea
+$$ {#eq-det-linear-first}
+
+**A lower row differs.**
+Row $1$ is then the same in all three matrices.
+For each $j$, the smaller matrices $\matr{A}_{(1j)}$, $\matr{B}_{(1j)}$, and $\matr{C}_{(1j)}$
+differ only in row $k - 1$.
+That [row of](#def-matrix-row) $\matr{C}_{(1j)}$ is the same combination of the other two.
+So
+
+$$
+\ba
+&\phantom{{}={}} \detf{\matr{C}}
+\\
+&= \sumjp (-1)^{1+j} \genent{1}{j} \detf{\matr{C}_{(1j)}}
+&& \text{(expand)}
+\\
+&= c \sumjp (-1)^{1+j} \genent{1}{j} \detf{\matr{A}_{(1j)}}
+&& \text{(split)}
+\\
+&\phantom{{}={}} {} + d \sumjp (-1)^{1+j} \genent{1}{j} \detf{\matr{B}_{(1j)}}
+\\
+&= c \detf{\matr{A}} + d \detf{\matr{B}}.
+&& \text{(expand)}
+\ea
+$$ {#eq-det-linear-lower}
+
+The second step uses the result for size $p - 1$.
+
+:::
