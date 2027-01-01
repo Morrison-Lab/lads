@@ -31,7 +31,7 @@ $$
 &= u_{11} \detf{\matr{U}_{(11)}}
 && \text{(zeros)}
 \\
-&= u_{11} \prod_{i=2}^p u_{ii}
+&= u_{11} \cdot u_{22} \cdots u_{pp}
 && \text{(size } p - 1 \text{)}
 \\
 &= \prodto{i}{p} u_{ii}.
