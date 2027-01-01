@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#exm-echelon-forms}
+#### Three matrices and their pivots
+
+<!-- no-figure: the boxes inside the matrices already mark the positions of the pivots -->
+
+Each [pivot](#def-pivot) is in a box:
+
+$$
+\begin{bmatrix} 0 & \boxed{2} & 1 \\ \boxed{1} & 0 & 3 \end{bmatrix}
+\;
+\begin{bmatrix} \boxed{2} & 1 & 5 \\ 0 & \boxed{3} & 1 \\ 0 & 0 & 0 \end{bmatrix}
+\;
+\begin{bmatrix} \boxed{1} & 4 & 0 \\ 0 & 0 & \boxed{1} \\ 0 & 0 & 0 \end{bmatrix}
+$$ {#eq-echelon-forms}
+
+- The first [matrix](#def-matrix) is not in [row echelon form](#def-row-echelon-form),
+  because its second pivot is to the left of its first.
+- The second matrix is in row echelon form.
+  It is not in [reduced row echelon form](#def-reduced-row-echelon-form),
+  because its pivots are $2$ and $3$.
+- The third matrix is in reduced row echelon form.
+  The $4$ may stay,
+  because its [column](#def-matrix-column) has no pivot.
+
+:::

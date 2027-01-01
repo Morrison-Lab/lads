@@ -1,0 +1,53 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#thm-pivot-columns}
+#### The pivot columns are a basis of the column space
+
+Let [elementary row operations](#def-elementary-row-operation)
+change the $m \times n$ [matrix](#def-matrix) $\matr{A}$
+into a matrix $\matr{R}$ in [reduced row echelon form](#def-reduced-row-echelon-form).
+Let the [pivots](#def-pivot) of $\matr{R}$ be in [columns](#def-matrix-column) $j_1, \ldots, j_r$.
+Then the same [columns of](#def-matrix-column) $\matr{A}$ are a [basis](#def-basis)
+of its [column space](#def-column-space) $\colspace{\matr{A}}$.
+The [rank](#def-rank) of $\matr{A}$ is the number of pivots:
+
+$$\rank(\matr{A}) = r$$ {#eq-rank-pivots}
+
+:::
+
+::: proof
+
+Let $\vecf{a}_j$ and $\vecf{r}_j$ be the [columns of](#def-matrix-column) $\matr{A}$ and $\matr{R}$.
+[Elementary row operations](#def-elementary-row-operation) keep a zero [column](#def-matrix-column).
+So they change $\begin{bmatrix} \matr{A} & \vzero_m \end{bmatrix}$
+into $\begin{bmatrix} \matr{R} & \vzero_m \end{bmatrix}$.
+[These two linear systems have the same solutions](#thm-row-operations-solutions),
+and [a matrix-vector product is a linear combination of the columns](#thm-matvec-columns).
+Therefore the columns of $\matr{A}$ and $\matr{R}$ obey the same relations:
+
+$$
+\ba
+x_1 \vecf{a}_1 + \cdots + x_n \vecf{a}_n &= \vzero_m
+\\
+\iff x_1 \vecf{r}_1 + \cdots + x_n \vecf{r}_n &= \vzero_m
+\ea
+$$ {#eq-same-relations}
+
+In $\matr{R}$, the column with the $i$th [pivot](#def-pivot)
+has $1$ in [row](#def-matrix-row) $i$ and $0$ elsewhere.
+So the $r$ pivot columns of $\matr{R}$ are [linearly independent](#def-linearly-independent).
+Every [column of](#def-matrix-column) $\matr{R}$ is $0$ below row $r$.
+So every column is a [linear combination](#def-linear-combination) of the pivot columns.
+
+By @eq-same-relations, both statements also hold for $\matr{A}$:
+
+- Its columns $j_1, \ldots, j_r$ are linearly independent.
+- Each of its columns is a linear combination of those $r$ columns.
+
+[The columns of $\matr{A}$ span $\colspace{\matr{A}}$](#thm-column-space-span),
+so those $r$ columns span it too, and they are a [basis](#def-basis).
+A basis of $r$ [vectors](#def-column-vector) has [dimension](#def-dimension) $r$,
+and [that dimension is the rank](#thm-rank-dim).
+
+:::

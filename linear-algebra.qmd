@@ -48,6 +48,9 @@ The linear algebra notes are split across these pages:
   the rank of matrix products, and rank factorization.
 - The [Affine Subspaces and Half-Spaces](linear-algebra-affine-subspaces.qmd) page:
   affine subspaces, hyperplanes, and half-spaces.
+- The [Gaussian Elimination](linear-algebra-gaussian-elimination.qmd) page:
+  [row operations](#def-elementary-row-operation), [reduced row echelon form](#def-reduced-row-echelon-form), <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+  and [solving a linear system](#def-gaussian-elimination) with them. <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Sums and Direct Sums](linear-algebra-direct-sums.qmd) page:
   sums and direct sums of subspaces.
 - The [Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.qmd) page:

@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#def-elementary-row-operation}
+#### Elementary row operation
+
+An **elementary row operation** on a [matrix](#def-matrix) is one of these three changes
+[@wikipedia_elementary_matrix]:
+
+- swapping two [rows](#def-matrix-row)
+- [multiplying](#def-scalar-mult) one row by a nonzero [number](#def-scalar)
+- adding a multiple of one row to a different row.
+
+<!-- def-prose-ok: the three kinds of change are the whole definition -->
+
+:::

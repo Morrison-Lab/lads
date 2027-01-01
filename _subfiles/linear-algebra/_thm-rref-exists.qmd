@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#thm-rref-exists}
+#### Every matrix has a reduced row echelon form
+
+[Elementary row operations](#def-elementary-row-operation)
+can change every [matrix](#def-matrix) $\matr{A}$
+into a matrix $\matr{R}$ in [reduced row echelon form](#def-reduced-row-echelon-form):
+
+$$\matr{A} \to \cdots \to \matr{R}$$ {#eq-reduction}
+
+Each arrow is one elementary row operation.
+
+:::
+
+::: proof
+
+Apply [Gauss-Jordan elimination](#def-gauss-jordan-elimination) to $\matr{A}$.
+
+[Gaussian elimination](#def-gaussian-elimination) stops,
+because each pass leaves one [row](#def-matrix-row) fewer to work on.
+It ends in [row echelon form](#def-row-echelon-form):
+
+- After each pass, the [column](#def-matrix-column) with the [pivot](#def-pivot)
+  and all columns to its left are zero below the top row.
+  So each later pivot is further to the right.
+- The passes stop only when the remaining rows are all zero.
+  So the zero rows are at the bottom.
+
+The last two steps end in [reduced row echelon form](#def-reduced-row-echelon-form):
+
+- Dividing by the pivots makes each pivot $1$ and changes no zero.
+- Clearing the entries above a pivot adds multiples of its row.
+  That row is $0$ to the left of the pivot,
+  so the columns that were cleared earlier do not change.
+
+:::

@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#exm-gauss-jordan-elimination}
+#### Reducing a $3 \times 3$ matrix
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+Below, $R_i$ stands for the $i$th [row of](#def-matrix-row) the current [matrix](#def-matrix):
+
+$$
+\ba
+&\phantom{{}\to{}}\begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 7 \\ 1 & 2 & 4 \end{bmatrix}
+\\
+&\to \begin{bmatrix} 1 & 2 & 3 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{bmatrix}
+&& \text{(} R_2 - 2 R_1 \text{ and } R_3 - R_1 \text{)}
+\\
+&\to \begin{bmatrix} 1 & 2 & 3 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}
+&& \text{(} R_3 - R_2 \text{)}
+\\
+&\to \begin{bmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}
+&& \text{(} R_1 - 3 R_2 \text{)}
+\ea
+$$ {#eq-gauss-jordan}
+
+[Gaussian elimination](#def-gaussian-elimination) ends at the third matrix,
+which is in [row echelon form](#def-row-echelon-form).
+Both of its [pivots](#def-pivot) are already $1$.
+So [Gauss-Jordan elimination](#def-gauss-jordan-elimination)
+only has to clear the $3$ above the second pivot.
+
+:::

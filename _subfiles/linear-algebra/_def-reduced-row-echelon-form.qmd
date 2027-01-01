@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#def-reduced-row-echelon-form}
+#### Reduced row echelon form
+
+A [matrix](#def-matrix) in [row echelon form](#def-row-echelon-form)
+is in **reduced row echelon form**
+if both of these conditions hold
+[@wikipedia_row_echelon_form; @wiktionary_reduced_row_echelon_form]:
+
+- every [pivot](#def-pivot) is $1$
+- every pivot is the only nonzero entry in its [column](#def-matrix-column).
+
+<!-- def-prose-ok: the conditions on the pivots are the whole definition -->
+
+:::

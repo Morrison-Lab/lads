@@ -1,0 +1,167 @@
+<!-- check-literal-math-letters: ignore-file: x is the unknown vector of a general linear system -->
+
+:::{#fig-free-variable}
+
+```{r}
+#| label: free-variable-html
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| fig-alt: >-
+#|   Interactive 3D plot of two flat planes, one blue and one orange,
+#|   over x1 from -1 to 5 and x2 from -1 to 3.
+#|   They cross in a straight black line,
+#|   which passes through the points (2, 1, 0) and (-1, 3, 1).
+free_x1 <- c(-1, 5)
+free_x2 <- c(-1, 3)
+free_grid <- tidyr::expand_grid(
+  x2 = free_x2,
+  x1 = free_x1
+) |>
+  dplyr::mutate(
+    first = 3 - x1 - x2,
+    second = x1 + 2 * x2 - 4
+  )
+free_first <- matrix(
+  free_grid$first,
+  nrow = 2,
+  byrow = TRUE
+)
+free_second <- matrix(
+  free_grid$second,
+  nrow = 2,
+  byrow = TRUE
+)
+free_line <- tibble::tribble(
+  ~x1, ~x2, ~x3,
+  5, -1, -1,
+  -1, 3, 1
+)
+free_stops <- c(0, 1)
+free_blue <- c("#0072B2", "#0072B2")
+free_orange <- c("#E69F00", "#E69F00")
+free_blue_scale <- list(free_stops, free_blue)
+free_orange_scale <- list(free_stops, free_orange)
+free_eye <- list(
+  x = 1.5,
+  y = -1.7,
+  z = 0.8
+)
+free_camera <- list(eye = free_eye)
+free_xtitle <- list(text = "first unknown, x<sub>1</sub>")
+free_xaxis <- list(title = free_xtitle)
+free_ytitle <- list(text = "second unknown, x<sub>2</sub>")
+free_yaxis <- list(title = free_ytitle)
+free_ztitle <- list(text = "third unknown, x<sub>3</sub>")
+free_zaxis <- list(title = free_ztitle)
+free_scene <- list(
+  xaxis = free_xaxis,
+  yaxis = free_yaxis,
+  zaxis = free_zaxis,
+  aspectmode = "cube",
+  camera = free_camera
+)
+free_stroke <- list(
+  color = "#000000",
+  width = 8
+)
+plotly::plot_ly() |>
+  plotly::add_surface(
+    x = free_x1,
+    y = free_x2,
+    z = free_first,
+    colorscale = free_blue_scale,
+    showscale = FALSE,
+    opacity = 0.6,
+    name = "first equation"
+  ) |>
+  plotly::add_surface(
+    x = free_x1,
+    y = free_x2,
+    z = free_second,
+    colorscale = free_orange_scale,
+    showscale = FALSE,
+    opacity = 0.6,
+    name = "second equation"
+  ) |>
+  plotly::add_trace(
+    data = free_line,
+    x = ~x1,
+    y = ~x2,
+    z = ~x3,
+    type = "scatter3d",
+    mode = "lines",
+    line = free_stroke,
+    name = "solutions",
+    showlegend = FALSE
+  ) |>
+  plotly::layout(scene = free_scene)
+```
+
+```{r}
+#| label: free-variable-static
+#| fig-width: 6
+#| fig-height: 5
+#| echo: !expr isFALSE(knitr::is_html_output())
+#| eval: !expr isFALSE(knitr::is_html_output())
+#| fig-alt: >-
+#|   3D perspective plot of two flat planes, one blue and one orange,
+#|   over x1 from -1 to 5 and x2 from -1 to 3.
+#|   They cross in a straight black line,
+#|   which passes through the points (2, 1, 0) and (-1, 3, 1).
+# persp() labels each axis with the name of the object passed to it
+x1 <- c(-1, 5)
+x2 <- c(-1, 3)
+x3_limits <- c(-7, 7)
+x1_part <- 3 - x1
+x3 <- outer(x1_part, x2, "-")
+free_view <- graphics::persp(
+  x = x1,
+  y = x2,
+  z = x3,
+  theta = 40,
+  phi = 15,
+  col = "#0072B280",
+  ticktype = "detailed",
+  nticks = 3,
+  cex.axis = 0.7,
+  zlim = x3_limits
+)
+second_corners <- tibble::tribble(
+  ~x1, ~x2,
+  -1, -1,
+  5, -1,
+  5, 3,
+  -1, 3
+) |>
+  dplyr::mutate(x3 = x1 + 2 * x2 - 4)
+second_outline <- grDevices::trans3d(
+  x = second_corners$x1,
+  y = second_corners$x2,
+  z = second_corners$x3,
+  pmat = free_view
+)
+graphics::polygon(
+  second_outline,
+  col = "#E69F0080"
+)
+solution_ends <- tibble::tribble(
+  ~x1, ~x2, ~x3,
+  5, -1, -1,
+  -1, 3, 1
+)
+solution_line <- grDevices::trans3d(
+  x = solution_ends$x1,
+  y = solution_ends$x2,
+  z = solution_ends$x3,
+  pmat = free_view
+)
+graphics::lines(solution_line, lwd = 3)
+```
+
+The equation $x_1 + x_2 + x_3 = 3$ is the blue [plane](#def-hyperplane),
+and $x_1 + 2 x_2 - x_3 = 4$ is the orange one.
+The black [line](#def-affine-subspace) where they cross
+holds the [solutions](#def-linear-system) of both equations.
+
+:::

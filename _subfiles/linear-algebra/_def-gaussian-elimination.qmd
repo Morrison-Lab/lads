@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#def-gaussian-elimination}
+#### Gaussian elimination
+
+**Gaussian elimination** is this [algorithm](@mcs:def-algorithm),
+which changes a [matrix](#def-matrix)
+into [row echelon form](#def-row-echelon-form)
+by [elementary row operations](#def-elementary-row-operation)
+[@wikipedia_gaussian_elimination; @wiktionary_gaussian_elimination]:
+
+1. Find the leftmost [column](#def-matrix-column) that is not all zeros.
+   If every column is all zeros, stop.
+2. Swap [rows](#def-matrix-row), if needed, to put a nonzero entry at the top of that column.
+   This entry is the [pivot](#def-pivot) of the top row.
+3. Add multiples of the top row to the rows below it,
+   to make every entry below the pivot $0$.
+4. Repeat these steps on the rows below the top row.
+
+<!-- def-prose-ok: an algorithm is its list of steps -->
+
+:::

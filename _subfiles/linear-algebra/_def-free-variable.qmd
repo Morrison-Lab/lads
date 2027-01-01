@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#def-free-variable}
+#### Free variable
+
+Let $\matr{A} \vx = \vecf{b}$ be a [linear system](#def-linear-system).
+Let [Gauss-Jordan elimination](#def-gauss-jordan-elimination)
+change $\matr{A}$ into $\matr{R}$.
+The unknown $x_j$ is a **free variable**
+if the [column of](#def-matrix-column) $\matr{R}$ with number $j$ has no [pivot](#def-pivot)
+[@hogben2007handbook, {Section 1.4}].
+<!-- wiktionary-link: wrong-sense: free variable -->
+
+<!-- def-prose-ok: a free variable is an unknown picked out by the position of the pivots -->
+
+:::

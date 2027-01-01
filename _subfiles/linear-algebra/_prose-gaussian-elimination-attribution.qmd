@@ -1,0 +1,11 @@
+::: {.callout-note collapse="true"}
+#### Source
+
+Daniel Kim Murphy's [section notes](https://github.com/Morrison-Lab/MATH51/tree/master/Notes/Lecture%20Notes)
+for Stanford's Math 51 course (2013) gave the order of topics (sections 3 and 7).
+The wording, the examples, and the proofs here are not from those notes.
+
+:::
+
+<!-- check-term-links: ignore-file -->
+<!-- This note names source material by its own words, so its terms are mentions, not first uses. -->

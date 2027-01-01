@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#thm-row-operations-solutions}
+#### Row operations keep the solutions of a linear system
+
+Suppose that [elementary row operations](#def-elementary-row-operation)
+change the [augmented matrix](#def-augmented-matrix)
+$\begin{bmatrix} \matr{A} & \vecf{b} \end{bmatrix}$
+into $\begin{bmatrix} \matr{C} & \vecf{d} \end{bmatrix}$.
+Then the two [linear systems](#def-linear-system) have the same [solutions](#def-linear-system):
+
+$$\cb{\vx : \matr{A} \vx = \vecf{b}} = \cb{\vx : \matr{C} \vx = \vecf{d}}$$ {#eq-same-solutions}
+
+:::
+
+::: proof
+
+A single [operation](#def-elementary-row-operation) is enough to check,
+because the same argument then applies to each one in turn.
+
+First, let $\vx$ be a [solution of](#def-linear-system) $\matr{A} \vx = \vecf{b}$.
+Every new equation holds at $\vx$:
+
+- Swapping two [rows](#def-matrix-row) only reorders the equations.
+- [Multiplying](#def-scalar-mult) a row by $c$ multiplies both sides of one equation by $c$.
+- Adding $c$ times one row to another adds the same number to both sides of an equation.
+
+So $\vx$ is a solution of $\matr{C} \vx = \vecf{d}$.
+
+Next, an operation of the same kind undoes each operation:
+
+- swap the same two rows again
+- multiply the row by $1/c$, with $c \ne 0$
+- add $-c$ times the one row to the other.
+
+So the first part also applies from $\matr{C} \vx = \vecf{d}$ back to $\matr{A} \vx = \vecf{b}$.
+
+:::

@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+
+:::{#def-augmented-matrix}
+#### Augmented matrix
+
+Let $\matr{A} \vx = \vecf{b}$ be a [linear system](#def-linear-system)
+with $m$ equations in $n$ unknowns.
+Its **augmented matrix** is the $m \times (n + 1)$ [matrix](#def-matrix)
+
+$$\matr{M} \eqdef \begin{bmatrix} \matr{A} & \vecf{b} \end{bmatrix}$$ {#eq-augmented-matrix}
+
+which holds the [columns of](#def-matrix-column) $\matr{A}$ followed by $\vecf{b}$
+[@wikipedia_augmented_matrix; @wiktionary_augmented_matrix].
+
+:::
