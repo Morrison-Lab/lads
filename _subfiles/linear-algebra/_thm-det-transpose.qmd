@@ -21,17 +21,17 @@ Deleting [row](#def-matrix-row) $1$ and [column $j$ of](#def-matrix-column) $\tp
 leaves the transpose of $\matr{A}_{(j1)}$.
 So
 
+$$\detf{\tp{\matr{A}}} = \sumjp (-1)^{1+j} \genent{j}{1} \detf{\tp{\matr{A}_{(j1)}}}.$$ {#eq-det-transpose-row}
+
+The matrices $\matr{A}_{(j1)}$ have size $p - 1$,
+so each has the same determinant as its transpose:
+
 $$
 \ba
 \detf{\tp{\matr{A}}}
-&= \sumjp (-1)^{1+j} \genent{j}{1} \detf{\tp{\matr{A}_{(j1)}}}
-&& \text{(row 1)}
-\\
 &= \sumjp (-1)^{j+1} \genent{j}{1} \detf{\matr{A}_{(j1)}}
-&& \text{(size } p - 1 \text{)}
 \\
-&= \detf{\matr{A}}.
-&& \text{(column 1)}
+&= \detf{\matr{A}}
 \ea
 $$ {#eq-det-transpose-steps}
 

@@ -15,7 +15,9 @@ and the first [row of](#def-matrix-row) the transpose gives
 $$
 \ba
 \detf{\tp{\matr{A}}}
-&= 1 \cd \paren{4 \cd 7 - 6 \cd 0} - 0 \cd \paren{2 \cd 7 - 6 \cd 3}
+&= 1 \cd \paren{4 \cd 7 - 6 \cd 0}
+\\
+&\phantom{{}={}} {} - 0 \cd \paren{2 \cd 7 - 6 \cd 3}
 \\
 &\phantom{{}={}} {} + 5 \cd \paren{2 \cd 0 - 4 \cd 3}
 && \text{(row 1)}

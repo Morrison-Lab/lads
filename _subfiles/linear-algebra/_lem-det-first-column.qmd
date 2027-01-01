@@ -25,22 +25,20 @@ and without [columns](#def-matrix-column) $1$ and $j$.
 Its first term is $\genent{1}{1} \detf{\matr{A}_{(11)}}$.
 For $j \ge 2$, expand $\detf{\matr{A}_{(1j)}}$ down its first column.
 [Row $i$ of](#def-matrix-row) $\matr{A}$ is row $i - 1$ of $\matr{A}_{(1j)}$.
-So the terms with $j \ge 2$ are
+So the other terms, one for each $i$ and $j$ from $2$ to $p$, are
 
 $$
-(-1)^{1+j} \genent{1}{j} \cd (-1)^{i} \genent{i}{1} \detf{\matr{M}_{ij}},
-\quad i, j = 2, \ldots, p.
+(-1)^{1+j} \genent{1}{j} \cd (-1)^{i} \genent{i}{1} \detf{\matr{M}_{ij}}.
 $$ {#eq-det-terms-row}
 
 **The expansion down column $1$.**
 Its first term is also $\genent{1}{1} \detf{\matr{A}_{(11)}}$.
 For $i \ge 2$, expand $\detf{\matr{A}_{(i1)}}$ along its first row.
 [Column $j$ of](#def-matrix-column) $\matr{A}$ is column $j - 1$ of $\matr{A}_{(i1)}$.
-So the terms with $i \ge 2$ are
+So its other terms, again one for each $i$ and $j$, are
 
 $$
-(-1)^{i+1} \genent{i}{1} \cd (-1)^{j} \genent{1}{j} \detf{\matr{M}_{ij}},
-\quad i, j = 2, \ldots, p.
+(-1)^{i+1} \genent{i}{1} \cd (-1)^{j} \genent{1}{j} \detf{\matr{M}_{ij}}.
 $$ {#eq-det-terms-column}
 
 @eq-det-terms-row and @eq-det-terms-column list the same numbers,

@@ -11,7 +11,9 @@ Its first [row](#def-matrix-row) gives the [determinant](#def-determinant)
 $$
 \ba
 \detf{\matr{A}}
-&= 1 \cd \paren{4 \cd 7 - 0 \cd 6} - 2 \cd \paren{0 \cd 7 - 0 \cd 5}
+&= 1 \cd \paren{4 \cd 7 - 0 \cd 6}
+\\
+&\phantom{{}={}} {} - 2 \cd \paren{0 \cd 7 - 0 \cd 5}
 \\
 &\phantom{{}={}} {} + 3 \cd \paren{0 \cd 6 - 4 \cd 5}
 && \text{(row 1)}
@@ -29,7 +31,9 @@ Its first [column](#def-matrix-column) gives the same number:
 $$
 \ba
 \detf{\matr{A}}
-&= 1 \cd \paren{4 \cd 7 - 0 \cd 6} - 0 \cd \paren{2 \cd 7 - 3 \cd 6}
+&= 1 \cd \paren{4 \cd 7 - 0 \cd 6}
+\\
+&\phantom{{}={}} {} - 0 \cd \paren{2 \cd 7 - 3 \cd 6}
 \\
 &\phantom{{}={}} {} + 5 \cd \paren{2 \cd 0 - 3 \cd 4}
 && \text{(column 1)}
