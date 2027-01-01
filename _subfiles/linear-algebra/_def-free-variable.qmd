@@ -5,8 +5,8 @@
 #### Free variable
 
 Let $\matr{A} \vx = \vecf{b}$ be a [linear system](#def-linear-system).
-Let [Gauss-Jordan elimination](#def-gauss-jordan-elimination)
-change $\matr{A}$ into $\matr{R}$.
+Let $\matr{R}$ be the [reduced row echelon form](#def-reduced-row-echelon-form) of $\matr{A}$.
+[There is only one](#thm-rref-unique).
 The unknown $x_j$ is a **free variable**
 if the [column of](#def-matrix-column) $\matr{R}$ with number $j$ has no [pivot](#def-pivot)
 [@hogben2007handbook, {Section 1.4}].

@@ -1,0 +1,40 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+:::{#thm-rref-unique}
+#### A matrix has only one reduced row echelon form
+
+Suppose that [elementary row operations](#def-elementary-row-operation)
+can change a [matrix](#def-matrix) $\matr{A}$ into $\matr{R}$.
+Suppose that other elementary row operations can change $\matr{A}$ into $\matr{S}$.
+If $\matr{R}$ and $\matr{S}$ are both in [reduced row echelon form](#def-reduced-row-echelon-form),
+then they are [equal](#def-matrix-equality):
+
+$$\matr{R} = \matr{S}$$ {#eq-rref-unique}
+
+:::
+
+::: proof
+
+By @eq-same-relations,
+the [columns of](#def-matrix-column) $\matr{A}$, $\matr{R}$, and $\matr{S}$ obey the same relations.
+
+First, $\matr{R}$ and $\matr{S}$ have their [pivots](#def-pivot) in the same [columns](#def-matrix-column).
+In a [reduced row echelon form](#def-reduced-row-echelon-form), the columns with pivots
+are the ones that are not [linear combinations](#def-linear-combination) of the columns to their left:
+
+- A column with a pivot has a $1$ in the pivot's [row](#def-matrix-row).
+  The columns to its left have $0$ there.
+- A column with no pivot has nonzero entries only in rows whose pivots are to its left.
+  So it is a linear combination of those pivot columns.
+  A zero column counts as a linear combination of no columns.
+
+So the relations between the columns decide which columns have pivots.
+$\matr{R}$ and $\matr{S}$ have the same relations,
+and therefore the same pivot columns.
+
+Next, the columns themselves are [equal](#def-matrix-equality).
+In both [matrices](#def-matrix), the column with the $i$th pivot has $1$ in row $i$ and $0$ elsewhere.
+Every other column is a linear combination of the pivot columns to its left.
+The same relation holds in $\matr{R}$ and $\matr{S}$, with the same [coefficients](#def-lincom-coefficient).
+
+:::

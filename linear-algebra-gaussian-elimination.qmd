@@ -84,6 +84,14 @@ format:
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_thm-rref-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-rref-unique.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-free-variable.qmd >}}
 
 {{< slidebreak >}}

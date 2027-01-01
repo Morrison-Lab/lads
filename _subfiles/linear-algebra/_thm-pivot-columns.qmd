@@ -46,7 +46,8 @@ By @eq-same-relations, both statements also hold for $\matr{A}$:
 - Each of its columns is a linear combination of those $r$ columns.
 
 [The columns of $\matr{A}$ span $\colspace{\matr{A}}$](#thm-column-space-span),
-so those $r$ columns span it too, and they are a [basis](#def-basis).
+so those $r$ columns span it too,
+and they are a [basis](#def-basis).
 A basis of $r$ [vectors](#def-column-vector) has [dimension](#def-dimension) $r$,
 and [that dimension is the rank](#thm-rank-dim).
 

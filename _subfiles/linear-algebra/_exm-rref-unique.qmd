@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: A, b, x, and R are the matrix, the right-hand side, the unknowns, and the reduced matrix of a general linear system -->
+
+:::{#exm-rref-unique}
+#### Two orders of the rows, one result
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+Swap the first and last [rows of](#def-matrix-row) the [matrix](#def-matrix) in @exm-gauss-jordan-elimination,
+and then reduce it:
+
+$$
+\ba
+&\phantom{{}\to{}}\begin{bmatrix} 1 & 2 & 4 \\ 2 & 4 & 7 \\ 1 & 2 & 3 \end{bmatrix}
+\\
+&\to \begin{bmatrix} 1 & 2 & 4 \\ 0 & 0 & -1 \\ 0 & 0 & -1 \end{bmatrix}
+&& \text{(} R_2 - 2 R_1 \text{ and } R_3 - R_1 \text{)}
+\\
+&\to \begin{bmatrix} 1 & 2 & 4 \\ 0 & 0 & -1 \\ 0 & 0 & 0 \end{bmatrix}
+&& \text{(} R_3 - R_2 \text{)}
+\\
+&\to \begin{bmatrix} 1 & 2 & 4 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}
+&& \text{(} R_2 / (-1) \text{)}
+\\
+&\to \begin{bmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}
+&& \text{(} R_1 - 4 R_2 \text{)}
+\ea
+$$ {#eq-other-route}
+
+The steps and the matrices between differ from @eq-gauss-jordan.
+The last matrix is the same.
+
+:::

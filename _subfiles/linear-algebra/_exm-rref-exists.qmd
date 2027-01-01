@@ -11,6 +11,7 @@ the first pass clears [column](#def-matrix-column) 1 below its [pivot](#def-pivo
 Column 2 is then zero below the first [row](#def-matrix-row).
 So the second pass finds its pivot in column 3.
 The third pass finds only a zero row and stops.
-Three rows needed three passes, and two of the passes found a pivot.
+Three rows needed three passes,
+and two of the passes found a pivot.
 
 :::

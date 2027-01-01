@@ -11,7 +11,8 @@ by [elementary row operations](#def-elementary-row-operation)
 [@wikipedia_gaussian_elimination; @wiktionary_gaussian_elimination]:
 
 1. Find the leftmost [column](#def-matrix-column) that is not all zeros.
-   If every column is all zeros, stop.
+   If every column is all zeros,
+   stop.
 2. Swap [rows](#def-matrix-row), if needed, to put a nonzero entry at the top of that column.
    This entry is the [pivot](#def-pivot) of the top row.
 3. Add multiples of the top row to the rows below it,
