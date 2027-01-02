@@ -208,6 +208,30 @@
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_def-city-block-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-city-block-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-minkowski-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-minkowski-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_cor-minkowski-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-minkowski-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_cor-euclidean-distance-metric.qmd >}}
 
 {{< slidebreak >}}

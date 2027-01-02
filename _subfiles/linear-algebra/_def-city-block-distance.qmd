@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#def-city-block-distance}
+#### City-block distance, taxicab distance, Manhattan distance
+
+The **city-block distance**
+(also **taxicab distance** or **Manhattan distance**)
+between two [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vx$ and $\vy$ in $\reals^p$
+is the [sum](@mds:def-summation) of the [absolute values](@mds:def-absolute-value) of the differences of their entries
+[@wikipedia_taxicab_geometry;
+@wiktionary_taxicab_distance; @wiktionary_manhattan_distance]:
+
+$$
+d_1(\vx, \vy) \eqdef \sumip \abs{x_i - y_i}
+$$ {#eq-city-block-distance}
+
+:::

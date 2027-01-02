@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#def-minkowski-distance}
+#### Minkowski distance
+
+For a [real](@mcs:def-real-numbers) exponent $k$ that is at least $1$,
+the **Minkowski distance** with exponent $k$
+between two [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vx$ and $\vy$ in $\reals^p$
+is the [$p$-norm](#def-vector-p-norm) with exponent $k$ of their difference
+[@wikipedia_minkowski_distance]:
+
+$$
+d_k(\vx, \vy) \eqdef \paren{\sumip \abs{x_i - y_i}^k}^{1/k}
+$$ {#eq-minkowski-distance}
+
+:::

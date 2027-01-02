@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#cor-minkowski-distance-metric}
+#### Every Minkowski distance is a metric
+
+For every [real](@mcs:def-real-numbers) exponent $k$ that is at least $1$,
+the [Minkowski distance](#def-minkowski-distance) is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $\reals^p$.
+In particular,
+every three [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vx$, $\vy$, and $\vz$ in $\reals^p$ satisfy
+
+$$
+d_k(\vx, \vz) \le d_k(\vx, \vy) + d_k(\vy, \vz).
+$$ {#eq-minkowski-distance-metric}
+
+:::
+
+::: proof
+
+The [$p$-norm](#def-vector-p-norm) with exponent $k$ is a [norm](#def-norm) on $\reals^p$, by @thm-vector-p-norm.
+It [induces](#thm-norm-metric) the [Minkowski distance](#def-minkowski-distance), by @eq-minkowski-distance.
+So @thm-norm-metric applies.
+
+:::

@@ -1,0 +1,88 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-minkowski-distance}
+#### The exponent can change which point is nearer
+
+```{r}
+#| label: minkowski-distance-data
+#| include: false
+equal_exponent <- log(2) / log(1.5)
+shown_exponents <- c(1, 2, 8, equal_exponent)
+to_u <- (4^shown_exponents + 4^shown_exponents)^(1 / shown_exponents)
+is_six <- dplyr::near(to_u[4], 6)
+stopifnot(is_six)
+```
+
+Two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) in $\reals^2$ are $\vu = (4, 4)$ and $\vv = (6, 0)$.
+@eq-minkowski-distance gives their [Minkowski distances](#def-minkowski-distance) from the origin $\vzero$:
+
+$$
+\ba
+d_k(\vu, \vzero) &= \paren{4^k + 4^k}^{1/k}
+\\
+&= 4 \cd 2^{1/k}
+\\
+d_k(\vv, \vzero) &= \paren{6^k + 0^k}^{1/k}
+\\
+&= 6
+\ea
+$$ {#eq-minkowski-distance-example}
+
+- **[City-block distance](#def-city-block-distance), $k = 1$:**
+  $\vu$ is at distance $`r to_u[1]`$,
+  so $\vv$ is nearer.
+- **[Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance), $k = 2$:**
+  $\vu$ is at distance $4\sqrt{2} \approx `r round(to_u[2], 2)`$,
+  so $\vu$ is nearer.
+- **Large exponents:** @thm-vector-p-norm-limit says that the distance of $\vu$ tends to $4$,
+  the [infinity norm](#def-infinity-norm) of $\vu$.
+
+The two distances are equal at $k = \frac{\logf{2}}{\logf{1.5}} \approx `r round(equal_exponent, 2)`$.
+@fig-minkowski-distance draws both distances for the exponents from $1$ to $8$.
+So a method that looks for the nearest point can give different answers with different exponents.
+
+```{r}
+#| label: fig-minkowski-distance
+#| code-fold: true
+#| code-summary: "Code: draw the distances of two points from the origin"
+#| fig-height: 3.6
+#| fig-cap: "Minkowski distances of $(4, 4)$ and $(6, 0)$ from the origin."
+#| fig-alt: !expr |-
+#|   paste0(
+#|     "Two curves against the exponent k, from 1 to 8. ",
+#|     "The dashed one, for the point (6, 0), is flat at 6. ",
+#|     "The solid one, for the point (4, 4), falls from ", to_u[1], " to ",
+#|     round(to_u[3], 2), " and crosses the dashed line at exponent ",
+#|     round(equal_exponent, 2), "."
+#|   )
+exponent_grid <- seq(1, 8, by = 0.05)
+plotted_exponents <- tibble::tibble(exponent = exponent_grid)
+two_points <- tibble::tribble(
+  ~point, ~first, ~second,
+  "u = (4, 4)", 4, 4,
+  "v = (6, 0)", 6, 0
+)
+point_colors <- c("#0072B2", "#D55E00")
+two_points |>
+  dplyr::cross_join(plotted_exponents) |>
+  dplyr::mutate(
+    distance = (first^exponent + second^exponent)^(1 / exponent)
+  ) |>
+  labelled::set_variable_labels(
+    exponent = "exponent k",
+    distance = "distance from the origin"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = exponent,
+    y = distance,
+    color = point,
+    linetype = point
+  ) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::scale_color_manual(values = point_colors) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

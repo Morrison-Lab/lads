@@ -1,0 +1,100 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-city-block-distance}
+#### Two street routes with the same length
+
+A taxi goes from $\vx = (1, 2)$ to $\vy = (4, 6)$ on streets that form a grid.
+The [city-block distance](#def-city-block-distance) between the two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) is
+
+$$
+\ba
+d_1(\vx, \vy)
+&= \abs{1 - 4} + \abs{2 - 6}
+&& \text{(@eq-city-block-distance)}
+\\
+&= 3 + 4
+&& \text{(absolute values)}
+\\
+&= 7.
+&& \text{(add)}
+\ea
+$$ {#eq-city-block-distance-example}
+
+@fig-city-block-distance draws two routes of 7 blocks each, <!-- check-term-links: allow: blocks of a city, not blocks of a matrix -->
+and the straight path,
+whose [length](linear-algebra-vectors.qmd#def-euclidean-norm) is the [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance) $\sqrt{3^2 + 4^2} = 5$.
+
+```{r}
+#| label: fig-city-block-distance
+#| code-fold: true
+#| code-summary: "Code: draw two street routes and the straight path"
+#| fig-height: 4.5
+#| fig-width: 4
+#| fig-cap: >-
+#|   Two street routes of length 7 from $(1, 2)$ to $(4, 6)$,
+#|   and the straight path of length 5.
+#| fig-alt: >-
+#|   A grid of streets with two points, (1, 2) and (4, 6).
+#|   One dashed route goes 3 blocks right and then 4 blocks up.
+#|   One dotted route climbs in steps between the same points.
+#|   A solid straight line joins the points directly.
+city_routes <- tibble::tribble(
+  ~first, ~second, ~route,
+  1, 2, "one turn, length 7",
+  4, 2, "one turn, length 7",
+  4, 6, "one turn, length 7",
+  1, 2, "many turns, length 7",
+  1, 4, "many turns, length 7",
+  2, 4, "many turns, length 7",
+  2, 5, "many turns, length 7",
+  3, 5, "many turns, length 7",
+  3, 6, "many turns, length 7",
+  4, 6, "many turns, length 7",
+  1, 2, "straight, length 5",
+  4, 6, "straight, length 5"
+) |>
+  labelled::set_variable_labels(
+    first = "first coordinate (blocks)",
+    second = "second coordinate (blocks)"
+  )
+city_ends <- tibble::tribble(
+  ~first, ~second, ~name,
+  1, 2, "x",
+  4, 6, "y"
+)
+route_colors <- c("#D55E00", "#0072B2", "black")
+route_lines <- c("dotted", "dashed", "solid")
+no_title <- ggplot2::element_blank()
+city_routes |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_path(
+    mapping = ggplot2::aes(
+      color = route,
+      linetype = route
+    ),
+    linewidth = 0.9
+  ) +
+  ggplot2::geom_point(
+    data = city_ends,
+    size = 3
+  ) +
+  ggplot2::geom_label(
+    data = city_ends,
+    mapping = ggplot2::aes(label = name),
+    nudge_x = 0.3
+  ) +
+  ggplot2::scale_color_manual(values = route_colors) +
+  ggplot2::scale_linetype_manual(values = route_lines) +
+  ggplot2::coord_fixed() +
+  ggplot2::theme(
+    legend.position = "bottom",
+    legend.direction = "vertical",
+    legend.title = no_title
+  )
+```
+
+:::

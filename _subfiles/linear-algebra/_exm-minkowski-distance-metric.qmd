@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-minkowski-distance-metric}
+#### The triangle inequality fails for exponents below 1
+
+<!-- no-figure: the example compares two numbers for each exponent -->
+
+Take the three [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of @exm-norm-metric-l1.
+@eq-minkowski-distance gives the [sum](@mds:def-summation) of the distances from $\vx$ to $\vy$ and from $\vy$ to $\vz$:
+
+$$
+\ba
+d_k(\vx, \vy) + d_k(\vy, \vz) &= 1 + 1
+\\
+&= 2
+\ea
+$$ {#eq-minkowski-distance-metric-detour}
+
+It also gives the distance from $\vx$ to $\vz$:
+
+$$
+\ba
+d_k(\vx, \vz) &= \paren{1^k + 1^k}^{1/k}
+\\
+&= 2^{1/k}
+\ea
+$$ {#eq-minkowski-distance-metric-direct}
+
+- **Exponent at least 1:** $2^{1/k}$ is at most $2$,
+  as @cor-minkowski-distance-metric says.
+- **Exponent below 1:** the same formula gives more than $2$,
+  so the [triangle inequality](linear-algebra-vectors.qmd#def-metric-triangle) fails.
+  With $k = \frac{1}{2}$, for example, $2^{1/k} = 4$.
+
+:::
