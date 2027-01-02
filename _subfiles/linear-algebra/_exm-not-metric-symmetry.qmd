@@ -1,0 +1,84 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file -->
+
+:::{#exm-not-metric-symmetry}
+#### Driving around a one-way loop is not symmetric
+
+A one-way road runs around the four sides of a square, each 1 km long.
+@fig-one-way-loop shows the road and its four corners, $A$, $B$, $C$, and $D$.
+Let $d(x, y)$ be the number of kilometers that a car must drive to get from corner $x$ to corner $y$.
+Driving from $A$ to $B$ takes one side of the square,
+but driving from $B$ back to $A$ takes the other three sides:
+
+$$
+\ba
+d(A, B) &= 1
+\\
+d(B, A) &= 3
+\ea
+$$ {#eq-one-way-loop}
+
+So $d$ does not have [symmetry](#def-metric-symmetry).
+
+:::{#fig-one-way-loop}
+
+```{r}
+#| label: one-way-loop-plot
+#| fig-alt: >-
+#|   A square with corners labeled A at the bottom left, B at the bottom
+#|   right, C at the top right, and D at the top left. Arrows along the four
+#|   sides point from A to B, B to C, C to D, and D to A, and each side is
+#|   labeled 1 km.
+#| fig-height: 3
+#| fig-width: 3
+loop_corners <- tibble::tribble(
+  ~corner, ~east, ~north, ~label_east, ~label_north,
+  "A", 0, 0, -0.12, -0.12,
+  "B", 1, 0, 1.12, -0.12,
+  "C", 1, 1, 1.12, 1.12,
+  "D", 0, 1, -0.12, 1.12
+)
+loop_sides <- tibble::tribble(
+  ~start_east, ~start_north, ~end_east, ~end_north,
+  0, 0, 1, 0,
+  1, 0, 1, 1,
+  1, 1, 0, 1,
+  0, 1, 0, 0
+) |>
+  dplyr::mutate(
+    mid_east = (start_east + end_east) / 2,
+    mid_north = (start_north + end_north) / 2
+  )
+arrow_length <- grid::unit(0.15, "inches")
+side_arrow <- grid::arrow(length = arrow_length)
+
+loop_corners |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = east, y = north) +
+  ggplot2::geom_segment(
+    data = loop_sides,
+    mapping = ggplot2::aes(
+      x = start_east,
+      y = start_north,
+      xend = end_east,
+      yend = end_north
+    ),
+    arrow = side_arrow
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(x = label_east, y = label_north, label = corner)
+  ) +
+  ggplot2::geom_label(
+    data = loop_sides,
+    mapping = ggplot2::aes(x = mid_east, y = mid_north),
+    label = "1 km"
+  ) +
+  ggplot2::coord_fixed(clip = "off") +
+  ggplot2::theme_void()
+```
+
+A one-way road around a square whose sides are each 1 km long.
+The arrows show the direction in which cars may drive.
+:::
+
+:::

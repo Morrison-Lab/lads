@@ -55,6 +55,30 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
+{{< include /lads/_subfiles/linear-algebra/_def-metric-separability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-not-metric-separability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-metric-symmetry.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-not-metric-symmetry.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_def-metric-triangle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /lads/_subfiles/linear-algebra/_exm-metric-triangle.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /lads/_subfiles/linear-algebra/_def-distance-metric.qmd >}}
 
 {{< slidebreak >}}

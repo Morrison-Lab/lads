@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file -->
+
+:::{#exm-metric-triangle}
+#### A longer way around the one-way loop
+
+<!-- no-figure: the example adds the lengths of two trips, with nothing new to plot -->
+
+Let $d(x, y)$ be the driving distance from corner $x$ to corner $y$ of the one-way road in @exm-not-metric-symmetry.
+Driving from $A$ to $C$ passes $B$ and takes 2 km.
+Going to $D$ first takes 3 km,
+and driving on from $D$ to $C$ takes another 3 km:
+
+$$
+\ba
+d(A, C) &= 2
+\\
+d(A, D) + d(D, C) &= 3 + 3
+\\
+&= 6
+\ea
+$$ {#eq-one-way-loop-detour}
+
+Since $2 \le 6$,
+@eq-metric-triangle holds for these three corners.
+It holds for every three corners,
+because $d$ is the shortest legal driving distance,
+and driving through a third corner is one of the legal drives.
+So $d$ satisfies the [triangle inequality](#def-metric-triangle),
+even though it does not have [symmetry](#def-metric-symmetry).
+
+:::
