@@ -71,7 +71,8 @@ loop_corners |>
   ggplot2::geom_label(
     data = loop_sides,
     mapping = ggplot2::aes(x = mid_east, y = mid_north),
-    label = "1 km"
+    label = "1 km",
+    fill = "white"
   ) +
   ggplot2::coord_fixed(clip = "off") +
   ggplot2::theme_void()

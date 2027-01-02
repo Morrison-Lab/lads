@@ -12,7 +12,7 @@ from the [Cartesian product](https://morrison-lab.github.io/mcs/sets.html#def-ca
 to the [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers)
 that meets three conditions:
 
-- the [identity of indiscernibles](#def-metric-separability);
+- the [identity of indiscernibles](#def-identity-of-indiscernibles);
 - [symmetry](#def-metric-symmetry);
 - the [triangle inequality](#def-metric-triangle).
 

@@ -55,11 +55,14 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
-{{< include /lads/_subfiles/linear-algebra/_def-metric-separability.qmd >}}
+A rule that measures how far apart two objects are should meet three conditions.
+The next three definitions state them, one at a time.
+
+{{< include /lads/_subfiles/linear-algebra/_def-identity-of-indiscernibles.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /lads/_subfiles/linear-algebra/_exm-not-metric-separability.qmd >}}
+{{< include /lads/_subfiles/linear-algebra/_exm-not-identity-of-indiscernibles.qmd >}}
 
 {{< slidebreak >}}
 
