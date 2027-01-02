@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file -->
+
+:::{#def-minkowski-distance}
+#### Minkowski distance
+
+For a [real number](@mcs:def-real-numbers) $k \ge 1$,
+the **Minkowski distance** of order $k$
+between two [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vx$ and $\vy$ in $\reals^p$
+is the [vector $p$-norm](#def-vector-p-norm) with exponent $k$ of their difference
+[@wikipedia_minkowski_distance]:
+
+$$
+d_k(\vx, \vy) \eqdef \norm{\vx - \vy}_k
+$$ {#eq-minkowski-distance}
+
+:::

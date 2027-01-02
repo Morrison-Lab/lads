@@ -1,0 +1,94 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-city-block-distance}
+#### The city-block distance between two penguins
+
+```{r}
+#| label: city-block-distance-data
+#| include: false
+measures <- c("bill_len", "bill_dep", "flipper_len")
+# datasets::penguins needs R 4.5 or later.
+first_two_penguins <- as.matrix(datasets::penguins[1:2, measures])
+x <- first_two_penguins[1, ]
+y <- first_two_penguins[2, ]
+# The data have one decimal place, so rounding removes only numerical noise.
+gaps <- round(abs(x - y), 1)
+city_block <- sum(gaps)
+```
+
+The first two penguins in R's `penguins` data [@gorman2014penguins] have these measurements:
+
+| | bill length | bill depth | flipper length <!-- check-term-links: allow: the length of a body part, not the length of a vector --> |
+|:--|--:|--:|--:|
+| first penguin, $\vx$ | `r x[1]` | `r x[2]` | `r x[3]` |
+| second penguin, $\vy$ | `r y[1]` | `r y[2]` | `r y[3]` |
+
+: Three measurements of two penguins, in millimeters {#tbl-two-penguins}
+
+The [city-block distance](#def-city-block-distance) between them adds the [absolute values](@mds:def-absolute-value) of the three differences:
+
+$$
+\ba
+d_1(\vx, \vy)
+&= \norm{\vx - \vy}_1
+&& \text{(@eq-city-block-distance)}
+\\
+&= \abs{`r x[1]` - `r y[1]`} + \abs{`r x[2]` - `r y[2]`} + \abs{`r x[3]` - `r y[3]`}
+&& \text{(@thm-l1-norm-sum)}
+\\
+&= `r gaps[1]` + `r gaps[2]` + `r gaps[3]`
+&& \text{(subtract)}
+\\
+&= `r city_block`
+&& \text{(add)}
+\ea
+$$ {#eq-city-block-distance-example}
+
+The [distance](#def-city-block-distance) is $`r city_block`$ millimeters.
+@fig-city-block-distance lays the three [absolute differences](@mds:def-unsigned-difference) end to end.
+
+```{r}
+#| label: fig-city-block-distance
+#| code-fold: true
+#| code-summary: "Code: plot the three absolute differences"
+#| fig-height: 2.2
+#| fig-cap: !expr |-
+#|   paste0(
+#|     "The absolute differences between the two penguins, end to end. ",
+#|     "Their total length is the city-block distance, ", city_block,
+#|     " millimeters."
+#|   )
+#| fig-alt: !expr |-
+#|   paste0(
+#|     "One horizontal bar from 0 to ", city_block, " millimeters, in three ",
+#|     "parts: bill length, ", gaps[1], ", then bill depth, ", gaps[2],
+#|     ", then flipper length, ", gaps[3], ", the longest part."
+#|   )
+measure_names <- c("bill length", "bill depth", "flipper length")
+gap_data <- tibble::tibble(
+  measure = factor(measure_names, levels = measure_names),
+  gap = gaps
+)
+stack_order <- ggplot2::position_stack(reverse = TRUE)
+
+gap_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = gap, y = "", fill = measure) +
+  ggplot2::geom_col(position = stack_order, width = 0.5) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = gap),
+    position = ggplot2::position_stack(vjust = 0.5, reverse = TRUE)
+  ) +
+  ggplot2::scale_fill_brewer(palette = "Set2") +
+  ggplot2::labs(
+    x = "total absolute difference (millimeters)",
+    y = NULL,
+    fill = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The name comes from a street grid, where a driver can only follow the streets.
+@fig-norm-metric-l1 draws such a path between two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of $\reals^2$.
+
+:::

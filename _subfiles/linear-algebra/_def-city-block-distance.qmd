@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#def-city-block-distance}
+#### City-block distance, Manhattan distance, taxicab distance, $\lpnorm{1}$ distance
+
+The **city-block distance**
+(also the **Manhattan distance**, the **taxicab distance**, or the **$\lpnorm{1}$ distance**)
+between two [vectors](linear-algebra-vectors.qmd#def-column-vector) $\vx$ and $\vy$ in $\reals^p$
+is the [$\lpnorm{1}$ norm](#def-vector-p-norm) of their difference
+[@wikipedia_taxicab_geometry;
+@wiktionary_manhattan_distance; @wiktionary_taxicab_distance]:
+
+$$
+d_1(\vx, \vy) \eqdef \norm{\vx - \vy}_1
+$$ {#eq-city-block-distance}
+
+:::
