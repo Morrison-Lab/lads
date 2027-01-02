@@ -11,6 +11,7 @@
 - [Angles and Cosine Similarity](https://morrison-lab.github.io/lads/linear-algebra-angles.llms.md)
 - [Bases and Dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.llms.md)
 - [Schur Complements and the Cholesky Factorization](https://morrison-lab.github.io/lads/linear-algebra-cholesky.llms.md)
+- [Cofactors and the Matrix Inverse](https://morrison-lab.github.io/lads/linear-algebra-cofactors.llms.md)
 - [Column Space and Null Space](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.llms.md)
 - [Complex Vectors and Matrices](https://morrison-lab.github.io/lads/linear-algebra-complex.llms.md)
 - [Eigenvalues and Matrix Decompositions](https://morrison-lab.github.io/lads/linear-algebra-decompositions.llms.md)

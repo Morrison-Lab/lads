@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 15:21:00 (PST)
+Last modified: 2027-01-01 16:26:36 (PST)
 
 # 1 Topics by page
 
@@ -41,6 +41,7 @@ The linear algebra notes are split across these pages:
 - The [Solving Linear Systems and Least Squares](linear-algebra-least-squares.llms.md) page: back substitution, the QR factorization, the [LU factorization](linear-algebra-least-squares.llms.md#def-lu), least squares and the [normal equations](linear-algebra-least-squares.llms.md#def-normal-equations).
 - The [Similarity and Diagonalization](linear-algebra-diagonalization.llms.md) page: [eigenspaces](linear-algebra-diagonalization.llms.md#def-eigenspace), [similar matrices](linear-algebra-diagonalization.llms.md#def-similar), and [diagonalizable matrices](linear-algebra-diagonalization.llms.md#def-diagonalizable).
 - The [Determinants and Row Operations](linear-algebra-determinant-row-operations.llms.md) page: how each [row operation changes the determinant](linear-algebra-determinant-row-operations.llms.md#thm-det-row-operations), and the [determinant test for an invertible matrix](linear-algebra-determinant-row-operations.llms.md#thm-det-invertible).
+- The [Cofactors and the Matrix Inverse](linear-algebra-cofactors.llms.md) page: [cofactors](linear-algebra-cofactors.llms.md#def-cofactor), the [determinant of a transpose](linear-algebra-cofactors.llms.md#thm-det-transpose), and a [formula for every entry of an inverse](linear-algebra-cofactors.llms.md#thm-inverse-cofactors).
 - The [Schur Complements and the Cholesky Factorization](linear-algebra-cholesky.llms.md) page: Gram matrices, [block matrices](linear-algebra-cholesky.llms.md#def-block-matrix), [Schur complements](linear-algebra-cholesky.llms.md#def-schur-complement), and the [Cholesky factorization](linear-algebra-cholesky.llms.md#thm-cholesky).
 - The [Kronecker Products](linear-algebra-kronecker.llms.md) page: [products](linear-algebra-kronecker.llms.md#thm-kronecker-mixed-product), [transposes](linear-algebra-kronecker.llms.md#thm-kronecker-transpose), [inverses](linear-algebra-kronecker.llms.md#thm-kronecker-inverse), [determinants](linear-algebra-kronecker.llms.md#thm-kronecker-det), [positive definiteness](linear-algebra-kronecker.llms.md#cor-kronecker-pd), and the [vectorization of a product of three matrices](linear-algebra-kronecker.llms.md#thm-vec-triple-product).
 - The [Complex Vectors and Matrices](linear-algebra-complex.llms.md) page: conjugate transposes and Hermitian matrices.

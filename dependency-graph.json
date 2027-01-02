@@ -175,6 +175,10 @@
      "title": "Determinants and Row Operations"
     },
     {
+     "page": "linear-algebra-cofactors",
+     "title": "Cofactors and the Matrix Inverse"
+    },
+    {
      "page": "linear-algebra-cholesky",
      "title": "Schur Complements and the Cholesky Factorization"
     },
@@ -748,6 +752,66 @@
    "title": "Schur complement test",
    "external": false,
    "position": 10
+  },
+  {
+   "id": "lads/linear-algebra-cofactors#def-cofactor",
+   "site": "lads",
+   "page": "linear-algebra-cofactors",
+   "div": "def-cofactor",
+   "kind": "def",
+   "title": "Cofactor",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "lads/linear-algebra-cofactors#lem-det-first-column",
+   "site": "lads",
+   "page": "linear-algebra-cofactors",
+   "div": "lem-det-first-column",
+   "kind": "lem",
+   "title": "Expanding down the first column gives the determinant",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-cofactors#lem-wrong-row-cofactors",
+   "site": "lads",
+   "page": "linear-algebra-cofactors",
+   "div": "lem-wrong-row-cofactors",
+   "kind": "lem",
+   "title": "The cofactors of another row give a sum of zero",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "site": "lads",
+   "page": "linear-algebra-cofactors",
+   "div": "thm-cofactor-expansion",
+   "kind": "thm",
+   "title": "The determinant is the expansion along any row or any column",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "lads/linear-algebra-cofactors#thm-det-transpose",
+   "site": "lads",
+   "page": "linear-algebra-cofactors",
+   "div": "thm-det-transpose",
+   "kind": "thm",
+   "title": "A matrix and its transpose have the same determinant",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "site": "lads",
+   "page": "linear-algebra-cofactors",
+   "div": "thm-inverse-cofactors",
+   "kind": "thm",
+   "title": "Cofactors give every entry of the inverse",
+   "external": false,
+   "position": 5
   },
   {
    "id": "lads/linear-algebra-column-null-space#def-column-space",
@@ -6020,6 +6084,158 @@
   [
    "lads/linear-algebra-cholesky#thm-schur-test",
    "lads/linear-algebra-transposes#thm-transpose-product"
+  ],
+  [
+   "lads/linear-algebra-cofactors#def-cofactor",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-cofactors#def-cofactor",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-cofactors#def-cofactor",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-det-first-column",
+   "lads/linear-algebra-cofactors#def-cofactor"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-det-first-column",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-det-first-column",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-det-first-column",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-det-first-column",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-wrong-row-cofactors",
+   "lads/linear-algebra-cofactors#def-cofactor"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-wrong-row-cofactors",
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-wrong-row-cofactors",
+   "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-wrong-row-cofactors",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-wrong-row-cofactors",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-wrong-row-cofactors",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-cofactors#def-cofactor"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-cofactors#thm-det-transpose"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-operations"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "lads/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-det-transpose",
+   "lads/linear-algebra-cofactors#lem-det-first-column"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-det-transpose",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-det-transpose",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-det-transpose",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-det-transpose",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-det-transpose",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-cofactors#def-cofactor"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-cofactors#lem-wrong-row-cofactors"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-determinant-row-operations#thm-det-invertible"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-inverse-cofactors",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "lads/linear-algebra-column-null-space#def-gram-matrix",
