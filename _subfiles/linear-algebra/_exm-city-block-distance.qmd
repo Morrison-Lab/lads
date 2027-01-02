@@ -108,7 +108,4 @@ gap_data |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The name comes from a street grid, where a driver can only follow the streets.
-@fig-norm-metric-l1 draws such a path between two [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of $\reals^2$.
-
 :::

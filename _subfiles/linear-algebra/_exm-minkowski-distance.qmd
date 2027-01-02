@@ -37,7 +37,8 @@ Three [Minkowski distances](#def-minkowski-distance) between the penguins are:
 - **Order 4:** $\paren{`r gaps[1]`^4 + `r gaps[2]`^4 + `r gaps[3]`^4}^{1/4} \approx `r distance_4_text`$.
 
 @fig-minkowski-distance draws the [distance](#def-minkowski-distance) for every order from $1$ to $8$.
-It falls toward the largest of the three [absolute differences](@mds:def-unsigned-difference), $`r largest_gap`$,
+In the figure, the distance falls as the order grows.
+It approaches the largest of the three [absolute differences](@mds:def-unsigned-difference), $`r largest_gap`$,
 as @thm-vector-p-norm-limit says.
 
 ```{r}
