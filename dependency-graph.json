@@ -9655,10 +9655,6 @@
   ],
   [
    "lads/linear-algebra-operator-norms#def-operator-norm",
-   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
-  ],
-  [
-   "lads/linear-algebra-operator-norms#def-operator-norm",
    "lads/linear-algebra-orthogonality#def-euclidean-norm"
   ],
   [
@@ -11314,16 +11310,6 @@
    "lads/linear-algebra-vectors#def-sum-of-elements"
   ]
  ],
- "cycles": [
-  [
-   "lads/linear-algebra-operator-norms#def-operator-norm",
-   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
-  ]
- ],
- "forwardReferences": [
-  [
-   "lads/linear-algebra-operator-norms#def-operator-norm",
-   "lads/linear-algebra-operator-norms#thm-operator-norm-svd"
-  ]
- ]
+ "cycles": [],
+ "forwardReferences": []
 }

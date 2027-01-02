@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 16:26:36 (PST)
+Last modified: 2027-01-01 20:03:43 (PST)
 
 The [operator norm](#def-operator-norm) of a [matrix](linear-algebra-matrices.llms.md#def-matrix) is the most that it can lengthen a [vector](linear-algebra-vectors.llms.md#def-column-vector). It explains the [condition number](linear-algebra-definite-matrices.llms.md#def-matrix-condition-number): how much rounding can change the [solution of a linear system](linear-algebra-matrix-multiplication.llms.md#def-linear-system).
 
@@ -22,12 +22,10 @@ The [operator norm](#def-operator-norm) of a [matrix](linear-algebra-matrices.ll
 
 > **NOTE:**
 >
-> **Definition 1 (Operator norm (spectral norm,** $2$-norm of a matrix)) Let $\mathbf{A}$ be an $n \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) entries. The **operator norm** of $\mathbf{A}$ (also the **spectral norm** or the $2$-norm of $\mathbf{A}$) [\[1\]](#ref-wikipedia_operator_norm) is the largest [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [length](linear-algebra-orthogonality.llms.md#def-euclidean-norm) of $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to the length of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, over the nonzero [vectors](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$:
+> **Definition 1 (Operator norm (spectral norm,** $2$-norm of a matrix)) Let $\mathbf{A}$ be an $n \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) entries. The **operator norm** of $\mathbf{A}$ (also the **spectral norm** or the $2$-norm of $\mathbf{A}$) [\[1\]](#ref-wikipedia_operator_norm) is the largest [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [length](linear-algebra-orthogonality.llms.md#def-euclidean-norm) of $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to the length of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, over the nonzero [vectors](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, when there is a largest one:
 >
 > $$\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_2 \stackrel{\text{def}}{=}\max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}} \frac{\mathopen{}\left\lVert\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}}.
 > \tag{1}$$
->
-> A largest ratio always exists: a later result, [Theorem 1](#thm-operator-norm-svd), proves it.
 
 > **NOTE:**
 >
@@ -88,7 +86,7 @@ The [operator norm](#def-operator-norm) of a [matrix](linear-algebra-matrices.ll
 
 > **NOTE:**
 >
-> **Theorem 1 (The operator norm of a matrix is its largest singular value)** Let $\mathbf{A}$ be an $n \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) entries, and let $\sigma_1$ be its largest [singular value](linear-algebra-decompositions.llms.md#def-singular-values), with zeros counted ([Remark 7 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#rem-svd-zero-singular-values)). Then the [operator norm](#def-operator-norm) of $\mathbf{A}$ is $\sigma_1$:
+> **Theorem 1 (The operator norm of a matrix is its largest singular value)** Let $\mathbf{A}$ be an $n \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) entries, and let $\sigma_1$ be its largest [singular value](linear-algebra-decompositions.llms.md#def-singular-values), with zeros counted ([Remark 7 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#rem-svd-zero-singular-values)). Then $\mathbf{A}$ has an [operator norm](#def-operator-norm), and it is $\sigma_1$:
 >
 > $$\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_2 = \sigma_1.
 > \tag{4}$$
