@@ -202,6 +202,7 @@
    ]
   }
  ],
+ "groupNoun": "module",
  "nodes": [
   {
    "id": "lads/linear-algebra#def-matrix-analysis",
@@ -4534,14 +4535,64 @@
    "position": 23
   },
   {
-   "id": "mcs/expressions-algorithms#def-closed-form-expression",
+   "id": "mcs/cardinality#def-finite-set",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "def-finite-set",
+   "kind": "def",
+   "title": "Finite set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set"
+  },
+  {
+   "id": "mcs/cartesian-products#def-cartesian-product",
+   "site": "mcs",
+   "page": "cartesian-products",
+   "div": "def-cartesian-product",
+   "kind": "def",
+   "title": "Cartesian product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-cartesian-product"
+  },
+  {
+   "id": "mcs/direct-proof#def-theorem",
+   "site": "mcs",
+   "page": "direct-proof",
+   "div": "def-theorem",
+   "kind": "def",
+   "title": "Theorem",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem"
+  },
+  {
+   "id": "mcs/divisibility#def-inequality",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-inequality",
+   "kind": "def",
+   "title": "Inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality"
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-algorithm",
    "site": "mcs",
    "page": "expressions-algorithms",
-   "div": "def-closed-form-expression",
+   "div": "def-algorithm",
    "kind": "def",
-   "title": "closed form expression",
+   "title": "Algorithm",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression"
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm"
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-denotes",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-denotes",
+   "kind": "def",
+   "title": "Denotes",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes"
   },
   {
    "id": "mcs/functions#def-argument",
@@ -4549,9 +4600,9 @@
    "page": "functions",
    "div": "def-argument",
    "kind": "def",
-   "title": "argument",
+   "title": "Argument, input",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-argument"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument"
   },
   {
    "id": "mcs/functions#def-composition",
@@ -4559,9 +4610,9 @@
    "page": "functions",
    "div": "def-composition",
    "kind": "def",
-   "title": "composition",
+   "title": "Composition",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-composition"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition"
   },
   {
    "id": "mcs/functions#def-function",
@@ -4569,9 +4620,9 @@
    "page": "functions",
    "div": "def-function",
    "kind": "def",
-   "title": "function",
+   "title": "Function, map, mapping, transformation",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-function"
   },
   {
    "id": "mcs/functions#def-graph",
@@ -4579,9 +4630,9 @@
    "page": "functions",
    "div": "def-graph",
    "kind": "def",
-   "title": "graph",
+   "title": "Graph of a function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-graph"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph"
   },
   {
    "id": "mcs/functions#def-image",
@@ -4589,9 +4640,9 @@
    "page": "functions",
    "div": "def-image",
    "kind": "def",
-   "title": "image",
+   "title": "Image of an element",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-image"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-image"
   },
   {
    "id": "mcs/functions#def-inner-function",
@@ -4599,9 +4650,29 @@
    "page": "functions",
    "div": "def-inner-function",
    "kind": "def",
-   "title": "inner function",
+   "title": "Inner function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-inner-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-inner-function"
+  },
+  {
+   "id": "mcs/functions#def-inverse-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-inverse-function",
+   "kind": "def",
+   "title": "Inverse function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function"
+  },
+  {
+   "id": "mcs/functions#def-operation",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-operation",
+   "kind": "def",
+   "title": "Operation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-operation"
   },
   {
    "id": "mcs/functions#def-sequence",
@@ -4609,99 +4680,89 @@
    "page": "functions",
    "div": "def-sequence",
    "kind": "def",
-   "title": "sequence",
+   "title": "Sequence",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-sequence"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence"
   },
   {
-   "id": "mcs/number-systems#def-natural-numbers",
+   "id": "mcs/induction#def-proof-by-induction",
    "site": "mcs",
-   "page": "number-systems",
-   "div": "def-natural-numbers",
-   "kind": "def",
-   "title": "natural numbers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-natural-numbers"
-  },
-  {
-   "id": "mcs/number-systems#def-positive-integer",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-positive-integer",
-   "kind": "def",
-   "title": "positive integer",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer"
-  },
-  {
-   "id": "mcs/number-systems#def-real-numbers",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-real-numbers",
-   "kind": "def",
-   "title": "real numbers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers"
-  },
-  {
-   "id": "mcs/number-systems#def-reciprocal",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-reciprocal",
-   "kind": "def",
-   "title": "reciprocal",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-reciprocal"
-  },
-  {
-   "id": "mcs/proof-writing#def-iff",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-iff",
-   "kind": "def",
-   "title": "iff",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
-  },
-  {
-   "id": "mcs/proof-writing#def-proof-by-induction",
-   "site": "mcs",
-   "page": "proof-writing",
+   "page": "induction",
    "div": "def-proof-by-induction",
    "kind": "def",
-   "title": "proof by induction",
+   "title": "Proof by induction",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction"
+   "url": "https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction"
   },
   {
-   "id": "mcs/proof-writing#def-theorem",
+   "id": "mcs/predicates-quantifiers#def-universal-quantifier",
    "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-theorem",
-   "kind": "def",
-   "title": "theorem",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem"
-  },
-  {
-   "id": "mcs/proof-writing#def-universal-quantifier",
-   "site": "mcs",
-   "page": "proof-writing",
+   "page": "predicates-quantifiers",
    "div": "def-universal-quantifier",
    "kind": "def",
-   "title": "universal quantifier",
+   "title": "Universal quantifier",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier"
+   "url": "https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier"
   },
   {
-   "id": "mcs/sets#def-cartesian-product",
+   "id": "mcs/propositional-logic#def-iff",
+   "site": "mcs",
+   "page": "propositional-logic",
+   "div": "def-iff",
+   "kind": "def",
+   "title": "If and only if, iff",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff"
+  },
+  {
+   "id": "mcs/recurrences-growth#def-closed-form-expression",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-closed-form-expression",
+   "kind": "def",
+   "title": "Closed-form expression (formula)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression"
+  },
+  {
+   "id": "mcs/sets#def-natural-numbers",
    "site": "mcs",
    "page": "sets",
-   "div": "def-cartesian-product",
+   "div": "def-natural-numbers",
    "kind": "def",
-   "title": "cartesian product",
+   "title": "Non-negative integers, natural numbers",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-natural-numbers"
+  },
+  {
+   "id": "mcs/sets#def-positive-integer",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-positive-integer",
+   "kind": "def",
+   "title": "Positive integers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer"
+  },
+  {
+   "id": "mcs/sets#def-real-numbers",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-real-numbers",
+   "kind": "def",
+   "title": "Real numbers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers"
+  },
+  {
+   "id": "mcs/sets#def-reciprocal",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-reciprocal",
+   "kind": "def",
+   "title": "Reciprocal (multiplicative inverse)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal"
   },
   {
    "id": "mcs/sets#def-set",
@@ -4709,9 +4770,9 @@
    "page": "sets",
    "div": "def-set",
    "kind": "def",
-   "title": "set",
+   "title": "Set",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-set"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-set"
   },
   {
    "id": "mds/algebra-basics#def-absolute-value",
@@ -4719,9 +4780,19 @@
    "page": "algebra-basics",
    "div": "def-absolute-value",
    "kind": "def",
-   "title": "absolute value",
+   "title": "Absolute value of a real number",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value"
+  },
+  {
+   "id": "mds/algebra-basics#def-argmin",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-argmin",
+   "kind": "def",
+   "title": "Argmin",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin"
   },
   {
    "id": "mds/algebra-basics#def-square",
@@ -4729,7 +4800,7 @@
    "page": "algebra-basics",
    "div": "def-square",
    "kind": "def",
-   "title": "square",
+   "title": "Square",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
   },
@@ -4739,7 +4810,7 @@
    "page": "algebra-basics",
    "div": "def-square-root",
    "kind": "def",
-   "title": "square root",
+   "title": "Square root",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
   },
@@ -4749,7 +4820,7 @@
    "page": "algebra-complex",
    "div": "cor-count-roots",
    "kind": "cor",
-   "title": "count roots",
+   "title": "The multiplicities of the roots of a complex polynomial add up to its degree",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#cor-count-roots"
   },
@@ -4759,7 +4830,7 @@
    "page": "algebra-complex",
    "div": "def-complex-conjugate",
    "kind": "def",
-   "title": "complex conjugate",
+   "title": "Complex conjugate",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-conjugate"
   },
@@ -4769,7 +4840,7 @@
    "page": "algebra-complex",
    "div": "def-complex-modulus",
    "kind": "def",
-   "title": "complex modulus",
+   "title": "Absolute value of a complex number, modulus",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-modulus"
   },
@@ -4779,7 +4850,7 @@
    "page": "algebra-complex",
    "div": "def-complex-number",
    "kind": "def",
-   "title": "complex number",
+   "title": "Complex number",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-number"
   },
@@ -4789,7 +4860,7 @@
    "page": "algebra-complex",
    "div": "def-complex-polynomial",
    "kind": "def",
-   "title": "complex polynomial",
+   "title": "Complex polynomial",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-complex-polynomial"
   },
@@ -4799,7 +4870,7 @@
    "page": "algebra-complex",
    "div": "def-polynomial-root",
    "kind": "def",
-   "title": "polynomial root",
+   "title": "Root of a polynomial",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root"
   },
@@ -4809,7 +4880,7 @@
    "page": "algebra-complex",
    "div": "def-root-multiplicity",
    "kind": "def",
-   "title": "root multiplicity",
+   "title": "Multiplicity of a root",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#def-root-multiplicity"
   },
@@ -4819,7 +4890,7 @@
    "page": "algebra-complex",
    "div": "thm-conj-product",
    "kind": "thm",
-   "title": "conj product",
+   "title": "A complex number times its conjugate",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#thm-conj-product"
   },
@@ -4829,9 +4900,19 @@
    "page": "algebra-complex",
    "div": "thm-fundamental-algebra",
    "kind": "thm",
-   "title": "fundamental algebra",
+   "title": "Fundamental theorem of algebra: every complex polynomial of degree at least one has a root",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-complex.html#thm-fundamental-algebra"
+  },
+  {
+   "id": "mds/algebra-convexity#def-chord",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-chord",
+   "kind": "def",
+   "title": "Chord",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord"
   },
   {
    "id": "mds/algebra-polynomials#def-affine-function",
@@ -4839,7 +4920,7 @@
    "page": "algebra-polynomials",
    "div": "def-affine-function",
    "kind": "def",
-   "title": "affine function",
+   "title": "Affine function of one variable",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function"
   },
@@ -4849,7 +4930,7 @@
    "page": "algebra-polynomials",
    "div": "def-polynomial-degree",
    "kind": "def",
-   "title": "polynomial degree",
+   "title": "Degree of a polynomial",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree"
   },
@@ -4859,7 +4940,7 @@
    "page": "algebra-polynomials",
    "div": "def-polynomial-leading-coefficient",
    "kind": "def",
-   "title": "polynomial leading coefficient",
+   "title": "Leading coefficient",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient"
   },
@@ -4869,7 +4950,7 @@
    "page": "algebra-polynomials",
    "div": "def-slope",
    "kind": "def",
-   "title": "slope",
+   "title": "Slope",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope"
   },
@@ -4879,7 +4960,7 @@
    "page": "algebra-sums",
    "div": "def-associative",
    "kind": "def",
-   "title": "associative",
+   "title": "Associative operation",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-associative"
   },
@@ -4889,7 +4970,7 @@
    "page": "algebra-sums",
    "div": "def-commutative",
    "kind": "def",
-   "title": "commutative",
+   "title": "Commutative operation",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative"
   },
@@ -4899,7 +4980,7 @@
    "page": "algebra-sums",
    "div": "def-distributes-over",
    "kind": "def",
-   "title": "distributes over",
+   "title": "Distributes over",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-distributes-over"
   },
@@ -4909,7 +4990,7 @@
    "page": "algebra-sums",
    "div": "def-quotient",
    "kind": "def",
-   "title": "quotient",
+   "title": "Quotient",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient"
   },
@@ -4919,7 +5000,7 @@
    "page": "algebra-sums",
    "div": "def-ratio",
    "kind": "def",
-   "title": "ratio",
+   "title": "Ratios",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio"
   },
@@ -4929,7 +5010,7 @@
    "page": "algebra-sums",
    "div": "def-summation",
    "kind": "def",
-   "title": "summation",
+   "title": "Summation notation",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-summation"
   },
@@ -4939,7 +5020,7 @@
    "page": "algebra-sums",
    "div": "thm-mult-distr",
    "kind": "thm",
-   "title": "mult distr",
+   "title": "Multiplication is distributive",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#thm-mult-distr"
   },
@@ -4949,7 +5030,7 @@
    "page": "algebra-sums",
    "div": "thm-prod-symmetric",
    "kind": "thm",
-   "title": "prod symmetric",
+   "title": "Products are symmetric",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#thm-prod-symmetric"
   },
@@ -4959,7 +5040,7 @@
    "page": "algebra-sums",
    "div": "thm-sum-constant-factor",
    "kind": "thm",
-   "title": "sum constant factor",
+   "title": "A constant factor comes out of a sum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-constant-factor"
   },
@@ -4969,9 +5050,19 @@
    "page": "algebra-sums",
    "div": "thm-sum-of-sums",
    "kind": "thm",
-   "title": "sum of sums",
+   "title": "A sum of sums splits",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#thm-sum-of-sums"
+  },
+  {
+   "id": "mds/algebra-trigonometry#def-angle-unit-circle",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "def-angle-unit-circle",
+   "kind": "def",
+   "title": "Angle on the unit circle",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-angle-unit-circle"
   },
   {
    "id": "mds/algebra-trigonometry#def-arccosine",
@@ -4979,7 +5070,7 @@
    "page": "algebra-trigonometry",
    "div": "def-arccosine",
    "kind": "def",
-   "title": "arccosine",
+   "title": "Arccosine",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-arccosine"
   },
@@ -4989,9 +5080,59 @@
    "page": "algebra-trigonometry",
    "div": "def-cosine-sine",
    "kind": "def",
-   "title": "cosine sine",
+   "title": "Cosine",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-cosine-sine"
+  },
+  {
+   "id": "mds/algebra-trigonometry#def-sine",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "def-sine",
+   "kind": "def",
+   "title": "Sine",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-sine"
+  },
+  {
+   "id": "mds/algebra-trigonometry#def-unit-circle",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "def-unit-circle",
+   "kind": "def",
+   "title": "Unit circle",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-unit-circle"
+  },
+  {
+   "id": "mds/algebra-trigonometry#prp-angle-unit-circle-range",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "prp-angle-unit-circle-range",
+   "kind": "prp",
+   "title": "Range of an angle on the unit circle",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#prp-angle-unit-circle-range"
+  },
+  {
+   "id": "mds/algebra-trigonometry#thm-cosine-sine-identity",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "thm-cosine-sine-identity",
+   "kind": "thm",
+   "title": "The Pythagorean identity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#thm-cosine-sine-identity"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-second-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-second-derivative",
+   "kind": "def",
+   "title": "Second derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative"
   },
   {
    "id": "mds/vector-calculus-gradients#def-direction",
@@ -5009,7 +5150,7 @@
    "page": "exploratory-descriptive",
    "div": "def-pearson-r",
    "kind": "def",
-   "title": "pearson r",
+   "title": "Pearson correlation coefficient",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r"
   }
@@ -5149,7 +5290,7 @@
   ],
   [
    "lads/linear-algebra-affine-maps#thm-affine-linear-iff",
-   "mcs/proof-writing#def-iff"
+   "mcs/propositional-logic#def-iff"
   ],
   [
    "lads/linear-algebra-affine-maps#thm-affine-map-unique",
@@ -5181,11 +5322,11 @@
   ],
   [
    "lads/linear-algebra-affine-maps#thm-affine-map-unique",
-   "mcs/expressions-algorithms#def-closed-form-expression"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-affine-maps#thm-affine-map-unique",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/recurrences-growth#def-closed-form-expression"
   ],
   [
    "lads/linear-algebra-affine-maps#thm-affine-map-zero",
@@ -5584,6 +5725,34 @@
    "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "mds/algebra-trigonometry#def-angle-unit-circle"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "mds/algebra-trigonometry#def-arccosine"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "mds/algebra-trigonometry#def-cosine-sine"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "mds/algebra-trigonometry#def-sine"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "mds/algebra-trigonometry#def-unit-circle"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "mds/algebra-trigonometry#prp-angle-unit-circle-range"
+  ],
+  [
+   "lads/linear-algebra-angles#thm-angle-unit-circle",
+   "mds/algebra-trigonometry#thm-cosine-sine-identity"
+  ],
+  [
    "lads/linear-algebra-angles#thm-inner-product-sign",
    "lads/linear-algebra-angles#def-angle"
   ],
@@ -5913,7 +6082,7 @@
   ],
   [
    "lads/linear-algebra-cholesky#thm-cholesky",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-cholesky#thm-pd-gram",
@@ -6148,6 +6317,14 @@
    "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
+   "lads/linear-algebra-cofactors#lem-det-first-column",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "lads/linear-algebra-cofactors#lem-det-first-column",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
    "lads/linear-algebra-cofactors#lem-wrong-row-cofactors",
    "lads/linear-algebra-cofactors#def-cofactor"
   ],
@@ -6208,6 +6385,10 @@
    "lads/linear-algebra-matrices#def-scalar-mult"
   ],
   [
+   "lads/linear-algebra-cofactors#thm-cofactor-expansion",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
    "lads/linear-algebra-cofactors#thm-det-transpose",
    "lads/linear-algebra-cofactors#lem-det-first-column"
   ],
@@ -6230,6 +6411,10 @@
   [
    "lads/linear-algebra-cofactors#thm-det-transpose",
    "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "lads/linear-algebra-cofactors#thm-det-transpose",
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-cofactors#thm-inverse-cofactors",
@@ -6469,6 +6654,10 @@
   ],
   [
    "lads/linear-algebra-complex#def-complex-eigenvalue",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-complex#def-complex-eigenvalue",
    "mds/algebra-complex#def-complex-number"
   ],
   [
@@ -6581,7 +6770,7 @@
   ],
   [
    "lads/linear-algebra-decompositions#def-eigendecomposition",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-decompositions#def-eigenvector",
@@ -6980,6 +7169,10 @@
    "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
+   "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
    "lads/linear-algebra-determinant-row-operations#thm-det-invertible",
    "lads/linear-algebra-determinant-row-operations#thm-det-row-linear"
   ],
@@ -7044,6 +7237,10 @@
    "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
+   "lads/linear-algebra-determinant-row-operations#thm-det-row-linear",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
    "lads/linear-algebra-determinant-row-operations#thm-det-row-operations",
    "lads/linear-algebra-determinant-row-operations#thm-det-equal-rows"
   ],
@@ -7088,6 +7285,10 @@
    "lads/linear-algebra-matrices#def-matrix-column"
   ],
   [
+   "lads/linear-algebra-determinant-row-operations#thm-det-triangular",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
    "lads/linear-algebra-determinants#cor-det-pd",
    "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
@@ -7109,7 +7310,7 @@
   ],
   [
    "lads/linear-algebra-determinants#thm-det-diagonal",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-determinants#thm-det-eigenvalues",
@@ -7249,7 +7450,7 @@
   ],
   [
    "lads/linear-algebra-diagonalization#thm-diagonalizable-powers",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigen-idempotent-orthogonal",
@@ -7301,7 +7502,7 @@
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigen-triangular",
@@ -7369,7 +7570,7 @@
   ],
   [
    "lads/linear-algebra-diagonalization#thm-eigenvectors-independent",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-diagonalization#thm-invertible-rank",
@@ -7634,6 +7835,10 @@
   [
    "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
    "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "lads/linear-algebra-gaussian-elimination#def-gaussian-elimination",
+   "mcs/expressions-algorithms#def-algorithm"
   ],
   [
    "lads/linear-algebra-gaussian-elimination#def-pivot",
@@ -8229,7 +8434,7 @@
   ],
   [
    "lads/linear-algebra-inner-products#cor-euclidean-distance-metric",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-induced-norm",
@@ -8269,31 +8474,31 @@
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-definiteness",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-definiteness",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-linearity",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-linearity",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-positivity",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-positivity",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-space",
@@ -8305,11 +8510,11 @@
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-symmetry",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-inner-product-symmetry",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-inner-products#def-norm",
@@ -8349,7 +8554,7 @@
   ],
   [
    "lads/linear-algebra-inner-products#def-norm-absolute-homogeneity",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-norm-absolute-homogeneity",
@@ -8369,7 +8574,7 @@
   ],
   [
    "lads/linear-algebra-inner-products#def-norm-definiteness",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-norm-positivity",
@@ -8381,7 +8586,7 @@
   ],
   [
    "lads/linear-algebra-inner-products#def-norm-positivity",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-norm-subadditivity",
@@ -8397,7 +8602,7 @@
   ],
   [
    "lads/linear-algebra-inner-products#def-norm-subadditivity",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-inner-products#def-normed-vector-space",
@@ -8460,6 +8665,18 @@
    "lads/linear-algebra-inner-products#def-inner-product-symmetry"
   ],
   [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "mcs/divisibility#def-inequality"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz-inner-product",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
    "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
    "lads/linear-algebra-inner-products#def-induced-norm"
   ],
@@ -8504,6 +8721,14 @@
    "lads/linear-algebra-vectors#def-scalar"
   ],
   [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "mcs/divisibility#def-inequality"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-induced-norm-is-norm",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
    "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
    "lads/linear-algebra-inner-products#def-infinity-norm"
   ],
@@ -8532,12 +8757,28 @@
    "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-infinity-norm-is-norm",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
    "lads/linear-algebra-inner-products#thm-l1-norm-sum",
    "lads/linear-algebra-inner-products#def-vector-p-norm"
   ],
   [
    "lads/linear-algebra-inner-products#thm-l1-norm-sum",
    "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-l1-norm-sum",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-l1-norm-sum",
+   "mds/algebra-sums#def-summation"
   ],
   [
    "lads/linear-algebra-inner-products#thm-l2-norm-euclidean",
@@ -8632,6 +8873,30 @@
    "lads/linear-algebra-vectors#def-weighted-average"
   ],
   [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "mcs/divisibility#def-inequality"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "mds/algebra-convexity#def-chord"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
    "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
    "lads/linear-algebra-inner-products#def-infinity-norm"
   ],
@@ -8646,6 +8911,14 @@
   [
    "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
    "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "lads/linear-algebra-inner-products#thm-vector-p-norm-limit",
+   "mds/algebra-sums#def-summation"
   ],
   [
    "lads/linear-algebra-kronecker#cor-kronecker-pd",
@@ -8746,6 +9019,14 @@
   [
    "lads/linear-algebra-kronecker#thm-kronecker-det",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
+   "lads/linear-algebra-kronecker#thm-kronecker-det",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-kronecker#thm-kronecker-inverse",
@@ -8868,6 +9149,10 @@
    "lads/linear-algebra-vectors#def-vector-addition"
   ],
   [
+   "lads/linear-algebra-kronecker#thm-vec-triple-product",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
    "lads/linear-algebra-least-squares#def-least-squares",
    "lads/linear-algebra-matrices#def-matrix"
   ],
@@ -8878,6 +9163,18 @@
   [
    "lads/linear-algebra-least-squares#def-least-squares",
    "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-least-squares#def-least-squares",
+   "mds/algebra-basics#def-argmin"
+  ],
+  [
+   "lads/linear-algebra-least-squares#def-least-squares",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "lads/linear-algebra-least-squares#def-least-squares",
+   "mds/algebra-sums#def-summation"
   ],
   [
    "lads/linear-algebra-least-squares#def-lu",
@@ -8937,7 +9234,7 @@
   ],
   [
    "lads/linear-algebra-least-squares#thm-moore-penrose-least-squares",
-   "mcs/proof-writing#def-iff"
+   "mcs/propositional-logic#def-iff"
   ],
   [
    "lads/linear-algebra-least-squares#thm-moore-penrose-minimum-norm",
@@ -9092,6 +9389,10 @@
    "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
+   "lads/linear-algebra-linear-maps#cor-linear-scalar",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
    "lads/linear-algebra-linear-maps#def-additive-function",
    "lads/linear-algebra-linear-maps#def-preserves-operation"
   ],
@@ -9105,11 +9406,23 @@
   ],
   [
    "lads/linear-algebra-linear-maps#def-additive-function",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-linear-maps#def-endomorphism",
    "lads/linear-algebra-linear-maps#def-homomorphism"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-endomorphism",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-endomorphism",
+   "mcs/functions#def-operation"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-endomorphism",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-linear-maps#def-homogeneous-function",
@@ -9125,15 +9438,43 @@
   ],
   [
    "lads/linear-algebra-linear-maps#def-homogeneous-function",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-linear-maps#def-homomorphism",
    "lads/linear-algebra-linear-maps#def-preserves-operation"
   ],
   [
+   "lads/linear-algebra-linear-maps#def-homomorphism",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-homomorphism",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-homomorphism",
+   "mcs/functions#def-operation"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-homomorphism",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
    "lads/linear-algebra-linear-maps#def-isomorphism",
    "lads/linear-algebra-linear-maps#def-homomorphism"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-isomorphism",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-isomorphism",
+   "mcs/functions#def-inverse-function"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-isomorphism",
+   "mcs/functions#def-operation"
   ],
   [
    "lads/linear-algebra-linear-maps#def-linear-map",
@@ -9176,6 +9517,22 @@
    "lads/linear-algebra-vectors#def-vector-addition"
   ],
   [
+   "lads/linear-algebra-linear-maps#def-preserves-operation",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-preserves-operation",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-preserves-operation",
+   "mcs/functions#def-operation"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#def-preserves-operation",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
    "lads/linear-algebra-linear-maps#thm-inverse-isomorphism",
    "lads/linear-algebra-linear-maps#def-homomorphism"
   ],
@@ -9184,12 +9541,28 @@
    "lads/linear-algebra-linear-maps#def-isomorphism"
   ],
   [
+   "lads/linear-algebra-linear-maps#thm-inverse-isomorphism",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-inverse-isomorphism",
+   "mcs/functions#def-inverse-function"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-inverse-isomorphism",
+   "mcs/functions#def-operation"
+  ],
+  [
+   "lads/linear-algebra-linear-maps#thm-inverse-isomorphism",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
    "lads/linear-algebra-linear-maps#thm-linear-map-lincom",
    "lads/linear-algebra-linear-maps#def-linear-map"
   ],
   [
    "lads/linear-algebra-linear-maps#thm-linear-map-lincom",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-linear-maps#thm-linear-map-matrix",
@@ -9333,7 +9706,7 @@
   ],
   [
    "lads/linear-algebra-mahalanobis#cor-mahalanobis-metric",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-mahalanobis#cor-pd-transpose-product",
@@ -9421,7 +9794,7 @@
   ],
   [
    "lads/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-mahalanobis#def-matrix-induced-norm",
@@ -9506,6 +9879,10 @@
   [
    "lads/linear-algebra-matrices#def-diagonal-entry",
    "lads/linear-algebra-matrices#def-main-diagonal"
+  ],
+  [
+   "lads/linear-algebra-matrices#def-main-diagonal",
+   "mcs/functions#def-sequence"
   ],
   [
    "lads/linear-algebra-matrices#def-matrix",
@@ -9640,6 +10017,10 @@
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
+   "lads/linear-algebra-operator-norms#cor-condition-number-norms",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
    "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
    "lads/linear-algebra-matrices#def-matrix"
   ],
@@ -9654,6 +10035,14 @@
   [
    "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
    "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-bound",
+   "mds/algebra-sums#def-ratio"
   ],
   [
    "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
@@ -9680,6 +10069,14 @@
    "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#cor-operator-norm-inverse",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
    "lads/linear-algebra-operator-norms#def-operator-norm",
    "lads/linear-algebra-matrices#def-matrix"
   ],
@@ -9690,6 +10087,14 @@
   [
    "lads/linear-algebra-operator-norms#def-operator-norm",
    "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#def-operator-norm",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#def-operator-norm",
+   "mds/algebra-sums#def-ratio"
   ],
   [
    "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
@@ -9732,6 +10137,14 @@
    "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-operator-norm-svd",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
    "lads/linear-algebra-operator-norms#thm-relative-change-solution",
    "lads/linear-algebra-definite-matrices#def-matrix-condition-number"
   ],
@@ -9758,6 +10171,10 @@
   [
    "lads/linear-algebra-operator-norms#thm-relative-change-solution",
    "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-relative-change-solution",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-operator-norms#thm-smallest-stretch",
@@ -9790,6 +10207,14 @@
   [
    "lads/linear-algebra-operator-norms#thm-smallest-stretch",
    "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "lads/linear-algebra-operator-norms#thm-smallest-stretch",
+   "mds/algebra-sums#def-ratio"
   ],
   [
    "lads/linear-algebra-orthogonal-complements#def-orthogonal-complement",
@@ -9989,15 +10414,15 @@
   ],
   [
    "lads/linear-algebra-orthogonality#def-distance-metric",
+   "mcs/cartesian-products#def-cartesian-product"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
    "mcs/functions#def-function"
   ],
   [
    "lads/linear-algebra-orthogonality#def-distance-metric",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "lads/linear-algebra-orthogonality#def-distance-metric",
-   "mcs/sets#def-cartesian-product"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-orthogonality#def-distance-metric",
@@ -10030,6 +10455,50 @@
   [
    "lads/linear-algebra-orthogonality#def-euclidean-norm",
    "mds/algebra-sums#def-summation"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-triangle",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-triangle",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-triangle",
+   "mcs/sets#def-set"
   ],
   [
    "lads/linear-algebra-orthogonality#def-orthogonal-vectors",
@@ -10081,7 +10550,7 @@
   ],
   [
    "lads/linear-algebra-orthonormal-bases#cor-orthonormal-basis-exists",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#cor-self-outer-product-rank",
@@ -10109,7 +10578,7 @@
   ],
   [
    "lads/linear-algebra-orthonormal-bases#def-cauchy-sequence",
-   "mcs/number-systems#def-natural-numbers"
+   "mcs/sets#def-natural-numbers"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#def-complete-inner-product-space",
@@ -10121,7 +10590,7 @@
   ],
   [
    "lads/linear-algebra-orthonormal-bases#def-complete-inner-product-space",
-   "mcs/number-systems#def-natural-numbers"
+   "mcs/sets#def-natural-numbers"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#def-hilbert-space",
@@ -10229,7 +10698,7 @@
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-gram-schmidt",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-orthonormal-bases#thm-kronecker-outer-product",
@@ -10773,7 +11242,7 @@
   ],
   [
    "lads/linear-algebra-quadratic-forms#thm-symmetric-bilinear-form-swap",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-rank-nullity#cor-rank-bound",
@@ -11129,11 +11598,11 @@
   ],
   [
    "lads/linear-algebra-subspaces#def-vector-space",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-subspaces#def-vector-space",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-subspaces#def-vector-space",
@@ -11145,11 +11614,11 @@
   ],
   [
    "lads/linear-algebra-subspaces#thm-many-vectors-dependent",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/direct-proof#def-theorem"
   ],
   [
    "lads/linear-algebra-subspaces#thm-many-vectors-dependent",
-   "mcs/proof-writing#def-theorem"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "lads/linear-algebra-subspaces#thm-matvec-columns",
@@ -11216,16 +11685,28 @@
    "lads/linear-algebra-transposes#thm-transpose-product"
   ],
   [
+   "lads/linear-algebra-vectors#def-array",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "lads/linear-algebra-vectors#def-array",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
    "lads/linear-algebra-vectors#def-array-index",
    "lads/linear-algebra-vectors#def-array"
   ],
   [
+   "lads/linear-algebra-vectors#def-array-index",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
    "lads/linear-algebra-vectors#def-column-vector",
    "lads/linear-algebra-vectors#def-array"
   ],
   [
    "lads/linear-algebra-vectors#def-column-vector",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-vectors#def-harmonic-mean",
@@ -11233,7 +11714,7 @@
   ],
   [
    "lads/linear-algebra-vectors#def-harmonic-mean",
-   "mcs/number-systems#def-reciprocal"
+   "mcs/sets#def-reciprocal"
   ],
   [
    "lads/linear-algebra-vectors#def-lincom-coefficient",
@@ -11253,11 +11734,11 @@
   ],
   [
    "lads/linear-algebra-vectors#def-real-coordinate-space",
-   "mcs/number-systems#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "lads/linear-algebra-vectors#def-real-coordinate-space",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-vectors#def-real-vector-valued",
@@ -11269,7 +11750,7 @@
   ],
   [
    "lads/linear-algebra-vectors#def-scalar",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-vectors#def-sparse-vector",
@@ -11313,7 +11794,7 @@
   ],
   [
    "lads/linear-algebra-vectors#def-weighted-average",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-vectors#def-weighted-sum",
@@ -11325,7 +11806,7 @@
   ],
   [
    "lads/linear-algebra-vectors#def-weighted-sum",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "lads/linear-algebra-vectors#thm-standard-basis-expansion",

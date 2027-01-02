@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:16:16 (PST)
+Last modified: 2027-01-01 20:49:30 (PST)
 
 # 1 Generalized inverses and linear systems
 
