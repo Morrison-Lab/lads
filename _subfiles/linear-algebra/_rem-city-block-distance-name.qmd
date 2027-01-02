@@ -1,0 +1,11 @@
+:::{#rem-city-block-distance-name}
+#### The name "city-block distance"
+
+Manhattan's streets form a rectangular grid,
+and a taxi can follow only the streets
+[@wikipedia_taxicab_geometry].
+So the taxi adds the blocks that it drives in one direction <!-- check-term-links: allow: a block here is a city block, not a block of a matrix -->
+to those that it drives in the other direction,
+as the [city-block distance](#def-city-block-distance) adds the [absolute differences](@mds:def-unsigned-difference) of the [coordinates](linear-algebra-bases.qmd#def-coordinates).
+
+:::

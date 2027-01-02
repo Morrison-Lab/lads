@@ -1,0 +1,7 @@
+:::{#rem-minkowski-distance-name}
+#### The name "Minkowski distance"
+
+The [Minkowski distance](#def-minkowski-distance) is named after the mathematician [Hermann Minkowski](https://en.wikipedia.org/wiki/Hermann_Minkowski)
+[@wikipedia_minkowski_distance].
+
+:::

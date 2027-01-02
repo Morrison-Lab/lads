@@ -1,0 +1,77 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+
+:::{#exm-minkowski-distance}
+#### Minkowski distances of several orders between two penguins
+
+```{r}
+#| label: minkowski-distance-data
+#| include: false
+orders <- seq(1, 8, by = 0.1)
+distances_by_order <- tibble::tibble(order = orders) |>
+  dplyr::rowwise() |>
+  dplyr::mutate(distance = sum(gaps^order)^(1 / order)) |>
+  dplyr::ungroup() |>
+  labelled::set_variable_labels(
+    order = "order k",
+    distance = "distance (millimeters)"
+  )
+largest_gap <- max(gaps)
+order_one <- sum(gaps)
+order_two <- sum(gaps^2)^(1 / 2)
+order_four <- sum(gaps^4)^(1 / 4)
+order_two_text <- round(order_two, 2)
+order_four_text <- round(order_four, 2)
+stopifnot(
+  diff(distances_by_order$distance) < 0,
+  distances_by_order$distance > largest_gap
+)
+```
+
+The three measurements of the two penguins in @exm-city-block-distance differ by $`r gaps[1]`$, $`r gaps[2]`$, and $`r gaps[3]`$ millimeters.
+Three [Minkowski distances](#def-minkowski-distance) between the penguins are:
+
+- **Order 1:** $`r gaps[1]` + `r gaps[2]` + `r gaps[3]` = `r order_one`$,
+  the [city-block distance](#def-city-block-distance).
+- **Order 2:** $\sqrt{`r gaps[1]`^2 + `r gaps[2]`^2 + `r gaps[3]`^2} \approx `r order_two_text`$,
+  the [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance).
+- **Order 4:** $\paren{`r gaps[1]`^4 + `r gaps[2]`^4 + `r gaps[3]`^4}^{1/4} \approx `r order_four_text`$.
+
+@fig-minkowski-distance draws the [distance](#def-minkowski-distance) for every order from $1$ to $8$.
+In the figure, the distance falls as the order grows.
+It approaches the largest of the three [absolute differences](@mds:def-unsigned-difference), $`r largest_gap`$,
+as @thm-vector-p-norm-limit says.
+
+```{r}
+#| label: fig-minkowski-distance
+#| code-fold: true
+#| code-summary: "Code: plot the distance against its order"
+#| fig-height: 3.6
+#| fig-cap: !expr |-
+#|   paste0(
+#|     "The Minkowski distance between the two penguins for each order $k$ ",
+#|     "(solid) and the largest difference, ", largest_gap,
+#|     " millimeters (dashed)."
+#|   )
+#| fig-alt: !expr |-
+#|   paste0(
+#|     "A curve that falls as the order grows from 1 to 8. It is ",
+#|     order_one, " at order 1, about ", order_two_text,
+#|     " at order 2, and about ",
+#|     order_four_text, " at order 4. ",
+#|     "A dashed horizontal line is at ", largest_gap, "."
+#|   )
+distances_by_order |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = order,
+    y = distance
+  ) +
+  ggplot2::geom_hline(
+    yintercept = largest_gap,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::expand_limits(y = 0)
+```
+
+:::
