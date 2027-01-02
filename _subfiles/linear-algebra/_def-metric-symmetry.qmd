@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file -->
+
+:::{#def-metric-symmetry}
+#### Symmetry of a function of two arguments
+<!-- def-equiv-ok: the display is the defining condition of the property, not an equality derived from a definition -->
+<!-- no-graph: a function on an arbitrary set has no single graph -->
+<!-- local-definition-ok: this function takes two elements of any set, while the symmetry of an inner product is stated for two vectors of a vector space, on a later page -->
+
+Let $S$ be a [set](@mcs:def-set).
+A [function](@mcs:def-function) $d : S \times S \to \reals$
+has **symmetry**
+if swapping its two [arguments](@mcs:def-argument) never changes its value
+[@wikipedia_metric_space].
+That is, [for all](@mcs:def-universal-quantifier) $x$ and $y$ in $S$,
+
+$$
+d(x, y) = d(y, x).
+$$ {#eq-metric-symmetric}
+
+:::

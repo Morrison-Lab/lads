@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file -->
+
+:::{#def-identity-of-indiscernibles}
+#### Identity of indiscernibles
+<!-- wiktionary-link: wrong-sense: identity of indiscernibles -->
+<!-- def-equiv-ok: the display is the defining condition of the property, not an equivalence derived from a definition -->
+<!-- no-graph: a function on an arbitrary set has no single graph -->
+
+Let $S$ be a [set](@mcs:def-set).
+A [function](@mcs:def-function) $d : S \times S \to \reals$
+has the **identity of indiscernibles**
+if its value is zero when its two [arguments](@mcs:def-argument) are the same element of $S$,
+and only then
+[@wikipedia_metric_space].
+That is, [for all](@mcs:def-universal-quantifier) $x$ and $y$ in $S$,
+
+$$
+d(x, y) = 0 \iff x = y.
+$$ {#eq-metric-zero}
+
+:::
