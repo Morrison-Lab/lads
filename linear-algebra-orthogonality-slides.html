@@ -351,7 +351,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 20:26:51 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 21:56:37 (PST)</p>
 </section><section id="orthogonal-vectors" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Orthogonal vectors</h2>
 
@@ -571,25 +571,158 @@
 </li>
 </ol>
 </div>
-</section><section class="slide level2"><div id="def-distance-metric" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Metric (distance function))</strong></span> &nbsp;</p>
-<!-- def-equiv-ok: the three displays are the three defining conditions of a metric, not equalities derived from a definition -->
-<!-- no-graph: a metric on an arbitrary set has no single graph; @fig-squared-difference-not-metric draws one function on three points -->
-<p>Let <span class="math inline">\(S\)</span> be a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a>. A <strong>metric</strong> (or <strong>distance function</strong>) on <span class="math inline">\(S\)</span> <span class="citation" data-cites="wikipedia_metric_space"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(d : S \times S \to \mathbb{R}\)</span> from the <a href="https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product">Cartesian product</a> of <span class="math inline">\(S\)</span> with itself to the <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a> that meets three conditions <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> in <span class="math inline">\(S\)</span>. The distance from a point to a different point is never zero, <!-- check-term-links: allow: the value of d at two elements of S, the sense this div defines, not graph distance or a point of real coordinate space --> and the distance from a point to itself is zero: <!-- check-term-links: allow: a value of d, the sense this div defines --></p>
+</section><section class="slide level2"><p>A rule that measures how far apart two objects are should meet three conditions. The next three definitions state them, one at a time.</p>
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file -->
+<div id="def-identity-of-indiscernibles" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Identity of indiscernibles)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: identity of indiscernibles -->
+<!-- def-equiv-ok: the display is the defining condition of the property, not an equivalence derived from a definition -->
+<!-- no-graph: a function on an arbitrary set has no single graph -->
+<p>Let <span class="math inline">\(S\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>. A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(d : S \times S \to \mathbb{R}\)</span> has the <strong>identity of indiscernibles</strong> if its value is zero when its two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> are the same element of <span class="math inline">\(S\)</span>, and only then <span class="citation" data-cites="wikipedia_metric_space"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. That is, <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> in <span class="math inline">\(S\)</span>,</p>
 <p><span id="eq-metric-zero"><span class="math display">\[
 d(x, y) = 0 \iff x = y.
 \tag{3}\]</span></span></p>
-<p>The distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> is the distance from <span class="math inline">\(y\)</span> to <span class="math inline">\(x\)</span>:</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file --><div id="exm-not-identity-of-indiscernibles" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Ignoring one coordinate loses the identity of indiscernibles)</strong></span> &nbsp;</p>
+<!-- no-figure: the counterexample is one subtraction, with nothing to plot -->
+<p>Define <span class="math inline">\(d : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}\)</span> as the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute</a> difference of the first entries:</p>
+<p><span id="eq-first-entry-difference"><span class="math display">\[
+d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left|x_1 - y_1\right|\mathclose{}.
+\tag{4}\]</span></span></p>
+<p>The <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\((3, 1)\)</span> and <span class="math inline">\((3, 5)\)</span> are different, but</p>
+<p><span id="eq-first-entry-difference-zero"><span class="math display">\[
+\begin{aligned}
+d((3, 1), (3, 5))
+&amp;= \mathopen{}\left|3 - 3\right|\mathclose{}
+&amp;&amp; \text{(}\href{#eq-first-entry-difference}{\text{Equation~4}}\text{)}
+\\
+&amp;= 0.
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>So <span class="math inline">\(d\)</span> does not have the <a href="#/def-identity-of-indiscernibles">identity of indiscernibles</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file --><div id="def-metric-symmetry" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Symmetry of a function of two arguments)</strong></span> &nbsp;</p>
+<!-- def-equiv-ok: the display is the defining condition of the property, not an equality derived from a definition -->
+<!-- no-graph: a function on an arbitrary set has no single graph -->
+<!-- local-definition-ok: this function takes two elements of any set, while the symmetry of an inner product is stated for two vectors of a vector space, on a later page -->
+<p>Let <span class="math inline">\(S\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>. A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(d : S \times S \to \mathbb{R}\)</span> has <strong>symmetry</strong> if swapping its two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> never changes its value <span class="citation" data-cites="wikipedia_metric_space"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. That is, <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> in <span class="math inline">\(S\)</span>,</p>
 <p><span id="eq-metric-symmetric"><span class="math display">\[
 d(x, y) = d(y, x).
-\tag{4}\]</span></span></p>
-<p>The distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(z\)</span> is at most the distance from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> plus the distance from <span class="math inline">\(y\)</span> to <span class="math inline">\(z\)</span>:</p>
+\tag{6}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file --><div id="exm-not-metric-symmetry" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Driving around a one-way loop is not symmetric)</strong></span> A one-way road runs around the four sides of a square, each 1 km long. <a href="#/fig-one-way-loop" class="quarto-xref">Figure&nbsp;1</a> shows the road and its four corners, <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span>, and <span class="math inline">\(D\)</span>. Let <span class="math inline">\(d(x, y)\)</span> be the number of kilometers that a car must drive to get from corner <span class="math inline">\(x\)</span> to corner <span class="math inline">\(y\)</span>. Driving from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span> takes one side of the square, but driving from <span class="math inline">\(B\)</span> back to <span class="math inline">\(A\)</span> takes the other three sides:</p>
+<p><span id="eq-one-way-loop"><span class="math display">\[
+\begin{aligned}
+d(A, B) &amp;= 1
+\\
+d(B, A) &amp;= 3
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p>So <span class="math inline">\(d\)</span> does not have <a href="#/def-metric-symmetry">symmetry</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>loop_corners <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="sc">~</span>corner, <span class="sc">~</span>east, <span class="sc">~</span>north, <span class="sc">~</span>label_east, <span class="sc">~</span>label_north,</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="st">"A"</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.12</span>, <span class="sc">-</span><span class="fl">0.12</span>,</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="st">"B"</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">1.12</span>, <span class="sc">-</span><span class="fl">0.12</span>,</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="st">"C"</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">1.12</span>, <span class="fl">1.12</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="st">"D"</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="fl">0.12</span>, <span class="fl">1.12</span></span>
+<span id="cb1-7"><a aria-label="7"></a>)</span>
+<span id="cb1-8"><a aria-label="8"></a>loop_sides <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-9"><a aria-label="9"></a>  <span class="sc">~</span>start_east, <span class="sc">~</span>start_north, <span class="sc">~</span>end_east, <span class="sc">~</span>end_north,</span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>,</span>
+<span id="cb1-12"><a aria-label="12"></a>  <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
+<span id="cb1-13"><a aria-label="13"></a>  <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span></span>
+<span id="cb1-14"><a aria-label="14"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb1-16"><a aria-label="16"></a>    <span class="at">mid_east =</span> (start_east <span class="sc">+</span> end_east) <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb1-17"><a aria-label="17"></a>    <span class="at">mid_north =</span> (start_north <span class="sc">+</span> end_north) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb1-18"><a aria-label="18"></a>  )</span>
+<span id="cb1-19"><a aria-label="19"></a>arrow_length <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.15</span>, <span class="st">"inches"</span>)</span>
+<span id="cb1-20"><a aria-label="20"></a>side_arrow <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> arrow_length)</span>
+<span id="cb1-21"><a aria-label="21"></a></span>
+<span id="cb1-22"><a aria-label="22"></a>loop_corners <span class="sc">|&gt;</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> east, <span class="at">y =</span> north) <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-26"><a aria-label="26"></a>    <span class="at">data =</span> loop_sides,</span>
+<span id="cb1-27"><a aria-label="27"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-28"><a aria-label="28"></a>      <span class="at">x =</span> start_east,</span>
+<span id="cb1-29"><a aria-label="29"></a>      <span class="at">y =</span> start_north,</span>
+<span id="cb1-30"><a aria-label="30"></a>      <span class="at">xend =</span> end_east,</span>
+<span id="cb1-31"><a aria-label="31"></a>      <span class="at">yend =</span> end_north</span>
+<span id="cb1-32"><a aria-label="32"></a>    ),</span>
+<span id="cb1-33"><a aria-label="33"></a>    <span class="at">arrow =</span> side_arrow</span>
+<span id="cb1-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb1-37"><a aria-label="37"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> label_east, <span class="at">y =</span> label_north, <span class="at">label =</span> corner)</span>
+<span id="cb1-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
+<span id="cb1-40"><a aria-label="40"></a>    <span class="at">data =</span> loop_sides,</span>
+<span id="cb1-41"><a aria-label="41"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mid_east, <span class="at">y =</span> mid_north),</span>
+<span id="cb1-42"><a aria-label="42"></a>    <span class="at">label =</span> <span class="st">"1 km"</span>,</span>
+<span id="cb1-43"><a aria-label="43"></a>    <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb1-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>(<span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span></span>
+<span id="cb1-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_void</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-one-way-loop" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-one-way-loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A one-way road around a square whose sides are each 1 km long. The arrows show the direction in which cars may drive.
+</figcaption><div aria-describedby="fig-one-way-loop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-algebra-orthogonality_files/figure-revealjs/one-way-loop-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A one-way road around a square whose sides are each 1 km long. The arrows show the direction in which cars may drive."><img data-src="linear-algebra-orthogonality_files/figure-revealjs/one-way-loop-plot-1.png" alt="A square with corners labeled A at the bottom left, B at the bottom right, C at the top right, and D at the top left. Arrows along the four sides point from A to B, B to C, C to D, and D to A, and each side is labeled 1 km." width="288"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file --><div id="def-metric-triangle" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Triangle inequality for a function of two arguments)</strong></span> &nbsp;</p>
+<!-- no-graph: a function on an arbitrary set has no single graph -->
+<!-- local-definition-ok: this function takes two elements of any set, which need not have a sum, while subadditivity is about the sum of two vectors -->
+<p>Let <span class="math inline">\(S\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>. A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(d : S \times S \to \mathbb{R}\)</span> satisfies the <strong>triangle inequality</strong> if its value from <span class="math inline">\(x\)</span> to <span class="math inline">\(z\)</span> is at most its value from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span> plus its value from <span class="math inline">\(y\)</span> to <span class="math inline">\(z\)</span> <span class="citation" data-cites="wikipedia_metric_space wikipedia_triangle_inequality"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. That is, <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span> in <span class="math inline">\(S\)</span>,</p>
 <p><span id="eq-metric-triangle"><span class="math display">\[
 d(x, z) \le d(x, y) + d(y, z).
-\tag{5}\]</span></span></p>
+\tag{8}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: each letter is introduced in this file --><div id="exm-metric-triangle" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A longer way around the one-way loop)</strong></span> &nbsp;</p>
+<!-- no-figure: the example adds the lengths of two trips, with nothing new to plot -->
+<p>Let <span class="math inline">\(d(x, y)\)</span> be the driving distance from corner <span class="math inline">\(x\)</span> to corner <span class="math inline">\(y\)</span> of the one-way road in <a href="#/exm-not-metric-symmetry" class="quarto-xref">Example&nbsp;6</a>. Driving from <span class="math inline">\(A\)</span> to <span class="math inline">\(C\)</span> passes <span class="math inline">\(B\)</span> and takes 2 km. Going to <span class="math inline">\(D\)</span> first takes 3 km, and driving on from <span class="math inline">\(D\)</span> to <span class="math inline">\(C\)</span> takes another 3 km:</p>
+<p><span id="eq-one-way-loop-detour"><span class="math display">\[
+\begin{aligned}
+d(A, C) &amp;= 2
+\\
+d(A, D) + d(D, C) &amp;= 3 + 3
+\\
+&amp;= 6
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>Since <span class="math inline">\(2 \le 6\)</span>, <a href="#/eq-metric-triangle" class="quarto-xref">Equation&nbsp;8</a> holds for these three corners. It holds for every three corners, because <span class="math inline">\(d\)</span> is the shortest legal driving distance, and driving through a third corner is one of the legal drives. So <span class="math inline">\(d\)</span> satisfies the <a href="#/def-metric-triangle">triangle inequality</a>, even though it does not have <a href="#/def-metric-symmetry">symmetry</a>.</p>
+</div>
+</section><section class="slide level2"><div id="def-distance-metric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Metric (distance function))</strong></span> &nbsp;</p>
+<!-- def-prose-ok: each of the three conditions has its own displayed definition -->
+<!-- no-graph: a metric on an arbitrary set has no single graph; @fig-squared-difference-not-metric draws one function on three points -->
+<p>Let <span class="math inline">\(S\)</span> be a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a>. A <strong>metric</strong> (or <strong>distance function</strong>) on <span class="math inline">\(S\)</span> <span class="citation" data-cites="wikipedia_metric_space"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(d : S \times S \to \mathbb{R}\)</span> from the <a href="https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product">Cartesian product</a> of <span class="math inline">\(S\)</span> with itself to the <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a> that meets three conditions:</p>
+<ul>
+<li>the <a href="#/def-identity-of-indiscernibles">identity of indiscernibles</a>;</li>
+<li>
+<a href="#/def-metric-symmetry">symmetry</a>;</li>
+<li>the <a href="#/def-metric-triangle">triangle inequality</a>.</li>
+</ul>
 </div>
 </section><section class="slide level2"><div id="exm-distance-metric" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Absolute difference is a metric, and squared difference is not)</strong></span> The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of a difference, <span class="math inline">\(d(x, y) = \mathopen{}\left|x - y\right|\mathclose{}\)</span>, is a <a href="#/def-distance-metric">metric</a> on <span class="math inline">\(\mathbb{R}\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 8 (Absolute difference is a metric, and squared difference is not)</strong></span> The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of a difference, <span class="math inline">\(d(x, y) = \mathopen{}\left|x - y\right|\mathclose{}\)</span>, is a <a href="#/def-distance-metric">metric</a> on <span class="math inline">\(\mathbb{R}\)</span>:</p>
 <ul>
 <li>
 <span class="math inline">\(\mathopen{}\left|x - y\right|\mathclose{} = 0\)</span> exactly when <span class="math inline">\(x - y = 0\)</span>, that is, when <span class="math inline">\(x = y\)</span>;</li>
@@ -614,61 +747,61 @@ e(0, 1) + e(1, 2) &amp;= (0 - 1)^2 + (1 - 2)^2
 &amp;= 2.
 &amp;&amp; \text{(square and add)}
 \end{aligned}
-\tag{6}\]</span></span></p>
-<p>Since <span class="math inline">\(4 &gt; 2\)</span>, <a href="#/eq-metric-triangle" class="quarto-xref">Equation&nbsp;5</a> fails for <span class="math inline">\(e\)</span>, so <span class="math inline">\(e\)</span> is not a metric. <a href="#/fig-squared-difference-not-metric" class="quarto-xref">Figure&nbsp;1</a> draws the three points with both <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions’</a> values.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">y =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-2"><a aria-label="2"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">x =</span> <span class="st">"point on the real line"</span>)</span>
-<span id="cb1-3"><a aria-label="3"></a>pairs <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb1-4"><a aria-label="4"></a>  <span class="sc">~</span>from, <span class="sc">~</span>to, <span class="sc">~</span>side,</span>
-<span id="cb1-5"><a aria-label="5"></a>  <span class="dv">0</span>, <span class="dv">1</span>, <span class="st">"above"</span>,</span>
-<span id="cb1-6"><a aria-label="6"></a>  <span class="dv">1</span>, <span class="dv">2</span>, <span class="st">"above"</span>,</span>
-<span id="cb1-7"><a aria-label="7"></a>  <span class="dv">0</span>, <span class="dv">2</span>, <span class="st">"below"</span></span>
-<span id="cb1-8"><a aria-label="8"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb1-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb1-10"><a aria-label="10"></a>    <span class="at">absolute =</span> <span class="fu">abs</span>(to <span class="sc">-</span> from),</span>
-<span id="cb1-11"><a aria-label="11"></a>    <span class="at">squared =</span> (to <span class="sc">-</span> from)<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb1-12"><a aria-label="12"></a>    <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"|x - y| = "</span>, absolute, <span class="st">", (x - y)^2 = "</span>, squared),</span>
-<span id="cb1-13"><a aria-label="13"></a>    <span class="at">label_x =</span> (from <span class="sc">+</span> to) <span class="sc">/</span> <span class="dv">2</span>,</span>
-<span id="cb1-14"><a aria-label="14"></a>    <span class="at">label_y =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(side <span class="sc">==</span> <span class="st">"above"</span>, <span class="fl">0.75</span>, <span class="sc">-</span><span class="fl">1.12</span>)</span>
-<span id="cb1-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb1-16"><a aria-label="16"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">from =</span> <span class="st">"point on the real line"</span>)</span>
-<span id="cb1-17"><a aria-label="17"></a>above <span class="ot">&lt;-</span> pairs <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(side <span class="sc">==</span> <span class="st">"above"</span>)</span>
-<span id="cb1-18"><a aria-label="18"></a>below <span class="ot">&lt;-</span> pairs <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(side <span class="sc">==</span> <span class="st">"below"</span>)</span>
-<span id="cb1-19"><a aria-label="19"></a>vertical_room <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.2</span>, <span class="fl">0.85</span>)</span>
-<span id="cb1-20"><a aria-label="20"></a></span>
-<span id="cb1-21"><a aria-label="21"></a>points <span class="sc">|&gt;</span></span>
-<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
-<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
-<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_curve</span>(</span>
-<span id="cb1-27"><a aria-label="27"></a>    <span class="at">data =</span> above,</span>
-<span id="cb1-28"><a aria-label="28"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> from, <span class="at">xend =</span> to, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="dv">0</span>),</span>
-<span id="cb1-29"><a aria-label="29"></a>    <span class="at">curvature =</span> <span class="sc">-</span><span class="fl">0.5</span></span>
-<span id="cb1-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_curve</span>(</span>
-<span id="cb1-32"><a aria-label="32"></a>    <span class="at">data =</span> below,</span>
-<span id="cb1-33"><a aria-label="33"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> from, <span class="at">xend =</span> to, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="dv">0</span>),</span>
-<span id="cb1-34"><a aria-label="34"></a>    <span class="at">curvature =</span> <span class="fl">0.4</span></span>
-<span id="cb1-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
-<span id="cb1-37"><a aria-label="37"></a>    <span class="at">data =</span> pairs,</span>
-<span id="cb1-38"><a aria-label="38"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> label_x, <span class="at">y =</span> label_y, <span class="at">label =</span> label),</span>
-<span id="cb1-39"><a aria-label="39"></a>    <span class="at">size =</span> <span class="fl">3.2</span></span>
-<span id="cb1-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-41"><a aria-label="41"></a>  <span class="co"># Ticks only at the three points; the vertical position carries no value.</span></span>
-<span id="cb1-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>) <span class="sc">+</span> <span class="co"># check-unexplained-choices: allow</span></span>
-<span id="cb1-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="cn">NULL</span>, <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb1-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> vertical_room, <span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span></span>
-<span id="cb1-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+\tag{10}\]</span></span></p>
+<p>Since <span class="math inline">\(4 &gt; 2\)</span>, <a href="#/eq-metric-triangle" class="quarto-xref">Equation&nbsp;8</a> fails for <span class="math inline">\(e\)</span>, so <span class="math inline">\(e\)</span> is not a metric. <a href="#/fig-squared-difference-not-metric" class="quarto-xref">Figure&nbsp;2</a> draws the three points with both <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions’</a> values.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">y =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">x =</span> <span class="st">"point on the real line"</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>pairs <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="sc">~</span>from, <span class="sc">~</span>to, <span class="sc">~</span>side,</span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="dv">0</span>, <span class="dv">1</span>, <span class="st">"above"</span>,</span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="dv">1</span>, <span class="dv">2</span>, <span class="st">"above"</span>,</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="dv">0</span>, <span class="dv">2</span>, <span class="st">"below"</span></span>
+<span id="cb2-8"><a aria-label="8"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-10"><a aria-label="10"></a>    <span class="at">absolute =</span> <span class="fu">abs</span>(to <span class="sc">-</span> from),</span>
+<span id="cb2-11"><a aria-label="11"></a>    <span class="at">squared =</span> (to <span class="sc">-</span> from)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb2-12"><a aria-label="12"></a>    <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"|x - y| = "</span>, absolute, <span class="st">", (x - y)^2 = "</span>, squared),</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="at">label_x =</span> (from <span class="sc">+</span> to) <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb2-14"><a aria-label="14"></a>    <span class="at">label_y =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(side <span class="sc">==</span> <span class="st">"above"</span>, <span class="fl">0.75</span>, <span class="sc">-</span><span class="fl">1.12</span>)</span>
+<span id="cb2-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-16"><a aria-label="16"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">from =</span> <span class="st">"point on the real line"</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a>above <span class="ot">&lt;-</span> pairs <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(side <span class="sc">==</span> <span class="st">"above"</span>)</span>
+<span id="cb2-18"><a aria-label="18"></a>below <span class="ot">&lt;-</span> pairs <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(side <span class="sc">==</span> <span class="st">"below"</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>vertical_room <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.2</span>, <span class="fl">0.85</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a></span>
+<span id="cb2-21"><a aria-label="21"></a>points <span class="sc">|&gt;</span></span>
+<span id="cb2-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
+<span id="cb2-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb2-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb2-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_curve</span>(</span>
+<span id="cb2-27"><a aria-label="27"></a>    <span class="at">data =</span> above,</span>
+<span id="cb2-28"><a aria-label="28"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> from, <span class="at">xend =</span> to, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="dv">0</span>),</span>
+<span id="cb2-29"><a aria-label="29"></a>    <span class="at">curvature =</span> <span class="sc">-</span><span class="fl">0.5</span></span>
+<span id="cb2-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_curve</span>(</span>
+<span id="cb2-32"><a aria-label="32"></a>    <span class="at">data =</span> below,</span>
+<span id="cb2-33"><a aria-label="33"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> from, <span class="at">xend =</span> to, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="dv">0</span>),</span>
+<span id="cb2-34"><a aria-label="34"></a>    <span class="at">curvature =</span> <span class="fl">0.4</span></span>
+<span id="cb2-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_label</span>(</span>
+<span id="cb2-37"><a aria-label="37"></a>    <span class="at">data =</span> pairs,</span>
+<span id="cb2-38"><a aria-label="38"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> label_x, <span class="at">y =</span> label_y, <span class="at">label =</span> label),</span>
+<span id="cb2-39"><a aria-label="39"></a>    <span class="at">size =</span> <span class="fl">3.2</span></span>
+<span id="cb2-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-41"><a aria-label="41"></a>  <span class="co"># Ticks only at the three points; the vertical position carries no value.</span></span>
+<span id="cb2-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>) <span class="sc">+</span> <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb2-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="cn">NULL</span>, <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb2-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> vertical_room, <span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span></span>
+<span id="cb2-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-squared-difference-not-metric" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-squared-difference-not-metric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The absolute difference and the squared difference between each pair of the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>. The squared difference from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> is more than the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the squared differences from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span> and from <span class="math inline">\(1\)</span> to <span class="math inline">\(2\)</span>, so the squared difference is not a <a href="#/def-distance-metric">metric</a>.
+Figure&nbsp;2: The absolute difference and the squared difference between each pair of the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>. The squared difference from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> is more than the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the squared differences from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span> and from <span class="math inline">\(1\)</span> to <span class="math inline">\(2\)</span>, so the squared difference is not a <a href="#/def-distance-metric">metric</a>.
 </figcaption><div aria-describedby="fig-squared-difference-not-metric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-algebra-orthogonality_files/figure-revealjs/squared-difference-not-metric-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The absolute difference and the squared difference between each pair of the points 0, 1 and 2. The squared difference from 0 to 2 is more than the sum of the squared differences from 0 to 1 and from 1 to 2, so the squared difference is not a metric."><img data-src="linear-algebra-orthogonality_files/figure-revealjs/squared-difference-not-metric-plot-1.png" alt="Three points at 0, 1 and 2 on a horizontal number line. Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line joins 0 to 2. Each arc is labeled with the absolute difference and the squared difference of its two ends. The arcs above carry 1 and 1 for both functions. The arc below carries 2 for the absolute difference and 4 for the squared difference, which is more than the sum 1 + 1 of the arcs above." width="576"></a></p>
+<figure><p><a href="linear-algebra-orthogonality_files/figure-revealjs/squared-difference-not-metric-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The absolute difference and the squared difference between each pair of the points 0, 1 and 2. The squared difference from 0 to 2 is more than the sum of the squared differences from 0 to 1 and from 1 to 2, so the squared difference is not a metric."><img data-src="linear-algebra-orthogonality_files/figure-revealjs/squared-difference-not-metric-plot-1.png" alt="Three points at 0, 1 and 2 on a horizontal number line. Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line joins 0 to 2. Each arc is labeled with the absolute difference and the squared difference of its two ends. The arcs above carry 1 and 1 for both functions. The arc below carries 2 for the absolute difference and 4 for the squared difference, which is more than the sum 1 + 1 of the arcs above." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -684,8 +817,8 @@ from the origin to the point identified by x".
 The distance between two arbitrary points, as the norm of their difference,
 is the standard extension of that statement and is not stated on that page.
 --><div id="def-euclidean-distance" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Euclidean distance)</strong></span> The <strong>Euclidean distance</strong> <span class="citation" data-cites="wikipedia_euclidean_distance"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> between two vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> of length <span class="math inline">\(p\)</span> is the <a href="#/def-euclidean-norm">Euclidean norm</a> of their difference:</p>
-<p><span id="eq-euclidean-distance"><span class="math display">\[d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = \sqrt{\sum_{i=1}^p(x_i - y_i)^2} \tag{7}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 8 (Euclidean distance)</strong></span> The <strong>Euclidean distance</strong> <span class="citation" data-cites="wikipedia_euclidean_distance"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> between two vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> of length <span class="math inline">\(p\)</span> is the <a href="#/def-euclidean-norm">Euclidean norm</a> of their difference:</p>
+<p><span id="eq-euclidean-distance"><span class="math display">\[d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = \sqrt{\sum_{i=1}^p(x_i - y_i)^2} \tag{11}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-distance-from-origin" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Distance from the origin). </span>The distance from the origin <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the norm of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
@@ -715,18 +848,18 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Use <a href="#/def-euclidean-distance" class="quarto-xref">Definition&nbsp;5</a> with <span class="math inline">\(p = 3\)</span>.</p>
+<p>Use <a href="#/def-euclidean-distance" class="quarto-xref">Definition&nbsp;8</a> with <span class="math inline">\(p = 3\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-euclidean-distance-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>By <a href="#/def-euclidean-distance" class="quarto-xref">Definition&nbsp;5</a>,</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>By <a href="#/def-euclidean-distance" class="quarto-xref">Definition&nbsp;8</a>,</p>
 <p><span id="eqn-1fe67da9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 &amp;= \sqrt{(1 - 3)^2 + (0 - 1)^2 + (3 - 1)^2}
-&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~5}}\text{)}
+&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~8}}\text{)}
 \\
 &amp;= \sqrt{4 + 1 + 4}
 &amp;&amp; \text{(subtract and square)}
@@ -739,16 +872,16 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </section><section id="circles-and-ellipses" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Circles and ellipses</h2>
 </section><section class="slide level2"><div id="def-circle" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Circle)</strong></span> For a <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> in the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">real plane</a> <span class="math inline">\(\mathbb{R}^2\)</span> and a number <span class="math inline">\(r &gt; 0\)</span>, the <strong>circle</strong> <span class="citation" data-cites="wikipedia_circle"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> with center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> and radius <span class="math inline">\(r\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of points in <span class="math inline">\(\mathbb{R}^2\)</span> at <a href="#/def-euclidean-distance">Euclidean distance</a> <span class="math inline">\(r\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 9 (Circle)</strong></span> For a <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> in the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">real plane</a> <span class="math inline">\(\mathbb{R}^2\)</span> and a number <span class="math inline">\(r &gt; 0\)</span>, the <strong>circle</strong> <span class="citation" data-cites="wikipedia_circle"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> with center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> and radius <span class="math inline">\(r\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of points in <span class="math inline">\(\mathbb{R}^2\)</span> at <a href="#/def-euclidean-distance">Euclidean distance</a> <span class="math inline">\(r\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span>:</p>
 <p><span id="eqn-da500dd9" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{} = r\right\}\mathclose{}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-circle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Points on a circle)</strong></span> Take the <a href="#/def-circle">circle</a> with center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (1, 2)\)</span> and radius <span class="math inline">\(r = 5\)</span>. The <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (4, 6)\)</span> is on it:</p>
+<p><span class="theorem-title"><strong>Example 9 (Points on a circle)</strong></span> Take the <a href="#/def-circle">circle</a> with center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (1, 2)\)</span> and radius <span class="math inline">\(r = 5\)</span>. The <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (4, 6)\)</span> is on it:</p>
 <p><span id="eqn-d21a8693" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{}
 &amp;= \sqrt{(4 - 1)^2 + (6 - 2)^2}
-&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~5}}\text{)}
+&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~8}}\text{)}
 \\
 &amp;= \sqrt{9 + 16}
 &amp;&amp; \text{(subtract and square)}
@@ -758,50 +891,50 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \end{aligned}
 \]</span></span></p>
 <p>The center <span class="math inline">\((1, 2)\)</span> itself is not on the circle, because its distance from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> is <span class="math inline">\(0\)</span>, not <span class="math inline">\(5\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># The circle with center (1, 2) and radius 5, traced by its angle.</span></span>
-<span id="cb2-2"><a aria-label="2"></a>angle <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
-<span id="cb2-3"><a aria-label="3"></a>circle <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb2-4"><a aria-label="4"></a>  <span class="at">x1 =</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fu">cos</span>(angle),</span>
-<span id="cb2-5"><a aria-label="5"></a>  <span class="at">x2 =</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fu">sin</span>(angle)</span>
-<span id="cb2-6"><a aria-label="6"></a>)</span>
-<span id="cb2-7"><a aria-label="7"></a>marks <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb2-8"><a aria-label="8"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label, <span class="sc">~</span>kind,</span>
-<span id="cb2-9"><a aria-label="9"></a>  <span class="dv">1</span>, <span class="dv">2</span>, <span class="st">"center (1, 2)"</span>, <span class="st">"center"</span>,</span>
-<span id="cb2-10"><a aria-label="10"></a>  <span class="dv">4</span>, <span class="dv">6</span>, <span class="st">"(4, 6)"</span>, <span class="st">"on the circle"</span></span>
-<span id="cb2-11"><a aria-label="11"></a>)</span>
-<span id="cb2-12"><a aria-label="12"></a>radius <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> <span class="dv">1</span>, <span class="at">x2 =</span> <span class="dv">2</span>, <span class="at">x1_end =</span> <span class="dv">4</span>, <span class="at">x2_end =</span> <span class="dv">6</span>)</span>
-<span id="cb2-13"><a aria-label="13"></a>shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">center =</span> <span class="dv">1</span>, <span class="st">"on the circle"</span> <span class="ot">=</span> <span class="dv">16</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a></span>
-<span id="cb2-15"><a aria-label="15"></a>circle <span class="sc">|&gt;</span></span>
-<span id="cb2-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb2-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
-<span id="cb2-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>() <span class="sc">+</span></span>
-<span id="cb2-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb2-20"><a aria-label="20"></a>    <span class="at">data =</span> radius,</span>
-<span id="cb2-21"><a aria-label="21"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> x1_end, <span class="at">yend =</span> x2_end),</span>
-<span id="cb2-22"><a aria-label="22"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb2-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb2-25"><a aria-label="25"></a>    <span class="at">data =</span> marks,</span>
-<span id="cb2-26"><a aria-label="26"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">shape =</span> kind),</span>
-<span id="cb2-27"><a aria-label="27"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb2-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb2-30"><a aria-label="30"></a>    <span class="at">data =</span> marks,</span>
-<span id="cb2-31"><a aria-label="31"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> label),</span>
-<span id="cb2-32"><a aria-label="32"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="dv">1</span></span>
-<span id="cb2-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> shapes, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb2-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
-<span id="cb2-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"first coordinate"</span>, <span class="at">y =</span> <span class="st">"second coordinate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># The circle with center (1, 2) and radius 5, traced by its angle.</span></span>
+<span id="cb3-2"><a aria-label="2"></a>angle <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>circle <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb3-4"><a aria-label="4"></a>  <span class="at">x1 =</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fu">cos</span>(angle),</span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="at">x2 =</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fu">sin</span>(angle)</span>
+<span id="cb3-6"><a aria-label="6"></a>)</span>
+<span id="cb3-7"><a aria-label="7"></a>marks <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label, <span class="sc">~</span>kind,</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="dv">1</span>, <span class="dv">2</span>, <span class="st">"center (1, 2)"</span>, <span class="st">"center"</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="dv">4</span>, <span class="dv">6</span>, <span class="st">"(4, 6)"</span>, <span class="st">"on the circle"</span></span>
+<span id="cb3-11"><a aria-label="11"></a>)</span>
+<span id="cb3-12"><a aria-label="12"></a>radius <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> <span class="dv">1</span>, <span class="at">x2 =</span> <span class="dv">2</span>, <span class="at">x1_end =</span> <span class="dv">4</span>, <span class="at">x2_end =</span> <span class="dv">6</span>)</span>
+<span id="cb3-13"><a aria-label="13"></a>shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">center =</span> <span class="dv">1</span>, <span class="st">"on the circle"</span> <span class="ot">=</span> <span class="dv">16</span>)</span>
+<span id="cb3-14"><a aria-label="14"></a></span>
+<span id="cb3-15"><a aria-label="15"></a>circle <span class="sc">|&gt;</span></span>
+<span id="cb3-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb3-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>() <span class="sc">+</span></span>
+<span id="cb3-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb3-20"><a aria-label="20"></a>    <span class="at">data =</span> radius,</span>
+<span id="cb3-21"><a aria-label="21"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> x1_end, <span class="at">yend =</span> x2_end),</span>
+<span id="cb3-22"><a aria-label="22"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb3-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb3-25"><a aria-label="25"></a>    <span class="at">data =</span> marks,</span>
+<span id="cb3-26"><a aria-label="26"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">shape =</span> kind),</span>
+<span id="cb3-27"><a aria-label="27"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb3-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb3-30"><a aria-label="30"></a>    <span class="at">data =</span> marks,</span>
+<span id="cb3-31"><a aria-label="31"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> label),</span>
+<span id="cb3-32"><a aria-label="32"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="dv">1</span></span>
+<span id="cb3-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> shapes, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb3-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb3-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"first coordinate"</span>, <span class="at">y =</span> <span class="st">"second coordinate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-circle-example" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-circle-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The <a href="#/def-circle">circle</a> with center <span class="math inline">\((1, 2)\)</span> and radius <span class="math inline">\(5\)</span>. The dashed segment from the center to <span class="math inline">\((4, 6)\)</span> is <span class="math inline">\(5\)</span> units long.
+Figure&nbsp;3: The <a href="#/def-circle">circle</a> with center <span class="math inline">\((1, 2)\)</span> and radius <span class="math inline">\(5\)</span>. The dashed segment from the center to <span class="math inline">\((4, 6)\)</span> is <span class="math inline">\(5\)</span> units long.
 </figcaption><div aria-describedby="fig-circle-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-algebra-orthogonality_files/figure-revealjs/circle-example-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long."><img data-src="linear-algebra-orthogonality_files/figure-revealjs/circle-example-plot-1.png" alt="A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them." width="432"></a></p>
+<figure><p><a href="linear-algebra-orthogonality_files/figure-revealjs/circle-example-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long."><img data-src="linear-algebra-orthogonality_files/figure-revealjs/circle-example-plot-1.png" alt="A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them." width="432"></a></p>
 </figure>
 </div>
 </div>
@@ -811,16 +944,16 @@ Figure&nbsp;2: The <a href="#/def-circle">circle</a> with center <span class="ma
 </div>
 </div>
 </section><section class="slide level2"><div id="def-ellipse" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Ellipse)</strong></span> For two <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> in the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">real plane</a> <span class="math inline">\(\mathbb{R}^2\)</span> and a number <span class="math inline">\(s &gt; \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}\)</span>, the <strong>ellipse</strong> <span class="citation" data-cites="wikipedia_ellipse"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> with foci <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of points in <span class="math inline">\(\mathbb{R}^2\)</span> whose <a href="#/def-euclidean-distance">Euclidean distances</a> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> add up to <span class="math inline">\(s\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 10 (Ellipse)</strong></span> For two <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> in the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">real plane</a> <span class="math inline">\(\mathbb{R}^2\)</span> and a number <span class="math inline">\(s &gt; \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}\)</span>, the <strong>ellipse</strong> <span class="citation" data-cites="wikipedia_ellipse"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> with foci <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of points in <span class="math inline">\(\mathbb{R}^2\)</span> whose <a href="#/def-euclidean-distance">Euclidean distances</a> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> add up to <span class="math inline">\(s\)</span>:</p>
 <p><span id="eqn-70e2b2d0" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = s\right\}\mathclose{}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-ellipse" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Points on an ellipse)</strong></span> Take the <a href="#/def-ellipse">ellipse</a> with foci <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (-4, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= (4, 0)\)</span> and <span class="math inline">\(s = 10\)</span>, which is larger than <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = 8\)</span>. The <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 3)\)</span> is on it:</p>
+<p><span class="theorem-title"><strong>Example 10 (Points on an ellipse)</strong></span> Take the <a href="#/def-ellipse">ellipse</a> with foci <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (-4, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= (4, 0)\)</span> and <span class="math inline">\(s = 10\)</span>, which is larger than <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = 8\)</span>. The <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 3)\)</span> is on it:</p>
 <p><span id="eqn-44b94bf2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 &amp;= \sqrt{(0 + 4)^2 + 3^2} + \sqrt{(0 - 4)^2 + 3^2}
-&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~5}}\text{)}
+&amp;&amp; \text{(}\href{#def-euclidean-distance}{\text{Definition~8}}\text{)}
 \\
 &amp;= \sqrt{25} + \sqrt{25}
 &amp;&amp; \text{(square and add)}
@@ -830,56 +963,56 @@ Figure&nbsp;2: The <a href="#/def-circle">circle</a> with center <span class="ma
 \end{aligned}
 \]</span></span></p>
 <p>So is <span class="math inline">\((5, 0)\)</span>, whose distances to the foci are <span class="math inline">\(9\)</span> and <span class="math inline">\(1\)</span>. When the foci coincide, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>, both distances are <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}\)</span>, so <span class="math inline">\(2\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} = s\)</span>. Every point of the ellipse is therefore at distance <span class="math inline">\(s / 2\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>, so the ellipse is the <a href="#/def-circle">circle</a> with center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and radius <span class="math inline">\(s / 2\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># With foci (-4, 0) and (4, 0) and s = 10, the ellipse reaches s / 2 = 5 along</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="co"># the axis through the foci and sqrt(5^2 - 4^2) = 3 across it.</span></span>
-<span id="cb3-3"><a aria-label="3"></a>angle <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
-<span id="cb3-4"><a aria-label="4"></a>ellipse <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="at">x1 =</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fu">cos</span>(angle),</span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="at">x2 =</span> <span class="dv">3</span> <span class="sc">*</span> <span class="fu">sin</span>(angle)</span>
-<span id="cb3-7"><a aria-label="7"></a>)</span>
-<span id="cb3-8"><a aria-label="8"></a>marks <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label, <span class="sc">~</span>kind, <span class="sc">~</span>nudge,</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="sc">-</span><span class="dv">4</span>, <span class="dv">0</span>, <span class="st">"focus (-4, 0)"</span>, <span class="st">"focus"</span>, <span class="sc">-</span><span class="fl">0.6</span>,</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="dv">4</span>, <span class="dv">0</span>, <span class="st">"focus (4, 0)"</span>, <span class="st">"focus"</span>, <span class="sc">-</span><span class="fl">0.6</span>,</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="dv">0</span>, <span class="dv">3</span>, <span class="st">"(0, 3)"</span>, <span class="st">"on the ellipse"</span>, <span class="fl">0.6</span>,</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="dv">5</span>, <span class="dv">0</span>, <span class="st">"(5, 0)"</span>, <span class="st">"on the ellipse"</span>, <span class="fl">0.6</span></span>
-<span id="cb3-14"><a aria-label="14"></a>)</span>
-<span id="cb3-15"><a aria-label="15"></a>to_foci <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb3-16"><a aria-label="16"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>x1_end, <span class="sc">~</span>x2_end,</span>
-<span id="cb3-17"><a aria-label="17"></a>  <span class="dv">0</span>, <span class="dv">3</span>, <span class="sc">-</span><span class="dv">4</span>, <span class="dv">0</span>,</span>
-<span id="cb3-18"><a aria-label="18"></a>  <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">0</span></span>
-<span id="cb3-19"><a aria-label="19"></a>)</span>
-<span id="cb3-20"><a aria-label="20"></a>shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">focus =</span> <span class="dv">1</span>, <span class="st">"on the ellipse"</span> <span class="ot">=</span> <span class="dv">16</span>)</span>
-<span id="cb3-21"><a aria-label="21"></a></span>
-<span id="cb3-22"><a aria-label="22"></a>ellipse <span class="sc">|&gt;</span></span>
-<span id="cb3-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb3-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
-<span id="cb3-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>() <span class="sc">+</span></span>
-<span id="cb3-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb3-27"><a aria-label="27"></a>    <span class="at">data =</span> to_foci,</span>
-<span id="cb3-28"><a aria-label="28"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> x1_end, <span class="at">yend =</span> x2_end),</span>
-<span id="cb3-29"><a aria-label="29"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb3-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb3-32"><a aria-label="32"></a>    <span class="at">data =</span> marks,</span>
-<span id="cb3-33"><a aria-label="33"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">shape =</span> kind),</span>
-<span id="cb3-34"><a aria-label="34"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb3-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb3-37"><a aria-label="37"></a>    <span class="at">data =</span> marks,</span>
-<span id="cb3-38"><a aria-label="38"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> x2 <span class="sc">+</span> nudge, <span class="at">label =</span> label)</span>
-<span id="cb3-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> shapes, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb3-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
-<span id="cb3-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"first coordinate"</span>, <span class="at">y =</span> <span class="st">"second coordinate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># With foci (-4, 0) and (4, 0) and s = 10, the ellipse reaches s / 2 = 5 along</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co"># the axis through the foci and sqrt(5^2 - 4^2) = 3 across it.</span></span>
+<span id="cb4-3"><a aria-label="3"></a>angle <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>ellipse <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="at">x1 =</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fu">cos</span>(angle),</span>
+<span id="cb4-6"><a aria-label="6"></a>  <span class="at">x2 =</span> <span class="dv">3</span> <span class="sc">*</span> <span class="fu">sin</span>(angle)</span>
+<span id="cb4-7"><a aria-label="7"></a>)</span>
+<span id="cb4-8"><a aria-label="8"></a>marks <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>label, <span class="sc">~</span>kind, <span class="sc">~</span>nudge,</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="sc">-</span><span class="dv">4</span>, <span class="dv">0</span>, <span class="st">"focus (-4, 0)"</span>, <span class="st">"focus"</span>, <span class="sc">-</span><span class="fl">0.6</span>,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="dv">4</span>, <span class="dv">0</span>, <span class="st">"focus (4, 0)"</span>, <span class="st">"focus"</span>, <span class="sc">-</span><span class="fl">0.6</span>,</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="dv">0</span>, <span class="dv">3</span>, <span class="st">"(0, 3)"</span>, <span class="st">"on the ellipse"</span>, <span class="fl">0.6</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="dv">5</span>, <span class="dv">0</span>, <span class="st">"(5, 0)"</span>, <span class="st">"on the ellipse"</span>, <span class="fl">0.6</span></span>
+<span id="cb4-14"><a aria-label="14"></a>)</span>
+<span id="cb4-15"><a aria-label="15"></a>to_foci <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-16"><a aria-label="16"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>x1_end, <span class="sc">~</span>x2_end,</span>
+<span id="cb4-17"><a aria-label="17"></a>  <span class="dv">0</span>, <span class="dv">3</span>, <span class="sc">-</span><span class="dv">4</span>, <span class="dv">0</span>,</span>
+<span id="cb4-18"><a aria-label="18"></a>  <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">0</span></span>
+<span id="cb4-19"><a aria-label="19"></a>)</span>
+<span id="cb4-20"><a aria-label="20"></a>shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">focus =</span> <span class="dv">1</span>, <span class="st">"on the ellipse"</span> <span class="ot">=</span> <span class="dv">16</span>)</span>
+<span id="cb4-21"><a aria-label="21"></a></span>
+<span id="cb4-22"><a aria-label="22"></a>ellipse <span class="sc">|&gt;</span></span>
+<span id="cb4-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb4-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>() <span class="sc">+</span></span>
+<span id="cb4-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb4-27"><a aria-label="27"></a>    <span class="at">data =</span> to_foci,</span>
+<span id="cb4-28"><a aria-label="28"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> x1_end, <span class="at">yend =</span> x2_end),</span>
+<span id="cb4-29"><a aria-label="29"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb4-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb4-32"><a aria-label="32"></a>    <span class="at">data =</span> marks,</span>
+<span id="cb4-33"><a aria-label="33"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">shape =</span> kind),</span>
+<span id="cb4-34"><a aria-label="34"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb4-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb4-37"><a aria-label="37"></a>    <span class="at">data =</span> marks,</span>
+<span id="cb4-38"><a aria-label="38"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> x2 <span class="sc">+</span> nudge, <span class="at">label =</span> label)</span>
+<span id="cb4-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> shapes, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb4-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb4-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"first coordinate"</span>, <span class="at">y =</span> <span class="st">"second coordinate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-ellipse-example" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ellipse-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The <a href="#/def-ellipse">ellipse</a> with foci <span class="math inline">\((-4, 0)\)</span> and <span class="math inline">\((4, 0)\)</span> and <span class="math inline">\(s = 10\)</span>. The two dashed segments from <span class="math inline">\((0, 3)\)</span> to the foci are each <span class="math inline">\(5\)</span> units long.
+Figure&nbsp;4: The <a href="#/def-ellipse">ellipse</a> with foci <span class="math inline">\((-4, 0)\)</span> and <span class="math inline">\((4, 0)\)</span> and <span class="math inline">\(s = 10\)</span>. The two dashed segments from <span class="math inline">\((0, 3)\)</span> to the foci are each <span class="math inline">\(5\)</span> units long.
 </figcaption><div aria-describedby="fig-ellipse-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-algebra-orthogonality_files/figure-revealjs/ellipse-example-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long."><img data-src="linear-algebra-orthogonality_files/figure-revealjs/ellipse-example-plot-1.png" alt="An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci." width="576"></a></p>
+<figure><p><a href="linear-algebra-orthogonality_files/figure-revealjs/ellipse-example-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long."><img data-src="linear-algebra-orthogonality_files/figure-revealjs/ellipse-example-plot-1.png" alt="An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -891,7 +1024,7 @@ Figure&nbsp;3: The <a href="#/def-ellipse">ellipse</a> with foci <span class="ma
 </section><section id="orthonormal-vectors" class="slide level2" data-number="5"><h2>
 <span class="header-section-number">5</span> Orthonormal vectors</h2>
 </section><section class="slide level2"><div id="def-orthonormal-vectors" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Orthonormal vectors)</strong></span> A set of vectors <span class="math inline">\(\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\}\)</span> is <strong>orthonormal</strong> if the vectors are mutually orthogonal (<a href="#/def-orthogonal-vectors" class="quarto-xref">Definition&nbsp;1</a>) and each has norm <span class="math inline">\(1\)</span> (<a href="#/def-euclidean-norm" class="quarto-xref">Definition&nbsp;2</a>), that is, <a href="#/def-unit-vector">unit length</a>:</p>
+<p><span class="theorem-title"><strong>Definition 11 (Orthonormal vectors)</strong></span> A set of vectors <span class="math inline">\(\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\}\)</span> is <strong>orthonormal</strong> if the vectors are mutually orthogonal (<a href="#/def-orthogonal-vectors" class="quarto-xref">Definition&nbsp;1</a>) and each has norm <span class="math inline">\(1\)</span> (<a href="#/def-euclidean-norm" class="quarto-xref">Definition&nbsp;2</a>), that is, <a href="#/def-unit-vector">unit length</a>:</p>
 <p><span id="eqn-6b612b5d" class="equation-anchor-auto"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j =
 \begin{cases}
 1 &amp; \text{if } i = j \\
@@ -899,7 +1032,7 @@ Figure&nbsp;3: The <a href="#/def-ellipse">ellipse</a> with foci <span class="ma
 \end{cases}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-indicator-orthonormal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Indicator vectors are orthonormal)</strong></span> The indicator vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p\)</span> (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;23 in Vectors</a>) form an orthonormal set. By <a href="./linear-algebra-vectors.html#thm-indicator-selection">Theorem&nbsp;3 in Vectors</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> is entry <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, which is <span class="math inline">\(1\)</span> if <span class="math inline">\(i = j\)</span> and <span class="math inline">\(0\)</span> if <span class="math inline">\(i \neq j\)</span>. For <span class="math inline">\(p = 2\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 11 (Indicator vectors are orthonormal)</strong></span> The indicator vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p\)</span> (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;23 in Vectors</a>) form an orthonormal set. By <a href="./linear-algebra-vectors.html#thm-indicator-selection">Theorem&nbsp;3 in Vectors</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> is entry <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, which is <span class="math inline">\(1\)</span> if <span class="math inline">\(i = j\)</span> and <span class="math inline">\(0\)</span> if <span class="math inline">\(i \neq j\)</span>. For <span class="math inline">\(p = 2\)</span>:</p>
 <p><span id="eqn-7c03f4c7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 &amp;= 1 \cdot 1 + 0 \cdot 0 \\
@@ -921,7 +1054,7 @@ Figure&nbsp;3: The <a href="#/def-ellipse">ellipse</a> with foci <span class="ma
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-not-orthonormal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Two ways to fail to be orthonormal)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 12 (Two ways to fail to be orthonormal)</strong></span> &nbsp;</p>
 <ul>
 <li><p><span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> are orthogonal, since <span class="math inline">\(1 \cdot 1 + 1 \cdot(-1) = 0\)</span>, but not orthonormal: <span class="math inline">\((1, 1) \cdot (1, 1) = 2 \ne 1\)</span>.</p></li>
 <li>
@@ -967,23 +1100,23 @@ Figure&nbsp;3: The <a href="#/def-ellipse">ellipse</a> with foci <span class="ma
 <p>The inner product came out negative while the norm cannot: a norm is a square root of a sum of squares, so it is never below zero.</p>
 <p>Python has both operations built in, and R builds them from <code>sum</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb4-2"><a aria-label="2"></a></span>
-<span id="cb4-3"><a aria-label="3"></a>a <span class="op">=</span> np.array([<span class="fl">3.0</span>, <span class="op">-</span><span class="fl">1.0</span>, <span class="fl">2.0</span>])</span>
-<span id="cb4-4"><a aria-label="4"></a>b <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">4.0</span>, <span class="op">-</span><span class="fl">2.0</span>])</span>
-<span id="cb4-5"><a aria-label="5"></a></span>
-<span id="cb4-6"><a aria-label="6"></a>inner <span class="op">=</span> <span class="bu">float</span>(a <span class="op">@</span> b)</span>
-<span id="cb4-7"><a aria-label="7"></a>norm_a <span class="op">=</span> <span class="bu">round</span>(<span class="bu">float</span>(np.linalg.norm(a)), <span class="dv">3</span>)</span>
-<span id="cb4-8"><a aria-label="8"></a></span>
-<span id="cb4-9"><a aria-label="9"></a><span class="bu">print</span>(inner, norm_a)</span>
-<span id="cb4-10"><a aria-label="10"></a><span class="co">#&gt; -8.0 3.742</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>a <span class="op">=</span> np.array([<span class="fl">3.0</span>, <span class="op">-</span><span class="fl">1.0</span>, <span class="fl">2.0</span>])</span>
+<span id="cb5-4"><a aria-label="4"></a>b <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">4.0</span>, <span class="op">-</span><span class="fl">2.0</span>])</span>
+<span id="cb5-5"><a aria-label="5"></a></span>
+<span id="cb5-6"><a aria-label="6"></a>inner <span class="op">=</span> <span class="bu">float</span>(a <span class="op">@</span> b)</span>
+<span id="cb5-7"><a aria-label="7"></a>norm_a <span class="op">=</span> <span class="bu">round</span>(<span class="bu">float</span>(np.linalg.norm(a)), <span class="dv">3</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a></span>
+<span id="cb5-9"><a aria-label="9"></a><span class="bu">print</span>(inner, norm_a)</span>
+<span id="cb5-10"><a aria-label="10"></a><span class="co">#&gt; -8.0 3.742</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb5-2"><a aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb5-3"><a aria-label="3"></a></span>
-<span id="cb5-4"><a aria-label="4"></a><span class="fu">print</span>(<span class="fu">c</span>(<span class="fu">sum</span>(a <span class="sc">*</span> b), <span class="fu">round</span>(<span class="fu">sqrt</span>(<span class="fu">sum</span>(a<span class="sc">^</span><span class="dv">2</span>)), <span class="dv">3</span>)))</span>
-<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt; [1] -8.000  3.742</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="sc">-</span><span class="dv">2</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a><span class="fu">print</span>(<span class="fu">c</span>(<span class="fu">sum</span>(a <span class="sc">*</span> b), <span class="fu">round</span>(<span class="fu">sqrt</span>(<span class="fu">sum</span>(a<span class="sc">^</span><span class="dv">2</span>)), <span class="dv">3</span>)))</span>
+<span id="cb6-5"><a aria-label="5"></a><span class="co">#&gt; [1] -8.000  3.742</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Both print -8 and 3.742.</p>
 </div>

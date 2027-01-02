@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:26:50 (PST)
+Last modified: 2027-01-01 21:56:33 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -115,7 +115,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 >
 > $$\underbrace{\mathbf{A}}_{m \times n} = \underbrace{\mathbf{Q}}_{m \times n}\,\underbrace{\mathbf{R}}_{n \times n},$$
 >
-> where the columns of $\mathbf{Q}$ are orthonormal ([Definition 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthonormal-vectors)) and $\mathbf{R}$ is upper triangular ([Definition 1](#def-triangular-matrix)) with positive diagonal entries.
+> where the columns of $\mathbf{Q}$ are orthonormal ([Definition 11 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#def-orthonormal-vectors)) and $\mathbf{R}$ is upper triangular ([Definition 1](#def-triangular-matrix)) with positive diagonal entries.
 
 > **NOTE:**
 >

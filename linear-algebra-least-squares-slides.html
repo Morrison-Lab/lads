@@ -351,7 +351,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 20:26:51 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 21:56:37 (PST)</p>
 </section><section id="sec-solving-linear-systems" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Solving linear systems and least squares</h2>
 
@@ -464,7 +464,7 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 <p><span id="eqn-d1488107" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\mathbf{A}}_{m \times n} = \underbrace{\mathbf{Q}}_{m \times n}\,\underbrace{\mathbf{R}}_{n \times n},
 \]</span></span></p>
-<p>where the columns of <span class="math inline">\(\mathbf{Q}\)</span> are orthonormal (<a href="./linear-algebra-orthogonality.html#def-orthonormal-vectors">Definition&nbsp;8 in Orthogonality, Length, and Distance</a>) and <span class="math inline">\(\mathbf{R}\)</span> is upper triangular (<a href="#/def-triangular-matrix" class="quarto-xref">Definition&nbsp;1</a>) with positive diagonal entries.</p>
+<p>where the columns of <span class="math inline">\(\mathbf{Q}\)</span> are orthonormal (<a href="./linear-algebra-orthogonality.html#def-orthonormal-vectors">Definition&nbsp;11 in Orthogonality, Length, and Distance</a>) and <span class="math inline">\(\mathbf{R}\)</span> is upper triangular (<a href="#/def-triangular-matrix" class="quarto-xref">Definition&nbsp;1</a>) with positive diagonal entries.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <span class="math inline">\(n\)</span> columns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_n\)</span> of <span class="math inline">\(\mathbf{A}\)</span> are linearly independent (<a href="./linear-algebra-subspaces.html#def-full-column-rank">Definition&nbsp;3 in Subspaces and Rank</a>), so the Gram-Schmidt process (<a href="./linear-algebra-orthonormal-bases.html#def-gram-schmidt">Definition&nbsp;2 in Orthonormal Bases, Outer Products and Hilbert Spaces</a>) runs all <span class="math inline">\(n\)</span> steps and gives orthonormal <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_n\)</span> (<a href="./linear-algebra-orthonormal-bases.html#thm-gram-schmidt">Theorem&nbsp;4 in Orthonormal Bases, Outer Products and Hilbert Spaces</a>, parts 1 and 3); let <span class="math inline">\(\mathbf{Q}\)</span> have these columns. At step <span class="math inline">\(i\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}'_i \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, and rearranging the orthogonalize step,</p>

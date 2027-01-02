@@ -3172,7 +3172,7 @@
    "kind": "def",
    "title": "Circle",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "lads/linear-algebra-orthogonality#def-distance-metric",
@@ -3182,7 +3182,7 @@
    "kind": "def",
    "title": "Metric (distance function)",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "lads/linear-algebra-orthogonality#def-ellipse",
@@ -3192,7 +3192,7 @@
    "kind": "def",
    "title": "Ellipse",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "lads/linear-algebra-orthogonality#def-euclidean-distance",
@@ -3202,7 +3202,7 @@
    "kind": "def",
    "title": "Euclidean distance",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "lads/linear-algebra-orthogonality#def-euclidean-norm",
@@ -3213,6 +3213,36 @@
    "title": "Euclidean norm (length, $L_2$ norm)",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-identity-of-indiscernibles",
+   "kind": "def",
+   "title": "Identity of indiscernibles",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-metric-symmetry",
+   "kind": "def",
+   "title": "Symmetry of a function of two arguments",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-metric-triangle",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-metric-triangle",
+   "kind": "def",
+   "title": "Triangle inequality for a function of two arguments",
+   "external": false,
+   "position": 6
   },
   {
    "id": "lads/linear-algebra-orthogonality#def-orthogonal-vectors",
@@ -3232,7 +3262,7 @@
    "kind": "def",
    "title": "Orthonormal vectors",
    "external": false,
-   "position": 8
+   "position": 11
   },
   {
    "id": "lads/linear-algebra-orthogonality#def-unit-vector",
@@ -10372,15 +10402,23 @@
   ],
   [
    "lads/linear-algebra-orthogonality#def-distance-metric",
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
+   "lads/linear-algebra-orthogonality#def-metric-symmetry"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
+   "lads/linear-algebra-orthogonality#def-metric-triangle"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-distance-metric",
    "mcs/cartesian-products#def-cartesian-product"
   ],
   [
    "lads/linear-algebra-orthogonality#def-distance-metric",
    "mcs/functions#def-function"
-  ],
-  [
-   "lads/linear-algebra-orthogonality#def-distance-metric",
-   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "lads/linear-algebra-orthogonality#def-distance-metric",
@@ -10417,6 +10455,50 @@
   [
    "lads/linear-algebra-orthogonality#def-euclidean-norm",
    "mds/algebra-sums#def-summation"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-identity-of-indiscernibles",
+   "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-symmetry",
+   "mcs/sets#def-set"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-triangle",
+   "mcs/functions#def-function"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-triangle",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "lads/linear-algebra-orthogonality#def-metric-triangle",
+   "mcs/sets#def-set"
   ],
   [
    "lads/linear-algebra-orthogonality#def-orthogonal-vectors",

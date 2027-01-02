@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:26:50 (PST)
+Last modified: 2027-01-01 21:56:33 (PST)
 
 # 1 Matrix-induced inner products
 
@@ -445,7 +445,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The squared Mahalanobis distance is not a metric)** Take $\mathbf{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (1, 1)$ from [Example 6](#exm-mahalanobis), which found $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2 = 2/3$. The [squared Mahalanobis distance](#def-mahalanobis-squared) is zero only from a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) to itself, by [Lemma 1](#lem-mahalanobis-nonneg), but it fails [Equation 5 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) for the points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (2, 2)$:
+> **Example 7 (The squared Mahalanobis distance is not a metric)** Take $\mathbf{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (1, 1)$ from [Example 6](#exm-mahalanobis), which found $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2 = 2/3$. The [squared Mahalanobis distance](#def-mahalanobis-squared) is zero only from a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) to itself, by [Lemma 1](#lem-mahalanobis-nonneg), but it fails [Equation 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) for the points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (2, 2)$:
 >
 > $$\begin{aligned}
 > \Delta_{\mathbf{\Sigma}}(2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2
@@ -472,7 +472,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > \end{aligned}
 > \tag{6}$$
 >
-> Going through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ gives $\Delta_{\mathbf{\Sigma}}(2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})^2 + \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2 = 2/3 + 2/3 = 4/3$, which is less than the direct value $8/3$. So the squared Mahalanobis distance is not a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric). The [Mahalanobis distance](#def-mahalanobis) itself meets [Equation 5 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) here with equality, since $\sqrt{8/3} = \sqrt{4 \cdot 2/3} = 2 \sqrt{2/3}$. [Figure 2](#fig-mahalanobis-squared) draws the three points and the squared distances between them.
+> Going through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ gives $\Delta_{\mathbf{\Sigma}}(2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})^2 + \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2 = 2/3 + 2/3 = 4/3$, which is less than the direct value $8/3$. So the squared Mahalanobis distance is not a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric). The [Mahalanobis distance](#def-mahalanobis) itself meets [Equation 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) here with equality, since $\sqrt{8/3} = \sqrt{4 \cdot 2/3} = 2 \sqrt{2/3}$. [Figure 2](#fig-mahalanobis-squared) draws the three points and the squared distances between them.
 >
 > > **NOTE:**
 > >
@@ -658,7 +658,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > \end{aligned}
 > \tag{10}$$
 >
-> That value equals $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2$ from [Example 6](#exm-mahalanobis). [Theorem 2](#thm-mahalanobis-symmetric) says the two values agree. So the Mahalanobis distance meets [Equation 4 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-symmetric), the symmetry condition in the definition of a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric).
+> That value equals $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2$ from [Example 6](#exm-mahalanobis). [Theorem 2](#thm-mahalanobis-symmetric) says the two values agree. So the Mahalanobis distance meets [Equation 6 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-symmetric), the [symmetry](linear-algebra-orthogonality.llms.md#def-metric-symmetry) condition in the definition of a [metric](linear-algebra-orthogonality.llms.md#def-distance-metric).
 
 > **NOTE:**
 >
@@ -690,7 +690,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > \end{aligned}
 > \tag{12}$$
 >
-> So the [Mahalanobis distance](#def-mahalanobis) is the distance induced by the norm $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_{{\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}}$, and [Theorem 12 in Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md#thm-norm-metric) applies. Its second condition, [Equation 4 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-symmetric), gives [Theorem 2](#thm-mahalanobis-symmetric) again.
+> So the [Mahalanobis distance](#def-mahalanobis) is the distance induced by the norm $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_{{\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}}$, and [Theorem 12 in Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md#thm-norm-metric) applies. Its second condition, [Equation 6 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-symmetric), gives [Theorem 2](#thm-mahalanobis-symmetric) again.
 
 > **NOTE:**
 >
@@ -712,7 +712,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > \end{aligned}
 > \tag{13}$$
 >
-> So $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) = \sqrt{8/3} \approx 1.63$. Going through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is longer: $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) + \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) = \sqrt{2/3} + \sqrt{2} \approx 0.82 + 1.41 = 2.23$. So [Equation 5 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) holds for these three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space), as [Corollary 1](#cor-mahalanobis-metric) says. [Figure 4](#fig-mahalanobis-metric) draws the three points and the Mahalanobis distances between them.
+> So $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) = \sqrt{8/3} \approx 1.63$. Going through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is longer: $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) + \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) = \sqrt{2/3} + \sqrt{2} \approx 0.82 + 1.41 = 2.23$. So [Equation 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) holds for these three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space), as [Corollary 1](#cor-mahalanobis-metric) says. [Figure 4](#fig-mahalanobis-metric) draws the three points and the Mahalanobis distances between them.
 >
 > > **NOTE:**
 > >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:26:50 (PST)
+Last modified: 2027-01-01 21:56:33 (PST)
 
 # 1 Inner products
 
@@ -1314,7 +1314,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 >
 > [Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness) give [Equation 3 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-zero): $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = 0$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, that is, when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
 >
-> [Absolute homogeneity](#def-norm-absolute-homogeneity), with $c = -1$, gives [Equation 4 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-symmetric):
+> [Absolute homogeneity](#def-norm-absolute-homogeneity), with $c = -1$, gives [Equation 6 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-symmetric):
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1332,7 +1332,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > \end{aligned}
 > \tag{43}$$
 >
-> [Subadditivity](#def-norm-subadditivity) gives [Equation 5 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle):
+> [Subadditivity](#def-norm-subadditivity) gives [Equation 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle):
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
@@ -1368,7 +1368,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > \end{aligned}
 > \tag{45}$$
 >
-> Here $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})$, so [Equation 5 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) holds with equality: going from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is no longer than going straight. The [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is $\sqrt{2}$ instead. [Figure 4](#fig-norm-metric-l1) draws the three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) and the two distances from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$.
+> Here $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})$, so [Equation 8 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-metric-triangle) holds with equality: going from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is no longer than going straight. The [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is $\sqrt{2}$ instead. [Figure 4](#fig-norm-metric-l1) draws the three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) and the two distances from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$.
 >
 > > **NOTE:**
 > >
@@ -1438,7 +1438,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm) is a [norm](#def-norm) on $\mathbb{R}^p$, by [Example 14](#exm-norm-euclidean). The [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) is the distance that this norm induces, by [Equation 7 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-euclidean-distance). So [Theorem 12](#thm-norm-metric) applies.
+> *Proof*. The [Euclidean norm](linear-algebra-orthogonality.llms.md#def-euclidean-norm) is a [norm](#def-norm) on $\mathbb{R}^p$, by [Example 14](#exm-norm-euclidean). The [Euclidean distance](linear-algebra-orthogonality.llms.md#def-euclidean-distance) is the distance that this norm induces, by [Equation 11 in Orthogonality, Length, and Distance](linear-algebra-orthogonality.llms.md#eq-euclidean-distance). So [Theorem 12](#thm-norm-metric) applies.
 
 > **NOTE:**
 >
@@ -1446,13 +1446,13 @@ Last modified: 2027-01-01 20:26:50 (PST)
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &= \mathopen{}\left\lVert(-1, 0)\right\rVert\mathclose{} = 1,
-> && \text{(}\href{linear-algebra-orthogonality.html#eq-euclidean-distance}{\text{Equation~7 in Orthogonality, Length, and Distance}}\text{)}
+> && \text{(}\href{linear-algebra-orthogonality.html#eq-euclidean-distance}{\text{Equation~11 in Orthogonality, Length, and Distance}}\text{)}
 > \\
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &= \mathopen{}\left\lVert(0, -1)\right\rVert\mathclose{} = 1,
-> && \text{(}\href{linear-algebra-orthogonality.html#eq-euclidean-distance}{\text{Equation~7 in Orthogonality, Length, and Distance}}\text{)}
+> && \text{(}\href{linear-algebra-orthogonality.html#eq-euclidean-distance}{\text{Equation~11 in Orthogonality, Length, and Distance}}\text{)}
 > \\
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &= \mathopen{}\left\lVert(-1, -1)\right\rVert\mathclose{} = \sqrt{2}.
-> && \text{(}\href{linear-algebra-orthogonality.html#eq-euclidean-distance}{\text{Equation~7 in Orthogonality, Length, and Distance}}\text{)}
+> && \text{(}\href{linear-algebra-orthogonality.html#eq-euclidean-distance}{\text{Equation~11 in Orthogonality, Length, and Distance}}\text{)}
 > \end{aligned}
 > \tag{47}$$
 >

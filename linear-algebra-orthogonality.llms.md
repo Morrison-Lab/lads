@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 20:26:50 (PST)
+Last modified: 2027-01-01 21:56:33 (PST)
 
 # 1 Orthogonal vectors
 
@@ -213,28 +213,158 @@ Last modified: 2027-01-01 20:26:50 (PST)
 >
 >     Yes, the result is the same.
 
-> **NOTE:**
->
-> **Definition 4 (Metric (distance function))**  
->
-> Let $S$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set). A **metric** (or **distance function**) on $S$ [\[4\]](#ref-wikipedia_metric_space) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $d : S \times S \to \mathbb{R}$ from the [Cartesian product](https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product) of $S$ with itself to the [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) that meets three conditions [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x$, $y$ and $z$ in $S$. The distance from a point to a different point is never zero, and the distance from a point to itself is zero:
->
-> $$d(x, y) = 0 \iff x = y.
-> \tag{3}$$
->
-> The distance from $x$ to $y$ is the distance from $y$ to $x$:
->
-> $$d(x, y) = d(y, x).
-> \tag{4}$$
->
-> The distance from $x$ to $z$ is at most the distance from $x$ to $y$ plus the distance from $y$ to $z$:
->
-> $$d(x, z) \le d(x, y) + d(y, z).
-> \tag{5}$$
+A rule that measures how far apart two objects are should meet three conditions. The next three definitions state them, one at a time.
 
 > **NOTE:**
 >
-> **Example 5 (Absolute difference is a metric, and squared difference is not)** The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a difference, $d(x, y) = \mathopen{}\left|x - y\right|\mathclose{}$, is a [metric](#def-distance-metric) on $\mathbb{R}$:
+> **Definition 4 (Identity of indiscernibles)**  
+>
+> Let $S$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set). A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $d : S \times S \to \mathbb{R}$ has the **identity of indiscernibles** if its value is zero when its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) are the same element of $S$, and only then [\[4\]](#ref-wikipedia_metric_space). That is, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $x$ and $y$ in $S$,
+>
+> $$d(x, y) = 0 \iff x = y.
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Example 5 (Ignoring one coordinate loses the identity of indiscernibles)**  
+>
+> Define $d : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$ as the [absolute](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) difference of the first entries:
+>
+> $$d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left|x_1 - y_1\right|\mathclose{}.
+> \tag{4}$$
+>
+> The [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(3, 1)$ and $(3, 5)$ are different, but
+>
+> $$\begin{aligned}
+> d((3, 1), (3, 5))
+> &= \mathopen{}\left|3 - 3\right|\mathclose{}
+> && \text{(}\href{#eq-first-entry-difference}{\text{Equation~4}}\text{)}
+> \\
+> &= 0.
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{5}$$
+>
+> So $d$ does not have the [identity of indiscernibles](#def-identity-of-indiscernibles).
+
+> **NOTE:**
+>
+> **Definition 5 (Symmetry of a function of two arguments)**  
+>
+> Let $S$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set). A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $d : S \times S \to \mathbb{R}$ has **symmetry** if swapping its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) never changes its value [\[4\]](#ref-wikipedia_metric_space). That is, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $x$ and $y$ in $S$,
+>
+> $$d(x, y) = d(y, x).
+> \tag{6}$$
+
+> **NOTE:**
+>
+> **Example 6 (Driving around a one-way loop is not symmetric)** A one-way road runs around the four sides of a square, each 1 km long. [Figure 1](#fig-one-way-loop) shows the road and its four corners, $A$, $B$, $C$, and $D$. Let $d(x, y)$ be the number of kilometers that a car must drive to get from corner $x$ to corner $y$. Driving from $A$ to $B$ takes one side of the square, but driving from $B$ back to $A$ takes the other three sides:
+>
+> $$\begin{aligned}
+> d(A, B) &= 1
+> \\
+> d(B, A) &= 3
+> \end{aligned}
+> \tag{7}$$
+>
+> So $d$ does not have [symmetry](#def-metric-symmetry).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > loop_corners <- tibble::tribble(
+> >   ~corner, ~east, ~north, ~label_east, ~label_north,
+> >   "A", 0, 0, -0.12, -0.12,
+> >   "B", 1, 0, 1.12, -0.12,
+> >   "C", 1, 1, 1.12, 1.12,
+> >   "D", 0, 1, -0.12, 1.12
+> > )
+> > loop_sides <- tibble::tribble(
+> >   ~start_east, ~start_north, ~end_east, ~end_north,
+> >   0, 0, 1, 0,
+> >   1, 0, 1, 1,
+> >   1, 1, 0, 1,
+> >   0, 1, 0, 0
+> > ) |>
+> >   dplyr::mutate(
+> >     mid_east = (start_east + end_east) / 2,
+> >     mid_north = (start_north + end_north) / 2
+> >   )
+> > arrow_length <- grid::unit(0.15, "inches")
+> > side_arrow <- grid::arrow(length = arrow_length)
+> >
+> > loop_corners |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = east, y = north) +
+> >   ggplot2::geom_segment(
+> >     data = loop_sides,
+> >     mapping = ggplot2::aes(
+> >       x = start_east,
+> >       y = start_north,
+> >       xend = end_east,
+> >       yend = end_north
+> >     ),
+> >     arrow = side_arrow
+> >   ) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::geom_text(
+> >     mapping = ggplot2::aes(x = label_east, y = label_north, label = corner)
+> >   ) +
+> >   ggplot2::geom_label(
+> >     data = loop_sides,
+> >     mapping = ggplot2::aes(x = mid_east, y = mid_north),
+> >     label = "1 km",
+> >     fill = "white"
+> >   ) +
+> >   ggplot2::coord_fixed(clip = "off") +
+> >   ggplot2::theme_void()
+> > ```
+> >
+> > [![A square with corners labeled A at the bottom left, B at the bottom right, C at the top right, and D at the top left. Arrows along the four sides point from A to B, B to C, C to D, and D to A, and each side is labeled 1 km.](linear-algebra-orthogonality_files/figure-html/one-way-loop-plot-1.png)](linear-algebra-orthogonality_files/figure-html/one-way-loop-plot-1.png "Figure 1: A one-way road around a square whose sides are each 1 km long. The arrows show the direction in which cars may drive.")
+> >
+> > Figure 1: A one-way road around a square whose sides are each 1 km long. The arrows show the direction in which cars may drive.
+
+> **NOTE:**
+>
+> **Definition 6 (Triangle inequality for a function of two arguments)**  
+>
+> Let $S$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set). A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $d : S \times S \to \mathbb{R}$ satisfies the **triangle inequality** if its value from $x$ to $z$ is at most its value from $x$ to $y$ plus its value from $y$ to $z$ [\[4\]](#ref-wikipedia_metric_space), [\[5\]](#ref-wikipedia_triangle_inequality). That is, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $x$, $y$, and $z$ in $S$,
+>
+> $$d(x, z) \le d(x, y) + d(y, z).
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Example 7 (A longer way around the one-way loop)**  
+>
+> Let $d(x, y)$ be the driving distance from corner $x$ to corner $y$ of the one-way road in [Example 6](#exm-not-metric-symmetry). Driving from $A$ to $C$ passes $B$ and takes 2 km. Going to $D$ first takes 3 km, and driving on from $D$ to $C$ takes another 3 km:
+>
+> $$\begin{aligned}
+> d(A, C) &= 2
+> \\
+> d(A, D) + d(D, C) &= 3 + 3
+> \\
+> &= 6
+> \end{aligned}
+> \tag{9}$$
+>
+> Since $2 \le 6$, [Equation 8](#eq-metric-triangle) holds for these three corners. It holds for every three corners, because $d$ is the shortest legal driving distance, and driving through a third corner is one of the legal drives. So $d$ satisfies the [triangle inequality](#def-metric-triangle), even though it does not have [symmetry](#def-metric-symmetry).
+
+> **NOTE:**
+>
+> **Definition 7 (Metric (distance function))**  
+>
+> Let $S$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set). A **metric** (or **distance function**) on $S$ [\[4\]](#ref-wikipedia_metric_space) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $d : S \times S \to \mathbb{R}$ from the [Cartesian product](https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product) of $S$ with itself to the [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) that meets three conditions:
+>
+> - the [identity of indiscernibles](#def-identity-of-indiscernibles);
+> - [symmetry](#def-metric-symmetry);
+> - the [triangle inequality](#def-metric-triangle).
+
+> **NOTE:**
+>
+> **Example 8 (Absolute difference is a metric, and squared difference is not)** The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a difference, $d(x, y) = \mathopen{}\left|x - y\right|\mathclose{}$, is a [metric](#def-distance-metric) on $\mathbb{R}$:
 >
 > - $\mathopen{}\left|x - y\right|\mathclose{} = 0$ exactly when $x - y = 0$, that is, when $x = y$;
 > - $\mathopen{}\left|x - y\right|\mathclose{} = \mathopen{}\left|y - x\right|\mathclose{}$, since $y - x = -(x - y)$;
@@ -255,9 +385,9 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > &= 2.
 > && \text{(square and add)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{10}$$
 >
-> Since $4 > 2$, [Equation 5](#eq-metric-triangle) fails for $e$, so $e$ is not a metric. [Figure 1](#fig-squared-difference-not-metric) draws the three points with both [functions’](https://morrison-lab.github.io/mcs/functions.html#def-function) values.
+> Since $4 > 2$, [Equation 8](#eq-metric-triangle) fails for $e$, so $e$ is not a metric. [Figure 2](#fig-squared-difference-not-metric) draws the three points with both [functions’](https://morrison-lab.github.io/mcs/functions.html#def-function) values.
 >
 > > **NOTE:**
 > >
@@ -311,15 +441,15 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > >   ggplot2::labs(y = NULL)
 > > ```
 > >
-> > [![Three points at 0, 1 and 2 on a horizontal number line. Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line joins 0 to 2. Each arc is labeled with the absolute difference and the squared difference of its two ends. The arcs above carry 1 and 1 for both functions. The arc below carries 2 for the absolute difference and 4 for the squared difference, which is more than the sum 1 + 1 of the arcs above.](linear-algebra-orthogonality_files/figure-html/squared-difference-not-metric-plot-1.png)](linear-algebra-orthogonality_files/figure-html/squared-difference-not-metric-plot-1.png "Figure 1: The absolute difference and the squared difference between each pair of the points 0, 1 and 2. The squared difference from 0 to 2 is more than the sum of the squared differences from 0 to 1 and from 1 to 2, so the squared difference is not a metric.")
+> > [![Three points at 0, 1 and 2 on a horizontal number line. Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line joins 0 to 2. Each arc is labeled with the absolute difference and the squared difference of its two ends. The arcs above carry 1 and 1 for both functions. The arc below carries 2 for the absolute difference and 4 for the squared difference, which is more than the sum 1 + 1 of the arcs above.](linear-algebra-orthogonality_files/figure-html/squared-difference-not-metric-plot-1.png)](linear-algebra-orthogonality_files/figure-html/squared-difference-not-metric-plot-1.png "Figure 2: The absolute difference and the squared difference between each pair of the points 0, 1 and 2. The squared difference from 0 to 2 is more than the sum of the squared differences from 0 to 1 and from 1 to 2, so the squared difference is not a metric.")
 > >
-> > Figure 1: The absolute difference and the squared difference between each pair of the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $0$, $1$ and $2$. The squared difference from $0$ to $2$ is more than the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the squared differences from $0$ to $1$ and from $1$ to $2$, so the squared difference is not a [metric](#def-distance-metric).
+> > Figure 2: The absolute difference and the squared difference between each pair of the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $0$, $1$ and $2$. The squared difference from $0$ to $2$ is more than the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the squared differences from $0$ to $1$ and from $1$ to $2$, so the squared difference is not a [metric](#def-distance-metric).
 
 > **NOTE:**
 >
-> **Definition 5 (Euclidean distance)** The **Euclidean distance** [\[6\]](#ref-wikipedia_euclidean_distance) between two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of length $p$ is the [Euclidean norm](#def-euclidean-norm) of their difference:
+> **Definition 8 (Euclidean distance)** The **Euclidean distance** [\[6\]](#ref-wikipedia_euclidean_distance) between two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of length $p$ is the [Euclidean norm](#def-euclidean-norm) of their difference:
 >
-> $$d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = \sqrt{\sum_{i=1}^p(x_i - y_i)^2} \tag{7}$$
+> $$d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = \sqrt{\sum_{i=1}^p(x_i - y_i)^2} \tag{11}$$
 
 > **NOTE:**
 >
@@ -346,16 +476,16 @@ Last modified: 2027-01-01 20:26:50 (PST)
 >
 > > **TIP:**
 > >
-> > Use [Definition 5](#def-euclidean-distance) with $p = 3$.
+> > Use [Definition 8](#def-euclidean-distance) with $p = 3$.
 
 > **NOTE:**
 >
-> *Solution 4*. By [Definition 5](#def-euclidean-distance),
+> *Solution 4*. By [Definition 8](#def-euclidean-distance),
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 > &= \sqrt{(1 - 3)^2 + (0 - 1)^2 + (3 - 1)^2}
-> && \text{(}\href{#def-euclidean-distance}{\text{Definition~5}}\text{)}
+> && \text{(}\href{#def-euclidean-distance}{\text{Definition~8}}\text{)}
 > \\
 > &= \sqrt{4 + 1 + 4}
 > && \text{(subtract and square)}
@@ -368,18 +498,18 @@ Last modified: 2027-01-01 20:26:50 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Circle)** For a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ in the [real plane](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathbb{R}^2$ and a number $r > 0$, the **circle** [\[8\]](#ref-wikipedia_circle) with center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ and radius $r$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points in $\mathbb{R}^2$ at [Euclidean distance](#def-euclidean-distance) $r$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$:
+> **Definition 9 (Circle)** For a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ in the [real plane](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathbb{R}^2$ and a number $r > 0$, the **circle** [\[8\]](#ref-wikipedia_circle) with center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ and radius $r$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points in $\mathbb{R}^2$ at [Euclidean distance](#def-euclidean-distance) $r$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$:
 >
 > $$\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{} = r\right\}\mathclose{}$$
 
 > **NOTE:**
 >
-> **Example 6 (Points on a circle)** Take the [circle](#def-circle) with center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (1, 2)$ and radius $r = 5$. The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (4, 6)$ is on it:
+> **Example 9 (Points on a circle)** Take the [circle](#def-circle) with center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (1, 2)$ and radius $r = 5$. The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (4, 6)$ is on it:
 >
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{}
 > &= \sqrt{(4 - 1)^2 + (6 - 2)^2}
-> && \text{(}\href{#def-euclidean-distance}{\text{Definition~5}}\text{)}
+> && \text{(}\href{#def-euclidean-distance}{\text{Definition~8}}\text{)}
 > \\
 > &= \sqrt{9 + 16}
 > && \text{(subtract and square)}
@@ -433,24 +563,24 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > >   ggplot2::labs(x = "first coordinate", y = "second coordinate")
 > > ```
 > >
-> > [![A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them.](linear-algebra-orthogonality_files/figure-html/circle-example-plot-1.png)](linear-algebra-orthogonality_files/figure-html/circle-example-plot-1.png "Figure 2: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long.")
+> > [![A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them.](linear-algebra-orthogonality_files/figure-html/circle-example-plot-1.png)](linear-algebra-orthogonality_files/figure-html/circle-example-plot-1.png "Figure 3: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long.")
 > >
-> > Figure 2: The [circle](#def-circle) with center $(1, 2)$ and radius $5$. The dashed segment from the center to $(4, 6)$ is $5$ units long.
+> > Figure 3: The [circle](#def-circle) with center $(1, 2)$ and radius $5$. The dashed segment from the center to $(4, 6)$ is $5$ units long.
 
 > **NOTE:**
 >
-> **Definition 7 (Ellipse)** For two [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ in the [real plane](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathbb{R}^2$ and a number $s > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}$, the **ellipse** [\[9\]](#ref-wikipedia_ellipse) with foci $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points in $\mathbb{R}^2$ whose [Euclidean distances](#def-euclidean-distance) to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ add up to $s$:
+> **Definition 10 (Ellipse)** For two [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ in the [real plane](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathbb{R}^2$ and a number $s > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}$, the **ellipse** [\[9\]](#ref-wikipedia_ellipse) with foci $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points in $\mathbb{R}^2$ whose [Euclidean distances](#def-euclidean-distance) to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ add up to $s$:
 >
 > $$\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = s\right\}\mathclose{}$$
 
 > **NOTE:**
 >
-> **Example 7 (Points on an ellipse)** Take the [ellipse](#def-ellipse) with foci $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (-4, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= (4, 0)$ and $s = 10$, which is larger than $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = 8$. The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 3)$ is on it:
+> **Example 10 (Points on an ellipse)** Take the [ellipse](#def-ellipse) with foci $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (-4, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= (4, 0)$ and $s = 10$, which is larger than $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = 8$. The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 3)$ is on it:
 >
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 > &= \sqrt{(0 + 4)^2 + 3^2} + \sqrt{(0 - 4)^2 + 3^2}
-> && \text{(}\href{#def-euclidean-distance}{\text{Definition~5}}\text{)}
+> && \text{(}\href{#def-euclidean-distance}{\text{Definition~8}}\text{)}
 > \\
 > &= \sqrt{25} + \sqrt{25}
 > && \text{(square and add)}
@@ -510,15 +640,15 @@ Last modified: 2027-01-01 20:26:50 (PST)
 > >   ggplot2::labs(x = "first coordinate", y = "second coordinate")
 > > ```
 > >
-> > [![An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci.](linear-algebra-orthogonality_files/figure-html/ellipse-example-plot-1.png)](linear-algebra-orthogonality_files/figure-html/ellipse-example-plot-1.png "Figure 3: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long.")
+> > [![An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci.](linear-algebra-orthogonality_files/figure-html/ellipse-example-plot-1.png)](linear-algebra-orthogonality_files/figure-html/ellipse-example-plot-1.png "Figure 4: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long.")
 > >
-> > Figure 3: The [ellipse](#def-ellipse) with foci $(-4, 0)$ and $(4, 0)$ and $s = 10$. The two dashed segments from $(0, 3)$ to the foci are each $5$ units long.
+> > Figure 4: The [ellipse](#def-ellipse) with foci $(-4, 0)$ and $(4, 0)$ and $s = 10$. The two dashed segments from $(0, 3)$ to the foci are each $5$ units long.
 
 # 5 Orthonormal vectors
 
 > **NOTE:**
 >
-> **Definition 8 (Orthonormal vectors)** A set of vectors $\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\}$ is **orthonormal** if the vectors are mutually orthogonal ([Definition 1](#def-orthogonal-vectors)) and each has norm $1$ ([Definition 2](#def-euclidean-norm)), that is, [unit length](#def-unit-vector):
+> **Definition 11 (Orthonormal vectors)** A set of vectors $\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\}$ is **orthonormal** if the vectors are mutually orthogonal ([Definition 1](#def-orthogonal-vectors)) and each has norm $1$ ([Definition 2](#def-euclidean-norm)), that is, [unit length](#def-unit-vector):
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j =
 > \begin{cases}
@@ -528,7 +658,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Indicator vectors are orthonormal)** The indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)) form an orthonormal set. By [Theorem 3 in Vectors](linear-algebra-vectors.llms.md#thm-indicator-selection), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ is entry $i$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$, which is $1$ if $i = j$ and $0$ if $i \neq j$. For $p = 2$:
+> **Example 11 (Indicator vectors are orthonormal)** The indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)) form an orthonormal set. By [Theorem 3 in Vectors](linear-algebra-vectors.llms.md#thm-indicator-selection), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ is entry $i$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$, which is $1$ if $i = j$ and $0$ if $i \neq j$. For $p = 2$:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 &= 1 \cdot 1 + 0 \cdot 0 \\
@@ -549,7 +679,7 @@ Last modified: 2027-01-01 20:26:50 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Two ways to fail to be orthonormal)**  
+> **Example 12 (Two ways to fail to be orthonormal)**  
 >
 > - $(1, 1)$ and $(1, -1)$ are orthogonal, since $1 \cdot 1 + 1 \cdot(-1) = 0$, but not orthonormal: $(1, 1) \cdot (1, 1) = 2 \ne 1$.
 >
@@ -632,11 +762,14 @@ Last modified: 2027-01-01 20:26:50 (PST)
 - [Definition 1 (Orthogonal vectors)](#def-orthogonal-vectors)
 - [Definition 2 (Euclidean norm (length,](#def-euclidean-norm) $L_2$ norm))
 - [Definition 3 (Unit vector)](#def-unit-vector)
-- [Definition 4 (Metric (distance function))](#def-distance-metric)
-- [Definition 5 (Euclidean distance)](#def-euclidean-distance)
-- [Definition 6 (Circle)](#def-circle)
-- [Definition 7 (Ellipse)](#def-ellipse)
-- [Definition 8 (Orthonormal vectors)](#def-orthonormal-vectors)
+- [Definition 4 (Identity of indiscernibles)](#def-identity-of-indiscernibles)
+- [Definition 5 (Symmetry of a function of two arguments)](#def-metric-symmetry)
+- [Definition 6 (Triangle inequality for a function of two arguments)](#def-metric-triangle)
+- [Definition 7 (Metric (distance function))](#def-distance-metric)
+- [Definition 8 (Euclidean distance)](#def-euclidean-distance)
+- [Definition 9 (Circle)](#def-circle)
+- [Definition 10 (Ellipse)](#def-ellipse)
+- [Definition 11 (Orthonormal vectors)](#def-orthonormal-vectors)
 
 Back to top
 
