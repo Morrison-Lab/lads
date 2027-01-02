@@ -16,11 +16,11 @@ distances_by_order <- tibble::tibble(order = orders) |>
     distance = "distance (millimeters)"
   )
 largest_gap <- max(gaps)
-distance_1 <- sum(gaps)
-distance_2 <- sum(gaps^2)^(1 / 2)
-distance_4 <- sum(gaps^4)^(1 / 4)
-distance_2_text <- round(distance_2, 2)
-distance_4_text <- round(distance_4, 2)
+order_one <- sum(gaps)
+order_two <- sum(gaps^2)^(1 / 2)
+order_four <- sum(gaps^4)^(1 / 4)
+order_two_text <- round(order_two, 2)
+order_four_text <- round(order_four, 2)
 stopifnot(
   diff(distances_by_order$distance) < 0,
   distances_by_order$distance > largest_gap
@@ -30,11 +30,11 @@ stopifnot(
 The three measurements of the two penguins in @exm-city-block-distance differ by $`r gaps[1]`$, $`r gaps[2]`$, and $`r gaps[3]`$ millimeters.
 Three [Minkowski distances](#def-minkowski-distance) between the penguins are:
 
-- **Order 1:** $`r gaps[1]` + `r gaps[2]` + `r gaps[3]` = `r distance_1`$,
+- **Order 1:** $`r gaps[1]` + `r gaps[2]` + `r gaps[3]` = `r order_one`$,
   the [city-block distance](#def-city-block-distance).
-- **Order 2:** $\sqrt{`r gaps[1]`^2 + `r gaps[2]`^2 + `r gaps[3]`^2} \approx `r distance_2_text`$,
+- **Order 2:** $\sqrt{`r gaps[1]`^2 + `r gaps[2]`^2 + `r gaps[3]`^2} \approx `r order_two_text`$,
   the [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance).
-- **Order 4:** $\paren{`r gaps[1]`^4 + `r gaps[2]`^4 + `r gaps[3]`^4}^{1/4} \approx `r distance_4_text`$.
+- **Order 4:** $\paren{`r gaps[1]`^4 + `r gaps[2]`^4 + `r gaps[3]`^4}^{1/4} \approx `r order_four_text`$.
 
 @fig-minkowski-distance draws the [distance](#def-minkowski-distance) for every order from $1$ to $8$.
 In the figure, the distance falls as the order grows.
@@ -55,9 +55,9 @@ as @thm-vector-p-norm-limit says.
 #| fig-alt: !expr |-
 #|   paste0(
 #|     "A curve that falls as the order grows from 1 to 8. It is ",
-#|     distance_1, " at order 1, about ", distance_2_text,
+#|     order_one, " at order 1, about ", order_two_text,
 #|     " at order 2, and about ",
-#|     distance_4_text, " at order 4. ",
+#|     order_four_text, " at order 4. ",
 #|     "A dashed horizontal line is at ", largest_gap, "."
 #|   )
 distances_by_order |>
