@@ -13,7 +13,7 @@ d_1(\vx, \vy)
 && \text{(@eq-city-block-distance)}
 \\
 &= 3 + 4
-&& \text{(absolute values)}
+&& \text{(subtract)}
 \\
 &= 7.
 && \text{(add)}
