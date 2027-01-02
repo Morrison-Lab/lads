@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 21:56:33 (PST)
+Last modified: 2027-01-02 02:51:58 (PST)
 
 # 1 Entries of a matrix product
 
