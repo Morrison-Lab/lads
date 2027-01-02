@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#exm-det-transpose}
+#### The determinant of a transpose
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+The [matrix](#def-matrix) $\matr{A}$ in @eq-cofactor-matrix has [determinant](#def-determinant) $-32$.
+Its [transpose](#def-matrix-transpose) is
+
+$$\tp{\matr{A}} = \begin{bmatrix} 1 & 0 & 5 \\ 2 & 4 & 6 \\ 3 & 0 & 7 \end{bmatrix}$$ {#eq-cofactor-transpose}
+
+and the first [row of](#def-matrix-row) the transpose gives
+
+$$
+\ba
+\detf{\tp{\matr{A}}}
+&= 1 \cd \paren{4 \cd 7 - 6 \cd 0}
+\\
+&\phantom{{}={}} {} - 0 \cd \paren{2 \cd 7 - 6 \cd 3}
+\\
+&\phantom{{}={}} {} + 5 \cd \paren{2 \cd 0 - 4 \cd 3}
+&& \text{(row 1)}
+\\
+&= 28 - 0 - 60
+&& \text{(products)}
+\\
+&= -32.
+&& \text{(sum)}
+\ea
+$$ {#eq-det-transpose-example}
+
+:::

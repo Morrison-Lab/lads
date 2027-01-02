@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#exm-cofactor-expansion}
+#### Expanding along a row with zeros
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+The second [row of](#def-matrix-row) the [matrix](#def-matrix) $\matr{A}$ in @eq-cofactor-matrix is $(0, 4, 0)$.
+Only one term of its expansion is not zero:
+
+$$
+\ba
+\detf{\matr{A}}
+&= 4 \genentc{2}{2}
+&& \text{(row 2)}
+\\
+&= 4 \paren{1 \cd 7 - 3 \cd 5}
+&& \text{(cofactor)}
+\\
+&= -32
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-det-along-zeros}
+
+So one $2 \times 2$ [determinant](#def-determinant) is enough here.
+
+:::

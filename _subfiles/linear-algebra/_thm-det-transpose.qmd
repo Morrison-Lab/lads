@@ -1,0 +1,40 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#thm-det-transpose}
+#### A matrix and its transpose have the same determinant
+
+Let $\matr{A}$ be a $p \times p$ [matrix](#def-matrix).
+Its [transpose](#def-matrix-transpose) has the same [determinant](#def-determinant):
+
+$$\detf{\tp{\matr{A}}} = \detf{\matr{A}}$$ {#eq-det-transpose}
+
+:::
+
+::: proof
+
+By [induction](@mcs:def-proof-by-induction) on $p$.
+For $p = 1$, the [matrix](#def-matrix) is its own [transpose](#def-matrix-transpose).
+
+For $p \ge 2$, suppose that the result holds for matrices of size $p - 1$.
+Entry $(1, j)$ of $\tp{\matr{A}}$ is $\genent{j}{1}$.
+Deleting [row](#def-matrix-row) $1$ and [column $j$ of](#def-matrix-column) $\tp{\matr{A}}$
+leaves the transpose of $\matr{A}_{(j1)}$.
+So
+
+$$\detf{\tp{\matr{A}}} = \sumjp (-1)^{1+j} \genent{j}{1} \detf{\tp{\matr{A}_{(j1)}}}.$$ {#eq-det-transpose-row}
+
+The matrices $\matr{A}_{(j1)}$ have size $p - 1$,
+so each has the same [determinant](#def-determinant) as its transpose:
+
+$$
+\ba
+\detf{\tp{\matr{A}}}
+&= \sumjp (-1)^{j+1} \genent{j}{1} \detf{\matr{A}_{(j1)}}
+\\
+&= \detf{\matr{A}}
+\ea
+$$ {#eq-det-transpose-steps}
+
+The last step is @lem-det-first-column.
+
+:::

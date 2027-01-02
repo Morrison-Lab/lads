@@ -1,0 +1,82 @@
+```{r}
+#| label: fig-cofactor
+#| code-summary: "Code: the entries that a cofactor uses, and the signs"
+#| fig-cap: >-
+#|   The entries of a matrix with row 2 and column 3 shaded,
+#|   and the sign of the cofactor of each entry.
+#|   The cofactor of entry (2, 3) uses the four entries that are not shaded.
+#|   Its sign is negative.
+#| fig-alt: >-
+#|   Two grids of three rows and three columns. The first holds the
+#|   entries 1, 2, 3, then 0, 4, 0, then 5, 6, 7. Its second row and
+#|   its third column are shaded, which leaves 1, 2, 5 and 6 unshaded.
+#|   The second holds plus and minus signs in a checkerboard pattern
+#|   that starts with a plus sign in the top left corner.
+#| fig-width: 6
+#| fig-height: 3.2
+cell_names <- c("1", "2", "3")
+panel_names <- c("entries", "signs of the cofactors")
+tile_fills <- c("white", "grey75")
+matrix_cells <- tibble::tribble(
+  ~row_id, ~column_id, ~cell_label,
+  1, 1, "1",
+  1, 2, "2",
+  1, 3, "3",
+  2, 1, "0",
+  2, 2, "4",
+  2, 3, "0",
+  3, 1, "5",
+  3, 2, "6",
+  3, 3, "7"
+) |>
+  dplyr::mutate(
+    panel = 1,
+    is_shaded = row_id == 2 | column_id == 3
+  )
+sign_cells <- matrix_cells |>
+  dplyr::mutate(
+    panel = 2,
+    is_shaded = FALSE,
+    parity = (row_id + column_id) %% 2,
+    cell_label = dplyr::if_else(parity == 0, "+", "-")
+  )
+matrix_cells |>
+  dplyr::bind_rows(sign_cells) |>
+  dplyr::mutate(
+    panel = factor(
+      panel,
+      labels = panel_names
+    ),
+    row_id = factor(
+      row_id,
+      levels = 3:1
+    ),
+    column_id = factor(
+      column_id,
+      labels = cell_names
+    )
+  ) |>
+  labelled::set_variable_labels(
+    row_id = "row",
+    column_id = "column"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = column_id,
+    y = row_id
+  ) +
+  ggplot2::geom_tile(
+    mapping = ggplot2::aes(fill = is_shaded),
+    colour = "black"
+  ) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = cell_label),
+    size = 7
+  ) +
+  ggplot2::facet_wrap("panel") +
+  ggplot2::coord_equal() +
+  ggplot2::scale_fill_manual(
+    values = tile_fills,
+    guide = "none"
+  )
+```

@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#exm-wrong-row-cofactors}
+#### Row 1 with the cofactors of row 2
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+Take the [matrix](#def-matrix) $\matr{A}$ in @eq-cofactor-matrix.
+The [cofactors](#def-cofactor) of its second [row](#def-matrix-row) are $4$, $-8$, and $4$.
+Its first row is $(1, 2, 3)$.
+So
+
+$$
+\ba
+\sumto{j}{3} \genent{1}{j} \genentc{2}{j}
+&= 1 \cd 4 + 2 \cd (-8) + 3 \cd 4
+\\
+&= 0.
+\ea
+$$ {#eq-wrong-row-example}
+
+:::

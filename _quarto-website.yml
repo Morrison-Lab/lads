@@ -104,6 +104,7 @@ website:
           - text: "6. Factorizations and complex matrices"
           - href: linear-algebra-diagonalization.qmd
           - href: linear-algebra-determinant-row-operations.qmd
+          - href: linear-algebra-cofactors.qmd
           - href: linear-algebra-cholesky.qmd
           - href: linear-algebra-kronecker.qmd
           - href: linear-algebra-complex.qmd
@@ -174,6 +175,7 @@ website:
         contents:
           - linear-algebra-diagonalization.qmd
           - linear-algebra-determinant-row-operations.qmd
+          - linear-algebra-cofactors.qmd
           - linear-algebra-cholesky.qmd
           - linear-algebra-kronecker.qmd
           - linear-algebra-complex.qmd

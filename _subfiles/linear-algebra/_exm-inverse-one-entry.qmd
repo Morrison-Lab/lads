@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#exm-inverse-one-entry}
+#### One entry of an inverse
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+The [matrix](#def-matrix) $\matr{A}$ in @eq-cofactor-matrix has [determinant](#def-determinant) $-32$.
+Entry $(1, 2)$ of its [inverse](#def-matrix-inverse) uses the [cofactor](#def-cofactor) of entry $(2, 1)$,
+because @eq-inverse-cofactors has the [transpose](#def-matrix-transpose) of $\matr{C}$:
+
+$$
+\ba
+\paren{\invn{\matr{A}}}_{12}
+&= \frac{\genentc{2}{1}}{\detf{\matr{A}}}
+&& \text{(formula)}
+\\
+&= \frac{4}{-32}
+&& \text{(values)}
+\\
+&= -\frac{1}{8}
+&& \text{(simplify)}
+\ea
+$$ {#eq-inverse-one-entry}
+
+The other eight entries are not needed.
+
+:::

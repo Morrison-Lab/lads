@@ -1,0 +1,49 @@
+<!-- check-literal-math-letters: ignore-file: A, B, C and M are the matrices that this page is stated in, a, b, c and d are the entries of a matrix, and p is the number of rows -->
+
+:::{#exm-det-first-column}
+#### Two expansions of the same determinant
+
+<!-- no-figure: the example is arithmetic on the entries of one matrix, which leaves nothing to plot -->
+
+Take the [matrix](#def-matrix) $\matr{A}$ in @eq-cofactor-matrix.
+Its first [row](#def-matrix-row) gives the [determinant](#def-determinant)
+
+$$
+\ba
+\detf{\matr{A}}
+&= 1 \cd \paren{4 \cd 7 - 0 \cd 6}
+\\
+&\phantom{{}={}} {} - 2 \cd \paren{0 \cd 7 - 0 \cd 5}
+\\
+&\phantom{{}={}} {} + 3 \cd \paren{0 \cd 6 - 4 \cd 5}
+&& \text{(row 1)}
+\\
+&= 28 - 0 - 60
+&& \text{(products)}
+\\
+&= -32.
+&& \text{(sum)}
+\ea
+$$ {#eq-det-along-row}
+
+Its first [column](#def-matrix-column) gives the same number:
+
+$$
+\ba
+\detf{\matr{A}}
+&= 1 \cd \paren{4 \cd 7 - 0 \cd 6}
+\\
+&\phantom{{}={}} {} - 0 \cd \paren{2 \cd 7 - 3 \cd 6}
+\\
+&\phantom{{}={}} {} + 5 \cd \paren{2 \cd 0 - 3 \cd 4}
+&& \text{(column 1)}
+\\
+&= 28 - 0 - 60
+&& \text{(products)}
+\\
+&= -32
+&& \text{(sum)}
+\ea
+$$ {#eq-det-down-column}
+
+:::
