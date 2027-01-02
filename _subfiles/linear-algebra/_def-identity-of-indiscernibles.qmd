@@ -2,6 +2,7 @@
 
 :::{#def-identity-of-indiscernibles}
 #### Identity of indiscernibles
+<!-- wiktionary-link: wrong-sense: identity of indiscernibles -->
 <!-- def-equiv-ok: the display is the defining condition of the property, not an equivalence derived from a definition -->
 <!-- no-graph: a function on an arbitrary set has no single graph -->
 
