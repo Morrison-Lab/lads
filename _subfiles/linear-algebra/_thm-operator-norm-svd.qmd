@@ -6,7 +6,8 @@
 Let $\matr{A}$ be an $n \times p$ [matrix](#def-matrix) with [real](@mcs:def-real-numbers) entries,
 and let $\singval_1$ be its largest [singular value](#def-singular-values),
 with zeros counted (@rem-svd-zero-singular-values).
-Then the [operator norm](#def-operator-norm) of $\matr{A}$ is $\singval_1$:
+Then $\matr{A}$ has an [operator norm](#def-operator-norm),
+and it is $\singval_1$:
 
 $$
 \norm{\matr{A}}_2 = \singval_1.
