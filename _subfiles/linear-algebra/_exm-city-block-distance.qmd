@@ -6,13 +6,19 @@
 ```{r}
 #| label: city-block-distance-data
 #| include: false
-measures <- c("bill_len", "bill_dep", "flipper_len")
 # datasets::penguins needs R 4.5 or later.
-first_two_penguins <- as.matrix(datasets::penguins[1:2, measures])
-x <- first_two_penguins[1, ]
-y <- first_two_penguins[2, ]
+two_penguins <- datasets::penguins |>
+  dplyr::slice(1:2) |>
+  dplyr::select(bill_len, bill_dep, flipper_len)
+x <- two_penguins |>
+  dplyr::slice(1) |>
+  unlist()
+y <- two_penguins |>
+  dplyr::slice(2) |>
+  unlist()
 # The data have one decimal place, so rounding removes only numerical noise.
-gaps <- round(abs(x - y), 1)
+differences <- x - y
+gaps <- abs(differences) |> round(1)
 city_block <- sum(gaps)
 ```
 
@@ -66,22 +72,36 @@ The [distance](#def-city-block-distance) is $`r city_block`$ millimeters.
 #|   )
 measure_names <- c("bill length", "bill depth", "flipper length")
 gap_data <- tibble::tibble(
-  measure = factor(measure_names, levels = measure_names),
+  measure = measure_names,
   gap = gaps
-)
+) |>
+  dplyr::mutate(measure = factor(measure, levels = measure_names)) |>
+  labelled::set_variable_labels(
+    gap = "total absolute difference (millimeters)"
+  )
 stack_order <- ggplot2::position_stack(reverse = TRUE)
+label_position <- ggplot2::position_stack(
+  vjust = 0.5,
+  reverse = TRUE
+)
 
 gap_data |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = gap, y = "", fill = measure) +
-  ggplot2::geom_col(position = stack_order, width = 0.5) +
+  ggplot2::aes(
+    x = gap,
+    y = "",
+    fill = measure
+  ) +
+  ggplot2::geom_col(
+    position = stack_order,
+    width = 0.5
+  ) +
   ggplot2::geom_text(
     mapping = ggplot2::aes(label = gap),
-    position = ggplot2::position_stack(vjust = 0.5, reverse = TRUE)
+    position = label_position
   ) +
   ggplot2::scale_fill_brewer(palette = "Set2") +
   ggplot2::labs(
-    x = "total absolute difference (millimeters)",
     y = NULL,
     fill = NULL
   ) +

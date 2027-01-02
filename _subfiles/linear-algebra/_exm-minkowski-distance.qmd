@@ -6,15 +6,25 @@
 ```{r}
 #| label: minkowski-distance-data
 #| include: false
-minkowski <- function(gaps, k) sum(gaps^k)^(1 / k)
-
-largest_gap <- max(gaps)
 orders <- seq(1, 8, by = 0.1)
-distances <- sapply(orders, function(k) minkowski(gaps, k))
-distance_1 <- round(minkowski(gaps, 1), 2)
-distance_2 <- round(minkowski(gaps, 2), 2)
-distance_4 <- round(minkowski(gaps, 4), 2)
-stopifnot(diff(distances) < 0, distances > largest_gap)
+distances_by_order <- tibble::tibble(order = orders) |>
+  dplyr::rowwise() |>
+  dplyr::mutate(distance = sum(gaps^order)^(1 / order)) |>
+  dplyr::ungroup() |>
+  labelled::set_variable_labels(
+    order = "order k",
+    distance = "distance (millimeters)"
+  )
+largest_gap <- max(gaps)
+distance_1 <- sum(gaps)
+distance_2 <- sum(gaps^2)^(1 / 2)
+distance_4 <- sum(gaps^4)^(1 / 4)
+distance_2_text <- round(distance_2, 2)
+distance_4_text <- round(distance_4, 2)
+stopifnot(
+  diff(distances_by_order$distance) < 0,
+  distances_by_order$distance > largest_gap
+)
 ```
 
 The three measurements of the two penguins in @exm-city-block-distance differ by $`r gaps[1]`$, $`r gaps[2]`$, and $`r gaps[3]`$ millimeters.
@@ -22,9 +32,9 @@ Three [Minkowski distances](#def-minkowski-distance) between the penguins are:
 
 - **Order 1:** $`r gaps[1]` + `r gaps[2]` + `r gaps[3]` = `r distance_1`$,
   the [city-block distance](#def-city-block-distance).
-- **Order 2:** $\sqrt{`r gaps[1]`^2 + `r gaps[2]`^2 + `r gaps[3]`^2} \approx `r distance_2`$,
+- **Order 2:** $\sqrt{`r gaps[1]`^2 + `r gaps[2]`^2 + `r gaps[3]`^2} \approx `r distance_2_text`$,
   the [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance).
-- **Order 4:** $\paren{`r gaps[1]`^4 + `r gaps[2]`^4 + `r gaps[3]`^4}^{1/4} \approx `r distance_4`$.
+- **Order 4:** $\paren{`r gaps[1]`^4 + `r gaps[2]`^4 + `r gaps[3]`^4}^{1/4} \approx `r distance_4_text`$.
 
 @fig-minkowski-distance draws the [distance](#def-minkowski-distance) for every order from $1$ to $8$.
 It falls toward the largest of the three [absolute differences](@mds:def-unsigned-difference), $`r largest_gap`$,
@@ -44,17 +54,23 @@ as @thm-vector-p-norm-limit says.
 #| fig-alt: !expr |-
 #|   paste0(
 #|     "A curve that falls as the order grows from 1 to 8. It is ",
-#|     distance_1, " at order 1, about ", distance_2, " at order 2, and about ",
-#|     distance_4, " at order 4. ",
+#|     distance_1, " at order 1, about ", distance_2_text,
+#|     " at order 2, and about ",
+#|     distance_4_text, " at order 4. ",
 #|     "A dashed horizontal line is at ", largest_gap, "."
 #|   )
-tibble::tibble(orders, distances) |>
+distances_by_order |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = orders, y = distances) +
-  ggplot2::geom_hline(yintercept = largest_gap, linetype = "dashed") +
+  ggplot2::aes(
+    x = order,
+    y = distance
+  ) +
+  ggplot2::geom_hline(
+    yintercept = largest_gap,
+    linetype = "dashed"
+  ) +
   ggplot2::geom_line(linewidth = 0.8) +
-  ggplot2::expand_limits(y = 0) +
-  ggplot2::labs(x = "order k", y = "distance (millimeters)")
+  ggplot2::expand_limits(y = 0)
 ```
 
 :::
